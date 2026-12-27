@@ -48,6 +48,7 @@ public class UseGemCommand implements CommandExecutor {
         }
 
         if (abilities.use(player, gem)) {
+            cooldownEnds.values().removeIf(end -> end <= now); // Forget expired cooldowns
             long cooldown = Math.max(0, plugin.getConfig().getLong("ability-cooldown-seconds", 30)) * 1000;
             cooldownEnds.put(player.getUniqueId(), now + cooldown);
         }
