@@ -111,22 +111,18 @@ public class RTPGUIPlugin extends JavaPlugin implements Listener {
         if (event.getFrom().toVector().equals(event.getTo().toVector())) {
             return;
         }
-        if (stopCountdown(event.getPlayer())) {
-            event.getPlayer().sendMessage("§4§l[RTP] Teleportation canceled.");
-        }
+        cancelCountdown(event.getPlayer());
     }
 
     // Teleports do not fire a PlayerMoveEvent. Our own teleport stops the countdown before it starts.
     @EventHandler(ignoreCancelled = true)
     public void onPlayerTeleport(PlayerTeleportEvent event) {
-        if (stopCountdown(event.getPlayer())) {
-            event.getPlayer().sendMessage("§4§l[RTP] Teleportation canceled.");
-        }
+        cancelCountdown(event.getPlayer());
     }
 
     @EventHandler
     public void onPlayerDeath(PlayerDeathEvent event) {
-        stopCountdown(event.getEntity());
+        cancelCountdown(event.getEntity());
     }
 
     @EventHandler
@@ -134,6 +130,12 @@ public class RTPGUIPlugin extends JavaPlugin implements Listener {
         stopCountdown(event.getPlayer());
         long now = System.currentTimeMillis();
         teleportCooldowns.values().removeIf(end -> end <= now);
+    }
+
+    private void cancelCountdown(Player player) {
+        if (stopCountdown(player)) {
+            player.sendMessage("§4§l[RTP] Teleportation canceled.");
+        }
     }
 
     private boolean stopCountdown(Player player) {
