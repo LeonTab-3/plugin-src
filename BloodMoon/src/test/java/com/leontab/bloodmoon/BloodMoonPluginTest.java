@@ -44,6 +44,8 @@ class BloodMoonPluginTest {
 
     private Zombie spawnZombie() {
         Zombie zombie = (Zombie) world.spawnEntity(new Location(world, 0, 10, 0), EntityType.ZOMBIE);
+        // Real zombies have this from the start, simulated ones do not
+        zombie.registerAttribute(Attribute.GENERIC_ATTACK_DAMAGE);
         server.getPluginManager().callEvent(new CreatureSpawnEvent(zombie, CreatureSpawnEvent.SpawnReason.NATURAL));
         return zombie;
     }
@@ -71,10 +73,12 @@ class BloodMoonPluginTest {
 
     @Test
     void monstersAreStrongerAndDropMore() {
-        double normalHealth = spawnZombie().getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue();
+        Zombie normal = spawnZombie();
         admin.performCommand("bloodmoon start");
         Zombie strong = spawnZombie();
-        assertEquals(normalHealth * 2, strong.getHealth());
+        assertEquals(normal.getHealth() * 2, strong.getHealth());
+        assertEquals(normal.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE).getValue() * 1.5,
+                strong.getAttribute(Attribute.GENERIC_ATTACK_DAMAGE).getValue());
 
         // The flesh twice, the sword only once
         assertEquals(3, dropsOf(strong).size());
