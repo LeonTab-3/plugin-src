@@ -1,0 +1,4 @@
+# The item that bounties are paid with
+currency: DIAMOND
+# The smallest bounty a player can set
+minimum: 1
