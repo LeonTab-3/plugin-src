@@ -41,9 +41,9 @@ for dir in */; do
 
   # MockBukkit skips a test when it uses something MockBukkit cannot simulate. That must not look like a pass.
   tests=$(grep -E 'Tests run:.*Skipped: [0-9]+$' "$log" | tail -n 1)
-  if [ -n "$tests" ] && ! echo "$tests" | grep -q 'Skipped: 0$'; then
+  if [ -d "$plugin/src/test" ] && ! echo "$tests" | grep -q 'Skipped: 0$'; then
     cat "$log"
-    echo "::error title=$plugin::Some tests were skipped"
+    echo "::error title=$plugin::Some tests were skipped or did not run"
     failed=1
     continue
   fi

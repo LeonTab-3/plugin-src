@@ -22,7 +22,12 @@ record Loot(Material material, int min, int max, double chance) {
         if (min < 1 || max < min || max > material.getMaxStackSize()) {
             throw new IllegalArgumentException("amounts must be between 1 and " + material.getMaxStackSize());
         }
-        return new Loot(material, min, max, Double.parseDouble(parts[3]));
+        double chance = Double.parseDouble(parts[3]);
+        // Written this way round so that NaN is rejected too
+        if (!(chance > 0 && chance <= 100)) {
+            throw new IllegalArgumentException("the chance must be above 0 and at most 100");
+        }
+        return new Loot(material, min, max, chance);
     }
 
     /** Returns null when the item is not part of this drop. */

@@ -33,7 +33,7 @@ class SupplyDropPluginTest {
 
     @Test
     void dropPlacesAFilledChest() {
-        assertTrue(plugin.startDrop());
+        assertNull(plugin.startDrop());
         Block block = plugin.getChest();
         assertEquals(Material.CHEST, block.getType());
         assertFalse(((Chest) block.getState()).getBlockInventory().isEmpty());
@@ -59,6 +59,22 @@ class SupplyDropPluginTest {
     }
 
     @Test
+    void playerChestAtTheSamePlaceStays() {
+        plugin.startDrop();
+        Block block = plugin.getChest();
+        block.setType(Material.AIR); // Blown up, for example
+        block.setType(Material.CHEST);
+        server.getScheduler().performTicks(15 * MINUTE);
+        assertEquals(Material.CHEST, block.getType());
+    }
+
+    @Test
+    void missingWorldIsNamed() {
+        plugin.getConfig().set("world", "nowhere");
+        assertTrue(plugin.startDrop().contains("nowhere"));
+    }
+
+    @Test
     void dropsByItselfOnlyWithEnoughPlayers() {
         server.addPlayer();
         server.getScheduler().performTicks(30 * MINUTE);
@@ -75,5 +91,8 @@ class SupplyDropPluginTest {
         assertThrows(IllegalArgumentException.class, () -> Loot.parse("DIAMONT 2 6 80"));
         assertThrows(IllegalArgumentException.class, () -> Loot.parse("DIAMOND 6 2 80"));
         assertThrows(IllegalArgumentException.class, () -> Loot.parse("TOTEM_OF_UNDYING 1 5 80"));
+        for (String chance : new String[]{"0", "-5", "101", "NaN"}) {
+            assertThrows(IllegalArgumentException.class, () -> Loot.parse("DIAMOND 2 6 " + chance));
+        }
     }
 }

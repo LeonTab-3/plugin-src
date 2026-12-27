@@ -4,6 +4,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.Chest;
@@ -16,6 +17,7 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.inventory.InventoryOpenEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.ArrayList;
@@ -29,6 +31,8 @@ public class SupplyDropPlugin extends JavaPlugin implements Listener {
 
     private final List<Loot> loot = new ArrayList<>();
     private final Random random = new Random();
+    // Marks our chest, so that a player's chest built later at the same place is never mistaken for it
+    private NamespacedKey dropKey;
     private int minPlayers;
     private int despawnMinutes;
     private int radius;
@@ -40,6 +44,7 @@ public class SupplyDropPlugin extends JavaPlugin implements Listener {
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        dropKey = new NamespacedKey(this, "drop");
         minPlayers = getConfig().getInt("min-players", 2);
         despawnMinutes = Math.max(1, getConfig().getInt("despawn-minutes", 15));
         radius = Math.max(1, getConfig().getInt("radius", 1000));
@@ -55,7 +60,10 @@ public class SupplyDropPlugin extends JavaPlugin implements Listener {
         long interval = Math.max(1, getConfig().getLong("interval-minutes", 30)) * 60 * 20;
         getServer().getScheduler().runTaskTimer(this, () -> {
             if (Bukkit.getOnlinePlayers().size() >= minPlayers) {
-                startDrop();
+                String problem = startDrop();
+                if (problem != null) {
+                    getLogger().warning(problem);
+                }
             }
         }, interval, interval);
         getServer().getScheduler().runTaskTimer(this, this::ageChest, 60 * 20, 60 * 20);
@@ -66,20 +74,23 @@ public class SupplyDropPlugin extends JavaPlugin implements Listener {
         removeChest();
     }
 
-    /** Returns false when no good place was found. */
-    boolean startDrop() {
-        World world = Bukkit.getWorld(getConfig().getString("world", "world"));
+    /** Returns what went wrong, or null when the chest has landed. */
+    String startDrop() {
+        String worldName = getConfig().getString("world", "world");
+        World world = Bukkit.getWorld(worldName);
         if (world == null) {
-            getLogger().warning("The world in the config.yml does not exist.");
-            return false;
+            return "The world \"" + worldName + "\" in the config.yml does not exist.";
         }
         Block place = findPlace(world);
         if (place == null) {
-            return false;
+            return "No good place found. Please try again.";
         }
 
         removeChest(); // At most one unopened chest at a time
         place.setType(Material.CHEST);
+        Chest state = (Chest) place.getState();
+        state.getPersistentDataContainer().set(dropKey, PersistentDataType.BYTE, (byte) 1);
+        state.update();
         fill(((Chest) place.getState()).getBlockInventory());
         chest = place;
         chestAgeMinutes = 0;
@@ -87,7 +98,7 @@ public class SupplyDropPlugin extends JavaPlugin implements Listener {
         Bukkit.broadcastMessage(ChatColor.GOLD + "A supply drop landed at " + ChatColor.YELLOW + "X " + place.getX()
                 + ", Y " + place.getY() + ", Z " + place.getZ() + ChatColor.GOLD + "! It disappears in "
                 + despawnMinutes + " minutes.");
-        return true;
+        return null;
     }
 
     private Block findPlace(World world) {
@@ -151,24 +162,29 @@ public class SupplyDropPlugin extends JavaPlugin implements Listener {
         if (chest == null) {
             return;
         }
-        if (chest.getState() instanceof Chest state) {
-            state.getBlockInventory().clear();
+        if (isDrop(chest)) {
+            ((Chest) chest.getState()).getBlockInventory().clear();
             chest.setType(Material.AIR);
         }
         chest = null;
     }
 
+    private boolean isDrop(Block block) {
+        return block.equals(chest) && block.getState() instanceof Chest state
+                && state.getPersistentDataContainer().has(dropKey, PersistentDataType.BYTE);
+    }
+
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onOpen(InventoryOpenEvent event) {
         Location location = event.getInventory().getLocation();
-        if (chest != null && location != null && location.getBlock().equals(chest)) {
+        if (chest != null && location != null && isDrop(location.getBlock())) {
             found(event.getPlayer().getName());
         }
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onBreak(BlockBreakEvent event) {
-        if (event.getBlock().equals(chest)) {
+        if (isDrop(event.getBlock())) {
             found(event.getPlayer().getName());
         }
     }
@@ -185,8 +201,9 @@ public class SupplyDropPlugin extends JavaPlugin implements Listener {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        if (!startDrop()) {
-            sender.sendMessage(ChatColor.RED + "No good place found. Please try again.");
+        String problem = startDrop();
+        if (problem != null) {
+            sender.sendMessage(ChatColor.RED + problem);
         }
         return true;
     }
