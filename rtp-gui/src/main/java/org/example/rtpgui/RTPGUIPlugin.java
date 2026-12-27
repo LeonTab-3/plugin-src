@@ -5,18 +5,21 @@ import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
+import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.scheduler.BukkitTask;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -25,8 +28,24 @@ import java.util.UUID;
 
 public class RTPGUIPlugin extends JavaPlugin implements Listener {
 
-    private Map<UUID, Long> teleportCooldowns = new HashMap<>();
-    private final long COOLDOWN_TIME = 150 * 1000; // 2.5 minutes in milliseconds
+    private static final long COOLDOWN_TIME = 150 * 1000; // 2.5 minutes in milliseconds
+    private static final int RADIUS = 5780;
+    private static final int MAX_ATTEMPTS = 10; // Every attempt may generate a chunk, so keep this low
+
+    private final Map<UUID, Long> teleportCooldowns = new HashMap<>();
+    // Running countdowns
+    private final Map<UUID, BukkitTask> pendingTeleports = new HashMap<>();
+    private final Random random = new Random();
+
+    // Marks our own GUI, so that a renamed chest is never mistaken for it
+    private static class RTPHolder implements InventoryHolder {
+        private Inventory inventory;
+
+        @Override
+        public Inventory getInventory() {
+            return inventory;
+        }
+    }
 
     @Override
     public void onEnable() {
@@ -34,123 +53,156 @@ public class RTPGUIPlugin extends JavaPlugin implements Listener {
         getCommand("rtp").setExecutor(new RTPCommand(this));
     }
 
-    @Override
-    public void onDisable() {
-        // Plugin shutdown logic
-    }
-
     public void openRTPGUI(Player player) {
-        Inventory gui = Bukkit.createInventory(null, 27, "Random Teleport");
-
-        ItemStack rtpItem = createRTPItem();
-        gui.setItem(13, rtpItem); // Center item in the middle row
+        RTPHolder holder = new RTPHolder();
+        Inventory gui = Bukkit.createInventory(holder, 27, "Random Teleport");
+        holder.inventory = gui;
 
         for (int i = 0; i < gui.getSize(); i++) {
-            if (i != 13) {
-                gui.setItem(i, createEmptyGlassPane());
-            }
+            gui.setItem(i, createEmptyGlassPane());
         }
+        gui.setItem(13, createRTPItem()); // Center item in the middle row
 
         player.openInventory(gui);
     }
 
     @EventHandler
     public void onInventoryClick(InventoryClickEvent event) {
-        if (event.getView().getTitle().equals("Random Teleport")) {
-            event.setCancelled(true);
+        if (!(event.getView().getTopInventory().getHolder() instanceof RTPHolder)) {
+            return;
+        }
+        event.setCancelled(true);
 
-            if (event.getRawSlot() == 13) {
-                Player player = (Player) event.getWhoClicked();
+        if (event.getRawSlot() != 13) {
+            return;
+        }
+        Player player = (Player) event.getWhoClicked();
 
-                if (teleportCooldowns.containsKey(player.getUniqueId())) {
-                    long cooldownEnd = teleportCooldowns.get(player.getUniqueId());
-                    long currentTime = System.currentTimeMillis();
-                    if (currentTime < cooldownEnd) {
-                        long remainingTimeSeconds = (cooldownEnd - currentTime) / 1000;
-                        player.sendMessage(ChatColor.RED + "You need to wait " + remainingTimeSeconds + " seconds before teleporting again.");
-                        return;
-                    }
-                }
+        long remaining = teleportCooldowns.getOrDefault(player.getUniqueId(), 0L) - System.currentTimeMillis();
+        if (remaining > 0) {
+            player.sendMessage(ChatColor.RED + "You need to wait " + (remaining + 999) / 1000 + " seconds before teleporting again.");
+            return;
+        }
 
-                teleportPlayer(player);
-            }
+        // Close one tick later, because Bukkit does not allow it during the click itself
+        Bukkit.getScheduler().runTask(this, player::closeInventory);
+
+        // Clicking twice must not start two countdowns
+        if (!pendingTeleports.containsKey(player.getUniqueId())) {
+            startCountdown(player);
         }
     }
 
     @EventHandler
     public void onInventoryDrag(InventoryDragEvent event) {
-        if (event.getView().getTitle().equals("Random Teleport")) {
+        if (event.getView().getTopInventory().getHolder() instanceof RTPHolder) {
             event.setCancelled(true);
         }
     }
 
-    @EventHandler
+    // Moving cancels the teleport, looking around does not
+    @EventHandler(ignoreCancelled = true)
     public void onPlayerMove(PlayerMoveEvent event) {
-        Player player = event.getPlayer();
-        if (player.hasMetadata("teleporting")) {
-            player.sendMessage(ChatColor.DARK_RED + "");
-            player.removeMetadata("teleporting", this);
+        if (pendingTeleports.isEmpty() || event.getTo() == null) {
+            return;
+        }
+        if (event.getFrom().toVector().equals(event.getTo().toVector())) {
+            return;
+        }
+        if (stopCountdown(event.getPlayer())) {
+            event.getPlayer().sendMessage("§4§l[RTP] Teleportation canceled.");
         }
     }
 
-    private void teleportPlayer(Player player) {
+    @EventHandler
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        stopCountdown(event.getPlayer());
+        long now = System.currentTimeMillis();
+        teleportCooldowns.values().removeIf(end -> end <= now);
+    }
+
+    private boolean stopCountdown(Player player) {
+        BukkitTask task = pendingTeleports.remove(player.getUniqueId());
+        if (task == null) {
+            return false;
+        }
+        task.cancel();
+        return true;
+    }
+
+    private void startCountdown(Player player) {
         player.sendMessage("§7[RTP] §eTeleporting in 3 seconds...");
 
-        // Schedule the teleportation task
-        new BukkitRunnable() {
+        BukkitTask task = new BukkitRunnable() {
             int countdown = 3;
-            boolean cancelled = false;
 
             @Override
             public void run() {
-                if (cancelled) {
-                    cancel();
+                if (countdown > 0) {
+                    player.sendMessage("§7[RTP] §e" + countdown);
+                    countdown--;
                     return;
                 }
-
-                if (countdown > 0) {
-                    if (!player.isOnline() || !player.isValid() || !player.hasMetadata("teleporting")) {
-                        // Player went offline or moved, cancel the teleportation
-                        player.sendMessage("§4§l[RTP] Teleportation canceled.");
-                        cancel();
-                        return;
-                    }
-
-                    player.sendMessage("§7[RTP] §e" + countdown + "");
-                } else {
-                    // Teleport the player to a random location
-                    Location randomLocation = getRandomLocation(player.getWorld(), 5780);
-                    player.teleport(randomLocation);
-                    player.sendMessage("§7[RTP] §eYou have been teleported to a random location!");
-
-                    // Set cooldown
-                    long cooldownEnd = System.currentTimeMillis() + COOLDOWN_TIME;
-                    teleportCooldowns.put(player.getUniqueId(), cooldownEnd);
-
-                    player.closeInventory();
-                    cancel(); // Cancel the task after teleporting
-                }
-                countdown--;
-            }
-
-            @Override
-            public synchronized void cancel() throws IllegalStateException {
-                super.cancel();
-                cancelled = true;
+                stopCountdown(player);
+                teleportPlayer(player);
             }
         }.runTaskTimer(this, 0, 20); // Run every second (20 ticks)
-
-        // Set metadata to indicate the player is teleporting
-        player.setMetadata("teleporting", new FixedMetadataValue(this, true));
+        pendingTeleports.put(player.getUniqueId(), task);
     }
 
-    private Location getRandomLocation(World world, int radius) {
-        Random random = new Random();
-        int x = random.nextInt(radius * 2) - radius;
-        int z = random.nextInt(radius * 2) - radius;
-        int y = world.getHighestBlockYAt(x, z); // Get the highest block at (x, z) to avoid teleporting into the void
+    private void teleportPlayer(Player player) {
+        if (player.isDead()) {
+            return;
+        }
 
-        return new Location(world, x, y, z);
+        Location randomLocation = findSafeLocation(getOverworld(player));
+        if (randomLocation == null) {
+            player.sendMessage("§4§l[RTP] No safe place found. Please try again.");
+            return;
+        }
+
+        if (player.teleport(randomLocation)) {
+            player.sendMessage("§7[RTP] §eYou have been teleported to a random location!");
+            teleportCooldowns.put(player.getUniqueId(), System.currentTimeMillis() + COOLDOWN_TIME);
+        }
+    }
+
+    // In the Nether the highest block is the bedrock roof, so players from other dimensions go to the main world
+    private World getOverworld(Player player) {
+        World world = player.getWorld();
+        return world.getEnvironment() == World.Environment.NORMAL ? world : Bukkit.getWorlds().get(0);
+    }
+
+    private Location findSafeLocation(World world) {
+        for (int attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+            int x = random.nextInt(RADIUS * 2) - RADIUS;
+            int z = random.nextInt(RADIUS * 2) - RADIUS;
+
+            // Check the border first, so no chunk is generated for nothing
+            if (!world.getWorldBorder().isInside(new Location(world, x + 0.5, 0, z + 0.5))) {
+                continue;
+            }
+
+            Block ground = world.getHighestBlockAt(x, z);
+            if (isSafeGround(ground.getType())) {
+                // Stand on top of the block, in its center
+                return ground.getLocation().add(0.5, 1, 0.5);
+            }
+        }
+        return null;
+    }
+
+    private boolean isSafeGround(Material material) {
+        switch (material) {
+            case CACTUS:
+            case MAGMA_BLOCK:
+            case CAMPFIRE:
+            case SOUL_CAMPFIRE:
+            case POWDER_SNOW:
+                return false;
+            default:
+                return material.isSolid(); // Not solid: water, lava, fire, air
+        }
     }
 
     private ItemStack createRTPItem() {

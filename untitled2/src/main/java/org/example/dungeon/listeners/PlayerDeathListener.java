@@ -7,20 +7,23 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
-import org.example.dungeon.utils.ConfigUtils;
-
-import java.util.Optional;
+import org.example.dungeon.DungeonPlugin;
 
 public class PlayerDeathListener implements Listener {
 
-    private final FileConfiguration config;
+    // Set this to true once getBalance, setBalance and dropMoney below use a real economy plugin
+    public static final boolean ECONOMY_CONNECTED = false;
 
-    public PlayerDeathListener(FileConfiguration config) {
-        this.config = config;
+    private final DungeonPlugin plugin;
+
+    public PlayerDeathListener(DungeonPlugin plugin) {
+        this.plugin = plugin;
     }
 
     @EventHandler
     public void onPlayerDeath(PlayerDeathEvent event) {
+        // Read it every time, so that /dungeon reload takes effect
+        FileConfiguration config = plugin.getConfig();
         Player player = event.getEntity();
         String worldName = player.getWorld().getName();
 
@@ -29,23 +32,19 @@ public class PlayerDeathListener implements Listener {
             return;
         }
 
-        // Find the lowest permission percentage using Optional<Integer>
-        Optional<Integer> dropPercentage = Optional.empty();
-        for (int percentage = 100; percentage >= 0; percentage--) {
-            if (player.hasPermission("moneydrop." + percentage)) {
-                dropPercentage = Optional.of(percentage);
-                break;
-            }
+        // Find the highest percentage the player has a permission for
+        int percentage = 100;
+        while (percentage > 0 && !player.hasPermission("moneydrop." + percentage)) {
+            percentage--;
         }
 
-        // If no valid drop percentage is found or it's 0, don't drop money
-        if (!dropPercentage.isPresent() || dropPercentage.get() == 0) {
+        // If no valid drop percentage is found, don't drop money
+        if (percentage == 0) {
             String noDropMessage = config.getString("dungeon.moneydrop.no_drop_message", "&cYou don't have permission to drop money.");
             player.sendMessage(ChatColor.translateAlternateColorCodes('&', noDropMessage));
             return;
         }
 
-        int percentage = dropPercentage.get();
         double balance = getBalance(player); // Replace with economy API call
         double amountToDrop = balance * (percentage / 100.0);
 

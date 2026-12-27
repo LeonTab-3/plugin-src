@@ -2,3 +2,5 @@ name: blacklist
 version: '${version}'
 main: com.leontab.blacklist.ChatFilterPlugin
 api-version: '1.21'
+description: Blocks chat messages with blacklisted words and reports them to Discord.
+author: LeonTabasco

@@ -1,4 +1,5 @@
 blacklisted-words:
   - "badword1"
   - "badword2"
+# Reports are only sent once you put your own webhook URL here
 discord-webhook: "https://discord.com/api/webhooks/YOUR_WEBHOOK_URL"
