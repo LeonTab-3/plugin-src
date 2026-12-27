@@ -1,0 +1,7 @@
+# Chance in percent that a night becomes a blood moon
+chance: 15
+# Monsters that spawn during a blood moon are this many times stronger
+health-multiplier: 2.0
+damage-multiplier: 1.5
+# Their items and experience are multiplied by this
+drop-multiplier: 2

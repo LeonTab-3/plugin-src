@@ -1,0 +1,10 @@
+# One line per day, seven lines in total. After day 7 it starts again at day 1.
+# Missing a day also starts again at day 1. A new day begins at midnight, server time.
+rewards:
+  - IRON_INGOT 8
+  - GOLD_INGOT 8
+  - EXPERIENCE_BOTTLE 16
+  - ENDER_PEARL 4
+  - GOLDEN_APPLE 2
+  - DIAMOND 4
+  - NETHERITE_INGOT 1

@@ -1,0 +1,15 @@
+name: SupplyDrop
+version: '1.0'
+main: com.leontab.supplydrop.SupplyDropPlugin
+api-version: '1.20'
+description: Drops a chest full of loot somewhere in the world.
+author: LeonTabasco
+commands:
+  supplydrop:
+    description: Starts a supply drop right now
+    usage: /supplydrop
+    permission: supplydrop.start
+permissions:
+  supplydrop.start:
+    description: Start a supply drop by command
+    default: op
