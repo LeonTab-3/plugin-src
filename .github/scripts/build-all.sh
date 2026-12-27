@@ -32,7 +32,7 @@ for dir in */; do
     continue
   fi
 
-  cp "$plugin/$output"/*-SNAPSHOT.jar "dist/$plugin.jar"
+  cp "$plugin/$output/$plugin"-*-SNAPSHOT.jar "dist/$plugin.jar"
 
   if ! python3 .github/scripts/check-plugin.py "dist/$plugin.jar" "$plugin"; then
     failed=1
