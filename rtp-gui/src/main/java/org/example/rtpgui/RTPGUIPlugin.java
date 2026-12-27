@@ -9,10 +9,12 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
@@ -112,6 +114,19 @@ public class RTPGUIPlugin extends JavaPlugin implements Listener {
         if (stopCountdown(event.getPlayer())) {
             event.getPlayer().sendMessage("§4§l[RTP] Teleportation canceled.");
         }
+    }
+
+    // Teleports do not fire a PlayerMoveEvent. Our own teleport stops the countdown before it starts.
+    @EventHandler(ignoreCancelled = true)
+    public void onPlayerTeleport(PlayerTeleportEvent event) {
+        if (stopCountdown(event.getPlayer())) {
+            event.getPlayer().sendMessage("§4§l[RTP] Teleportation canceled.");
+        }
+    }
+
+    @EventHandler
+    public void onPlayerDeath(PlayerDeathEvent event) {
+        stopCountdown(event.getEntity());
     }
 
     @EventHandler

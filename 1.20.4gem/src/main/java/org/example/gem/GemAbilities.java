@@ -24,14 +24,13 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -47,7 +46,9 @@ public class GemAbilities implements Listener {
     private final Map<UUID, Long> lightningArrowsUntil = new HashMap<>();
     private final Map<UUID, Long> swordBlockedUntil = new HashMap<>();
 
-    private final Set<UUID> flying = new HashSet<>();
+    // Tasks that end an ability. They are cancelled when it ends early, so that an old one never ends a newer use.
+    private final Map<UUID, BukkitTask> flightTasks = new HashMap<>();
+    private final Map<UUID, BukkitTask> spectatorTasks = new HashMap<>();
     private final Map<UUID, GameMode> modeBeforeSpectator = new HashMap<>();
     // Summoned mob and the player it belongs to
     private final Map<Mob, UUID> minions = new HashMap<>();
@@ -144,9 +145,9 @@ public class GemAbilities implements Listener {
                     return false;
                 }
                 player.sendMessage("Wind Gem Level 1: You can now fly for 15 seconds!");
-                flying.add(player.getUniqueId());
                 player.setAllowFlight(true);
-                Bukkit.getScheduler().runTaskLater(plugin, () -> endFlight(player), 15 * 20L);
+                cancel(flightTasks.put(player.getUniqueId(),
+                        Bukkit.getScheduler().runTaskLater(plugin, () -> endFlight(player), 15 * 20L)));
                 return true;
             case 2:
                 player.sendMessage("Wind Gem Level 2: You are invisible for 20 seconds!");
@@ -160,7 +161,8 @@ public class GemAbilities implements Listener {
                 player.sendMessage("Wind Gem Level 3: Entering spectator mode.");
                 modeBeforeSpectator.put(player.getUniqueId(), player.getGameMode());
                 player.setGameMode(GameMode.SPECTATOR);
-                Bukkit.getScheduler().runTaskLater(plugin, () -> endSpectator(player), 20 * 20L);
+                cancel(spectatorTasks.put(player.getUniqueId(),
+                        Bukkit.getScheduler().runTaskLater(plugin, () -> endSpectator(player), 20 * 20L)));
                 return true;
         }
     }
@@ -281,10 +283,18 @@ public class GemAbilities implements Listener {
         return new PotionEffect(PotionEffectType.getByKey(NamespacedKey.minecraft(key)), seconds * 20, amplifier);
     }
 
+    private void cancel(BukkitTask task) {
+        if (task != null) {
+            task.cancel();
+        }
+    }
+
     private void endFlight(Player player) {
-        if (!flying.remove(player.getUniqueId())) {
+        BukkitTask task = flightTasks.remove(player.getUniqueId());
+        if (task == null) {
             return;
         }
+        task.cancel();
         if (player.getGameMode() == GameMode.SURVIVAL || player.getGameMode() == GameMode.ADVENTURE) {
             player.setFlying(false);
             player.setAllowFlight(false);
@@ -293,6 +303,7 @@ public class GemAbilities implements Listener {
     }
 
     private void endSpectator(Player player) {
+        cancel(spectatorTasks.remove(player.getUniqueId()));
         GameMode previous = modeBeforeSpectator.remove(player.getUniqueId());
         if (previous != null && player.getGameMode() == GameMode.SPECTATOR) {
             player.setGameMode(previous);
