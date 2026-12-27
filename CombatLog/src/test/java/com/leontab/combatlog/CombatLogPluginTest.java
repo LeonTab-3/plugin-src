@@ -38,7 +38,7 @@ class CombatLogPluginTest {
 
     @Test
     void hitStartsAFightForBothAndItEndsByItself() {
-        victim.damage(1, attacker);
+        victim.simulateDamage(1, attacker);
         assertTrue(plugin.isFighting(attacker));
         assertTrue(plugin.isFighting(victim));
 
@@ -51,7 +51,7 @@ class CombatLogPluginTest {
 
     @Test
     void loggingOutDuringAFightKills() {
-        victim.damage(1, attacker);
+        victim.simulateDamage(1, attacker);
         victim.disconnect();
         assertTrue(victim.isDead());
         assertFalse(plugin.isFighting(attacker));
@@ -66,7 +66,7 @@ class CombatLogPluginTest {
     @Test
     void escapeCommandsAreBlockedOnlyDuringAFight() {
         assertFalse(isBlocked(victim, "/home"));
-        victim.damage(1, attacker);
+        victim.simulateDamage(1, attacker);
         assertTrue(isBlocked(victim, "/home"));
         assertTrue(isBlocked(victim, "/essentials:HOME bed"));
         assertFalse(isBlocked(victim, "/msg Attacker home"));
