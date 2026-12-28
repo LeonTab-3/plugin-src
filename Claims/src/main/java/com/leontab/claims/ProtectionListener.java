@@ -138,7 +138,8 @@ class ProtectionListener implements Listener {
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     public void onBreakHanging(HangingBreakByEntityEvent event) {
-        if (playerBehind(event.getRemover()) instanceof Player player) {
+        Player player = playerBehind(event.getRemover());
+        if (player != null) {
             check(event, player, event.getEntity().getLocation());
         }
     }
@@ -149,11 +150,13 @@ class ProtectionListener implements Listener {
         if (event.getEntity() instanceof Player || event.getEntity() instanceof Monster) {
             return;
         }
-        if (playerBehind(event.getDamager()) instanceof Player player) {
+        Player player = playerBehind(event.getDamager());
+        if (player != null) {
             check(event, player, event.getEntity().getLocation());
         }
     }
 
+    /** Returns the player who attacked or shot, or null. */
     private static Player playerBehind(Entity attacker) {
         if (attacker instanceof Projectile projectile && projectile.getShooter() instanceof Player shooter) {
             return shooter;
