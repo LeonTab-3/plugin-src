@@ -1,0 +1,31 @@
+# How long the players have to find their block
+round-seconds: 300
+# What the winner gets
+reward: "DIAMOND 5"
+blocks:
+  - GRASS_BLOCK
+  - SAND
+  - GRAVEL
+  - COBBLESTONE
+  - OAK_LOG
+  - OAK_PLANKS
+  - BIRCH_LOG
+  - SPRUCE_LOG
+  - CRAFTING_TABLE
+  - FURNACE
+  - CHEST
+  - COAL_ORE
+  - IRON_ORE
+  - COPPER_ORE
+  - GLASS
+  - STONE
+  - DEEPSLATE
+  - TUFF
+  - CLAY
+  - WHITE_WOOL
+  - HAY_BLOCK
+  - BOOKSHELF
+  - PUMPKIN
+  - OBSIDIAN
+  - IRON_BLOCK
+  - BRICKS

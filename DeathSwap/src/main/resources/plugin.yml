@@ -1,0 +1,14 @@
+name: DeathSwap
+version: '1.0'
+main: com.leontab.deathswap.DeathSwapPlugin
+api-version: '1.20'
+description: Players swap places again and again. Set traps and survive.
+author: LeonTabasco
+commands:
+  deathswap:
+    description: Joins or leaves the next game, or starts and stops one
+    usage: "/deathswap, /deathswap start or /deathswap stop"
+permissions:
+  deathswap.manage:
+    description: Start and stop a game
+    default: op
