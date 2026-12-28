@@ -1,0 +1,6 @@
+# How many experience levels every enchantment costs. 0 = nobody can get it
+costs:
+  smelting: 20
+  telekinesis: 15
+  vampire: 25
+  venom: 15

@@ -1,0 +1,3 @@
+# Minutes of playing for every reward. 0 = no rewards
+reward-every-minutes: 60
+reward: "DIAMOND 1"

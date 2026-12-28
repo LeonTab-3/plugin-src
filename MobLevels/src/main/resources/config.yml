@@ -1,0 +1,9 @@
+# A monster gets one more level for every this many blocks away from the spawn
+blocks-per-level: 250
+max-level: 20
+# What every level adds, in percent
+health-per-level: 10
+damage-per-level: 5
+experience-per-level: 20
+# Shows the level when a player looks at the monster
+show-name: true
