@@ -1,0 +1,9 @@
+# The staff gets a message when a player finds this many veins within so many minutes.
+# A vein is counted once, no matter how many blocks it has.
+minutes: 10
+veins:
+  DIAMOND_ORE: 6
+  DEEPSLATE_DIAMOND_ORE: 6
+  EMERALD_ORE: 8
+  DEEPSLATE_EMERALD_ORE: 8
+  ANCIENT_DEBRIS: 5

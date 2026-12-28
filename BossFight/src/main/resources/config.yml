@@ -1,0 +1,19 @@
+name: "&4&lSkeleton King"
+# 20 health are 10 hearts. The server allows 1024 at most.
+health: 300
+# Damage of one hit, before armor
+damage: 9
+# Servants that appear when the boss has two thirds and one third of its health left
+minions: 4
+# The boss leaves after this many minutes
+max-minutes: 15
+rewards:
+  # Everyone who dealt at least this much of the damage, in percent, gets a reward
+  min-damage-percent: 5
+  everyone:
+    - DIAMOND 4
+    - EXPERIENCE_BOTTLE 16
+  # Extra for the player with the most damage
+  best:
+    - NETHERITE_INGOT 1
+    - ENCHANTED_GOLDEN_APPLE 1

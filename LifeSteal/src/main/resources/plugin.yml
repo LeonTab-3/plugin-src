@@ -1,0 +1,10 @@
+name: LifeSteal
+version: '1.0'
+main: com.leontab.lifesteal.LifeStealPlugin
+api-version: '1.20'
+description: Kill players to steal their hearts.
+author: LeonTabasco
+commands:
+  withdraw:
+    description: Turns one of your hearts into an item
+    usage: /withdraw

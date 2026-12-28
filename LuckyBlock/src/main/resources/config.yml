@@ -1,0 +1,20 @@
+# Players can craft a lucky block from 8 gold ingots around a dropper
+craftable: true
+# What can happen. A higher number happens more often, 0 never.
+outcomes:
+  LOOT: 55      # One line from the loot list below
+  BLESSING: 15  # Good potion effects
+  LAUNCH: 10    # Up into the air, but with a soft landing
+  ZOMBIES: 12   # A few zombies
+  TNT: 8        # Hurts, but destroys no blocks
+loot:
+  - DIAMOND 2
+  - EMERALD 6
+  - IRON_INGOT 16
+  - GOLD_INGOT 12
+  - GOLDEN_APPLE 1
+  - ENDER_PEARL 4
+  - EXPERIENCE_BOTTLE 12
+  - COOKED_BEEF 16
+  - NETHERITE_SCRAP 1
+  - DIRT 1

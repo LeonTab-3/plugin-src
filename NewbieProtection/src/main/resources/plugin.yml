@@ -1,0 +1,10 @@
+name: NewbieProtection
+version: '1.0'
+main: com.leontab.newbieprotection.NewbieProtectionPlugin
+api-version: '1.20'
+description: New players cannot be attacked by other players at first.
+author: LeonTabasco
+commands:
+  protection:
+    description: Shows how long you are protected, or ends it
+    usage: "/protection or /protection end"

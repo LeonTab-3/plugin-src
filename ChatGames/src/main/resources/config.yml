@@ -1,0 +1,24 @@
+# Minutes between two riddles
+interval-minutes: 10
+# No riddle while fewer players are online
+min-players: 2
+# Seconds to answer
+answer-seconds: 60
+# The fastest player gets one of these
+rewards:
+  - DIAMOND 1
+  - GOLDEN_APPLE 1
+  - EXPERIENCE_BOTTLE 8
+  - IRON_INGOT 8
+# Words for the scrambled word riddle
+words:
+  - creeper
+  - diamond
+  - netherite
+  - enderman
+  - villager
+  - redstone
+  - obsidian
+  - skeleton
+  - elytra
+  - beacon

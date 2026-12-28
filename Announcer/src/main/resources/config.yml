@@ -1,0 +1,7 @@
+# Minutes between two messages
+interval-minutes: 10
+prefix: "&6[Info] &f"
+# Shown one after the other. Colors: &a green, &c red, &e yellow, &6 gold, &f white
+messages:
+  - "Welcome to the server! Be nice to each other."
+  - "&eTip: &fAsk the staff when you need help."

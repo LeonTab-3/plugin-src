@@ -1,0 +1,10 @@
+name: Afk
+version: '1.0'
+main: com.leontab.afk.AfkPlugin
+api-version: '1.20'
+description: Shows who is away from the keyboard.
+author: LeonTabasco
+commands:
+  afk:
+    description: Tells the others that you are away
+    usage: /afk

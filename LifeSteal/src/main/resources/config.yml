@@ -1,0 +1,6 @@
+# Hearts of a new player
+start-hearts: 10
+# Nobody falls below this. Killing somebody who has only this many hearts gives nothing.
+min-hearts: 1
+# Nobody gets more than this
+max-hearts: 20

@@ -9,10 +9,12 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
@@ -109,9 +111,18 @@ public class RTPGUIPlugin extends JavaPlugin implements Listener {
         if (event.getFrom().toVector().equals(event.getTo().toVector())) {
             return;
         }
-        if (stopCountdown(event.getPlayer())) {
-            event.getPlayer().sendMessage("§4§l[RTP] Teleportation canceled.");
-        }
+        cancelCountdown(event.getPlayer());
+    }
+
+    // Teleports do not fire a PlayerMoveEvent. Our own teleport stops the countdown before it starts.
+    @EventHandler(ignoreCancelled = true)
+    public void onPlayerTeleport(PlayerTeleportEvent event) {
+        cancelCountdown(event.getPlayer());
+    }
+
+    @EventHandler
+    public void onPlayerDeath(PlayerDeathEvent event) {
+        cancelCountdown(event.getEntity());
     }
 
     @EventHandler
@@ -119,6 +130,12 @@ public class RTPGUIPlugin extends JavaPlugin implements Listener {
         stopCountdown(event.getPlayer());
         long now = System.currentTimeMillis();
         teleportCooldowns.values().removeIf(end -> end <= now);
+    }
+
+    private void cancelCountdown(Player player) {
+        if (stopCountdown(player)) {
+            player.sendMessage("§4§l[RTP] Teleportation canceled.");
+        }
     }
 
     private boolean stopCountdown(Player player) {

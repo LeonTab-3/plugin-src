@@ -1,0 +1,4 @@
+# How many homes a player can have
+max-homes: 3
+# Seconds a player has to stand still before the teleport. 0 = at once
+wait-seconds: 3

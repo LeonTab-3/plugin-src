@@ -1,0 +1,10 @@
+name: SilkSpawners
+version: '1.0'
+main: com.leontab.silkspawners.SilkSpawnersPlugin
+api-version: '1.20'
+description: Move monster spawners with a Silk Touch pickaxe.
+author: LeonTabasco
+permissions:
+  silkspawners.mine:
+    description: Get spawners with Silk Touch
+    default: true

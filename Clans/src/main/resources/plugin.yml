@@ -1,0 +1,21 @@
+name: Clans
+version: '1.0'
+main: com.leontab.clans.ClansPlugin
+api-version: '1.20'
+description: Players found clans with their own chat and no friendly fire.
+author: LeonTabasco
+commands:
+  clan:
+    description: Everything about clans
+    usage: |
+      /clan create <name> - found a clan
+      /clan invite <player> - invite somebody (leader)
+      /clan join <name> - accept an invitation
+      /clan kick <player> - remove a member (leader)
+      /clan leave - leave your clan
+      /clan disband - delete your clan (leader)
+      /clan info [name] - show the members
+  clanchat:
+    description: Writes a message that only your clan can see
+    usage: /clanchat <message>
+    aliases: [cc]

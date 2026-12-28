@@ -1,0 +1,4 @@
+# The humans win when at least one of them survives this long
+round-seconds: 300
+# What every winner gets
+reward: "DIAMOND 3"

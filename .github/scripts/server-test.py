@@ -1,0 +1,120 @@
+"""Starts a Paper server with all plugins twice and fails when one of them causes an error.
+
+The second start checks that the plugins can read the files they saved.
+"""
+import hashlib
+import json
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import threading
+import time
+import urllib.request
+import zipfile
+
+import yaml
+
+PROTOCOL_LIB = "https://github.com/dmulloy2/ProtocolLib/releases/download/5.3.0/ProtocolLib.jar"
+START_SECONDS = 240
+RUN_SECONDS = 25  # Long enough for the repeating tasks of the plugins
+
+
+def fetch(url):
+    request = urllib.request.Request(url, headers={"User-Agent": "minecraft-plugin-server-test/1.0"})
+    with urllib.request.urlopen(request, timeout=60) as response:
+        return response.read()
+
+
+def download_paper(version, target):
+    builds = json.loads(fetch(f"https://fill.papermc.io/v3/projects/paper/versions/{version}/builds"))
+    build = next(build for build in builds if build["channel"] == "STABLE")
+    download = build["downloads"]["server:default"]
+    jar = fetch(download["url"])
+    if hashlib.sha256(jar).hexdigest() != download["checksums"]["sha256"]:
+        sys.exit("The Paper download is broken")
+    target.write_bytes(jar)
+    print(f"Paper {version} build {build['id']}")
+
+
+def as_numbers(version):
+    return [int(part) for part in version.split(".")]
+
+
+def install_plugins(version, jars, target):
+    names = []
+    for jar in sorted(jars.glob("*.jar")):
+        with zipfile.ZipFile(jar) as content:
+            config = yaml.safe_load(content.read("plugin.yml"))
+        if as_numbers(str(config["api-version"])) > as_numbers(version):
+            print(f"{config['name']} needs a newer server, left out")
+            continue
+        shutil.copy(jar, target)
+        names.append(config["name"])
+    (target / "ProtocolLib.jar").write_bytes(fetch(PROTOCOL_LIB))
+    return names
+
+
+def run_server(folder):
+    """Returns the output of the server, or stops with an error when it does not start."""
+    server = subprocess.Popen(["java", "-Xmx4G", "-jar", "paper.jar", "nogui"], cwd=folder, text=True,
+                              stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    lines = []
+    started = threading.Event()
+
+    def read():
+        for line in server.stdout:
+            print(line, end="", flush=True)
+            lines.append(line.rstrip())
+            if re.search(r"Done \([\d.,]+s\)!", line):
+                started.set()
+
+    reader = threading.Thread(target=read)
+    reader.start()
+    end = time.time() + START_SECONDS
+    while not started.wait(1) and server.poll() is None and time.time() < end:
+        pass
+    if started.is_set():
+        time.sleep(RUN_SECONDS)
+        server.stdin.write("stop\n")
+        server.stdin.flush()
+        try:
+            server.wait(90)
+        except subprocess.TimeoutExpired:
+            lines.append("[ERROR]: The server did not stop")
+    else:
+        lines.append("[ERROR]: The server did not start")
+    server.kill()
+    reader.join(10)
+    return lines
+
+
+def find_problems(lines, names):
+    problems = [line for line in lines if re.search(r"\bERROR\]", line)]
+    for name in names:
+        if not any(f"[{name}] Enabling {name} " in line for line in lines):
+            problems.append(f"{name} was not enabled")
+    return problems
+
+
+def main():
+    version, jars = sys.argv[1], pathlib.Path(sys.argv[2])
+    folder = pathlib.Path("server-" + version)
+    (folder / "plugins").mkdir(parents=True)
+    download_paper(version, folder / "paper.jar")
+    names = install_plugins(version, jars, folder / "plugins")
+    (folder / "eula.txt").write_text("eula=true\n")
+    (folder / "server.properties").write_text("online-mode=false\nlevel-type=minecraft\\:flat\nview-distance=4\n")
+
+    problems = []
+    for start in ("first", "second"):
+        found = find_problems(run_server(folder), names)
+        problems += [f"{start} start: {problem}" for problem in found]
+    for problem in problems[:40]:
+        print(f"::error title=Paper {version}::{problem}")
+    print(f"{len(names)} plugins, {len(problems)} problems")
+    sys.exit(1 if problems else 0)
+
+
+main()

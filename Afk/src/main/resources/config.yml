@@ -1,0 +1,2 @@
+# Minutes without doing anything until a player counts as away. 0 = only with /afk
+auto-minutes: 5

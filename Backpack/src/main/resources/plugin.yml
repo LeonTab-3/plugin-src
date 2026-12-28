@@ -1,0 +1,11 @@
+name: Backpack
+version: '1.0'
+main: com.leontab.backpack.BackpackPlugin
+api-version: '1.20'
+description: A backpack for every player that is safe after death.
+author: LeonTabasco
+commands:
+  backpack:
+    description: Opens your backpack
+    usage: /backpack
+    aliases: [bp]

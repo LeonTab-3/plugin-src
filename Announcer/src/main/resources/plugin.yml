@@ -1,0 +1,15 @@
+name: Announcer
+version: '1.0'
+main: com.leontab.announcer.AnnouncerPlugin
+api-version: '1.20'
+description: Shows your messages in the chat again and again.
+author: LeonTabasco
+commands:
+  announce:
+    description: Shows a message to everyone, or loads the config.yml again
+    usage: "/announce <message> or /announce reload"
+    permission: announcer.use
+permissions:
+  announcer.use:
+    description: Send announcements
+    default: op

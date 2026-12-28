@@ -1,0 +1,10 @@
+name: AuctionHouse
+version: '1.0'
+main: com.leontab.auctionhouse.AuctionHousePlugin
+api-version: '1.20'
+description: Sell items to all players in one big menu.
+author: LeonTabasco
+commands:
+  ah:
+    description: Opens the auction house or sells the item in your hand
+    usage: "/ah or /ah sell <price>"

@@ -1,0 +1,4 @@
+# Minutes in which only the owner can open the chest. After that, everyone can.
+protect-minutes: 5
+# Minutes until the chest disappears and drops its items on the ground. 0 = never
+expire-minutes: 30

@@ -1,0 +1,23 @@
+name: Homes
+version: '1.0'
+main: com.leontab.homes.HomesPlugin
+api-version: '1.20'
+description: Save places as homes and teleport back to them.
+author: LeonTabasco
+commands:
+  sethome:
+    description: Saves the place where you stand
+    usage: "/sethome [name]"
+  home:
+    description: Teleports you to a home
+    usage: "/home [name]"
+  delhome:
+    description: Deletes a home
+    usage: "/delhome <name>"
+  homes:
+    description: Lists your homes
+    usage: /homes
+permissions:
+  homes.unlimited:
+    description: Save as many homes as you like
+    default: op

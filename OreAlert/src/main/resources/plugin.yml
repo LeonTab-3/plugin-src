@@ -1,0 +1,13 @@
+name: OreAlert
+version: '1.0'
+main: com.leontab.orealert.OreAlertPlugin
+api-version: '1.20'
+description: Tells the staff when somebody finds suspiciously many ores.
+author: LeonTabasco
+permissions:
+  orealert.notify:
+    description: Get a message when somebody finds suspiciously many ores
+    default: op
+  orealert.ignore:
+    description: Never cause a message
+    default: false

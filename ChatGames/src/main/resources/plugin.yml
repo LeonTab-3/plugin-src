@@ -1,0 +1,15 @@
+name: ChatGames
+version: '1.0'
+main: com.leontab.chatgames.ChatGamesPlugin
+api-version: '1.20'
+description: Small riddles in the chat with rewards for the fastest.
+author: LeonTabasco
+commands:
+  chatgame:
+    description: Starts a riddle right now
+    usage: /chatgame
+    permission: chatgames.start
+permissions:
+  chatgames.start:
+    description: Start a riddle by command
+    default: op

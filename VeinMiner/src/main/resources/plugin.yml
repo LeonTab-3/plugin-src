@@ -1,0 +1,6 @@
+name: VeinMiner
+version: '1.0'
+main: com.leontab.veinminer.VeinMinerPlugin
+api-version: '1.20'
+description: Mine a whole ore vein or tree at once while sneaking.
+author: LeonTabasco

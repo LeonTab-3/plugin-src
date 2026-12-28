@@ -1,0 +1,4 @@
+# The item that everything is paid with
+currency: DIAMOND
+# How many offers a player can have at the same time
+max-offers: 5

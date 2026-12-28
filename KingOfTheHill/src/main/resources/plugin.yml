@@ -1,0 +1,14 @@
+name: KingOfTheHill
+version: '1.0'
+main: com.leontab.kingofthehill.KingOfTheHillPlugin
+api-version: '1.20'
+description: Hold the hill long enough to win.
+author: LeonTabasco
+commands:
+  koth:
+    description: Shows where the hill is, or controls the event
+    usage: "/koth [sethill|start|stop]"
+permissions:
+  koth.admin:
+    description: Set the hill, start and stop the event
+    default: op
