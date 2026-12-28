@@ -12,8 +12,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.UUID;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class MagnetPluginTest {
@@ -63,13 +61,10 @@ class MagnetPluginTest {
     }
 
     @Test
-    void thrownAndOwnedItemsStay() {
+    void thrownItemsStay() {
         player.getInventory().setItemInMainHand(plugin.createMagnet());
         Item thrown = drop(5);
         thrown.setPickupDelay(40);
         assertFalse(isPulled(thrown));
-        Item owned = drop(5);
-        owned.setOwner(UUID.randomUUID());
-        assertFalse(isPulled(owned));
     }
 }

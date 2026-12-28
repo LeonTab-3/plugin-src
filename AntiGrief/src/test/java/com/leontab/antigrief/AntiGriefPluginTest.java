@@ -26,13 +26,14 @@ import static org.junit.jupiter.api.Assertions.*;
 class AntiGriefPluginTest {
 
     private ServerMock server;
+    private AntiGriefPlugin plugin;
     private PlayerMock player;
     private Block block;
 
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        MockBukkit.load(AntiGriefPlugin.class);
+        plugin = MockBukkit.load(AntiGriefPlugin.class);
         player = server.addPlayer("Player");
         block = player.getWorld().getBlockAt(0, 50, 0);
         block.setType(Material.GRASS_BLOCK);
@@ -61,8 +62,10 @@ class AntiGriefPluginTest {
     }
 
     @Test
-    void tntIsAllowedAtFirst() {
-        assertEquals(1, destroyedBy(EntityType.PRIMED_TNT));
+    void protectionCanBeTurnedOff() {
+        plugin.getConfig().set("protect.creeper", false);
+        plugin.onEnable();
+        assertEquals(1, destroyedBy(EntityType.CREEPER));
     }
 
     @Test

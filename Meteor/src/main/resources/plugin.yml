@@ -1,0 +1,15 @@
+name: Meteor
+version: '1.0'
+main: com.leontab.meteor.MeteorPlugin
+api-version: '1.20'
+description: Meteors full of ore fall from the sky.
+author: LeonTabasco
+commands:
+  meteor:
+    description: Lets a meteor fall
+    usage: /meteor
+    permission: meteor.start
+permissions:
+  meteor.start:
+    description: Let a meteor fall by command
+    default: op

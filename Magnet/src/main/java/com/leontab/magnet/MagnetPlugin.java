@@ -71,9 +71,8 @@ public class MagnetPlugin extends JavaPlugin implements Listener {
             }
             Location goal = player.getLocation().add(0, 0.5, 0);
             for (Entity entity : player.getWorld().getNearbyEntities(goal, range, range, range)) {
-                // Items that nobody can pick up yet were just thrown away, so they stay. Others belong to somebody.
-                if (entity instanceof Item item && item.getPickupDelay() <= 0
-                        && (item.getOwner() == null || item.getOwner().equals(player.getUniqueId()))) {
+                // Items that nobody can pick up yet were just thrown away, so they stay
+                if (entity instanceof Item item && item.getPickupDelay() <= 0) {
                     Vector way = goal.toVector().subtract(item.getLocation().toVector());
                     if (way.lengthSquared() > 1) {
                         item.setVelocity(way.normalize().multiply(0.5));

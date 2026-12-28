@@ -1,0 +1,13 @@
+# Minutes between two meteors. 0 = only by command.
+minutes: 60
+# How far away from a player it lands, in blocks
+min-distance: 40
+max-distance: 100
+# What the meteor is made of. The numbers are the chances compared to each other.
+blocks:
+  MAGMA_BLOCK: 40
+  OBSIDIAN: 15
+  IRON_ORE: 20
+  GOLD_ORE: 12
+  DIAMOND_ORE: 5
+  EMERALD_ORE: 3

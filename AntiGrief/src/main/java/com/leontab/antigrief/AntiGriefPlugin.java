@@ -23,6 +23,7 @@ public class AntiGriefPlugin extends JavaPlugin implements Listener {
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        protectedFrom.clear();
         for (String name : List.of("creeper", "ghast", "wither", "tnt", "enderman", "fields", "pictures")) {
             if (getConfig().getBoolean("protect." + name)) {
                 protectedFrom.add(name);
