@@ -1,0 +1,37 @@
+name: QuickHelp
+version: '1.0'
+main: com.leontab.quickhelp.QuickHelpPlugin
+api-version: '1.20'
+description: Heal, feed, repair and see in the dark.
+author: LeonTabasco
+commands:
+  heal:
+    description: Heals you or somebody else
+    usage: "/heal or /heal <player>"
+    permission: quickhelp.heal
+  feed:
+    description: Fills your food bar, or that of somebody else
+    usage: "/feed or /feed <player>"
+    permission: quickhelp.feed
+  repair:
+    description: Repairs the item in your hand
+    usage: /repair
+    permission: quickhelp.repair
+  nightvision:
+    aliases: [nv]
+    description: Turns night vision on or off
+    usage: /nightvision
+    permission: quickhelp.nightvision
+permissions:
+  quickhelp.heal:
+    description: Use /heal
+    default: op
+  quickhelp.feed:
+    description: Use /feed
+    default: op
+  quickhelp.repair:
+    description: Use /repair
+    default: op
+  quickhelp.nightvision:
+    description: Use /nightvision
+    default: op

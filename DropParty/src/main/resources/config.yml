@@ -1,0 +1,16 @@
+seconds: 30
+# How many items fall every second
+items-per-second: 3
+# How far from the middle they fall, in blocks
+radius: 6
+items:
+  - "DIAMOND 1"
+  - "EMERALD 1"
+  - "GOLD_INGOT 3"
+  - "IRON_INGOT 4"
+  - "EXPERIENCE_BOTTLE 3"
+  - "GOLDEN_APPLE 1"
+  - "COOKED_BEEF 8"
+  - "ENDER_PEARL 2"
+  - "FIREWORK_ROCKET 5"
+  - "CAKE 1"

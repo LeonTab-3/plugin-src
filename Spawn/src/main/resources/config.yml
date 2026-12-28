@@ -1,0 +1,6 @@
+# Players must not move for so many seconds before the teleport
+wait-seconds: 3
+# New players start at the spawn
+first-join: true
+# Players without a bed come back to life at the spawn
+respawn: true
