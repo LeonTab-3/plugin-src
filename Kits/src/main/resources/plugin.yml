@@ -1,0 +1,14 @@
+name: Kits
+version: '1.0'
+main: com.leontab.kits.KitsPlugin
+api-version: '1.20'
+description: Sets of items that players can get again and again.
+author: LeonTabasco
+commands:
+  kit:
+    description: Shows all kits or gives you one
+    usage: "/kit or /kit <name>"
+permissions:
+  kits.nocooldown:
+    description: Get kits without waiting
+    default: false

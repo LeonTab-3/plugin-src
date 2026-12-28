@@ -1,0 +1,25 @@
+# Add as many kits as you like. A name has only small letters, digits, - and _.
+# With "restricted: true", only players with the permission kits.<name> get the kit.
+kits:
+  starter:
+    cooldown-hours: 24
+    items:
+      - STONE_SWORD 1
+      - STONE_PICKAXE 1
+      - STONE_AXE 1
+      - BREAD 16
+      - TORCH 16
+  builder:
+    cooldown-hours: 12
+    items:
+      - OAK_PLANKS 64
+      - STONE_BRICKS 64
+      - GLASS 32
+      - LADDER 16
+  vip:
+    cooldown-hours: 24
+    restricted: true
+    items:
+      - DIAMOND 5
+      - GOLDEN_APPLE 3
+      - EXPERIENCE_BOTTLE 32
