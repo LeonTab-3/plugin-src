@@ -1,0 +1,10 @@
+name: ServerRules
+version: '1.0'
+main: com.leontab.serverrules.ServerRulesPlugin
+api-version: '1.20'
+description: New players have to accept the rules before they can play.
+author: LeonTabasco
+commands:
+  rules:
+    description: Shows the rules
+    usage: "/rules or /rules accept"

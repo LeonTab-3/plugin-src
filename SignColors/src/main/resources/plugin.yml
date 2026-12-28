@@ -1,0 +1,10 @@
+name: SignColors
+version: '1.0'
+main: com.leontab.signcolors.SignColorsPlugin
+api-version: '1.20'
+description: Write colored signs with codes like &6.
+author: LeonTabasco
+permissions:
+  signcolors.use:
+    description: Write colored signs
+    default: true

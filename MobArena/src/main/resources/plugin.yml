@@ -1,0 +1,15 @@
+name: MobArena
+version: '1.0'
+main: com.leontab.mobarena.MobArenaPlugin
+api-version: '1.20'
+description: Fight together against waves of monsters.
+author: LeonTabasco
+commands:
+  mobarena:
+    aliases: [arena]
+    description: Joins or leaves the next fight, or manages the arena
+    usage: "/mobarena, /mobarena set, /mobarena start or /mobarena stop"
+permissions:
+  mobarena.manage:
+    description: Set the arena, start and stop a fight
+    default: op

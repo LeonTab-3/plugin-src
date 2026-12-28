@@ -1,0 +1,10 @@
+name: Trails
+version: '1.0'
+main: com.leontab.trails.TrailsPlugin
+api-version: '1.20'
+description: Particles that follow you while you walk.
+author: LeonTabasco
+commands:
+  trail:
+    description: Opens the menu with the trails
+    usage: /trail

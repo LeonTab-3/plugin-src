@@ -1,0 +1,14 @@
+name: BlockParty
+version: '1.0'
+main: com.leontab.blockparty.BlockPartyPlugin
+api-version: '1.20'
+description: Run to the right color before the rest of the floor disappears.
+author: LeonTabasco
+commands:
+  blockparty:
+    description: Joins or leaves the next round, or manages the arena
+    usage: "/blockparty, /blockparty arena, /blockparty start or /blockparty stop"
+permissions:
+  blockparty.manage:
+    description: Set the arena, start and stop the game
+    default: op
