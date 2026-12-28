@@ -58,7 +58,7 @@ class MailboxPluginTest {
     @Test
     void itemsWaitWhileTheInventoryIsFull() {
         sendDiamonds();
-        for (int slot = 0; slot < 36; slot++) {
+        for (int slot = 0; slot < bob.getInventory().getSize(); slot++) {
             bob.getInventory().setItem(slot, new ItemStack(Material.STONE, 64));
         }
         bob.performCommand("mail");
