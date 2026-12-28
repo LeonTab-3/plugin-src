@@ -1,0 +1,13 @@
+# Seconds a fight lasts after the last hit
+combat-seconds: 15
+# Commands nobody can use to run away from a fight
+blocked-commands:
+  - spawn
+  - home
+  - tpa
+  - tpaccept
+  - tpahere
+  - warp
+  - back
+  - rtp
+  - wild

@@ -1,0 +1,13 @@
+name: VoteTime
+version: '1.0'
+main: com.leontab.votetime.VoteTimePlugin
+api-version: '1.20'
+description: Players vote for day or good weather.
+author: LeonTabasco
+commands:
+  voteday:
+    description: Votes for day
+    usage: /voteday
+  votesun:
+    description: Votes for good weather
+    usage: /votesun

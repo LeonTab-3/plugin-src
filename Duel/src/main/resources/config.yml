@@ -1,0 +1,8 @@
+# Seconds until a challenge expires
+request-seconds: 60
+# Seconds before the fight begins
+countdown-seconds: 5
+# A duel without a winner ends in a draw after this many minutes
+max-minutes: 5
+# Whoever moves further than this many blocks away from the start loses
+radius: 40

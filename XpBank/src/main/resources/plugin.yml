@@ -1,0 +1,10 @@
+name: XpBank
+version: '1.0'
+main: com.leontab.xpbank.XpBankPlugin
+api-version: '1.20'
+description: Keeps experience safe from death.
+author: LeonTabasco
+commands:
+  xpbank:
+    description: Shows your bank, or moves levels into it or out of it
+    usage: "/xpbank or /xpbank <deposit|withdraw> <levels|all>"

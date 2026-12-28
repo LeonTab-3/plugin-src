@@ -1,0 +1,15 @@
+name: LuckyBlock
+version: '1.0'
+main: com.leontab.luckyblock.LuckyBlockPlugin
+api-version: '1.20'
+description: Blocks that contain luck or trouble.
+author: LeonTabasco
+commands:
+  luckyblock:
+    description: Gives lucky blocks to a player
+    usage: "/luckyblock <player> [amount]"
+    permission: luckyblock.give
+permissions:
+  luckyblock.give:
+    description: Give lucky blocks to players
+    default: op

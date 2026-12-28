@@ -1,0 +1,6 @@
+name: Seats
+version: '1.0'
+main: com.leontab.seats.SeatsPlugin
+api-version: '1.20'
+description: Right-click stairs to sit down.
+author: LeonTabasco

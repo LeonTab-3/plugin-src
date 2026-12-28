@@ -1,0 +1,6 @@
+name: Elevator
+version: '1.0'
+main: com.leontab.elevator.ElevatorPlugin
+api-version: '1.20'
+description: Jump or sneak on special blocks to change floors.
+author: LeonTabasco

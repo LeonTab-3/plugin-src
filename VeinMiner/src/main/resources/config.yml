@@ -1,0 +1,4 @@
+# The most blocks that break at once
+max-blocks: 64
+ores: true
+trees: true

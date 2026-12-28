@@ -1,0 +1,22 @@
+name: Warps
+version: '1.0'
+main: com.leontab.warps.WarpsPlugin
+api-version: '1.20'
+description: Public places that everyone can teleport to.
+author: LeonTabasco
+commands:
+  warp:
+    description: Shows all warps or teleports you to one
+    usage: "/warp or /warp <name>"
+  setwarp:
+    description: Makes a warp where you are standing
+    usage: /setwarp <name>
+    permission: warps.manage
+  delwarp:
+    description: Deletes a warp
+    usage: /delwarp <name>
+    permission: warps.manage
+permissions:
+  warps.manage:
+    description: Make and delete warps
+    default: op

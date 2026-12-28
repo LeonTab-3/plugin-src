@@ -1,0 +1,15 @@
+name: ManHunt
+version: '1.0'
+main: com.leontab.manhunt.ManHuntPlugin
+api-version: '1.20'
+description: One player tries to beat the game while everyone else hunts them.
+author: LeonTabasco
+commands:
+  manhunt:
+    description: Starts or stops a manhunt
+    usage: "/manhunt start <runner> or /manhunt stop"
+    permission: manhunt.manage
+permissions:
+  manhunt.manage:
+    description: Start and stop a manhunt
+    default: op

@@ -1,0 +1,10 @@
+name: Trade
+version: '1.0'
+main: com.leontab.trade.TradePlugin
+api-version: '1.20'
+description: Two players swap items safely in one window.
+author: LeonTabasco
+commands:
+  trade:
+    description: Asks a player to trade, or accepts their question
+    usage: /trade <player>

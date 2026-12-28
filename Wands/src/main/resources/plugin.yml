@@ -1,0 +1,10 @@
+name: Wands
+version: '1.0'
+main: com.leontab.wands.WandsPlugin
+api-version: '1.20'
+description: 'Three magic wands to craft: blink, frost and healing.'
+author: LeonTabasco
+commands:
+  wands:
+    description: Explains the wands and how to craft them
+    usage: /wands

@@ -1,0 +1,10 @@
+name: DailyQuests
+version: '1.0'
+main: com.leontab.dailyquests.DailyQuestsPlugin
+api-version: '1.20'
+description: Three small quests every day.
+author: LeonTabasco
+commands:
+  quests:
+    description: Shows your quests for today
+    usage: /quests

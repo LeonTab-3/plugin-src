@@ -1,0 +1,6 @@
+name: PlayerHeads
+version: '1.0'
+main: com.leontab.playerheads.PlayerHeadsPlugin
+api-version: '1.20'
+description: Killed players can drop their head as a trophy.
+author: LeonTabasco

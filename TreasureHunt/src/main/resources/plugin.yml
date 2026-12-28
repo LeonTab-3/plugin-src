@@ -1,0 +1,14 @@
+name: TreasureHunt
+version: '1.0'
+main: com.leontab.treasurehunt.TreasureHuntPlugin
+api-version: '1.20'
+description: A buried treasure that players find with hot and cold hints.
+author: LeonTabasco
+commands:
+  treasure:
+    description: Tells you how close you are, or starts and stops a hunt
+    usage: "/treasure, /treasure start or /treasure stop"
+permissions:
+  treasurehunt.manage:
+    description: Start and stop a hunt
+    default: op

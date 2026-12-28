@@ -1,0 +1,5 @@
+# Two of these blocks above each other make an elevator.
+# Jump on one to go up, sneak to go down.
+block: LAPIS_BLOCK
+# The largest distance between two floors
+max-distance: 30
