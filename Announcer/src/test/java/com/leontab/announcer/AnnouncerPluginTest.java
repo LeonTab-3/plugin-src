@@ -69,6 +69,6 @@ class AnnouncerPluginTest {
         }
         admin.setOp(true);
         admin.performCommand("announce &aHello all");
-        assertEquals("§6[Info] §f§aHello all", player.nextMessage());
+        assertEquals("§6[Info] §aHello all", player.nextMessage());
     }
 }
