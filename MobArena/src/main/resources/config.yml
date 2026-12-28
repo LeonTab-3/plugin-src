@@ -1,0 +1,10 @@
+# Whoever goes further away from the middle is out
+radius: 25
+waves: 10
+monsters:
+  - ZOMBIE
+  - SKELETON
+  - SPIDER
+# For everybody who survives a wave, and for surviving the last one
+wave-reward: "EMERALD 1"
+final-reward: "DIAMOND 5"
