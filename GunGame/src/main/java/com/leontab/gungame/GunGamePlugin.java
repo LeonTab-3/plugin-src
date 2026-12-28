@@ -230,7 +230,7 @@ public class GunGamePlugin extends JavaPlugin implements Listener {
             return;
         }
         event.getDrops().clear();
-        event.setKeepInventory(true); // Gets the weapon again while respawning
+        event.setKeepInventory(true);
         event.setKeepLevel(true);
         event.setDroppedExp(0);
         Player killer = victim.getKiller();
@@ -259,6 +259,7 @@ public class GunGamePlugin extends JavaPlugin implements Listener {
         Player player = event.getPlayer();
         if (levels.containsKey(player)) {
             event.setRespawnLocation(randomSpawn());
+            giveWeapon(player); // With new arrows
             return;
         }
         Location location = back.remove(player.getUniqueId());

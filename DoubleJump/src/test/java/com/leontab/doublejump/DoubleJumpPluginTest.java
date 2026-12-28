@@ -3,7 +3,6 @@ package com.leontab.doublejump;
 import be.seeseemelk.mockbukkit.MockBukkit;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
-import org.bukkit.GameMode;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerToggleFlightEvent;
 import org.junit.jupiter.api.AfterEach;
@@ -22,11 +21,16 @@ class DoubleJumpPluginTest {
     void setUp() {
         server = MockBukkit.mock();
         plugin = MockBukkit.load(DoubleJumpPlugin.class);
-        player = server.addPlayer("Player");
+        // MockBukkit does not know who stands on the ground
+        player = new PlayerMock(server, "Player") {
+            @Override
+            public boolean isOnGround() {
+                return true;
+            }
+        };
+        server.addPlayer(player);
         player.addAttachment(plugin, "doublejump.use", true);
-        player.setGameMode(GameMode.SURVIVAL);
         player.setAllowFlight(false);
-        player.setOnGround(true);
         server.getScheduler().performTicks(4);
     }
 

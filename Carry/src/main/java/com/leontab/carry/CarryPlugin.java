@@ -83,7 +83,7 @@ public class CarryPlugin extends JavaPlugin implements Listener {
         event.setCancelled(true);
         Block free = block.getRelative(event.getBlockFace());
         // Under a ceiling or inside a wall the animal would suffocate
-        if (!free.isPassable() || !free.getRelative(BlockFace.UP).isPassable()) {
+        if (free.getType().isSolid() || free.getRelative(BlockFace.UP).getType().isSolid()) {
             player.sendMessage(ChatColor.RED + "There is not enough room.");
             return;
         }
