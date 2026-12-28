@@ -1,0 +1,14 @@
+name: Infection
+version: '1.0'
+main: com.leontab.infection.InfectionPlugin
+api-version: '1.20'
+description: One zombie infects all the others.
+author: LeonTabasco
+commands:
+  infection:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/infection, /infection start or /infection stop"
+permissions:
+  infection.manage:
+    description: Start and stop the game
+    default: op
