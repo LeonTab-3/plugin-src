@@ -1,0 +1,4 @@
+# How many percent of the players in the world have to vote
+needed-percent: 50
+# Votes count for this many seconds
+vote-seconds: 60

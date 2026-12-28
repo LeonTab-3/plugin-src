@@ -1,0 +1,10 @@
+# Colors: &a green, &c red, &e yellow, &6 gold, &f white, &l bold
+title: "&6&lMy server"
+# From top to bottom, at most 15 lines. These words are replaced:
+# {online} {kills} {deaths} {hours} {x} {y} {z}
+lines:
+  - ""
+  - "&eOnline: &f{online}"
+  - "&eKills: &f{kills}"
+  - "&eDeaths: &f{deaths}"
+  - "&ePlaytime: &f{hours}h"
