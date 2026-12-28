@@ -1,0 +1,14 @@
+name: BlockShuffle
+version: '1.0'
+main: com.leontab.blockshuffle.BlockShufflePlugin
+api-version: '1.20'
+description: Everyone has to find and stand on a certain block in time.
+author: LeonTabasco
+commands:
+  blockshuffle:
+    description: Joins or leaves the next game, or starts and stops one
+    usage: "/blockshuffle, /blockshuffle start or /blockshuffle stop"
+permissions:
+  blockshuffle.manage:
+    description: Start and stop a game
+    default: op

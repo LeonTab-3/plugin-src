@@ -1,0 +1,10 @@
+name: Stats
+version: '1.0'
+main: com.leontab.stats.StatsPlugin
+api-version: '1.20'
+description: 'Shows how well you play: kills, deaths, blocks and more.'
+author: LeonTabasco
+commands:
+  stats:
+    description: Shows your statistics, or those of somebody else
+    usage: "/stats or /stats <player>"

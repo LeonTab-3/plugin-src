@@ -1,0 +1,20 @@
+name: ChestLock
+version: '1.0'
+main: com.leontab.chestlock.ChestLockPlugin
+api-version: '1.20'
+description: Lock your chests, barrels and shulker boxes.
+author: LeonTabasco
+commands:
+  lock:
+    description: Locks the next chest you click
+    usage: /lock
+  unlock:
+    description: Unlocks the next chest you click
+    usage: /unlock
+  chesttrust:
+    description: Lets somebody open the next chest you click, or takes that back
+    usage: /chesttrust <player>
+permissions:
+  chestlock.bypass:
+    description: Open and unlock all chests
+    default: op

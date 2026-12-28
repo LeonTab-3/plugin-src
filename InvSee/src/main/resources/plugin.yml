@@ -1,0 +1,22 @@
+name: InvSee
+version: '1.0'
+main: com.leontab.invsee.InvSeePlugin
+api-version: '1.20'
+description: Lets the team look into inventories and ender chests.
+author: LeonTabasco
+commands:
+  invsee:
+    description: Opens the inventory of a player
+    usage: /invsee <player>
+    permission: invsee.look
+  endersee:
+    description: Opens the ender chest of a player
+    usage: /endersee <player>
+    permission: invsee.look
+permissions:
+  invsee.look:
+    description: Look into inventories and ender chests
+    default: op
+  invsee.change:
+    description: Also take, move and add items there
+    default: op

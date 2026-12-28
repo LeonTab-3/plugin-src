@@ -1,0 +1,10 @@
+# Change these to the rules of your server. Colors work with &.
+rules:
+  - "Be nice to each other."
+  - "Do not cheat."
+  - "Do not destroy what others built."
+  - "Do not spam or advertise."
+# Raise this number after changing the rules, so that everybody has to accept them again
+version: 1
+# Whether players can only move, break and build after accepting
+required: true

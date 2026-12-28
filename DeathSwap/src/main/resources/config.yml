@@ -1,0 +1,4 @@
+# Seconds between two swaps
+swap-seconds: 300
+# What the winner gets
+reward: "DIAMOND 5"
