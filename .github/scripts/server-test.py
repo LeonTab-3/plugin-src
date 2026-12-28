@@ -105,7 +105,8 @@ def run_server(folder, version, commands):
         pass
     if started.is_set():
         if commands:
-            server.stdin.write("op Tester\n")
+            # Friend too, otherwise /maintenance would kick them
+            server.stdin.write("op Tester\nop Friend\n")
             server.stdin.flush()
             lines += run_players(version, commands)
         time.sleep(RUN_SECONDS)

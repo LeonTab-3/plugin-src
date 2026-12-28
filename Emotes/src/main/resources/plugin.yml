@@ -1,0 +1,10 @@
+name: Emotes
+version: '1.0'
+main: com.leontab.emotes.EmotesPlugin
+api-version: '1.20'
+description: Hug, wave, dance and more.
+author: LeonTabasco
+commands:
+  emote:
+    description: Shows an emote to the players around you
+    usage: "/emote <name> [player]. Without a name you see all of them."

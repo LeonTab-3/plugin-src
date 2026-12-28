@@ -1,0 +1,20 @@
+name: Nicknames
+version: '1.0'
+main: com.leontab.nicknames.NicknamesPlugin
+api-version: '1.20'
+description: Choose a colored name for the chat.
+author: LeonTabasco
+commands:
+  nick:
+    description: Changes your name in the chat
+    usage: "/nick <name> or /nick off"
+  realname:
+    description: Shows who is behind a nickname
+    usage: /realname <nickname>
+permissions:
+  nicknames.use:
+    description: Choose a nickname
+    default: true
+  nicknames.color:
+    description: Use colors like &6 in the nickname
+    default: true

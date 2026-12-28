@@ -1,0 +1,7 @@
+seconds: 180
+# Everybody gets this many snowballs at the start, and 2 for every hit
+snowballs: 16
+# How strong a hit pushes. 0 = not at all
+push: 0.6
+# The winner gets this
+reward: "DIAMOND 3"

@@ -1,0 +1,4 @@
+# The team that brings home the other flag this often wins
+captures-to-win: 3
+# Every winner gets this
+reward: "DIAMOND 3"

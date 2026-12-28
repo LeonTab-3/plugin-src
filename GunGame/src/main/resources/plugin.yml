@@ -1,0 +1,15 @@
+name: GunGame
+version: '1.0'
+main: com.leontab.gungame.GunGamePlugin
+api-version: '1.20'
+description: Every kill gives you the next weapon. Who gets a kill with the last one wins.
+author: LeonTabasco
+commands:
+  gungame:
+    aliases: [gg]
+    description: Joins or leaves the next round, or manages the game
+    usage: "/gungame, /gungame start, /gungame stop or /gungame addspawn"
+permissions:
+  gungame.manage:
+    description: Set the spawns, start and stop a round
+    default: op

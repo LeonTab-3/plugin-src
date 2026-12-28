@@ -1,0 +1,4 @@
+# Colors work with &
+message: "&eWe are working on the server. Please come back later!"
+# Stays the same after a restart. The command changes it.
+closed: false

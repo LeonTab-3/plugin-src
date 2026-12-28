@@ -1,0 +1,10 @@
+name: RockPaperScissors
+version: '1.0'
+main: com.leontab.rockpaperscissors.RockPaperScissorsPlugin
+api-version: '1.20'
+description: Play rock, paper, scissors against other players.
+author: LeonTabasco
+commands:
+  rps:
+    description: Plays against a player. The other one does not see what you chose.
+    usage: "/rps <player> <rock|paper|scissors>"
