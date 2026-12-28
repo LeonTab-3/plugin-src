@@ -37,7 +37,7 @@ import java.util.Random;
 public class LuckyBlockPlugin extends JavaPlugin implements Listener {
 
     // Looks lucky, and unlike most blocks it can store a marker that survives a restart
-    static final Material BLOCK = Material.BEE_NEST;
+    static final Material BLOCK = Material.BEEHIVE;
 
     private final Random random = new Random();
     private final Map<Outcome, Integer> weights = new EnumMap<>(Outcome.class);
@@ -171,11 +171,14 @@ public class LuckyBlockPlugin extends JavaPlugin implements Listener {
                 player.sendMessage(ChatColor.RED + "That was not so lucky...");
             }
             case TNT -> {
-                TNTPrimed tnt = world.spawn(location, TNTPrimed.class);
-                tnt.getPersistentDataContainer().set(luckyKey, PersistentDataType.BYTE, (byte) 1);
+                protectBlocksFrom(world.spawn(location, TNTPrimed.class));
                 player.sendMessage(ChatColor.RED + "Run!");
             }
         }
+    }
+
+    void protectBlocksFrom(TNTPrimed tnt) {
+        tnt.getPersistentDataContainer().set(luckyKey, PersistentDataType.BYTE, (byte) 1);
     }
 
     // Our TNT hurts, but it must not destroy anybody's house

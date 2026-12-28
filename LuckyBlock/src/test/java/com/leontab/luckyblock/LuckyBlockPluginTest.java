@@ -3,11 +3,11 @@ package com.leontab.luckyblock;
 import be.seeseemelk.mockbukkit.MockBukkit;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import be.seeseemelk.mockbukkit.entity.TNTPrimedMock;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Item;
-import org.bukkit.entity.TNTPrimed;
 import org.bukkit.entity.Zombie;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
@@ -20,6 +20,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -47,6 +48,19 @@ class LuckyBlockPluginTest {
         block.setType(LuckyBlockPlugin.BLOCK);
         server.getPluginManager().callEvent(new BlockPlaceEvent(
                 block, block.getState(), block.getRelative(0, -1, 0), item, player, true, EquipmentSlot.HAND));
+    }
+
+    // The simulated world cannot spawn TNT by itself
+    private static class Tnt extends TNTPrimedMock {
+        Tnt(ServerMock server) {
+            super(server, UUID.randomUUID());
+        }
+    }
+
+    private List<Block> explode(TNTPrimedMock tnt) {
+        EntityExplodeEvent event = new EntityExplodeEvent(tnt, center(), new ArrayList<>(List.of(block)), 1);
+        server.getPluginManager().callEvent(event);
+        return event.blockList();
     }
 
     private Location center() {
@@ -79,19 +93,18 @@ class LuckyBlockPluginTest {
 
     @Test
     void tntDestroysNoBlocks() {
-        plugin.run(Outcome.TNT, player, center());
-        TNTPrimed tnt = player.getWorld().getEntitiesByClass(TNTPrimed.class).iterator().next();
-        EntityExplodeEvent event = new EntityExplodeEvent(tnt, center(), new ArrayList<>(List.of(block)), 1);
-        server.getPluginManager().callEvent(event);
-        assertTrue(event.blockList().isEmpty());
+        Tnt tnt = new Tnt(server);
+        assertEquals(1, explode(tnt).size()); // Normal TNT still works
+        plugin.protectBlocksFrom(tnt);
+        assertTrue(explode(tnt).isEmpty());
     }
 
     @Test
     void commandNeedsPermission() {
         player.performCommand("luckyblock Player 3");
-        assertFalse(player.getInventory().contains(Material.BEE_NEST));
+        assertFalse(player.getInventory().contains(Material.BEEHIVE));
         player.setOp(true);
         player.performCommand("luckyblock Player 3");
-        assertTrue(player.getInventory().contains(Material.BEE_NEST, 3));
+        assertTrue(player.getInventory().containsAtLeast(plugin.createItem(1), 3));
     }
 }
