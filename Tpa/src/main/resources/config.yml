@@ -1,0 +1,4 @@
+# Seconds until a request expires
+request-seconds: 60
+# Seconds the teleporting player has to stand still. 0 = at once
+wait-seconds: 3
