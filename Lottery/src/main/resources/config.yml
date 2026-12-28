@@ -1,0 +1,8 @@
+# The item that tickets are paid with. One ticket costs one of it.
+currency: DIAMOND
+# The most tickets a player can have in one round
+max-tickets: 32
+# Minutes between two draws
+interval-minutes: 60
+# With fewer different players the round goes on
+min-participants: 2
