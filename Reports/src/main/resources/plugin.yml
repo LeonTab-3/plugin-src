@@ -1,0 +1,18 @@
+name: Reports
+version: '1.0'
+main: com.leontab.reports.ReportsPlugin
+api-version: '1.20'
+description: Players report others, and the team works through the list.
+author: LeonTabasco
+commands:
+  report:
+    description: Reports a player to the team
+    usage: "/report <player> <reason>"
+  reports:
+    description: Shows the open reports, or closes one
+    usage: "/reports or /reports close <number>"
+    permission: reports.view
+permissions:
+  reports.view:
+    description: See and close reports
+    default: op
