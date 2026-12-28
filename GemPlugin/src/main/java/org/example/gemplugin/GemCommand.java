@@ -5,13 +5,13 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
+import java.util.Locale;
+
 public class GemCommand implements CommandExecutor {
 
-    private final GemPlugin plugin;
     private final GemListener gemListener;
 
-    public GemCommand(GemPlugin plugin, GemListener gemListener) {
-        this.plugin = plugin;
+    public GemCommand(GemListener gemListener) {
         this.gemListener = gemListener;
     }
 
@@ -37,8 +37,8 @@ public class GemCommand implements CommandExecutor {
             return true;
         }
 
-        String gemName = args[0].toLowerCase();
-        Gem gem = null;
+        String gemName = args[0].toLowerCase(Locale.ROOT);
+        Gem gem;
 
         // Assign a gem based on player input
         switch (gemName) {

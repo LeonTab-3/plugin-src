@@ -1,0 +1,2 @@
+# Seconds a player has to wait between two chat messages
+cooldown-seconds: 5

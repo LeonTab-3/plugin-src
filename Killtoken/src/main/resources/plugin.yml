@@ -2,3 +2,5 @@ name: Killtoken
 version: '${version}'
 main: com.leontab.killtoken.Killtoken
 api-version: '1.21'
+description: Gives players a Kill Token for killing another player.
+author: LeonTabasco

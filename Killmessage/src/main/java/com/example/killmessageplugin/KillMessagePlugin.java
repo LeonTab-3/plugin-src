@@ -1,7 +1,5 @@
 package com.example.killmessageplugin;
 
-import com.destroystokyo.paper.inventory.meta.ArmorStandMeta;
-import de.myzelyam.api.vanish.VanishAPI;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -10,7 +8,10 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.metadata.MetadataValue;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.Locale;
 
 public class KillMessagePlugin extends JavaPlugin implements Listener {
 
@@ -33,8 +34,7 @@ public class KillMessagePlugin extends JavaPlugin implements Listener {
 
         // Check if the victim was killed by a player
         if (killer != null) {
-            ArmorStandMeta VanishAPI;
-            if (VanishAPI.isInvisible(killer)) {
+            if (isVanished(killer)) {
                 // If the killer is in vanish, display unknown reason message
                 event.setDeathMessage(ChatColor.RED + victim.getName() + " died to an unknown reason");
             } else {
@@ -43,10 +43,10 @@ public class KillMessagePlugin extends JavaPlugin implements Listener {
                 String weaponName;
 
                 // Check if the weapon is an empty hand or an item
-                if (weapon == null || weapon.getType() == Material.AIR) {
+                if (weapon.getType() == Material.AIR) {
                     weaponName = "hand";
                 } else {
-                    weaponName = weapon.getType().name().toLowerCase().replace("_", " ");
+                    weaponName = weapon.getType().name().toLowerCase(Locale.ROOT).replace("_", " ");
                 }
 
                 // Set the custom death message
@@ -54,5 +54,15 @@ public class KillMessagePlugin extends JavaPlugin implements Listener {
                         ChatColor.RED + killer.getName() + ChatColor.YELLOW + " using " + ChatColor.AQUA + weaponName);
             }
         }
+    }
+
+    // SuperVanish, PremiumVanish and most other vanish plugins mark vanished players with this metadata
+    private boolean isVanished(Player player) {
+        for (MetadataValue meta : player.getMetadata("vanished")) {
+            if (meta.asBoolean()) {
+                return true;
+            }
+        }
+        return false;
     }
 }
