@@ -258,7 +258,9 @@ public class GemAbilities implements Listener {
             }
             Player other = (Player) entity;
             boolean canBeHit = other.getGameMode() == GameMode.SURVIVAL || other.getGameMode() == GameMode.ADVENTURE;
-            if (canBeHit && !other.isDead()) {
+            // getNearbyEntities searches a cube, whose corners are farther away than the radius
+            boolean inRange = other.getLocation().distanceSquared(player.getLocation()) <= RADIUS * RADIUS;
+            if (canBeHit && inRange && !other.isDead()) {
                 result.add(other);
             }
         }
@@ -303,6 +305,9 @@ public class GemAbilities implements Listener {
         endFlight(event.getPlayer());
         endSpectator(event.getPlayer());
         lightningArrowsUntil.remove(event.getPlayer().getUniqueId());
+        // Only expired entries, so that relogging does not unfreeze a sword
+        long now = System.currentTimeMillis();
+        swordBlockedUntil.values().removeIf(end -> end <= now);
     }
 
     @EventHandler
