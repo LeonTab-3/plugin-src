@@ -1,0 +1,5 @@
+max-level: 50
+# What every level adds, in percent
+double-ore-chance: 1.0
+extra-damage: 0.5
+double-crop-chance: 1.0

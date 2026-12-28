@@ -1,0 +1,28 @@
+# What the winner gets
+reward: "DIAMOND 5"
+# Nine of these items are picked for every round
+items:
+  - BREAD
+  - BUCKET
+  - COMPASS
+  - CLOCK
+  - BOOKSHELF
+  - GOLDEN_CARROT
+  - COOKED_SALMON
+  - LANTERN
+  - LEVER
+  - PAINTING
+  - PUMPKIN_PIE
+  - SHEARS
+  - SHIELD
+  - TNT
+  - BOW
+  - CAKE
+  - GLASS_PANE
+  - FLOWER_POT
+  - REPEATER
+  - SMOKER
+  - MINECART
+  - LADDER
+  - CAMPFIRE
+  - BOOK

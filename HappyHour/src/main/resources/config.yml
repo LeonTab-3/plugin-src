@@ -1,0 +1,6 @@
+# When a happy hour begins every day, in the time of the server
+times:
+  - "18:00"
+duration-minutes: 60
+# 2.0 = double experience
+experience: 2.0

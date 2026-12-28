@@ -12,6 +12,7 @@ public class XpBankPlugin extends JavaPlugin {
 
     // Above this, the formulas would not fit into an int any more
     private static final int MAX_LEVEL = 10_000;
+    private static final int MAX_BANK = 1_000_000_000;
 
     private NamespacedKey bankKey;
 
@@ -60,14 +61,14 @@ public class XpBankPlugin extends JavaPlugin {
             int target = levels >= player.getLevel() ? 0 : Experience.pointsAt(player.getLevel() - levels);
             // The progress towards the next level stays with the player, unless everything goes
             moved = target == 0 ? owned : Experience.pointsAt(player.getLevel()) - target;
-            moved = (int) Math.min(moved, (long) Integer.MAX_VALUE - bank);
+            moved = Math.min(moved, MAX_BANK - bank);
         } else {
             int wanted = player.getLevel() + levels > MAX_LEVEL ? Integer.MAX_VALUE
                     : Experience.pointsAt(player.getLevel() + levels) - owned;
             moved = -Math.min(wanted, bank);
         }
         if (moved == 0) {
-            player.sendMessage(ChatColor.RED + (deposit ? "You have no experience." : "Your bank is empty."));
+            player.sendMessage(ChatColor.RED + (deposit ? "You have no experience, or your bank is full." : "Your bank is empty."));
             return true;
         }
         setBank(player, bank + moved);
