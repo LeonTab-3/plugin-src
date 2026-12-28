@@ -3,27 +3,29 @@ package org.example.chatcooldown;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class ChatCooldownPlugin extends JavaPlugin implements Listener {
 
-    // Store the time when players last chatted
-    private HashMap<UUID, Long> lastChatTime;
+    // Time when players last chatted. Concurrent, because the chat event runs outside the main thread.
+    private final Map<UUID, Long> lastChatTime = new ConcurrentHashMap<>();
 
-    // Cooldown time in milliseconds (5000ms = 5 seconds)
-    private static final long COOLDOWN_TIME = 5000;
+    // Cooldown time in milliseconds
+    private long cooldownMillis;
 
     @Override
     public void onEnable() {
-        // Initialize the hashmap
-        lastChatTime = new HashMap<>();
+        saveDefaultConfig();
+        cooldownMillis = Math.max(0, getConfig().getLong("cooldown-seconds", 5)) * 1000;
 
-        // Register the event listener
         getServer().getPluginManager().registerEvents(this, this);
         getLogger().info("ChatCooldown plugin has been enabled!");
     }
@@ -33,27 +35,29 @@ public class ChatCooldownPlugin extends JavaPlugin implements Listener {
         getLogger().info("ChatCooldown plugin has been disabled.");
     }
 
-    // Listen to the chat event
-    @EventHandler
+    // Messages that another plugin already blocked do not start the cooldown
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onPlayerChat(AsyncPlayerChatEvent event) {
         Player player = event.getPlayer();
         UUID playerId = player.getUniqueId();
         long currentTime = System.currentTimeMillis();
 
-        // Check if the player has chatted before
-        if (lastChatTime.containsKey(playerId)) {
-            long lastTime = lastChatTime.get(playerId);
-
-            // If the current time minus the last chat time is less than the cooldown, cancel the event
-            if (currentTime - lastTime < COOLDOWN_TIME) {
-                long timeLeft = (COOLDOWN_TIME - (currentTime - lastTime)) / 1000;
-                player.sendMessage(ChatColor.RED + "You must wait " + timeLeft + " more seconds before chatting again.");
-                event.setCancelled(true);
-                return;
-            }
+        Long lastTime = lastChatTime.get(playerId);
+        if (lastTime != null && currentTime - lastTime < cooldownMillis) {
+            // Round up, so the player never sees "0 more seconds"
+            long timeLeft = (cooldownMillis - (currentTime - lastTime) + 999) / 1000;
+            player.sendMessage(ChatColor.RED + "You must wait " + timeLeft + " more seconds before chatting again.");
+            event.setCancelled(true);
+            return;
         }
 
-        // Update the player's last chat time
         lastChatTime.put(playerId, currentTime);
+    }
+
+    // Forget expired entries, but keep running cooldowns so that relogging does not skip them
+    @EventHandler
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        long currentTime = System.currentTimeMillis();
+        lastChatTime.values().removeIf(lastTime -> currentTime - lastTime >= cooldownMillis);
     }
 }

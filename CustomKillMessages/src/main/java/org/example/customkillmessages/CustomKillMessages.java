@@ -8,8 +8,9 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.entity.Entity;
 import org.bukkit.metadata.MetadataValue;
+
+import java.util.Locale;
 
 public class CustomKillMessages extends JavaPlugin implements Listener {
 
@@ -28,22 +29,20 @@ public class CustomKillMessages extends JavaPlugin implements Listener {
     @EventHandler
     public void onPlayerDeath(PlayerDeathEvent event) {
         Player deadPlayer = event.getEntity();
-        Entity killer = deadPlayer.getKiller();
+        Player killer = deadPlayer.getKiller();
 
-        String deathMessage = null;
+        String deathMessage;
 
-        if (killer instanceof Player) {
-            Player killerPlayer = (Player) killer;
-
-            if (isVanished(killerPlayer)) {
+        if (killer != null) {
+            if (isVanished(killer)) {
                 deathMessage = ChatColor.RED + deadPlayer.getName() + " was killed by an unknown entity!";
             } else {
-                ItemStack weapon = killerPlayer.getInventory().getItemInMainHand();
+                ItemStack weapon = killer.getInventory().getItemInMainHand();
 
-                if (weapon == null || weapon.getType() == Material.AIR) {
-                    deathMessage = ChatColor.RED + deadPlayer.getName() + " was killed by " + killerPlayer.getName() + " using their bare hands!";
+                if (weapon.getType() == Material.AIR) {
+                    deathMessage = ChatColor.RED + deadPlayer.getName() + " was killed by " + killer.getName() + " using their bare hands!";
                 } else {
-                    deathMessage = ChatColor.RED + deadPlayer.getName() + " was killed by " + killerPlayer.getName() + " using " + weapon.getType().toString().toLowerCase().replace("_", " ") + "!";
+                    deathMessage = ChatColor.RED + deadPlayer.getName() + " was killed by " + killer.getName() + " using " + weapon.getType().name().toLowerCase(Locale.ROOT).replace("_", " ") + "!";
                 }
             }
         } else {

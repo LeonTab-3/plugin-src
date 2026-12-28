@@ -34,7 +34,7 @@ public class Killtoken extends JavaPlugin implements Listener {
         Player victim = event.getEntity();
         Player killer = victim.getKiller();
 
-        if (killer != null) {
+        if (killer != null && !killer.equals(victim)) {
             ItemStack token = new ItemStack(Material.RED_DYE);
             ItemMeta meta = token.getItemMeta();
             if (meta != null) {
@@ -42,7 +42,10 @@ public class Killtoken extends JavaPlugin implements Listener {
                 meta.getPersistentDataContainer().set(TOKEN_KEY, PersistentDataType.BOOLEAN, true);
                 token.setItemMeta(meta);
             }
-            killer.getInventory().addItem(token);
+            // Drop the token on the ground if the inventory is full, so it cannot get lost
+            for (ItemStack rest : killer.getInventory().addItem(token).values()) {
+                killer.getWorld().dropItemNaturally(killer.getLocation(), rest);
+            }
             killer.sendMessage(ChatColor.GOLD + "You received a " + TOKEN_NAME + ChatColor.BLUE + " for killing a Player!");
         }
     }

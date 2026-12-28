@@ -1,7 +1,9 @@
 name: RTPGUIPlugin
 main: org.example.rtpgui.RTPGUIPlugin
-version: 1.0
-api-version: 1.19
+version: '1.0'
+api-version: '1.19'
+description: Random teleport through a GUI.
+author: LeonTabasco
 commands:
   rtp:
     description: Opens the Random Teleport GUI

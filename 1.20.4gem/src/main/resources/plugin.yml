@@ -3,7 +3,7 @@ version: '1.0'
 main: org.example.gem.GemPlugin
 api-version: '1.20'
 description: A plugin that grants players powerful gems with unique abilities.
-author: LeonTab
+author: LeonTabasco
 
 commands:
   gems:
@@ -16,4 +16,21 @@ commands:
     description: Choose your gem (first-time players only).
     usage: /gem <gemName>
     permission: gemplugin.gem
-    permission-message: You don't have permission to use this command
+    permission-message: You don't have permission to use this command.
+
+  usegem:
+    description: Use the ability of your gem.
+    usage: /usegem
+    permission: gemplugin.usegem
+    permission-message: You don't have permission to use this command.
+
+permissions:
+  gemplugin.gems:
+    description: Allows the player to view their gem.
+    default: true
+  gemplugin.gem:
+    description: Allows the player to choose a gem.
+    default: true
+  gemplugin.usegem:
+    description: Allows the player to use their gem ability.
+    default: true

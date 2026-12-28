@@ -1,7 +1,7 @@
 package org.example.gemplugin;
 
 public class Gem {
-    private String name;
+    private final String name;
     private int level;
 
     // Constructor to initialize with name and level

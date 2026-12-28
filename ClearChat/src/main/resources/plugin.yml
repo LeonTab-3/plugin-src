@@ -1,8 +1,16 @@
 name: ClearChat
-version: 1.0
+version: '1.0'
 main: org.example.clearchat.ClearChatPlugin
-author: YourName
+api-version: '1.20'
+author: LeonTabasco
 description: A plugin to clear the chat for everyone.
 commands:
   clearchat:
     description: Clears the chat for everyone.
+    usage: /clearchat
+    permission: clearchat.use
+
+permissions:
+  clearchat.use:
+    description: Allows the player to clear the chat for everyone.
+    default: op

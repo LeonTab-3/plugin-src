@@ -3,4 +3,5 @@ version: '1.0'
 main: org.example.customkillmessages.CustomKillMessages
 api-version: '1.20'
 description: Custom kill messages plugin for Minecraft
-author: LeonTab_3
+author: LeonTabasco
+softdepend: [SuperVanish, PremiumVanish]

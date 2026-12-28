@@ -1,15 +1,16 @@
 name: DungeonPlugin
-version: 1.0.0
+version: '1.0.0'
 main: org.example.dungeon.DungeonPlugin
-api-version: 1.13
-author: YourName
+api-version: '1.13'
+description: A dungeon event with a countdown (work in progress).
+author: LeonTabasco
 
 commands:
   dungeon:
     description: Start or manage the dungeon event
-    usage: /dungeon <start|forcestart>
+    usage: /dungeon <start|forcestart|reload>
     permission: dungeon.command.use
-    permission-message: "&cYou do not have permission to use this command."
+    permission-message: "§cYou do not have permission to use this command."
 
 permissions:
   dungeon.command.use:
@@ -22,19 +23,19 @@ permissions:
 
   moneydrop.1:
     description: Allows player to drop 1% of their money
-    default: true
+    default: false
 
   moneydrop.2:
     description: Allows player to drop 2% of their money
-    default: true
+    default: false
 
   moneydrop.50:
     description: Allows player to drop 50% of their money
-    default: true
+    default: false
 
   moneydrop.100:
     description: Allows player to drop 100% of their money
-    default: true
+    default: false
 
 # Add other configuration and settings if needed
 # For example, you'd define your messages and other settings here.
