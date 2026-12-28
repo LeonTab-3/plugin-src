@@ -1,0 +1,14 @@
+name: HotPotato
+version: '1.0'
+main: com.leontab.hotpotato.HotPotatoPlugin
+api-version: '1.20'
+description: Pass on the hot potato before it explodes.
+author: LeonTabasco
+commands:
+  hotpotato:
+    description: Joins or leaves the next round, or starts it
+    usage: "/hotpotato, /hotpotato start or /hotpotato stop"
+permissions:
+  hotpotato.manage:
+    description: Start and stop the game
+    default: op
