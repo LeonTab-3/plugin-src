@@ -1,0 +1,4 @@
+# Also show the health of other players
+players: true
+# How many hearts the bar has
+length: 10
