@@ -1,27 +1,37 @@
 #!/usr/bin/env bash
 # Builds every plugin into dist/ and checks that its plugin.yml fits the code.
 # Keeps going after an error, so that one run shows all broken plugins.
+# To split the work: "build-all.sh 0 4" builds only the first of four parts.
 set -u
 cd "$(dirname "$0")/../.."
 rm -rf dist
 mkdir dist
 failed=0
+part=${1:-0}
+parts=${2:-1}
+number=0
 
 for dir in */; do
   plugin=${dir%/}
   log=$(mktemp)
 
+  if [ ! -f "$plugin/pom.xml" ] && [ ! -f "$plugin/build.gradle" ]; then
+    continue
+  fi
+  number=$((number + 1))
+  if [ $((number % parts)) -ne "$part" ]; then
+    continue
+  fi
+
   if [ -f "$plugin/pom.xml" ]; then
     output=target
     mvn -B -ntp -f "$plugin/pom.xml" clean package >"$log" 2>&1
     status=$?
-  elif [ -f "$plugin/build.gradle" ]; then
+  else
     output=build/libs
     # blacklist has no wrapper script of its own, so both Gradle plugins use the one from Killtoken
     bash Killtoken/gradlew --console=plain -p "$plugin" clean build >"$log" 2>&1
     status=$?
-  else
-    continue
   fi
 
   if [ $status -ne 0 ]; then

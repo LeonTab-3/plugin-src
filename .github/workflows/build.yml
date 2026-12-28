@@ -11,6 +11,10 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -18,11 +22,49 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - name: Build and check every plugin
-        run: bash .github/scripts/build-all.sh
-      - name: Upload the finished jars
+      - name: Build and check the plugins
+        run: bash .github/scripts/build-all.sh ${{ matrix.part }} 6
+      - uses: actions/upload-artifact@v4
         if: always()
+        with:
+          name: part-${{ matrix.part }}
+          path: dist/*.jar
+          retention-days: 1
+
+  jars:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: part-*
+          merge-multiple: true
+          path: dist
+      - name: Upload the finished jars
         uses: actions/upload-artifact@v4
         with:
           name: plugins
           path: dist/*.jar
+
+  # Starts real Minecraft servers. LeonTabasco accepted the Minecraft EULA (https://aka.ms/MinecraftEULA) for this.
+  server:
+    needs: jars
+    if: always() && needs.jars.result == 'success'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['1.20.4', '1.21.1']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/download-artifact@v5
+        with:
+          name: plugins
+          path: dist
+      - name: Start a server with all plugins
+        run: python3 .github/scripts/server-test.py ${{ matrix.version }} dist
