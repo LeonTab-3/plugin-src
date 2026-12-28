@@ -1,0 +1,4 @@
+# How many experience levels a new name or description costs
+levels: 1
+max-length: 40
+max-lines: 4

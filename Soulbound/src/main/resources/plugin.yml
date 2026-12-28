@@ -1,0 +1,10 @@
+name: Soulbound
+version: '1.0'
+main: com.leontab.soulbound.SoulboundPlugin
+api-version: '1.20'
+description: Bind tools and armor to you, so that you keep them when you die.
+author: LeonTabasco
+commands:
+  bind:
+    description: Binds the item in your hand to you. Needs a soul stone.
+    usage: /bind

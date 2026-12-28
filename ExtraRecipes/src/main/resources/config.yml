@@ -1,0 +1,20 @@
+# The items can lie anywhere on the crafting table. Nine at most.
+recipes:
+  - result: "SADDLE 1"
+    from: ["LEATHER 5", "IRON_INGOT 2", "STRING 1"]
+  - result: "NAME_TAG 1"
+    from: ["PAPER 1", "STRING 1", "IRON_NUGGET 1"]
+  - result: "COBWEB 1"
+    from: ["STRING 9"]
+  - result: "BELL 1"
+    from: ["GOLD_INGOT 7", "STICK 1"]
+  - result: "IRON_HORSE_ARMOR 1"
+    from: ["IRON_INGOT 7", "LEATHER 1"]
+  - result: "GOLDEN_HORSE_ARMOR 1"
+    from: ["GOLD_INGOT 7", "LEATHER 1"]
+  - result: "DIAMOND_HORSE_ARMOR 1"
+    from: ["DIAMOND 7", "LEATHER 1"]
+  - result: "EXPERIENCE_BOTTLE 4"
+    from: ["GLASS_BOTTLE 4", "LAPIS_LAZULI 4", "GLOWSTONE_DUST 1"]
+  - result: "LEATHER 1"
+    from: ["ROTTEN_FLESH 9"]
