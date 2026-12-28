@@ -14,6 +14,8 @@ import org.bukkit.potion.PotionEffectType;
 
 public class QuickHelpPlugin extends JavaPlugin {
 
+    private static final int NIGHT_VISION_TICKS = 100_000_000; // 57 days without a break
+
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         boolean forOthers = command.getName().equals("heal") || command.getName().equals("feed");
@@ -83,7 +85,8 @@ public class QuickHelpPlugin extends JavaPlugin {
             player.removePotionEffect(PotionEffectType.NIGHT_VISION);
             player.sendMessage(ChatColor.YELLOW + "Night vision is off.");
         } else {
-            player.addPotionEffect(new PotionEffect(PotionEffectType.NIGHT_VISION, Integer.MAX_VALUE, 0, false, false));
+            player.addPotionEffect(new PotionEffect(PotionEffectType.NIGHT_VISION,
+                    NIGHT_VISION_TICKS, 0, false, false));
             player.sendMessage(ChatColor.GREEN + "Night vision is on.");
         }
     }

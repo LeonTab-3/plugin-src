@@ -1,0 +1,10 @@
+name: InvisFrames
+version: '1.0'
+main: com.leontab.invisframes.InvisFramesPlugin
+api-version: '1.20'
+description: Make item frames invisible, so that only the item is left.
+author: LeonTabasco
+permissions:
+  invisframes.use:
+    description: Make item frames invisible
+    default: true

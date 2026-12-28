@@ -35,7 +35,7 @@ class NicknamesPluginTest {
     @Test
     void nicknamesCanHaveColorsAndBeTurnedOff() {
         alice.performCommand("nick &6Queen");
-        assertEquals("*§6Queen§r", alice.getDisplayName());
+        assertEquals("*§6Queen", alice.getDisplayName());
         alice.performCommand("nick off");
         assertEquals("Alice", alice.getDisplayName());
     }

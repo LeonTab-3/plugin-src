@@ -1,0 +1,14 @@
+name: CaptureTheFlag
+version: '1.0'
+main: com.leontab.capturetheflag.CaptureTheFlagPlugin
+api-version: '1.20'
+description: Two teams, two flags. Steal the other flag and bring it home.
+author: LeonTabasco
+commands:
+  ctf:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/ctf, /ctf start, /ctf stop or /ctf setflag <red|blue>"
+permissions:
+  ctf.manage:
+    description: Set the flags, start and stop a round
+    default: op

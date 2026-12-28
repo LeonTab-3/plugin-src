@@ -1,0 +1,17 @@
+# How many hits it takes for every player who is online, and at least
+hits-per-player: 15
+min-hits: 20
+# Falls out at every hit with this chance, in percent
+sweets-chance: 30
+sweets:
+  - "COOKIE 2"
+  - "SWEET_BERRIES 3"
+  - "PUMPKIN_PIE 1"
+  - "GOLD_NUGGET 4"
+# All of this falls out at the end
+presents:
+  - "DIAMOND 3"
+  - "EMERALD 5"
+  - "GOLDEN_APPLE 2"
+  - "EXPERIENCE_BOTTLE 8"
+  - "CAKE 1"
