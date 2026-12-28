@@ -66,5 +66,6 @@ jobs:
         with:
           name: plugins
           path: dist
-      - name: Start a server with all plugins
+      - run: npm install --no-save mineflayer@4
+      - name: Start a server with all plugins and two players
         run: python3 .github/scripts/server-test.py ${{ matrix.version }} dist
