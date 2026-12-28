@@ -1,0 +1,15 @@
+name: DropParty
+version: '1.0'
+main: com.leontab.dropparty.DropPartyPlugin
+api-version: '1.20'
+description: It rains items for everybody.
+author: LeonTabasco
+commands:
+  dropparty:
+    description: Starts a drop party at your place, or stops it
+    usage: "/dropparty start or /dropparty stop"
+    permission: dropparty.manage
+permissions:
+  dropparty.manage:
+    description: Start and stop a drop party
+    default: op

@@ -1,0 +1,8 @@
+# How long the lights last, in seconds
+green-min: 2
+green-max: 6
+red: 3
+# The round ends after this time, also when nobody reached the finish
+max-seconds: 300
+# The winner gets this
+reward: "DIAMOND 3"

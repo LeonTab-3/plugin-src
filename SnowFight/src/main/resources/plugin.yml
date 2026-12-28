@@ -1,0 +1,15 @@
+name: SnowFight
+version: '1.0'
+main: com.leontab.snowfight.SnowFightPlugin
+api-version: '1.20'
+description: A snowball fight for the whole server. Every hit is a point.
+author: LeonTabasco
+commands:
+  snowfight:
+    description: Starts or stops a snowball fight
+    usage: "/snowfight <start|stop>"
+    permission: snowfight.manage
+permissions:
+  snowfight.manage:
+    description: Start and stop a snowball fight
+    default: op

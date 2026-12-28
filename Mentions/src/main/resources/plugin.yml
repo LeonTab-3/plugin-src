@@ -1,0 +1,10 @@
+name: Mentions
+version: '1.0'
+main: com.leontab.mentions.MentionsPlugin
+api-version: '1.20'
+description: Write the name of a player in the chat, and they hear a sound.
+author: LeonTabasco
+commands:
+  mentions:
+    description: Turns the sound for your name on or off
+    usage: "/mentions"

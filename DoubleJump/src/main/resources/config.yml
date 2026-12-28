@@ -1,0 +1,7 @@
+# How far the second jump goes forward and up
+forward: 0.8
+up: 0.7
+# How long a player has to wait until the next one, in seconds
+cooldown-seconds: 3
+# No damage from the first fall after a double jump
+prevent-fall-damage: true

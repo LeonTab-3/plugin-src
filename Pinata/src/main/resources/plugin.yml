@@ -1,0 +1,15 @@
+name: Pinata
+version: '1.0'
+main: com.leontab.pinata.PinataPlugin
+api-version: '1.20'
+description: A colorful pinata that everybody can hit until presents fall out.
+author: LeonTabasco
+commands:
+  pinata:
+    description: Puts a pinata at your place, or removes it
+    usage: "/pinata start or /pinata stop"
+    permission: pinata.manage
+permissions:
+  pinata.manage:
+    description: Start and stop a pinata
+    default: op
