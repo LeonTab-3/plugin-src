@@ -1,0 +1,17 @@
+name: ItemNames
+version: '1.0'
+main: com.leontab.itemnames.ItemNamesPlugin
+api-version: '1.20'
+description: Give your items a colored name and a description.
+author: LeonTabasco
+commands:
+  rename:
+    description: Names the item in your hand
+    usage: "/rename <name>. Without a name, the old one is removed."
+  lore:
+    description: Writes a description on the item in your hand
+    usage: "/lore <text>. Use | for a new line. Without a text, the description is removed."
+permissions:
+  itemnames.color:
+    description: Use colors like &6 in names and descriptions
+    default: true

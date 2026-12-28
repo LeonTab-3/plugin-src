@@ -1,0 +1,15 @@
+name: Portals
+version: '1.0'
+main: com.leontab.portals.PortalsPlugin
+api-version: '1.20'
+description: Build portals that lead to each other.
+author: LeonTabasco
+commands:
+  portal:
+    description: Creates, connects and removes portals
+    usage: "/portal list, /portal create <name>, /portal link <name> <name> or /portal delete <name>"
+    permission: portals.manage
+permissions:
+  portals.manage:
+    description: Create, connect and remove portals
+    default: op

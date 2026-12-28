@@ -1,0 +1,14 @@
+name: Ranks
+version: '1.0'
+main: com.leontab.ranks.RanksPlugin
+api-version: '1.20'
+description: Ranks in the chat that players earn by playing.
+author: LeonTabasco
+commands:
+  rank:
+    description: Shows your rank, or gives somebody a special one
+    usage: "/rank, /rank set <player> <rank> or /rank reset <player>"
+permissions:
+  ranks.manage:
+    description: Give players special ranks
+    default: op

@@ -1,0 +1,6 @@
+# Seconds until a player loses one of 20 drops. In deserts and in the Nether it only takes half as long.
+seconds-per-drop: 60
+# How many drops a drink gives
+water: 8
+milk: 6
+soup: 4

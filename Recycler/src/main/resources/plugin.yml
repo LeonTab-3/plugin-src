@@ -1,0 +1,10 @@
+name: Recycler
+version: '1.0'
+main: com.leontab.recycler.RecyclerPlugin
+api-version: '1.20'
+description: Turn old tools and armor back into materials.
+author: LeonTabasco
+commands:
+  recycle:
+    description: Turns the tool or armor in your hand back into materials
+    usage: /recycle
