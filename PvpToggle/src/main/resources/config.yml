@@ -1,0 +1,4 @@
+# Whether new players can be attacked
+default: true
+# Seconds after a fight until a player can turn PvP off
+combat-seconds: 30

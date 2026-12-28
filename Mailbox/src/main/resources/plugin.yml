@@ -1,0 +1,10 @@
+name: Mailbox
+version: '1.0'
+main: com.leontab.mailbox.MailboxPlugin
+api-version: '1.20'
+description: Send letters and items to players, even when they are offline.
+author: LeonTabasco
+commands:
+  mail:
+    description: Opens your mail, or sends a letter or the item in your hand
+    usage: "/mail, /mail send <player> <text> or /mail item <player>"

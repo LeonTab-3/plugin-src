@@ -1,0 +1,8 @@
+# Whether the challenge is on. Changed by /randomdrops on and off.
+enabled: false
+# Decides which block drops what. Changed by /randomdrops shuffle.
+seed: 1
+# These items never drop. Items from the creative mode and spawn eggs never drop either.
+never:
+  - NETHER_STAR
+  - ELYTRA

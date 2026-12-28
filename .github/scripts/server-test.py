@@ -1,5 +1,6 @@
 """Starts a Paper server with all plugins twice and fails when one of them causes an error.
 
+On the first start two players join, and one of them tries every command.
 The second start checks that the plugins can read the files they saved.
 """
 import hashlib
@@ -43,7 +44,7 @@ def as_numbers(version):
 
 
 def install_plugins(version, jars, target):
-    names = []
+    names, commands = [], []
     for jar in sorted(jars.glob("*.jar")):
         with zipfile.ZipFile(jar) as content:
             config = yaml.safe_load(content.read("plugin.yml"))
@@ -52,11 +53,38 @@ def install_plugins(version, jars, target):
             continue
         shutil.copy(jar, target)
         names.append(config["name"])
+        for command, details in (config.get("commands") or {}).items():
+            commands += examples_of(command, (details or {}).get("usage", ""))
     (target / "ProtocolLib.jar").write_bytes(fetch(PROTOCOL_LIB))
-    return names
+    return names, commands
 
 
-def run_server(folder):
+def examples_of(command, usage):
+    """Turns a usage like "/kit or /kit <name>" into commands that a player can enter."""
+    examples = [f"/{command}", f"/{command} Friend", f"/{command} Friend 5", f"/{command} wrong input 1 2 3"]
+    for example in re.findall(rf"/{command}\b.*?(?=,| or /|$)", str(usage), re.MULTILINE):
+        example = re.sub(r" - .*", "", example)
+        example = re.sub(r"[<\[](\w+)\|[^>\]]*[>\]]", r"\1", example)
+        example = re.sub(r"(\w)\|[\w|]+", r"\1", example)
+        example = re.sub(r"[<\[](player|Spieler|name)[>\]]", "Friend", example, flags=re.IGNORECASE)
+        examples.append(re.sub(r"<[^>]*>", "5", example).replace("[", "").replace("]", "").strip())
+    return list(dict.fromkeys(examples))
+
+
+def run_players(version, commands):
+    """Lets the players try the commands. Returns the problems."""
+    players = subprocess.Popen(["node", ".github/scripts/players.js", version], text=True,
+                               stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    try:
+        output = players.communicate("\n".join(commands) + "\n", timeout=60 + len(commands))[0]
+    except subprocess.TimeoutExpired:
+        players.kill()
+        output = players.communicate()[0]
+    print(output)
+    return [] if "FINISHED" in output else ["[ERROR]: The players did not finish: " + output[-300:]]
+
+
+def run_server(folder, version, commands):
     """Returns the output of the server, or stops with an error when it does not start."""
     server = subprocess.Popen(["java", "-Xmx4G", "-jar", "paper.jar", "nogui"], cwd=folder, text=True,
                               stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
@@ -76,6 +104,10 @@ def run_server(folder):
     while not started.wait(1) and server.poll() is None and time.time() < end:
         pass
     if started.is_set():
+        if commands:
+            server.stdin.write("op Tester\n")
+            server.stdin.flush()
+            lines += run_players(version, commands)
         time.sleep(RUN_SECONDS)
         server.stdin.write("stop\n")
         server.stdin.flush()
@@ -103,13 +135,15 @@ def main():
     folder = pathlib.Path("server-" + version)
     (folder / "plugins").mkdir(parents=True)
     download_paper(version, folder / "paper.jar")
-    names = install_plugins(version, jars, folder / "plugins")
+    names, commands = install_plugins(version, jars, folder / "plugins")
     (folder / "eula.txt").write_text("eula=true\n")
-    (folder / "server.properties").write_text("online-mode=false\nlevel-type=minecraft\\:flat\nview-distance=4\n")
+    (folder / "server.properties").write_text("online-mode=false\nlevel-type=minecraft\\:flat\nview-distance=4\n"
+        'generator-settings={"layers"\\:[{"block"\\:"minecraft\\:bedrock","height"\\:1},'
+        '{"block"\\:"minecraft\\:grass_block","height"\\:4}],"biome"\\:"minecraft\\:plains"}\n')
 
     problems = []
     for start in ("first", "second"):
-        found = find_problems(run_server(folder), names)
+        found = find_problems(run_server(folder, version, commands if start == "first" else []), names)
         problems += [f"{start} start: {problem}" for problem in found]
     for problem in problems[:40]:
         print(f"::error title=Paper {version}::{problem}")

@@ -1,0 +1,5 @@
+# With this many warnings a player is kicked
+kick-at: 3
+# With this many warnings, and for every further one, a player is banned for some time
+ban-at: 5
+ban-hours: 24
