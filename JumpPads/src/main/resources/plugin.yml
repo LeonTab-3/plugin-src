@@ -1,0 +1,6 @@
+name: JumpPads
+version: '1.0'
+main: com.leontab.jumppads.JumpPadsPlugin
+api-version: '1.20'
+description: Slime blocks with a pressure plate launch players.
+author: LeonTabasco
