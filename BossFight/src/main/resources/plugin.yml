@@ -4,3 +4,12 @@ main: com.leontab.bossfight.BossFightPlugin
 api-version: '1.20'
 description: Spawns a boss that players have to beat together.
 author: LeonTabasco
+commands:
+  boss:
+    description: Spawns or removes the boss
+    usage: "/boss <spawn|stop>"
+    permission: bossfight.control
+permissions:
+  bossfight.control:
+    description: Spawn and remove the boss
+    default: op
