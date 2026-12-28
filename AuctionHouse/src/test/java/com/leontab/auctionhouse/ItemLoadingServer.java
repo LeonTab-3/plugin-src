@@ -3,8 +3,10 @@ package com.leontab.auctionhouse;
 import be.seeseemelk.mockbukkit.MockUnsafeValues;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.inventory.ItemFactoryMock;
+import be.seeseemelk.mockbukkit.inventory.meta.ItemMetaMock;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 
 /** MockBukkit can save items to a file but not load them again. This adds the missing parts. */
 class ItemLoadingServer extends ServerMock {
@@ -19,6 +21,12 @@ class ItemLoadingServer extends ServerMock {
         @Override
         public ItemStack ensureServerConversions(ItemStack item) {
             return item;
+        }
+
+        // On a real server, an empty meta equals no meta, so it is not saved
+        @Override
+        public boolean equals(ItemMeta first, ItemMeta second) {
+            return super.equals(first, second) || second == null && new ItemMetaMock().equals(first);
         }
     };
 
