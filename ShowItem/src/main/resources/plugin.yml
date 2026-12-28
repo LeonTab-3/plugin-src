@@ -1,0 +1,6 @@
+name: ShowItem
+version: '1.0'
+main: com.leontab.showitem.ShowItemPlugin
+api-version: '1.20'
+description: Write [item] in the chat to show what you hold in your hand.
+author: LeonTabasco
