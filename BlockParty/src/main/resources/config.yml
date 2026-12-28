@@ -1,0 +1,7 @@
+# The size of the round floor: blocks from the middle to the edge
+radius: 12
+# Seconds to find the right color. Every round it is half a second less, down to the shortest time.
+first-round: 6
+shortest-round: 1.5
+# What the winner gets
+reward: "DIAMOND 5"
