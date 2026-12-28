@@ -20,7 +20,7 @@ class AuctionHousePluginTest {
 
     @BeforeEach
     void setUp() {
-        server = MockBukkit.mock();
+        server = MockBukkit.mock(new ItemLoadingServer());
         plugin = MockBukkit.load(AuctionHousePlugin.class);
         seller = server.addPlayer("Seller");
         buyer = server.addPlayer("Buyer");

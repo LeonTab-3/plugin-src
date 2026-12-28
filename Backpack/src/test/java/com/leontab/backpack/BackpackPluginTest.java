@@ -24,7 +24,7 @@ class BackpackPluginTest {
 
     @BeforeEach
     void setUp() {
-        server = MockBukkit.mock();
+        server = MockBukkit.mock(new ItemLoadingServer());
         plugin = MockBukkit.load(BackpackPlugin.class);
         player = server.addPlayer("Player");
     }

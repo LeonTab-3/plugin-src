@@ -13,6 +13,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -59,7 +60,7 @@ public class AuctionHousePlugin extends JavaPlugin implements Listener {
     public void onDisable() {
         // Without the plugin nothing would stop players from taking the items out of the menu
         for (Player player : Bukkit.getOnlinePlayers()) {
-            if (player.getOpenInventory().getTopInventory().getHolder() instanceof AuctionMenu) {
+            if (openMenu(player) != null) {
                 player.closeInventory();
             }
         }
@@ -206,9 +207,16 @@ public class AuctionHousePlugin extends JavaPlugin implements Listener {
         }
     }
 
+    /** Returns the menu that the player is looking at, or null. */
+    private static AuctionMenu openMenu(Player player) {
+        Inventory top = player.getOpenInventory().getTopInventory();
+        return top != null && top.getHolder() instanceof AuctionMenu menu ? menu : null;
+    }
+
     private void refreshMenus() {
         for (Player player : Bukkit.getOnlinePlayers()) {
-            if (player.getOpenInventory().getTopInventory().getHolder() instanceof AuctionMenu menu) {
+            AuctionMenu menu = openMenu(player);
+            if (menu != null) {
                 menu.show(getOffers());
             }
         }
