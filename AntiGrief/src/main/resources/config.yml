@@ -1,0 +1,13 @@
+# true = protected
+protect:
+  # Explosions still hurt, but destroy no blocks
+  creeper: true
+  ghast: true
+  wither: true
+  tnt: false
+  # Endermen take no blocks
+  enderman: true
+  # Jumping does not destroy fields
+  fields: true
+  # Explosions destroy no pictures and item frames
+  pictures: true

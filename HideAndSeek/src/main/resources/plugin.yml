@@ -1,0 +1,15 @@
+name: HideAndSeek
+version: '1.0'
+main: com.leontab.hideandseek.HideAndSeekPlugin
+api-version: '1.20'
+description: Hide before the seeker finds you.
+author: LeonTabasco
+commands:
+  hideandseek:
+    aliases: [has]
+    description: Joins or leaves the next round, or starts and stops one
+    usage: "/hideandseek, /hideandseek start or /hideandseek stop"
+permissions:
+  hideandseek.manage:
+    description: Start and stop a round
+    default: op

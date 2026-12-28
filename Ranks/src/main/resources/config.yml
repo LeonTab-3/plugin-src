@@ -1,0 +1,15 @@
+# Players get these ranks after so many hours on the server
+earned:
+  Newbie: 0
+  Member: 5
+  Veteran: 50
+  Legend: 200
+# Colors of the ranks, and special ranks that only /rank set can give.
+# All color names: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/ChatColor.html
+colors:
+  Newbie: GRAY
+  Member: GREEN
+  Veteran: BLUE
+  Legend: GOLD
+  VIP: LIGHT_PURPLE
+  Admin: RED

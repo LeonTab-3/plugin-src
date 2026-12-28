@@ -1,0 +1,6 @@
+# How long the seeker has to wait
+hide-seconds: 30
+# How long the seeker can search
+seek-seconds: 300
+# What every hider gets who was not found. The seeker gets it for finding everybody.
+reward: "DIAMOND 3"
