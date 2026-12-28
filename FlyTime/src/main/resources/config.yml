@@ -1,0 +1,3 @@
+# The item that players pay with, and how many minutes they get for one of it
+currency: DIAMOND
+minutes-per-item: 2

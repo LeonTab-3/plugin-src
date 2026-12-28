@@ -1,0 +1,5 @@
+max-members: 10
+# Can members of a clan hurt each other?
+friendly-fire: false
+# Shows the name of the clan in front of chat messages
+show-in-chat: true

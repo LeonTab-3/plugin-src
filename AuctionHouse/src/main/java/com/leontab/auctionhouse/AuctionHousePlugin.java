@@ -235,6 +235,11 @@ public class AuctionHousePlugin extends JavaPlugin implements Listener {
         if (offerData != null) {
             for (String id : offerData.getKeys(false)) {
                 ConfigurationSection entry = offerData.getConfigurationSection(id);
+                if (entry.getItemStack("item") == null) {
+                    // For example an item from a newer Minecraft version
+                    getLogger().warning("Offer " + id + " in " + dataFile + " cannot be read and was left out.");
+                    continue;
+                }
                 offers.put(Integer.parseInt(id), new Offer(Integer.parseInt(id),
                         UUID.fromString(entry.getString("seller")), entry.getString("seller-name"),
                         entry.getItemStack("item"), entry.getInt("price")));
