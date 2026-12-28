@@ -1,0 +1,15 @@
+# Size of the hill in blocks around the place where /koth sethill was used
+radius: 5
+# Seconds a player has to hold the hill alone, in total
+hold-seconds: 60
+# The event ends without a winner after this many minutes
+max-minutes: 10
+# Minutes between two automatic events. 0 = only by command
+interval-minutes: 60
+# No automatic event while fewer players are online
+min-players: 3
+# What the winner gets
+rewards:
+  - DIAMOND 8
+  - GOLDEN_APPLE 4
+  - EXPERIENCE_BOTTLE 32

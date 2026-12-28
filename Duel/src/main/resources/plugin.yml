@@ -1,0 +1,10 @@
+name: Duel
+version: '1.0'
+main: com.leontab.duel.DuelPlugin
+api-version: '1.20'
+description: Fair fights between two players without losing any items.
+author: LeonTabasco
+commands:
+  duel:
+    description: Challenges a player or accepts a challenge
+    usage: "/duel <player> or /duel accept <player>"

@@ -17,6 +17,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: maven
       - name: Build and check every plugin
         run: bash .github/scripts/build-all.sh
       - name: Upload the finished jars
