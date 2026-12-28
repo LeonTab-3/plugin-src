@@ -191,7 +191,7 @@ public class TradePlugin extends JavaPlugin implements Listener {
             closing.sendMessage(ChatColor.RED + "The trade was cancelled.");
             other.sendMessage(ChatColor.RED + "The trade was cancelled.");
             if (session.getInventory().equals(other.getOpenInventory().getTopInventory())) {
-                getServer().getScheduler().runTask(this, other::closeInventory);
+                getServer().getScheduler().runTask(this, () -> other.closeInventory());
             }
         }
     }

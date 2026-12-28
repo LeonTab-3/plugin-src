@@ -34,6 +34,8 @@ class SilkSpawnersPluginTest {
         server = MockBukkit.mock();
         plugin = MockBukkit.load(SilkSpawnersPlugin.class);
         player = server.addPlayer("Player");
+        // MockBukkit does not read the default from the plugin.yml
+        player.addAttachment(plugin, "silkspawners.mine", true);
         block = player.getWorld().getBlockAt(0, 50, 0);
         block.setType(Material.SPAWNER);
         CreatureSpawner spawner = (CreatureSpawner) block.getState();
