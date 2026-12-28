@@ -111,8 +111,8 @@ public class MarryPlugin extends JavaPlugin implements Listener {
         } else if (partners.containsKey(other.getUniqueId())) {
             player.sendMessage(ChatColor.RED + other.getName() + " already is married.");
         } else if (player.getUniqueId().equals(proposals.get(other.getUniqueId()))) {
-            proposals.remove(other.getUniqueId());
-            proposals.remove(player.getUniqueId());
+            forgetProposals(player.getUniqueId());
+            forgetProposals(other.getUniqueId());
             connect(player.getUniqueId(), other.getUniqueId());
             save();
             Bukkit.broadcastMessage(ChatColor.LIGHT_PURPLE + other.getName() + " and " + player.getName()
@@ -178,6 +178,12 @@ public class MarryPlugin extends JavaPlugin implements Listener {
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
-        proposals.remove(event.getPlayer().getUniqueId());
+        forgetProposals(event.getPlayer().getUniqueId());
+    }
+
+    /** Also the ones from others, so nobody can say yes to an old question later. */
+    private void forgetProposals(UUID id) {
+        proposals.remove(id);
+        proposals.values().removeIf(id::equals);
     }
 }

@@ -77,6 +77,18 @@ class MarryPluginTest {
     }
 
     @Test
+    void oldProposalsAreForgotten() {
+        PlayerMock carol = server.addPlayer("Carol");
+        carol.performCommand("marry Alice");
+        marry();
+        bob.performCommand("divorce");
+        alice.performCommand("marry Carol");
+        assertFalse(plugin.areMarried(alice, carol));
+        carol.performCommand("marry Alice");
+        assertTrue(plugin.areMarried(alice, carol));
+    }
+
+    @Test
     void partnersCannotHurtEachOther() {
         assertTrue(canHit(alice, bob));
         marry();
