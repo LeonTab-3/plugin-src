@@ -1,0 +1,8 @@
+# What a player gets every time the work is done
+pay: "EMERALD 1"
+# How many ores, logs, ripe crops or monsters it takes
+work:
+  miner: 15
+  lumberjack: 40
+  farmer: 50
+  hunter: 10

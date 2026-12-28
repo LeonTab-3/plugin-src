@@ -1,0 +1,6 @@
+# The size of the round floors: blocks from the middle to the edge
+radius: 10
+# Ticks until a block falls away after somebody stood on it (20 ticks = 1 second)
+fall-delay: 8
+# What the winner gets
+reward: "DIAMOND 5"

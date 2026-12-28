@@ -1,0 +1,22 @@
+name: Warns
+version: '1.0'
+main: com.leontab.warns.WarnsPlugin
+api-version: '1.20'
+description: Warnings for players. Too many of them lead to a kick or a ban for some time.
+author: LeonTabasco
+commands:
+  warn:
+    description: Warns a player
+    usage: /warn <player> <reason>
+    permission: warns.manage
+  unwarn:
+    description: Takes the last warning of a player back
+    usage: /unwarn <player>
+    permission: warns.manage
+  warns:
+    description: Shows your warnings, or those of somebody else
+    usage: "/warns or /warns <player>"
+permissions:
+  warns.manage:
+    description: Warn players and see their warnings
+    default: op

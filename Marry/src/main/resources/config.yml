@@ -1,0 +1,4 @@
+# Partners do not hurt each other
+protect-partners: true
+# Seconds between two teleports to the partner
+teleport-cooldown: 300

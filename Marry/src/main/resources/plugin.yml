@@ -1,0 +1,16 @@
+name: Marry
+version: '1.0'
+main: com.leontab.marry.MarryPlugin
+api-version: '1.20'
+description: Two players can marry and teleport to each other.
+author: LeonTabasco
+commands:
+  marry:
+    description: Asks somebody to marry you, or says yes
+    usage: /marry <player>
+  divorce:
+    description: Ends your marriage
+    usage: /divorce
+  partner:
+    description: Shows your partner or teleports you to them
+    usage: "/partner or /partner tp"
