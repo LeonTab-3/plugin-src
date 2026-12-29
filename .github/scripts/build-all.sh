@@ -27,7 +27,7 @@ for dir in */; do
     output=target
     # Maven Central sometimes refuses with "too many requests" for a moment
     for pause in 30 90 0; do
-      mvn -B -ntp -U -f "$plugin/pom.xml" clean package >"$log" 2>&1
+      mvn -B -ntp -f "$plugin/pom.xml" clean package >"$log" 2>&1
       status=$?
       if [ $status -eq 0 ] || ! grep -q 'status code: 429' "$log"; then
         break
