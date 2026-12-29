@@ -34,9 +34,11 @@ public class PlaytimePlugin extends JavaPlugin implements Listener {
     private ItemStack reward;
     private int minutesSinceSave;
     private File dataFile;
+    private boolean loaded; // Saving before that would delete everything in the file
 
     @Override
     public void onEnable() {
+        loaded = false;
         saveDefaultConfig();
         rewardEvery = Math.max(0, getConfig().getInt("reward-every-minutes", 60));
         reward = parseReward(getConfig().getString("reward", "DIAMOND 1"));
@@ -46,13 +48,16 @@ public class PlaytimePlugin extends JavaPlugin implements Listener {
         for (String id : data.getKeys(false)) {
             minutes.put(UUID.fromString(id), data.getInt(id));
         }
+        loaded = true;
         getServer().getPluginManager().registerEvents(this, this);
         getServer().getScheduler().runTaskTimer(this, this::countMinute, 1200, 1200);
     }
 
     @Override
     public void onDisable() {
-        save();
+        if (loaded) {
+            save();
+        }
     }
 
     private ItemStack parseReward(String line) {
@@ -150,10 +155,15 @@ public class PlaytimePlugin extends JavaPlugin implements Listener {
         }
         try {
             data.load(file);
-        } catch (IOException | InvalidConfigurationException e) {
+        } catch (IOException e) {
+            // The file may be fine, so nothing may overwrite it. This stops the plugin.
+            throw new IllegalStateException("Could not read " + file, e);
+        } catch (InvalidConfigurationException e) {
             File copy = new File(file.getPath() + ".broken-" + System.currentTimeMillis());
-            getLogger().log(Level.SEVERE, "Could not read " + file + ". It is kept as " + copy.getName()
-                    + (file.renameTo(copy) ? "." : ", but renaming it failed."), e);
+            if (!file.renameTo(copy)) {
+                throw new IllegalStateException("Could not read " + file + " and not rename it", e);
+            }
+            getLogger().log(Level.SEVERE, "Could not read " + file + ". It is kept as " + copy.getName() + ".", e);
         }
         return data;
     }

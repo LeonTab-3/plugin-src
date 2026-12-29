@@ -55,15 +55,18 @@ public class DeathChestPlugin extends JavaPlugin implements Listener {
     private long protectMillis;
     private long expireMillis;
     private File dataFile;
+    private boolean loaded; // Saving before that would delete everything in the file
 
     @Override
     public void onEnable() {
+        loaded = false;
         saveDefaultConfig();
         protectMillis = Math.max(0, getConfig().getLong("protect-minutes", 5)) * 60_000;
         expireMillis = Math.max(0, getConfig().getLong("expire-minutes", 30)) * 60_000;
 
         dataFile = new File(getDataFolder(), "chests.yml");
         loadChests();
+        loaded = true;
 
         getServer().getPluginManager().registerEvents(this, this);
         getServer().getScheduler().runTaskTimer(this, () -> removeExpired(System.currentTimeMillis()), 200, 200);
@@ -71,7 +74,9 @@ public class DeathChestPlugin extends JavaPlugin implements Listener {
 
     @Override
     public void onDisable() {
-        saveChests();
+        if (loaded) {
+            saveChests();
+        }
     }
 
     // Runs late, so that items added or removed by other plugins are already settled
@@ -324,10 +329,15 @@ public class DeathChestPlugin extends JavaPlugin implements Listener {
         }
         try {
             data.load(file);
-        } catch (IOException | InvalidConfigurationException e) {
+        } catch (IOException e) {
+            // The file may be fine, so nothing may overwrite it. This stops the plugin.
+            throw new IllegalStateException("Could not read " + file, e);
+        } catch (InvalidConfigurationException e) {
             File copy = new File(file.getPath() + ".broken-" + System.currentTimeMillis());
-            getLogger().log(Level.SEVERE, "Could not read " + file + ". It is kept as " + copy.getName()
-                    + (file.renameTo(copy) ? "." : ", but renaming it failed."), e);
+            if (!file.renameTo(copy)) {
+                throw new IllegalStateException("Could not read " + file + " and not rename it", e);
+            }
+            getLogger().log(Level.SEVERE, "Could not read " + file + ". It is kept as " + copy.getName() + ".", e);
         }
         return data;
     }

@@ -124,4 +124,14 @@ class DeathChestPluginTest {
         String[] kept = plugin.getDataFolder().list((folder, name) -> name.startsWith("chests.yml.broken-"));
         assertEquals(1, kept.length);
     }
+
+    @Test
+    void anUnreadableEntryDoesNotDeleteTheOthers() throws IOException {
+        plugin.getDataFolder().mkdirs();
+        File file = new File(plugin.getDataFolder(), "chests.yml");
+        Files.writeString(file.toPath(), "chests:\n  '0':\n    owner: nonsense\n");
+        assertThrows(IllegalArgumentException.class, plugin::onEnable);
+        plugin.onDisable();
+        assertTrue(Files.readString(file.toPath()).contains("nonsense"));
+    }
 }
