@@ -7,6 +7,8 @@ import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.InvalidConfigurationException;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Monster;
@@ -22,12 +24,15 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
+import java.util.logging.Level;
 
 public class MobArenaPlugin extends JavaPlugin implements Listener {
 
@@ -76,6 +81,25 @@ public class MobArenaPlugin extends JavaPlugin implements Listener {
     @Override
     public void onDisable() {
         endFight();
+    }
+
+    /** A damaged file is kept under another name, because saving would overwrite all settings in it. */
+    @Override
+    public void saveConfig() {
+        File file = new File(getDataFolder(), "config.yml");
+        try {
+            if (file.exists()) {
+                new YamlConfiguration().load(file);
+            }
+        } catch (IOException | InvalidConfigurationException e) {
+            File copy = new File(file.getPath() + ".broken-" + System.currentTimeMillis());
+            if (!file.renameTo(copy)) {
+                getLogger().log(Level.SEVERE, "Could not read " + file + ", so nothing was saved.", e);
+                return;
+            }
+            getLogger().log(Level.SEVERE, "Could not read " + file + ". It is kept as " + copy.getName() + ".", e);
+        }
+        super.saveConfig();
     }
 
     private ItemStack parseReward(String setting, String normal, Material material, int amount) {
