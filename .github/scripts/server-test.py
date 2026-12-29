@@ -149,6 +149,8 @@ def prepare(folder, version, jars, only=None):
     download_paper(version, folder / "paper.jar")
     (folder / "eula.txt").write_text("eula=true\n")
     (folder / "server.properties").write_text("online-mode=false\nlevel-type=minecraft\\:flat\nview-distance=4\n"
+        # Always the same world, and no village in the way of the players
+        "level-seed=1\ngenerate-structures=false\n"
         'generator-settings={"layers"\\:[{"block"\\:"minecraft\\:bedrock","height"\\:1},'
         '{"block"\\:"minecraft\\:grass_block","height"\\:4}],"biome"\\:"minecraft\\:plains"}\n')
     return install_plugins(version, jars, folder / "plugins", only)
