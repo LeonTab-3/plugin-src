@@ -7,6 +7,8 @@ import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.InvalidConfigurationException;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
@@ -28,12 +30,15 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.UUID;
+import java.util.logging.Level;
 
 /** Players need an empty inventory to join, so nobody can lose their own items. */
 public class OneArrowPlugin extends JavaPlugin implements Listener {
@@ -69,6 +74,25 @@ public class OneArrowPlugin extends JavaPlugin implements Listener {
     @Override
     public void onDisable() {
         endGame();
+    }
+
+    /** A damaged file is kept under another name, because saving would overwrite all settings in it. */
+    @Override
+    public void saveConfig() {
+        File file = new File(getDataFolder(), "config.yml");
+        try {
+            if (file.exists()) {
+                new YamlConfiguration().load(file);
+            }
+        } catch (IOException | InvalidConfigurationException e) {
+            File copy = new File(file.getPath() + ".broken-" + System.currentTimeMillis());
+            if (!file.renameTo(copy)) {
+                getLogger().log(Level.SEVERE, "Could not read " + file + ", so nothing was saved.", e);
+                return;
+            }
+            getLogger().log(Level.SEVERE, "Could not read " + file + ". It is kept as " + copy.getName() + ".", e);
+        }
+        super.saveConfig();
     }
 
     private ItemStack parseReward(String line) {
