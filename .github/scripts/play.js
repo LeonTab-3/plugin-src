@@ -72,12 +72,12 @@ async function clickBlock (x, y, z) {
   await wait(500)
 }
 
-async function clickCow (sneaking) {
-  const cow = bot.nearestEntity(entity => entity.name === 'cow')
-  if (!cow) throw new Error('There is no cow')
-  await bot.lookAt(cow.position.offset(0, 0.7, 0), true)
+async function clickEntity (name, sneaking) {
+  const target = bot.nearestEntity(entity => entity.name === name)
+  if (!target) throw new Error('There is no ' + name)
+  await bot.lookAt(target.position.offset(0, 0.7, 0), true)
   // The function of mineflayer always says that the player is not sneaking
-  bot._client.write('use_entity', { target: cow.id, mouse: 0, hand: 0, sneaking })
+  bot._client.write('use_entity', { target: target.id, mouse: 0, hand: 0, sneaking })
   await wait(500)
 }
 
@@ -104,7 +104,7 @@ const tests = {
     await goTo(60.5, GROUND, 10.5)
     await run(`summon cow 60.5 ${GROUND} 12.5 {NoAI:1b,CustomName:'"Berta"'}`)
     await giveMarked('firework_star', 'mobcatcher:ball')
-    await clickCow(false)
+    await clickEntity('cow', false)
     if (await exists('@e[type=cow,distance=..10]')) throw new Error('The cow was not caught')
     if (!JSON.stringify(bot.heldItem).includes('mobcatcher:data')) throw new Error('The cow is not in the ball')
     await clickBlock(62, GROUND - 1, 10)
@@ -133,7 +133,7 @@ const tests = {
     await run(`summon cow 120.5 ${GROUND} 12.5 {NoAI:1b}`)
     bot.setControlState('sneak', true)
     await wait(300)
-    await clickCow(true)
+    await clickEntity('cow', true)
     const carried = '@e[type=cow] on vehicle if entity @s[name=Tester]'
     const answer = bot.awaitMessage(/Test (passed|failed)/i)
     bot.chat(`/execute as ${carried}`)
@@ -358,7 +358,7 @@ const tests = {
     await goTo(770.5, GROUND, 10.5)
     await run(`summon cow 770.5 ${GROUND} 12.5 {NoAI:1b,Age:-24000}`)
     await give('poisonous_potato')
-    await clickCow(false)
+    await clickEntity('cow', false)
     if (!await exists('@e[type=cow,distance=..5,nbt={AgeLocked:1b}]')) throw new Error('The calf still grows up')
     if (bot.heldItem) throw new Error('The potato is still there')
   },
@@ -382,6 +382,115 @@ const tests = {
     await wait(500)
     await dig(830, GROUND, 12)
     if (!await isTrue(`block 830 ${GROUND} 12 air`)) throw new Error('The protection cannot be turned off')
+  },
+
+  async InvisFrames () {
+    await goTo(860.5, GROUND, 10.5)
+    await run(`setblock 860 ${GROUND + 1} 13 stone`)
+    await run(`summon item_frame 860 ${GROUND + 1} 12 {Facing:2b,Item:{id:"minecraft:diamond",Count:1b,count:1}}`)
+    await give('shears')
+    bot.setControlState('sneak', true)
+    await wait(300)
+    await clickEntity('item_frame', true)
+    await expect('@e[type=item_frame,distance=..5,nbt={Invisible:1b}]', 'The frame is still visible')
+  },
+
+  async Compactor () {
+    await run('clear Tester')
+    await run('give Tester iron_ingot 20')
+    await run('compact')
+    await wait(500)
+    const count = name => bot.inventory.items().filter(item => item.name === name).reduce((sum, item) => sum + item.count, 0)
+    if (count('iron_block') !== 2 || count('iron_ingot') !== 2) throw new Error('The ingots did not become blocks')
+  },
+
+  async BridgeEgg () {
+    await run(`tp Tester 890.5 ${GROUND + 11} 10.5 0 0`)
+    await run(`setblock 890 ${GROUND + 9} 10 stone`)
+    await goTo(890.5, GROUND + 10, 10.5)
+    await giveMarked('egg', 'bridgeegg:egg')
+    await bot.look(Math.PI, 0, true) // To the south
+    await wait(300)
+    bot.activateItem()
+    await wait(1500)
+    if (!await isTrue(`block 890 ${GROUND + 9} 14 white_wool`)) throw new Error('There is no bridge')
+    await wait(11000)
+    if (!await isTrue(`block 890 ${GROUND + 9} 14 air`)) throw new Error('The bridge is still there')
+  },
+
+  async TorchArrows () {
+    await goTo(920.5, GROUND, 10.5)
+    await run(`fill 919 ${GROUND} 16 921 ${GROUND + 3} 16 stone`)
+    await give('bow')
+    await run('item replace entity Tester weapon.offhand with torch')
+    await run('item replace entity Tester container.20 with arrow 5')
+    await bot.look(Math.PI, 0, true)
+    await wait(300)
+    bot.activateItem()
+    await wait(1300)
+    bot.deactivateItem()
+    await wait(1000)
+    if (!await isTrue(`block 920 ${GROUND + 1} 15 wall_torch[facing=north]`)) throw new Error('There is no torch')
+    if (await exists('@a[name=Tester,nbt={Inventory:[{id:"minecraft:torch"}]}]')) throw new Error('The torch was not used')
+  },
+
+  async ThrowTnt () {
+    await goTo(950.5, GROUND, 10.5)
+    await run(`fill 945 ${GROUND - 1} 10 955 ${GROUND - 1} 25 glass`)
+    await run(`fill 945 ${GROUND + 20} 10 955 ${GROUND + 20} 25 glass`)
+    await run('effect give Tester resistance 10 4')
+    await give('tnt')
+    await bot.look(Math.PI, 0.2, true)
+    await wait(300)
+    bot.activateItem()
+    await wait(700)
+    if (!await exists('@e[type=tnt,distance=1..20]')) throw new Error('The TNT does not fly')
+    if (bot.heldItem) throw new Error('The TNT is still in the hand')
+    await wait(4500)
+    if (await exists('@e[type=tnt,distance=..30]')) throw new Error('The TNT did not explode')
+    if (!await isTrue(`blocks 945 ${GROUND - 1} 10 955 ${GROUND - 1} 25 945 ${GROUND + 20} 10 all`)) throw new Error('Blocks are broken')
+  },
+
+  async XpBottles () {
+    await goTo(980.5, GROUND, 10.5)
+    await run('experience set Tester 0 points')
+    await run('experience set Tester 10 levels')
+    await give('glass_bottle')
+    await run('bottlexp 5')
+    await wait(500)
+    if (bot.heldItem?.name !== 'experience_bottle') throw new Error('The bottle is not full')
+    await expect('@a[name=Tester,level=5]', 'The levels are still there')
+    await bot.look(Math.PI, -1.5, true) // Down
+    await wait(300)
+    bot.activateItem()
+    await wait(1500)
+    await expect('@a[name=Tester,level=10]', 'The levels did not come back')
+  },
+
+  // Both together, because Soulbound has to keep its items away from the chest
+  async Soulbound () {
+    await goTo(1010.5, GROUND, 10.5)
+    await giveMarked('diamond_sword', 'soulbound:bound')
+    await run('item replace entity Tester container.20 with dirt 5')
+    await run('kill Tester')
+    await wait(3000)
+    if (!await exists('@a[name=Tester,nbt={Inventory:[{id:"minecraft:diamond_sword"}]}]')) throw new Error('The bound sword is gone')
+    if (await exists('@a[name=Tester,nbt={Inventory:[{id:"minecraft:dirt"}]}]')) throw new Error('The player kept everything')
+  },
+
+  async DeathChest () {
+    await goTo(1010.5, GROUND, 8.5)
+    const chest = new Vec3(1010, GROUND, 10)
+    if (bot.blockAt(chest).name !== 'ender_chest') throw new Error('There is no chest')
+    const window = await bot.openBlock(bot.blockAt(chest))
+    const items = window.containerItems()
+    if (items.length !== 1 || items[0].name !== 'dirt' || items[0].count !== 5) throw new Error('The chest has the wrong items')
+    await bot.clickWindow(items[0].slot, 0, 1)
+    await wait(300)
+    bot.closeWindow(window)
+    await wait(500)
+    if (!await isTrue(`block 1010 ${GROUND} 10 air`)) throw new Error('The empty chest is still there')
+    if (!await exists('@a[name=Tester,nbt={Inventory:[{id:"minecraft:dirt"}]}]')) throw new Error('The dirt is gone')
   },
 
   // Hurts the player, so it comes last

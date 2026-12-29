@@ -1,0 +1,5 @@
+# Whether thrown TNT destroys blocks. It always hurts players and animals.
+break-blocks: false
+# How fast it flies. 1 is about as far as eight blocks.
+speed: 1.0
+cooldown-seconds: 2

@@ -2,12 +2,12 @@
 
 # Minecraft Plugins
 
-**156 plugins for Paper servers, made by LeonTabasco**
+**160 plugins for Paper servers, made by LeonTabasco**
 
 [![Build](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml?query=branch%3Amain)
 ![Paper](https://img.shields.io/badge/tested%20on%20Paper-1.20.4%20%7C%201.21.1-blue)
 ![Java](https://img.shields.io/badge/Java-17%20%7C%2021-orange)
-![Plugins](https://img.shields.io/badge/plugins-156-brightgreen)
+![Plugins](https://img.shields.io/badge/plugins-160-brightgreen)
 
 [Installation](#installation) · [Plugins](#plugins) · [Configuration](#configuration) · [Building](#building-from-source)
 
@@ -41,9 +41,9 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 |---|---:|
 | [Minigames & Events](#minigames--events) | 33 |
 | [PvP & Combat](#pvp--combat) | 12 |
-| [Abilities, Gems & Items](#abilities-gems--items) | 18 |
-| [Economy & Rewards](#economy--rewards) | 14 |
-| [World & Survival](#world--survival) | 34 |
+| [Abilities, Gems & Items](#abilities-gems--items) | 20 |
+| [Economy & Rewards](#economy--rewards) | 15 |
+| [World & Survival](#world--survival) | 35 |
 | [Teleport & Travel](#teleport--travel) | 10 |
 | [Chat & Social](#chat--social) | 16 |
 | [Storage & Protection](#storage--protection) | 6 |
@@ -111,6 +111,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [1.20.4gem](1.20.4gem) | Pick one of five gems. Each has special abilities, used with `/usegem`. | `/gems` `/gem` `/usegem` |
 | [battlepass](battlepass) | Kill 2000 spiders to unlock flying while you carry string. | – |
 | [Boomerang](Boomerang) | A craftable boomerang that hits everything on its way and comes back. | `/boomerang` |
+| [BridgeEgg](BridgeEgg) | Throw an egg that builds a bridge behind it for some seconds. | `/bridgeegg` |
 | [CustomEnchants](CustomEnchants) | Four new enchantments for tools and swords. | `/cenchant` |
 | [DoubleJump](DoubleJump) | Jump a second time in the air. | `/doublejump` |
 | [GemPlugin](GemPlugin) | The smaller gem plugin: pick one of five gems with `/gem`. | `/gems` `/gem` |
@@ -124,6 +125,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [PocketTotem](PocketTotem) | A totem of undying also saves you from inside your inventory. | – |
 | [Skills](Skills) | Mining, fighting and farming get better with practice. | `/skills` |
 | [Soulbound](Soulbound) | Bind tools and armor to you, so that you keep them when you die. | `/bind` |
+| [ThrowTnt](ThrowTnt) | Right-click into the air with TNT to throw it. | – |
 | [Trails](Trails) | Particles that follow you while you walk. | `/trail` |
 | [Wands](Wands) | Three magic wands to craft: blink, frost and healing. | `/wands` |
 
@@ -145,6 +147,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [Recycler](Recycler) | Turn old tools and armor back into materials. | `/recycle` |
 | [Trade](Trade) | Two players swap items safely in one window. | `/trade` |
 | [XpBank](XpBank) | Keeps experience safe from death. | `/xpbank` |
+| [XpBottles](XpBottles) | Fill your experience into bottles and get all of it back. | `/bottlexp` |
 
 ### World & Survival
 
@@ -182,6 +185,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [SupplyDrop](SupplyDrop) | Drops a chest full of loot somewhere in the world. | `/supplydrop` |
 | [Thirst](Thirst) | Players get thirsty and have to drink. | `/thirst` |
 | [ToolSaver](ToolSaver) | Stops you before your best tool breaks. | `/toolsaver` |
+| [TorchArrows](TorchArrows) | Shoot arrows that place a torch where they land. | – |
 | [VeinMiner](VeinMiner) | Mine a whole ore vein or tree at once while sneaking. | – |
 | [VoteTime](VoteTime) | Players vote for day or good weather. | `/voteday` `/votesun` |
 

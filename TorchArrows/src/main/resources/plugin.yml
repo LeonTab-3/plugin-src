@@ -1,0 +1,6 @@
+name: TorchArrows
+version: '1.0'
+main: com.leontab.torcharrows.TorchArrowsPlugin
+api-version: '1.20'
+description: Shoot arrows that place a torch where they land.
+author: LeonTabasco

@@ -21,9 +21,11 @@ import yaml
 PROTOCOL_LIB = "https://github.com/dmulloy2/ProtocolLib/releases/download/5.3.0/ProtocolLib.jar"
 START_SECONDS = 240
 # Every one has a test in play.js
-PLAYED = ["AutoReplant", "Boomerang", "Carry", "DoubleDoors", "DoubleJump", "Elevator", "FastLeaves", "FastRoads",
-          "ForeverYoung", "Glider", "HalfSlabs", "Hammer", "Hook", "JumpPads", "LavaSponge", "LuckyBlock", "Magnet",
-          "MobCatcher", "PocketTotem", "Refill", "Seats", "SilkSpawners", "ToolSaver", "VeinMiner", "Wands", "Zipline"]
+PLAYED = ["AutoReplant", "Boomerang", "BridgeEgg", "Carry", "Compactor", "DeathChest", "DoubleDoors", "DoubleJump",
+          "Elevator", "FastLeaves", "FastRoads", "ForeverYoung", "Glider", "HalfSlabs", "Hammer", "Hook",
+          "InvisFrames", "JumpPads", "LavaSponge", "LuckyBlock", "Magnet", "MobCatcher", "PocketTotem", "Refill",
+          "Seats", "SilkSpawners", "Soulbound", "ThrowTnt", "ToolSaver", "TorchArrows", "VeinMiner", "Wands",
+          "XpBottles", "Zipline"]
 RUN_SECONDS = 25  # Long enough for the repeating tasks of the plugins
 
 
@@ -83,7 +85,7 @@ def run_players(script, version, commands):
     players = subprocess.Popen(["node", ".github/scripts/" + script, version], text=True,
                                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     try:
-        output = players.communicate("\n".join(commands) + "\n", timeout=240 + len(commands))[0]
+        output = players.communicate("\n".join(commands) + "\n", timeout=360 + len(commands))[0]
     except subprocess.TimeoutExpired:
         players.kill()
         output = players.communicate()[0]
