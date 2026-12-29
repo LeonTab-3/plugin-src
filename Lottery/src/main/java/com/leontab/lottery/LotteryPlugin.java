@@ -6,6 +6,7 @@ import org.bukkit.Material;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -48,7 +49,7 @@ public class LotteryPlugin extends JavaPlugin implements Listener {
         }
 
         dataFile = new File(getDataFolder(), "lottery.yml");
-        YamlConfiguration data = YamlConfiguration.loadConfiguration(dataFile);
+        YamlConfiguration data = read(dataFile);
         load(data.getConfigurationSection("tickets"), tickets);
         load(data.getConfigurationSection("unpaid"), unpaid);
 
@@ -184,5 +185,21 @@ public class LotteryPlugin extends JavaPlugin implements Listener {
 
     private String describe(int amount) {
         return amount + "x " + currency.name().toLowerCase(Locale.ROOT).replace('_', ' ');
+    }
+
+    /** A damaged file is kept under another name, because the next save would overwrite it. */
+    private YamlConfiguration read(File file) {
+        YamlConfiguration data = new YamlConfiguration();
+        if (!file.exists()) {
+            return data;
+        }
+        try {
+            data.load(file);
+        } catch (IOException | InvalidConfigurationException e) {
+            File copy = new File(file.getPath() + ".broken-" + System.currentTimeMillis());
+            getLogger().log(Level.SEVERE, "Could not read " + file + ". It is kept as " + copy.getName()
+                    + (file.renameTo(copy) ? "." : ", but renaming it failed."), e);
+        }
+        return data;
     }
 }

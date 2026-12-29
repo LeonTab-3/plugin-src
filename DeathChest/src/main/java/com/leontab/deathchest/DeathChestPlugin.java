@@ -9,6 +9,7 @@ import org.bukkit.block.Block;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
@@ -74,7 +75,7 @@ public class DeathChestPlugin extends JavaPlugin implements Listener {
     }
 
     // Runs late, so that items added or removed by other plugins are already settled
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onDeath(PlayerDeathEvent event) {
         if (event.getKeepInventory()) {
             return;
@@ -249,7 +250,7 @@ public class DeathChestPlugin extends JavaPlugin implements Listener {
     }
 
     private void loadChests() {
-        ConfigurationSection all = YamlConfiguration.loadConfiguration(dataFile).getConfigurationSection("chests");
+        ConfigurationSection all = read(dataFile).getConfigurationSection("chests");
         if (all == null) {
             return;
         }
@@ -313,5 +314,21 @@ public class DeathChestPlugin extends JavaPlugin implements Listener {
             player.sendMessage(ChatColor.GRAY + "[DeathChest] " + ChatColor.YELLOW + "You have no death chests.");
         }
         return true;
+    }
+
+    /** A damaged file is kept under another name, because the next save would overwrite it. */
+    private YamlConfiguration read(File file) {
+        YamlConfiguration data = new YamlConfiguration();
+        if (!file.exists()) {
+            return data;
+        }
+        try {
+            data.load(file);
+        } catch (IOException | InvalidConfigurationException e) {
+            File copy = new File(file.getPath() + ".broken-" + System.currentTimeMillis());
+            getLogger().log(Level.SEVERE, "Could not read " + file + ". It is kept as " + copy.getName()
+                    + (file.renameTo(copy) ? "." : ", but renaming it failed."), e);
+        }
+        return data;
     }
 }

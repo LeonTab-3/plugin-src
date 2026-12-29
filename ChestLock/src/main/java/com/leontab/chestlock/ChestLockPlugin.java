@@ -18,6 +18,9 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockBurnEvent;
 import org.bukkit.event.block.BlockExplodeEvent;
+import org.bukkit.event.block.BlockPistonExtendEvent;
+import org.bukkit.event.block.BlockPistonRetractEvent;
+import org.bukkit.event.entity.EntityChangeBlockEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.inventory.InventoryMoveItemEvent;
 import org.bukkit.event.inventory.InventoryType;
@@ -234,5 +237,27 @@ public class ChestLockPlugin extends JavaPlugin implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         orders.remove(event.getPlayer().getUniqueId());
+    }
+
+    // A piston breaks shulker boxes, and a wither breaks any block
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onPiston(BlockPistonExtendEvent event) {
+        if (event.getBlocks().stream().anyMatch(this::isLocked)) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onPiston(BlockPistonRetractEvent event) {
+        if (event.getBlocks().stream().anyMatch(this::isLocked)) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onEntityChangeBlock(EntityChangeBlockEvent event) {
+        if (isLocked(event.getBlock())) {
+            event.setCancelled(true);
+        }
     }
 }

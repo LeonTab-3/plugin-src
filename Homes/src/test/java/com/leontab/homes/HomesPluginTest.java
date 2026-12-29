@@ -10,6 +10,10 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+
 class HomesPluginTest {
 
     private ServerMock server;
@@ -89,5 +93,14 @@ class HomesPluginTest {
         player.performCommand("home");
         server.getScheduler().performTicks(3 * 20);
         assertEquals(home, player.getLocation());
+    }
+
+    @Test
+    void aDamagedFileIsKept() throws IOException {
+        plugin.getDataFolder().mkdirs();
+        Files.writeString(new File(plugin.getDataFolder(), "homes.yml").toPath(), "a: [broken");
+        plugin.onEnable();
+        String[] kept = plugin.getDataFolder().list((folder, name) -> name.startsWith("homes.yml.broken-"));
+        assertEquals(1, kept.length);
     }
 }

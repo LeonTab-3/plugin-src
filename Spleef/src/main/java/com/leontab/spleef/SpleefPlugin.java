@@ -7,6 +7,7 @@ import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -149,7 +150,7 @@ public class SpleefPlugin extends JavaPlugin implements Listener {
     }
 
     private Arena loadArena() {
-        YamlConfiguration data = YamlConfiguration.loadConfiguration(dataFile);
+        YamlConfiguration data = read(dataFile);
         World world = Bukkit.getWorld(data.getString("world", ""));
         return world == null ? null
                 : new Arena(new Location(world, data.getInt("x"), data.getInt("y"), data.getInt("z")), radius);
@@ -275,5 +276,21 @@ public class SpleefPlugin extends JavaPlugin implements Listener {
         if (isPlaying(event.getPlayer())) {
             remove(event.getPlayer(), event.getPlayer().getName() + " left and is out.");
         }
+    }
+
+    /** A damaged file is kept under another name, because the next save would overwrite it. */
+    private YamlConfiguration read(File file) {
+        YamlConfiguration data = new YamlConfiguration();
+        if (!file.exists()) {
+            return data;
+        }
+        try {
+            data.load(file);
+        } catch (IOException | InvalidConfigurationException e) {
+            File copy = new File(file.getPath() + ".broken-" + System.currentTimeMillis());
+            getLogger().log(Level.SEVERE, "Could not read " + file + ". It is kept as " + copy.getName()
+                    + (file.renameTo(copy) ? "." : ", but renaming it failed."), e);
+        }
+        return data;
     }
 }

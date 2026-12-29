@@ -5,6 +5,7 @@ import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
@@ -51,7 +52,7 @@ public class StaffToolsPlugin extends JavaPlugin implements Listener {
     public void onEnable() {
         dataFile = new File(getDataFolder(), "reports.yml");
         reports.clear();
-        reports.addAll(YamlConfiguration.loadConfiguration(dataFile).getStringList("reports"));
+        reports.addAll(read(dataFile).getStringList("reports"));
         getServer().getPluginManager().registerEvents(this, this);
     }
 
@@ -241,5 +242,21 @@ public class StaffToolsPlugin extends JavaPlugin implements Listener {
         } else if (event.getPlayer().hasPermission(STAFF) && !reports.isEmpty()) {
             event.getPlayer().sendMessage(ChatColor.GOLD + "Open reports: " + reports.size() + ". See /reports.");
         }
+    }
+
+    /** A damaged file is kept under another name, because the next save would overwrite it. */
+    private YamlConfiguration read(File file) {
+        YamlConfiguration data = new YamlConfiguration();
+        if (!file.exists()) {
+            return data;
+        }
+        try {
+            data.load(file);
+        } catch (IOException | InvalidConfigurationException e) {
+            File copy = new File(file.getPath() + ".broken-" + System.currentTimeMillis());
+            getLogger().log(Level.SEVERE, "Could not read " + file + ". It is kept as " + copy.getName()
+                    + (file.renameTo(copy) ? "." : ", but renaming it failed."), e);
+        }
+        return data;
     }
 }

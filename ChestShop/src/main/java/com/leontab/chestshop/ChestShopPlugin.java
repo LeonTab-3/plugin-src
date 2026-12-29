@@ -19,8 +19,11 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockExplodeEvent;
+import org.bukkit.event.block.BlockPistonExtendEvent;
+import org.bukkit.event.block.BlockPistonRetractEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.block.SignChangeEvent;
+import org.bukkit.event.entity.EntityChangeBlockEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.inventory.InventoryMoveItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -260,6 +263,28 @@ public class ChestShopPlugin extends JavaPlugin implements Listener {
         Location location = event.getSource().getLocation();
         if (location != null && location.getBlock().getType() == Material.CHEST
                 && findShopSign(location.getBlock()) != null) {
+            event.setCancelled(true);
+        }
+    }
+
+    // A piston breaks the sign of a shop, and a wither breaks any block
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onPiston(BlockPistonExtendEvent event) {
+        if (event.getBlocks().stream().anyMatch(block -> findShopSign(block) != null)) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onPiston(BlockPistonRetractEvent event) {
+        if (event.getBlocks().stream().anyMatch(block -> findShopSign(block) != null)) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onEntityChangeBlock(EntityChangeBlockEvent event) {
+        if (findShopSign(event.getBlock()) != null) {
             event.setCancelled(true);
         }
     }

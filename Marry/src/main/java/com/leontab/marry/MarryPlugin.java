@@ -5,6 +5,7 @@ import org.bukkit.ChatColor;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
@@ -41,7 +42,7 @@ public class MarryPlugin extends JavaPlugin implements Listener {
         protectPartners = getConfig().getBoolean("protect-partners", true);
         cooldownMillis = Math.max(0, getConfig().getLong("teleport-cooldown", 300)) * 1000;
         dataFile = new File(getDataFolder(), "couples.yml");
-        YamlConfiguration data = YamlConfiguration.loadConfiguration(dataFile);
+        YamlConfiguration data = read(dataFile);
         for (String key : data.getKeys(false)) {
             try {
                 connect(UUID.fromString(key), UUID.fromString(data.getString(key, "")));
@@ -185,5 +186,21 @@ public class MarryPlugin extends JavaPlugin implements Listener {
     private void forgetProposals(UUID id) {
         proposals.remove(id);
         proposals.values().removeIf(id::equals);
+    }
+
+    /** A damaged file is kept under another name, because the next save would overwrite it. */
+    private YamlConfiguration read(File file) {
+        YamlConfiguration data = new YamlConfiguration();
+        if (!file.exists()) {
+            return data;
+        }
+        try {
+            data.load(file);
+        } catch (IOException | InvalidConfigurationException e) {
+            File copy = new File(file.getPath() + ".broken-" + System.currentTimeMillis());
+            getLogger().log(Level.SEVERE, "Could not read " + file + ". It is kept as " + copy.getName()
+                    + (file.renameTo(copy) ? "." : ", but renaming it failed."), e);
+        }
+        return data;
     }
 }

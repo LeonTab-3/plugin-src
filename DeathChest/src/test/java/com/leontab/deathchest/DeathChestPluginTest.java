@@ -18,6 +18,10 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+
 class DeathChestPluginTest {
 
     private ServerMock server;
@@ -110,5 +114,14 @@ class DeathChestPluginTest {
         dieWithDiamonds();
         assertEquals(Material.STONE, block.getType());
         assertEquals(DeathChestPlugin.CHEST, above.getType());
+    }
+
+    @Test
+    void aDamagedFileIsKept() throws IOException {
+        plugin.getDataFolder().mkdirs();
+        Files.writeString(new File(plugin.getDataFolder(), "chests.yml").toPath(), "a: [broken");
+        plugin.onEnable();
+        String[] kept = plugin.getDataFolder().list((folder, name) -> name.startsWith("chests.yml.broken-"));
+        assertEquals(1, kept.length);
     }
 }

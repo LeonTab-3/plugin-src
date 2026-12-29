@@ -5,6 +5,7 @@ import org.bukkit.ChatColor;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -38,7 +39,7 @@ public class WarnsPlugin extends JavaPlugin implements Listener {
         banAt = Math.max(1, getConfig().getInt("ban-at", 5));
         banMillis = Math.max(1, getConfig().getLong("ban-hours", 24)) * 60 * 60 * 1000;
         dataFile = new File(getDataFolder(), "warnings.yml");
-        data = YamlConfiguration.loadConfiguration(dataFile);
+        data = read(dataFile);
         getServer().getPluginManager().registerEvents(this, this);
     }
 
@@ -160,5 +161,21 @@ public class WarnsPlugin extends JavaPlugin implements Listener {
         if (left > 0) {
             event.disallow(PlayerLoginEvent.Result.KICK_BANNED, banMessage(left));
         }
+    }
+
+    /** A damaged file is kept under another name, because the next save would overwrite it. */
+    private YamlConfiguration read(File file) {
+        YamlConfiguration data = new YamlConfiguration();
+        if (!file.exists()) {
+            return data;
+        }
+        try {
+            data.load(file);
+        } catch (IOException | InvalidConfigurationException e) {
+            File copy = new File(file.getPath() + ".broken-" + System.currentTimeMillis());
+            getLogger().log(Level.SEVERE, "Could not read " + file + ". It is kept as " + copy.getName()
+                    + (file.renameTo(copy) ? "." : ", but renaming it failed."), e);
+        }
+        return data;
     }
 }

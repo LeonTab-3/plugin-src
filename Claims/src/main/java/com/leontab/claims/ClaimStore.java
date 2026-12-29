@@ -3,6 +3,7 @@ package com.leontab.claims;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 
 import java.io.File;
@@ -14,6 +15,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /** Knows who owns which chunk and whom the owners trust. */
 class ClaimStore {
@@ -42,7 +45,7 @@ class ClaimStore {
 
     ClaimStore(File file) {
         this.file = file;
-        YamlConfiguration data = YamlConfiguration.loadConfiguration(file);
+        YamlConfiguration data = read(file);
         ConfigurationSection claims = data.getConfigurationSection("claims");
         if (claims != null) {
             for (String owner : claims.getKeys(false)) {
@@ -111,5 +114,21 @@ class ClaimStore {
         trusted.forEach((owner, players) ->
                 data.set("trusted." + owner, players.stream().map(UUID::toString).toList()));
         data.save(file);
+    }
+
+    /** A damaged file is kept under another name, because the next save would overwrite it. */
+    private static YamlConfiguration read(File file) {
+        YamlConfiguration data = new YamlConfiguration();
+        if (!file.exists()) {
+            return data;
+        }
+        try {
+            data.load(file);
+        } catch (IOException | InvalidConfigurationException e) {
+            File copy = new File(file.getPath() + ".broken-" + System.currentTimeMillis());
+            Logger.getLogger("Claims").log(Level.SEVERE, "Could not read " + file + ". It is kept as " + copy.getName()
+                    + (file.renameTo(copy) ? "." : ", but renaming it failed."), e);
+        }
+        return data;
     }
 }

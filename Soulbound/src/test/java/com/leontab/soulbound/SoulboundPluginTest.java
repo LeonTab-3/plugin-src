@@ -95,4 +95,15 @@ class SoulboundPluginTest {
         assertFalse(plugin.isBound(player.getInventory().getItemInMainHand()));
         assertNotNull(player.getInventory().getItem(20));
     }
+
+    @Test
+    void nothingIsLostWhenAnotherPluginStopsTheDeath() {
+        player.getInventory().setItem(20, plugin.createStone());
+        bind(Material.DIAMOND_SWORD);
+        player.getInventory().setItem(10, new ItemStack(Material.DIRT, 5));
+        PlayerDeathEvent event = new PlayerDeathEvent(player, new ArrayList<>(), 0, "died");
+        event.setCancelled(true);
+        server.getPluginManager().callEvent(event);
+        assertTrue(player.getInventory().contains(Material.DIRT));
+    }
 }
