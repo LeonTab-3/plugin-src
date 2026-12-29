@@ -39,14 +39,30 @@ async function goTo (x, y, z) {
   await wait(700) // The blocks have to arrive
 }
 
-/** Gives an item that the plugin recognizes by this mark. */
-async function giveMarked (item, mark) {
+/** Gives an item and holds it. The old and the new versions write its data differently. */
+async function give (item, oldData = '', newData = '') {
   await run('clear Tester')
-  const values = `PublicBukkitValues:{"${mark}":1b}`
-  await run(version.startsWith('1.20') ? `give Tester ${item}{${values}}` : `give Tester ${item}[custom_data={${values}}]`)
+  await run(`give Tester ${item}${version.startsWith('1.20') ? oldData : newData}`)
   bot.setQuickBarSlot(0)
   await wait(300)
   if (!bot.heldItem) throw new Error('The item did not arrive')
+}
+
+/** Gives an item that the plugin recognizes by this mark. */
+async function giveMarked (item, mark, value = '1b') {
+  const values = `PublicBukkitValues:{"${mark}":${value}}`
+  await give(item, `{${values}}`, `[custom_data={${values}}]`)
+}
+
+async function dig (x, y, z) {
+  await bot.dig(bot.blockAt(new Vec3(x, y, z)), true, new Vec3(0, 0, -1))
+  await wait(500)
+}
+
+/** Places the item in the hand on top of this block. */
+async function placeOn (x, y, z) {
+  await bot.placeBlock(bot.blockAt(new Vec3(x, y, z)), new Vec3(0, 1, 0))
+  await wait(500)
 }
 
 async function clickBlock (x, y, z) {
@@ -176,8 +192,7 @@ const tests = {
     await run(`fill 268 ${GROUND} 12 272 ${GROUND + 3} 13 stone`)
     await giveMarked('iron_pickaxe', 'hammer:hammer')
     await wait(700)
-    await bot.dig(bot.blockAt(new Vec3(270, GROUND + 1, 12)), true, new Vec3(0, 0, -1))
-    await wait(500)
+    await dig(270, GROUND + 1, 12)
     for (const [x, y] of [[269, 0], [270, 0], [271, 0], [269, 1], [270, 1], [271, 1], [269, 2], [270, 2], [271, 2]]) {
       if (!await isTrue(`block ${x} ${GROUND + y} 12 air`)) throw new Error(`The block at ${x}, ${GROUND + y} is still there`)
     }
@@ -199,6 +214,100 @@ const tests = {
     await wait(9000)
     await expect(`@a[name=Tester,x=330.5,y=${GROUND},z=10.5,distance=15..,nbt={OnGround:1b,Health:20.0f}]`,
       `The player did not land safely: ${bot.entity.position}, health ${bot.health}`)
+  },
+
+  async VeinMiner () {
+    await run(`tp Tester 430.5 ${GROUND} 10.5 0 0`)
+    await run(`fill 429 ${GROUND} 12 431 ${GROUND + 1} 12 coal_ore`)
+    await give('iron_pickaxe')
+    await wait(700)
+    bot.setControlState('sneak', true)
+    await wait(300)
+    await dig(430, GROUND, 12)
+    for (const x of [429, 430, 431]) {
+      for (const y of [GROUND, GROUND + 1]) {
+        if (!await isTrue(`block ${x} ${y} 12 air`)) throw new Error('A part of the vein is still there')
+      }
+    }
+  },
+
+  async SilkSpawners () {
+    const pigs = 'spawner{SpawnData:{entity:{id:"minecraft:pig"}}}'
+    await run(`tp Tester 460.5 ${GROUND} 10.5 0 0`)
+    await run(`setblock 460 ${GROUND} 12 ${pigs}`)
+    await give('iron_pickaxe', '{Enchantments:[{id:"minecraft:silk_touch",lvl:1s}]}', '[enchantments={levels:{"minecraft:silk_touch":1}}]')
+    await wait(700)
+    await dig(460, GROUND, 12)
+    await goTo(460.5, GROUND, 12.5) // Picks up the spawner
+    await wait(1000)
+    const spawner = bot.inventory.items().find(item => item.name === 'spawner')
+    if (!spawner) throw new Error('The spawner did not drop')
+    await goTo(460.5, GROUND, 10.5)
+    await bot.equip(spawner, 'hand')
+    await placeOn(460, GROUND - 1, 13)
+    if (!await isTrue(`block 460 ${GROUND} 13 ${pigs}`)) throw new Error('The spawner forgot its mob')
+    await run(`setblock 460 ${GROUND} 13 air`)
+  },
+
+  async AutoReplant () {
+    await run(`tp Tester 490.5 ${GROUND} 10.5 0 0`)
+    await run(`setblock 490 ${GROUND - 1} 12 farmland[moisture=7]`)
+    await run(`setblock 490 ${GROUND} 12 wheat[age=7]`)
+    await give('wheat_seeds')
+    await wait(700)
+    await dig(490, GROUND, 12)
+    if (!await isTrue(`block 490 ${GROUND} 12 wheat[age=0]`)) throw new Error('The wheat was not planted again')
+  },
+
+  async Magnet () {
+    await goTo(520.5, GROUND, 10.5)
+    await giveMarked('lodestone', 'magnet:magnet')
+    await run(`summon item 520.5 ${GROUND} 15.5 {Item:{id:"minecraft:diamond",Count:1b,count:1}}`)
+    await wait(2000)
+    await expect('@a[name=Tester,nbt={Inventory:[{id:"minecraft:diamond"}]}]', 'The diamond did not come')
+  },
+
+  async DoubleJump () {
+    await goTo(550.5, GROUND, 10.5)
+    await bot.look(Math.PI, 0, true) // To the south
+    await wait(500)
+    bot.setControlState('jump', true)
+    await wait(250)
+    bot.setControlState('jump', false)
+    bot._client.write('abilities', { flags: 2 }) // What the game sends for the second jump
+    await wait(2500)
+    await expect(`@a[name=Tester,x=550.5,y=${GROUND},z=10.5,distance=3..,nbt={OnGround:1b}]`,
+      `The player did not jump forward: ${bot.entity.position}`)
+  },
+
+  async Hook () {
+    await goTo(580.5, GROUND, 10.5)
+    await give('fishing_rod')
+    await bot.look(Math.PI, 0, true)
+    await wait(300)
+    bot.activateItem()
+    await wait(3000)
+    bot.activateItem()
+    await wait(2000)
+    await expect(`@a[name=Tester,x=580.5,y=${GROUND},z=10.5,distance=2..]`, 'The hook did not pull the player')
+  },
+
+  async Wands () {
+    await goTo(610.5, GROUND, 10.5)
+    await giveMarked('blaze_rod', 'wands:wand', '"BLINK"')
+    await bot.look(Math.PI, 0, true)
+    await wait(300)
+    bot.activateItem()
+    await expect(`@a[name=Tester,x=610.5,y=${GROUND},z=18.5,distance=..1]`, 'The wand did not move the player')
+  },
+
+  async LuckyBlock () {
+    await goTo(640.5, GROUND, 10.5)
+    await giveMarked('beehive', 'luckyblock:lucky')
+    await placeOn(640, GROUND - 1, 12)
+    if (!await isTrue(`block 640 ${GROUND} 12 beehive{PublicBukkitValues:{"luckyblock:lucky":1b}}`)) {
+      throw new Error('The placed block is not lucky')
+    }
   },
 
   // Hurts the player, so it comes last
