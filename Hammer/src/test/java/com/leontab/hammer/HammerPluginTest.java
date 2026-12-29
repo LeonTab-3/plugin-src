@@ -26,6 +26,8 @@ class HammerPluginTest {
     void setUp() {
         server = MockBukkit.mock();
         plugin = MockBukkit.load(HammerPlugin.class);
+        // MockBukkit does not know which blocks need a pickaxe
+        plugin.isForPickaxes = type -> type == Material.STONE || type == Material.OBSIDIAN;
         player = server.addPlayer("Player");
         player.addAttachment(plugin, "hammer.use", true);
         player.getInventory().setItemInMainHand(plugin.createHammer(Material.IRON_PICKAXE, "Hammer"));

@@ -30,6 +30,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Predicate;
 
 public class HammerPlugin extends JavaPlugin implements Listener {
 
@@ -41,6 +42,8 @@ public class HammerPlugin extends JavaPlugin implements Listener {
     // The side of the block that every player hit last
     private final Map<UUID, BlockFace> sides = new HashMap<>();
     private NamespacedKey key;
+    // The tests replace this
+    Predicate<Material> isForPickaxes = type -> Tag.MINEABLE_PICKAXE.isTagged(type);
     private boolean working; // The hammer itself is breaking blocks right now
 
     @Override
@@ -104,7 +107,7 @@ public class HammerPlugin extends JavaPlugin implements Listener {
         Player player = event.getPlayer();
         BlockFace side = sides.get(player.getUniqueId());
         if (working || side == null || player.isSneaking() || !player.hasPermission("hammer.use")
-                || !holdsHammer(player) || !Tag.MINEABLE_PICKAXE.isTagged(event.getBlock().getType())) {
+                || !holdsHammer(player) || !isForPickaxes.test(event.getBlock().getType())) {
             return;
         }
         Block middle = event.getBlock();
@@ -131,8 +134,8 @@ public class HammerPlugin extends JavaPlugin implements Listener {
         }
     }
 
-    private static boolean canBreak(Block block, Material middle) {
-        return Tag.MINEABLE_PICKAXE.isTagged(block.getType())
+    private boolean canBreak(Block block, Material middle) {
+        return isForPickaxes.test(block.getType())
                 && (!TOUGH.contains(block.getType()) || block.getType() == middle)
                 // Furnaces, spawners and everything else that contains something
                 && !(block.getState() instanceof TileState);
