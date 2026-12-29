@@ -17,8 +17,8 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 
 ## Installation
 
-1. Open the [latest successful build](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml?query=branch%3Amain+is%3Asuccess) and download **plugins** under *Artifacts*. You have to be signed in to GitHub, and GitHub deletes old downloads after a while. You can also [build the jars yourself](#building-from-source).
-2. Unzip the file and copy the jars you want into the `plugins` folder of your server.
+1. Open the [latest release](https://github.com/LeonTab-3/plugin-src/releases/latest) and download single jars, or `all-plugins.zip` for everything. You can also [build the jars yourself](#building-from-source).
+2. If you took the zip, unzip it. Copy the jars you want into the `plugins` folder of your server.
 3. Restart the server.
 
 ### Requirements

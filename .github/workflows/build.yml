@@ -77,3 +77,25 @@ jobs:
       - run: npm install --no-save mineflayer@4
       - name: Start a server with all plugins and two players
         run: python3 .github/scripts/server-test.py ${{ matrix.version }} dist
+
+  # Publishes the jars as a public download, only after both test servers passed.
+  release:
+    needs: [jars, server]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: plugins
+          path: dist
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          (cd dist && zip -q ../all-plugins.zip ./*.jar)
+          gh release create "build-${{ github.run_number }}" all-plugins.zip dist/*.jar \
+            --target "${{ github.sha }}" --title "Plugins (build ${{ github.run_number }})" \
+            --notes "Tested on Paper 1.20.4 and 1.21.1. Download single jars, or all-plugins.zip for everything."
