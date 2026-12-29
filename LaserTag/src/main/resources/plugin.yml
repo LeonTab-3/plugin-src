@@ -1,0 +1,14 @@
+name: LaserTag
+version: '1.0'
+main: com.leontab.lasertag.LaserTagPlugin
+api-version: '1.20'
+description: Tag other players with a laser. Nobody gets hurt, but every hit is a point.
+author: LeonTabasco
+commands:
+  lasertag:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/lasertag, /lasertag start or /lasertag stop"
+permissions:
+  lasertag.manage:
+    description: Start and stop a round
+    default: op

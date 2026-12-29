@@ -1,0 +1,15 @@
+name: Mines
+version: '1.0'
+main: com.leontab.mines.MinesPlugin
+api-version: '1.20'
+description: Mines that fill themselves with new ore again and again.
+author: LeonTabasco
+commands:
+  mine:
+    description: Creates, fills and deletes mines
+    usage: "/mine create <name> <radius> <depth>, /mine reset <name>, /mine delete <name> or /mine list"
+    permission: mines.manage
+permissions:
+  mines.manage:
+    description: Create, fill and delete mines
+    default: op

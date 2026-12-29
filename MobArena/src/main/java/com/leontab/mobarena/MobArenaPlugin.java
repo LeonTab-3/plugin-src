@@ -245,9 +245,15 @@ public class MobArenaPlugin extends JavaPlugin implements Listener {
         World world = middle.getWorld();
         for (int i = 0; i < wave + 2 * playing.size(); i++) {
             Entity monster = world.spawnEntity(findPlace(), types.get(random.nextInt(types.size())));
-            monster.setPersistent(false); // Does not stay in the world after a crash
-            monsters.add(monster);
+            addMonster(monster);
+            // Sometimes a skeleton rides on a spider
+            monster.getPassengers().forEach(this::addMonster);
         }
+    }
+
+    private void addMonster(Entity monster) {
+        monster.setPersistent(false); // Does not stay in the world after a crash
+        monsters.add(monster);
     }
 
     /** Looks for free ground between the middle and the edge. */

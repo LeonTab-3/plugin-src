@@ -1,0 +1,7 @@
+# How far away from the start the eggs can be
+radius: 40
+# How many eggs /egghunt start hides
+eggs: 10
+seconds: 300
+# The winner gets this
+reward: "DIAMOND 3"

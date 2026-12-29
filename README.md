@@ -2,12 +2,12 @@
 
 # Minecraft Plugins
 
-**160 plugins for Paper servers, made by LeonTabasco**
+**164 plugins for Paper servers, made by LeonTabasco**
 
 [![Build](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml?query=branch%3Amain)
 ![Paper](https://img.shields.io/badge/tested%20on%20Paper-1.20.4%20%7C%201.21.1-blue)
 ![Java](https://img.shields.io/badge/Java-17%20%7C%2021-orange)
-![Plugins](https://img.shields.io/badge/plugins-160-brightgreen)
+![Plugins](https://img.shields.io/badge/plugins-164-brightgreen)
 
 [Installation](#installation) · [Plugins](#plugins) · [Configuration](#configuration) · [Building](#building-from-source)
 
@@ -39,11 +39,11 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 
 | Category | Plugins |
 |---|---:|
-| [Minigames & Events](#minigames--events) | 33 |
+| [Minigames & Events](#minigames--events) | 35 |
 | [PvP & Combat](#pvp--combat) | 12 |
 | [Abilities, Gems & Items](#abilities-gems--items) | 20 |
 | [Economy & Rewards](#economy--rewards) | 15 |
-| [World & Survival](#world--survival) | 35 |
+| [World & Survival](#world--survival) | 37 |
 | [Teleport & Travel](#teleport--travel) | 10 |
 | [Chat & Social](#chat--social) | 16 |
 | [Storage & Protection](#storage--protection) | 6 |
@@ -63,6 +63,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [DeathSwap](DeathSwap) | Players swap places again and again. Set traps and survive. | `/deathswap` |
 | [DropParty](DropParty) | It rains items for everybody. | `/dropparty` |
 | [Duel](Duel) | Fair fights between two players without losing any items. | `/duel` |
+| [EggHunt](EggHunt) | Hides eggs all around. Who finds the most of them wins. | `/egghunt` |
 | [ElytraRace](ElytraRace) | Fly through rings with your elytra and beat the best times. | `/elytrarace` |
 | [FishingContest](FishingContest) | Whoever catches the heaviest fish wins. | `/fishing` |
 | [GunGame](GunGame) | Every kill gives you the next weapon. Who gets a kill with the last one wins. | `/gungame` |
@@ -70,6 +71,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [HotPotato](HotPotato) | Pass on the hot potato before it explodes. | `/hotpotato` |
 | [Infection](Infection) | One zombie infects all the others. | `/infection` |
 | [KingOfTheHill](KingOfTheHill) | Hold the hill long enough to win. | `/koth` |
+| [LaserTag](LaserTag) | Shoot others with a laser. Nobody gets hurt, but every hit is a point. | `/lasertag` |
 | [ManHunt](ManHunt) | One player tries to beat the game while everyone else hunts them. | `/manhunt` |
 | [MobArena](MobArena) | Fight together against waves of monsters. | `/mobarena` |
 | [MusicalChairs](MusicalChairs) | When the music stops, everybody needs a chair. But there is always one too few. | `/musicalchairs` |
@@ -173,8 +175,10 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [ItemFilter](ItemFilter) | Decide which items you do not want to pick up. | `/filter` |
 | [JumpPads](JumpPads) | Slime blocks with a pressure plate launch players. | – |
 | [LavaSponge](LavaSponge) | Dry sponges also soak up lava. | – |
+| [LavaWalker](LavaWalker) | Craftable boots that let you walk over lava. | `/lavawalker` |
 | [LightCheck](LightCheck) | Flames show where monsters can spawn, so you know where a torch is missing. | `/lightcheck` |
 | [Meteor](Meteor) | Meteors full of ore fall from the sky. | `/meteor` |
+| [Mines](Mines) | Mines that fill themselves with new ore again and again. | `/mine` |
 | [MobLevels](MobLevels) | Monsters get stronger the further away they are from the spawn. | – |
 | [OneSleep](OneSleep) | One sleeping player is enough to skip the night. | – |
 | [Refill](Refill) | Puts new items in your hand when a stack is used up. | `/refill` |
@@ -294,7 +298,7 @@ bash Killtoken/gradlew -p Killtoken build
 
 ### Automatic tests
 
-Every change on `main` and every pull request [builds all plugins](.github/workflows/build.yml) and runs their tests. Then real Paper servers with all plugins that fit the version start on 1.20.4 and 1.21.1, and two test players try the commands. On another server, a player really [uses some of the plugins](.github/scripts/play.js), for example rides a zipline, and two players [play some of the minigames](.github/scripts/games.js) against each other.
+Every change on `main` and every pull request [builds all plugins](.github/workflows/build.yml) and runs their tests. Then real Paper servers with all plugins that fit the version start on 1.20.4 and 1.21.1, and two test players try the commands. On another server, a player really [uses some of the plugins](.github/scripts/play.js), for example rides a zipline, and two players [play many of the minigames](.github/scripts/games.js) against each other.
 
 ## Bugs and ideas
 

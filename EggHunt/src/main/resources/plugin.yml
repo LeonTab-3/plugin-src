@@ -1,0 +1,15 @@
+name: EggHunt
+version: '1.0'
+main: com.leontab.egghunt.EggHuntPlugin
+api-version: '1.20'
+description: Hides eggs all around. Who finds the most of them wins.
+author: LeonTabasco
+commands:
+  egghunt:
+    description: Hides eggs around you, or ends the hunt
+    usage: "/egghunt start [eggs] or /egghunt stop"
+    permission: egghunt.manage
+permissions:
+  egghunt.manage:
+    description: Start and stop an egg hunt
+    default: op

@@ -1,0 +1,9 @@
+seconds: 180
+# How many blocks a laser reaches
+range: 50
+# Seconds between two shots
+cooldown: 0.5
+# Who was hit cannot shoot or be hit for this many seconds
+pause: 3
+# The winner gets this
+reward: "DIAMOND 3"
