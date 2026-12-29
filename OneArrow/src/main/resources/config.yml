@@ -1,0 +1,4 @@
+# Who has this many kills first wins
+points-to-win: 10
+# The winner gets this
+reward: "DIAMOND 5"

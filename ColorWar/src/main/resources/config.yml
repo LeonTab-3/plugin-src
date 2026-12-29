@@ -1,0 +1,6 @@
+# The size of the square floor: blocks from the middle to the edge
+radius: 12
+# How long a round takes
+seconds: 90
+# What every player of the winning team gets
+reward: "DIAMOND 3"

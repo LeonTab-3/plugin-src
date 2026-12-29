@@ -1,0 +1,15 @@
+name: ArmorStands
+version: '1.0'
+main: com.leontab.armorstands.ArmorStandsPlugin
+api-version: '1.20'
+description: Give armor stands arms, make them small and let them wave.
+author: LeonTabasco
+commands:
+  armorstand:
+    description: Changes the armor stand that you hit next
+    usage: "/armorstand <arms|small|plate|invisible|name|wave|salute|point|sit|reset> [name]"
+    permission: armorstands.use
+permissions:
+  armorstands.use:
+    description: Use /armorstand
+    default: true

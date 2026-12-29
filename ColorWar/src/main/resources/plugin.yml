@@ -1,0 +1,14 @@
+name: ColorWar
+version: '1.0'
+main: com.leontab.colorwar.ColorWarPlugin
+api-version: '1.20'
+description: Two teams paint the floor by walking over it. Who has more of it at the end wins.
+author: LeonTabasco
+commands:
+  colorwar:
+    description: Joins or leaves the next round, or manages the arena
+    usage: "/colorwar, /colorwar arena, /colorwar start or /colorwar stop"
+permissions:
+  colorwar.manage:
+    description: Set the arena, start and stop the game
+    default: op

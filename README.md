@@ -2,12 +2,12 @@
 
 # Minecraft Plugins
 
-**134 plugins for Paper servers, made by LeonTabasco**
+**140 plugins for Paper servers, made by LeonTabasco**
 
 [![Build](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml?query=branch%3Amain)
 ![Paper](https://img.shields.io/badge/tested%20on%20Paper-1.20.4%20%7C%201.21.1-blue)
 ![Java](https://img.shields.io/badge/Java-17%20%7C%2021-orange)
-![Plugins](https://img.shields.io/badge/plugins-134-brightgreen)
+![Plugins](https://img.shields.io/badge/plugins-140-brightgreen)
 
 [Installation](#installation) · [Plugins](#plugins) · [Configuration](#configuration) · [Building](#building-from-source)
 
@@ -39,15 +39,15 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 
 | Category | Plugins |
 |---|---:|
-| [Minigames & Events](#minigames--events) | 30 |
+| [Minigames & Events](#minigames--events) | 32 |
 | [PvP & Combat](#pvp--combat) | 12 |
 | [Abilities, Gems & Items](#abilities-gems--items) | 13 |
 | [Economy & Rewards](#economy--rewards) | 14 |
-| [World & Survival](#world--survival) | 23 |
+| [World & Survival](#world--survival) | 26 |
 | [Teleport & Travel](#teleport--travel) | 8 |
 | [Chat & Social](#chat--social) | 16 |
 | [Storage & Protection](#storage--protection) | 6 |
-| [Staff & Server](#staff--server) | 12 |
+| [Staff & Server](#staff--server) | 13 |
 
 ### Minigames & Events
 
@@ -59,6 +59,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [BuildBattle](BuildBattle) | Everyone builds the same theme, then all players vote for the best building. | `/buildbattle` |
 | [CaptureTheFlag](CaptureTheFlag) | Two teams, two flags. Steal the other flag and bring it home. | `/ctf` |
 | [ChatGames](ChatGames) | Small riddles in the chat with rewards for the fastest. | `/chatgame` |
+| [ColorWar](ColorWar) | Two teams paint the floor by walking over it. Who has more of it at the end wins. | `/colorwar` |
 | [DeathSwap](DeathSwap) | Players swap places again and again. Set traps and survive. | `/deathswap` |
 | [DropParty](DropParty) | It rains items for everybody. | `/dropparty` |
 | [Duel](Duel) | Fair fights between two players without losing any items. | `/duel` |
@@ -71,6 +72,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [KingOfTheHill](KingOfTheHill) | Hold the hill long enough to win. | `/koth` |
 | [ManHunt](ManHunt) | One player tries to beat the game while everyone else hunts them. | `/manhunt` |
 | [MobArena](MobArena) | Fight together against waves of monsters. | `/mobarena` |
+| [OneArrow](OneArrow) | Everybody has a bow and one deadly arrow. Every kill gives you a new one. | `/onearrow` |
 | [Parkour](Parkour) | Build parkours with checkpoints and best times. | `/parkour` |
 | [Pinata](Pinata) | A colorful pinata that everybody can hit until presents fall out. | `/pinata` |
 | [RandomDrops](RandomDrops) | A challenge where every block drops something else. | `/randomdrops` |
@@ -142,11 +144,13 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 
 | Plugin | What it does | Commands |
 |---|---|---|
+| [ArmorStands](ArmorStands) | Give armor stands arms, make them small and let them wave. | `/armorstand` |
 | [AutoReplant](AutoReplant) | Ripe crops plant themselves again after the harvest. | – |
 | [BloodMoon](BloodMoon) | Some nights are far more dangerous, but also more rewarding. | `/bloodmoon` |
 | [BossFight](BossFight) | Spawns a boss that players have to beat together. | `/boss` |
 | [Carry](Carry) | Pick up animals and carry them on your head. | – |
 | [Compactor](Compactor) | Turns ingots, gems and more in your inventory into blocks. | `/compact` |
+| [CoordsHud](CoordsHud) | Shows your coordinates, the direction and the time above the hotbar. | `/coords` |
 | [DeathChest](DeathChest) | Keeps the items of dead players safe in a chest. | `/deathchest` |
 | [Elevator](Elevator) | Jump or sneak on special blocks to change floors. | – |
 | [ExtraRecipes](ExtraRecipes) | Craft things that have no recipe, such as saddles and name tags. | `/recipes` |
@@ -161,6 +165,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [Seats](Seats) | Right-click stairs to sit down. | – |
 | [SignColors](SignColors) | Write colored signs with codes like &6. | – |
 | [SilkSpawners](SilkSpawners) | Move monster spawners with a Silk Touch pickaxe. | – |
+| [SlimeFinder](SlimeFinder) | A map of the chunks around you where slimes can spawn. | `/slimechunk` |
 | [SupplyDrop](SupplyDrop) | Drops a chest full of loot somewhere in the world. | `/supplydrop` |
 | [Thirst](Thirst) | Players get thirsty and have to drink. | `/thirst` |
 | [VeinMiner](VeinMiner) | Mine a whole ore vein or tree at once while sneaking. | – |
@@ -216,6 +221,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | Plugin | What it does | Commands |
 |---|---|---|
 | [AutoRestart](AutoRestart) | Restarts the server every day and warns the players before. | `/autorestart` |
+| [Countdown](Countdown) | A countdown for everybody, for example until an event starts. | `/countdown` |
 | [InvSee](InvSee) | Lets the team look into inventories and ender chests. | `/invsee` `/endersee` |
 | [Maintenance](Maintenance) | Closes the server for everybody but the team. | `/maintenance` |
 | [OreAlert](OreAlert) | Tells the staff when somebody finds suspiciously many ores. | – |
