@@ -1,0 +1,10 @@
+name: XpBottles
+version: '1.0'
+main: com.leontab.xpbottles.XpBottlesPlugin
+api-version: '1.20'
+description: Fill your experience into bottles and get all of it back.
+author: LeonTabasco
+commands:
+  bottlexp:
+    description: Fills some of your levels into a glass bottle
+    usage: /bottlexp <levels>

@@ -1,0 +1,10 @@
+name: ThrowTnt
+version: '1.0'
+main: com.leontab.throwtnt.ThrowTntPlugin
+api-version: '1.20'
+description: Right-click into the air with TNT to throw it.
+author: LeonTabasco
+permissions:
+  throwtnt.use:
+    description: Throw TNT
+    default: true

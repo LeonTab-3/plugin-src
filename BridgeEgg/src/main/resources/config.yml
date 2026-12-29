@@ -1,0 +1,4 @@
+# How long a bridge stays, in seconds
+seconds: 10
+# How long a bridge can get, in blocks
+length: 30
