@@ -23,12 +23,13 @@ PROTOCOL_LIB = "https://github.com/dmulloy2/ProtocolLib/releases/download/5.3.0/
 START_SECONDS = 240
 # Every one has a test in play.js
 PLAYED = ["AutoReplant", "Boomerang", "BridgeEgg", "Carry", "Compactor", "DeathChest", "DoubleDoors", "DoubleJump",
-          "Elevator", "FastLeaves", "FastRoads", "ForeverYoung", "Glider", "HalfSlabs", "Hammer", "Hook",
-          "InvisFrames", "JumpPads", "LavaSponge", "LuckyBlock", "Magnet", "MobCatcher", "PocketTotem", "Refill",
-          "Seats", "SilkSpawners", "Soulbound", "ThrowTnt", "ToolSaver", "TorchArrows", "VeinMiner", "Wands",
-          "XpBottles", "Zipline"]
+          "EggHunt", "Elevator", "FastLeaves", "FastRoads", "ForeverYoung", "Glider", "HalfSlabs", "Hammer", "Hook",
+          "InvisFrames", "JumpPads", "LavaSponge", "LavaWalker", "LuckyBlock", "Magnet", "Mines", "MobCatcher",
+          "PocketTotem", "Refill", "Seats", "SilkSpawners", "Soulbound", "ThrowTnt", "ToolSaver", "TorchArrows",
+          "VeinMiner", "Wands", "XpBottles", "Zipline"]
 # Every one has a test in games.js
-GAMES = ["Duel", "HotPotato", "OneArrow", "SnowFight", "Spleef", "TntRun"]
+GAMES = ["BlockParty", "CaptureTheFlag", "Duel", "GunGame", "HideAndSeek", "HotPotato", "KingOfTheHill", "LaserTag",
+         "MobArena", "OneArrow", "RedLight", "SnowFight", "Spleef", "TicTacToe", "TntRun", "Tpa", "Trade"]
 RUN_SECONDS = 25  # Long enough for the repeating tasks of the plugins
 
 
@@ -88,7 +89,7 @@ def run_players(script, version, commands):
     players = subprocess.Popen(["node", ".github/scripts/" + script, version], text=True,
                                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     try:
-        output = players.communicate("\n".join(commands) + "\n", timeout=360 + len(commands))[0]
+        output = players.communicate("\n".join(commands) + "\n", timeout=720 + len(commands))[0]
     except subprocess.TimeoutExpired:
         players.kill()
         output = players.communicate()[0]

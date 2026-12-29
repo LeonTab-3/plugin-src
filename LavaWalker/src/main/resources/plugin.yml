@@ -1,0 +1,14 @@
+name: LavaWalker
+version: '1.0'
+main: com.leontab.lavawalker.LavaWalkerPlugin
+api-version: '1.20'
+description: Craftable boots that let you walk over lava.
+author: LeonTabasco
+commands:
+  lavawalker:
+    description: Shows how to craft the boots
+    usage: "/lavawalker"
+permissions:
+  lavawalker.use:
+    description: Lets the boots work
+    default: true
