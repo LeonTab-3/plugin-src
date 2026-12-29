@@ -127,9 +127,9 @@ const tests = {
     await wait(200)
     bot.setControlState('jump', false)
     await expect(`@a[name=Tester,x=180.5,y=${GROUND + 10},z=10.5,distance=..1.5]`, 'The elevator did not go up')
-    await wait(500)
+    await wait(2000) // The player has to stand on the block again
     bot.setControlState('sneak', true)
-    await expect(`@a[name=Tester,x=180.5,y=${GROUND},z=10.5,distance=..1.5]`, 'The elevator did not go down')
+    await expect(`@a[name=Tester,x=180.5,y=${GROUND},z=10.5,distance=..1.5]`, `The elevator did not go down: ${bot.entity.position}`)
   },
 
   async JumpPads () {
