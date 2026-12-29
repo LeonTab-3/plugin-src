@@ -500,6 +500,17 @@ const tests = {
     if (await isTrue(`block 1300 ${GROUND - 1} 10 air`)) throw new Error('The mine was not filled again')
   },
 
+  async HorseStats () {
+    await goTo(1400.5, GROUND, 10.5)
+    await run(`summon horse 1400.5 ${GROUND} 12.5 {Tame:1b}`)
+    await run('ride Tester mount @e[type=horse,limit=1]')
+    const answer = bot.awaitMessage(/Speed: \d+\.\d blocks per second/)
+    bot.chat('/horsestats')
+    const text = await Promise.race([answer, wait(5000)])
+    await run('ride Tester dismount')
+    if (text === undefined) throw new Error('The values of the horse are missing')
+  },
+
   async XpBottles () {
     await goTo(980.5, GROUND, 10.5)
     await run('experience set Tester 0 points')

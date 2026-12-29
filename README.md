@@ -2,12 +2,12 @@
 
 # Minecraft Plugins
 
-**164 plugins for Paper servers, made by LeonTabasco**
+**167 plugins for Paper servers, made by LeonTabasco**
 
 [![Build](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml?query=branch%3Amain)
 ![Paper](https://img.shields.io/badge/tested%20on%20Paper-1.20.4%20%7C%201.21.1-blue)
 ![Java](https://img.shields.io/badge/Java-17%20%7C%2021-orange)
-![Plugins](https://img.shields.io/badge/plugins-164-brightgreen)
+![Plugins](https://img.shields.io/badge/plugins-167-brightgreen)
 
 [Installation](#installation) · [Plugins](#plugins) · [Configuration](#configuration) · [Building](#building-from-source)
 
@@ -39,11 +39,11 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 
 | Category | Plugins |
 |---|---:|
-| [Minigames & Events](#minigames--events) | 35 |
+| [Minigames & Events](#minigames--events) | 37 |
 | [PvP & Combat](#pvp--combat) | 12 |
 | [Abilities, Gems & Items](#abilities-gems--items) | 20 |
 | [Economy & Rewards](#economy--rewards) | 15 |
-| [World & Survival](#world--survival) | 37 |
+| [World & Survival](#world--survival) | 38 |
 | [Teleport & Travel](#teleport--travel) | 10 |
 | [Chat & Social](#chat--social) | 16 |
 | [Storage & Protection](#storage--protection) | 6 |
@@ -53,6 +53,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 
 | Plugin | What it does | Commands |
 |---|---|---|
+| [AnvilRain](AnvilRain) | Anvils fall from the sky. The last player who is not hit wins. | `/anvilrain` |
 | [Bingo](Bingo) | Everyone looks for the same items. Three in a row wins. | `/bingo` |
 | [BlockParty](BlockParty) | Run to the right color before the rest of the floor disappears. | `/blockparty` |
 | [BlockShuffle](BlockShuffle) | Everyone has to find and stand on a certain block in time. | `/blockshuffle` |
@@ -84,6 +85,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [ServerGoals](ServerGoals) | Goals that the whole server reaches together, with a reward for everybody who helped. | `/goal` |
 | [SnowFight](SnowFight) | A snowball fight for the whole server. Every hit is a point. | `/snowfight` |
 | [Spleef](Spleef) | Dig the snow away under the other players. | `/spleef` |
+| [Sumo](Sumo) | Push the others off a round arena that gets smaller and smaller. | `/sumo` |
 | [TicTacToe](TicTacToe) | Play tic-tac-toe against another player in a menu. | `/tictactoe` |
 | [TntRun](TntRun) | The floor falls away behind you. The last one on it wins. | `/tntrun` |
 | [TreasureHunt](TreasureHunt) | A buried treasure that players find with hot and cold hints. | `/treasure` |
@@ -171,6 +173,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [ForeverYoung](ForeverYoung) | Baby animals stay small when you feed them a poisonous potato. | – |
 | [HalfSlabs](HalfSlabs) | Break only the half of a double slab that you look at. | – |
 | [HappyHour](HappyHour) | Double experience at certain times of the day. | `/happyhour` |
+| [HorseStats](HorseStats) | Shows how fast your horse is, how high it jumps and how healthy it is. | `/horsestats` |
 | [InvisFrames](InvisFrames) | Make item frames invisible, so that only the item is left. | – |
 | [ItemFilter](ItemFilter) | Decide which items you do not want to pick up. | `/filter` |
 | [JumpPads](JumpPads) | Slime blocks with a pressure plate launch players. | – |

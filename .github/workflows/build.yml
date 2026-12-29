@@ -21,7 +21,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: maven
+      # The key changes with every new plugin. Then the newest older cache is used, so that Maven does not have to
+      # download everything again and Maven Central does not refuse with "too many requests".
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ matrix.part }}-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            maven-${{ matrix.part }}-
+            maven-
       - name: Build and check the plugins
         run: bash .github/scripts/build-all.sh ${{ matrix.part }} 6
       - uses: actions/upload-artifact@v4
