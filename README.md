@@ -2,12 +2,12 @@
 
 # Minecraft Plugins
 
-**143 plugins for Paper servers, made by LeonTabasco**
+**145 plugins for Paper servers, made by LeonTabasco**
 
 [![Build](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml?query=branch%3Amain)
 ![Paper](https://img.shields.io/badge/tested%20on%20Paper-1.20.4%20%7C%201.21.1-blue)
 ![Java](https://img.shields.io/badge/Java-17%20%7C%2021-orange)
-![Plugins](https://img.shields.io/badge/plugins-143-brightgreen)
+![Plugins](https://img.shields.io/badge/plugins-145-brightgreen)
 
 [Installation](#installation) · [Plugins](#plugins) · [Configuration](#configuration) · [Building](#building-from-source)
 
@@ -41,10 +41,10 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 |---|---:|
 | [Minigames & Events](#minigames--events) | 33 |
 | [PvP & Combat](#pvp--combat) | 12 |
-| [Abilities, Gems & Items](#abilities-gems--items) | 15 |
+| [Abilities, Gems & Items](#abilities-gems--items) | 16 |
 | [Economy & Rewards](#economy--rewards) | 14 |
 | [World & Survival](#world--survival) | 26 |
-| [Teleport & Travel](#teleport--travel) | 8 |
+| [Teleport & Travel](#teleport--travel) | 9 |
 | [Chat & Social](#chat--social) | 16 |
 | [Storage & Protection](#storage--protection) | 6 |
 | [Staff & Server](#staff--server) | 13 |
@@ -118,6 +118,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [ItemNames](ItemNames) | Give your items a colored name and a description. | `/rename` `/lore` |
 | [LuckyBlock](LuckyBlock) | Blocks that contain luck or trouble. | `/luckyblock` |
 | [Magnet](Magnet) | A craftable magnet that pulls dropped items towards you. | – |
+| [MobCatcher](MobCatcher) | Catch mobs in a ball and let them out somewhere else. | `/mobcatcher` |
 | [Pets](Pets) | A little animal that follows you everywhere. | `/pet` |
 | [Skills](Skills) | Mining, fighting and farming get better with practice. | `/skills` |
 | [Soulbound](Soulbound) | Bind tools and armor to you, so that you keep them when you die. | `/bind` |
@@ -186,6 +187,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [Tpa](Tpa) | Ask other players if you may teleport to them. | `/tpa` `/tpahere` `/tpaccept` `/tpdeny` |
 | [Warps](Warps) | Public places that everyone can teleport to. | `/warp` `/setwarp` `/delwarp` |
 | [Waypoints](Waypoints) | Save places and let an arrow show you the way. | `/waypoint` |
+| [Zipline](Zipline) | Ropes between two fences that players slide down. | `/zipline` |
 
 ### Chat & Social
 
