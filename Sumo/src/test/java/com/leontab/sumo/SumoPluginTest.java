@@ -112,6 +112,13 @@ class SumoPluginTest {
     }
 
     @Test
+    void floorIsRound() {
+        assertEquals(Arena.FLOOR, floor(6, 0).getType());
+        assertEquals(Material.AIR, floor(7, 0).getType());
+        assertEquals(Material.AIR, floor(5, 5).getType());
+    }
+
+    @Test
     void leavingEndsTheGame() {
         start();
         alice.disconnect();

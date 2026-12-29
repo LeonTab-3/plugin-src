@@ -418,6 +418,52 @@ const games = {
     check(tester.inventory.items().length === 0 && friend.inventory.items().length === 0, 'The lasers are still there')
   },
 
+  async Sumo () {
+    await buildArena('sumo', 1700, 100)
+    await prepare(1700)
+    await run(friend, 'sumo')
+    await run(tester, 'sumo')
+    await run(tester, 'sumo start')
+    await wait(1000)
+    check(Math.abs(friend.entity.position.y - 100) < 0.1, 'Friend is not in the arena: ' + friend.entity.position)
+    const isOver = () => heard.some(line => /is out/.test(line))
+    for (let i = 0; i < 400 && !isOver(); i++) {
+      const target = tester.nearestEntity(entity => entity.username === 'Friend')
+      if (target) {
+        const distance = target.position.distanceTo(tester.entity.position)
+        await tester.lookAt(target.position.offset(0, 1.2, 0), true)
+        tester.setControlState('forward', distance > 2)
+        if (distance < 3 && i % 12 === 0) tester.attack(target)
+      }
+      check(friend.health === 20, 'The hit hurt')
+      await wait(50)
+    }
+    tester.clearControlStates()
+    await hear(/Friend fell and is out/)
+    await hear(/Tester won Sumo/)
+    await wait(1000)
+    check(count(tester, 'diamond') === 5, 'The winner has no reward')
+    check(isAtStart(tester, 1700, 0.5) && isAtStart(friend, 1700, 3.5), 'The players are not back')
+  },
+
+  async AnvilRain () {
+    await buildArena('anvilrain', 1800, 100)
+    await prepare(1800)
+    await run(friend, 'anvilrain')
+    await run(tester, 'anvilrain')
+    await run(tester, 'anvilrain start')
+    // Nobody runs
+    const loser = (await hear(/(Tester|Friend) was hit by an anvil and is out/, 30))[1]
+    const winner = loser === 'Tester' ? friend : tester
+    await hear(new RegExp(winner.username + ' won Anvil Rain'))
+    await wait(1000)
+    check(tester.health === 20 && friend.health === 20, 'The anvil hurt')
+    check(count(winner, 'diamond') === 5, 'The winner has no reward')
+    check(isAtStart(tester, 1800, 0.5) && isAtStart(friend, 1800, 3.5), 'The players are not back')
+    const left = tester.findBlock({ matching: block => block.name === 'anvil', maxDistance: 60 })
+    check(!left, 'There is still an anvil')
+  },
+
   async TicTacToe () {
     await prepare(1300)
     await run(friend, 'tictactoe Tester')

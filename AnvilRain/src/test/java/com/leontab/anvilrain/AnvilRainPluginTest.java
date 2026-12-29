@@ -102,6 +102,13 @@ class AnvilRainPluginTest {
     }
 
     @Test
+    void floorIsRound() {
+        assertEquals(Arena.FLOOR, floor(7, 0).getType());
+        assertEquals(Material.AIR, floor(8, 0).getType());
+        assertEquals(Material.AIR, floor(6, 6).getType());
+    }
+
+    @Test
     void leavingEndsTheGame() {
         start();
         alice.disconnect();
