@@ -86,6 +86,7 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v5
       - uses: actions/download-artifact@v5
         with:
           name: plugins
@@ -96,6 +97,4 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           (cd dist && zip -q ../all-plugins.zip ./*.jar)
-          gh release create "build-${{ github.run_number }}" all-plugins.zip dist/*.jar \
-            --target "${{ github.sha }}" --title "Plugins (build ${{ github.run_number }})" \
-            --notes "Tested on Paper 1.20.4 and 1.21.1. Download single jars, or all-plugins.zip for everything."
+          python3 -I .github/scripts/release.py
