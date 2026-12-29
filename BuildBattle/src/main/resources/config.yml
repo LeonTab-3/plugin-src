@@ -1,0 +1,22 @@
+# How long everybody builds
+build-minutes: 5
+# How long everybody looks at one building
+vote-seconds: 15
+# The width of a plot. All plots are in one row, with some free blocks between them.
+plot-size: 15
+# How high players can build
+height: 20
+reward: DIAMOND 5
+themes:
+  - House
+  - Dragon
+  - Ship
+  - Castle
+  - Tree
+  - Robot
+  - Food
+  - Animal
+  - Spaceship
+  - Bridge
+  - Fountain
+  - Car

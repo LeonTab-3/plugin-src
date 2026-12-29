@@ -1,0 +1,8 @@
+# The goals come one after another and then start again. Every line is what to do and how often:
+# MINE (stone and ores), KILL (monsters) or FISH (caught fish and treasure)
+goals:
+  - MINE 5000
+  - KILL 500
+  - FISH 200
+# For everybody who helped. Players who are offline get it when they come back.
+reward: DIAMOND 5

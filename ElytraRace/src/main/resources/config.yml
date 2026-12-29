@@ -1,0 +1,4 @@
+# How large the rings are. The number is the distance from the middle to the edge.
+radius: 4
+# For every new record of the whole server
+reward: DIAMOND 3

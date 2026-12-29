@@ -1,0 +1,10 @@
+name: CoinFlip
+version: '1.0'
+main: com.leontab.coinflip.CoinFlipPlugin
+api-version: '1.20'
+description: Bet items against another player. A coin decides who gets everything.
+author: LeonTabasco
+commands:
+  coinflip:
+    description: Lists the bets, offers one, takes one or takes your own back
+    usage: "/coinflip or /coinflip <amount> or /coinflip accept <player> or /coinflip cancel"

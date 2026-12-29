@@ -1,0 +1,15 @@
+name: BuildBattle
+version: '1.0'
+main: com.leontab.buildbattle.BuildBattlePlugin
+api-version: '1.20'
+description: Everyone builds the same theme. Then all players vote for the best building.
+author: LeonTabasco
+commands:
+  buildbattle:
+    description: Joins or leaves the game. Admins set the place of the plots, start and stop it.
+    usage: "/buildbattle or /buildbattle set or /buildbattle start or /buildbattle stop"
+    aliases: [bb]
+permissions:
+  buildbattle.manage:
+    description: Set the plots, start and stop the game
+    default: op

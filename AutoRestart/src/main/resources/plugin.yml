@@ -1,0 +1,14 @@
+name: AutoRestart
+version: '1.0'
+main: com.leontab.autorestart.AutoRestartPlugin
+api-version: '1.20'
+description: Restarts the server every day and warns the players before.
+author: LeonTabasco
+commands:
+  autorestart:
+    description: Shows the next restart, restarts in some minutes or leaves out the next one
+    usage: "/autorestart or /autorestart <minutes> or /autorestart cancel"
+permissions:
+  autorestart.manage:
+    description: Change the next restart
+    default: op

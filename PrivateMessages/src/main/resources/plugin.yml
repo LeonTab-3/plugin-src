@@ -1,0 +1,22 @@
+name: PrivateMessages
+version: '1.0'
+main: com.leontab.privatemessages.PrivateMessagesPlugin
+api-version: '1.20'
+description: Write private messages, answer quickly and ignore players.
+author: LeonTabasco
+commands:
+  msg:
+    description: Writes to one player
+    usage: "/msg <player> <text>"
+    aliases: [tell, w]
+  r:
+    description: Answers the last message
+    usage: "/r <text>"
+    aliases: [reply]
+  ignore:
+    description: Hides the messages of a player, or shows them again. Without a name it lists them.
+    usage: "/ignore or /ignore <player>"
+permissions:
+  privatemessages.bypass:
+    description: Nobody can ignore you
+    default: op
