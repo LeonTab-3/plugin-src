@@ -1,0 +1,5 @@
+name: Idea
+description: A new plugin or feature
+labels: [enhancement]
+body:
+  - {type: textarea, id: idea, attributes: {label: "What should it do?"}, validations: {required: true}}

@@ -98,3 +98,24 @@ jobs:
         run: |
           (cd dist && zip -q ../all-plugins.zip ./*.jar)
           python3 -I .github/scripts/release.py
+
+  # One release per plugin, so that each has its own page, explanation and download.
+  plugin-releases:
+    needs: release
+    runs-on: ubuntu-latest
+    concurrency: plugin-releases
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v5
+        with:
+          name: plugins
+          path: dist
+      - name: Publish one release for each plugin
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 .github/scripts/plugin-releases.py "${{ github.sha }}"

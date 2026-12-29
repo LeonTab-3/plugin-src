@@ -11,7 +11,7 @@ listed = set()
 
 for line in open('README.md', encoding='utf-8'):
     heading = re.match(r'### (.+)', line)
-    row = re.match(r'\| \[([^\]]+)\]\([^)#]+\) \| (.+?) \| (.*?) \|\s*$', line)
+    row = re.match(r'\| \[([^\]]+)\]\([^)#]+\) \| (.+?) \| ([^|]*?) \|', line)
     if heading:
         category = heading.group(1).strip()
     elif row and os.path.exists(f'dist/{row.group(1)}.jar'):
@@ -29,4 +29,4 @@ assets += [f'dist/{jar}' for jar in sorted(os.listdir('dist')) if jar.endswith('
 with open('notes.md', 'w', encoding='utf-8') as out:
     out.write('\n'.join(notes) + '\n')
 subprocess.run(['gh', 'release', 'create', tag, *assets, '--target', sha,
-                '--title', f'Plugins ({tag.replace("-", " ")})', '--notes-file', 'notes.md'], check=True)
+                '--title', f'Plugins ({tag.replace("-", " ")})', '--notes-file', 'notes.md', '--latest'], check=True)
