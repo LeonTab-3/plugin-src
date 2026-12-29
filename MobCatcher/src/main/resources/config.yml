@@ -1,0 +1,6 @@
+# Mobs that nobody can catch
+not-allowed:
+  - ENDER_DRAGON
+  - WITHER
+  - WARDEN
+  - ELDER_GUARDIAN
