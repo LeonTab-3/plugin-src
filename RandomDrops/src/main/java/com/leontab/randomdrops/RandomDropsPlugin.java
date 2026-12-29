@@ -6,6 +6,8 @@ import org.bukkit.Material;
 import org.bukkit.block.Container;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.InvalidConfigurationException;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Item;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -14,6 +16,8 @@ import org.bukkit.event.block.BlockDropItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumMap;
@@ -23,6 +27,7 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.logging.Level;
 
 public class RandomDropsPlugin extends JavaPlugin implements Listener {
 
@@ -40,6 +45,25 @@ public class RandomDropsPlugin extends JavaPlugin implements Listener {
         enabled = getConfig().getBoolean("enabled", false);
         mix();
         getServer().getPluginManager().registerEvents(this, this);
+    }
+
+    /** A damaged file is kept under another name, because saving would overwrite all settings in it. */
+    @Override
+    public void saveConfig() {
+        File file = new File(getDataFolder(), "config.yml");
+        try {
+            if (file.exists()) {
+                new YamlConfiguration().load(file);
+            }
+        } catch (IOException | InvalidConfigurationException e) {
+            File copy = new File(file.getPath() + ".broken-" + System.currentTimeMillis());
+            if (!file.renameTo(copy)) {
+                getLogger().log(Level.SEVERE, "Could not read " + file + ", so nothing was saved.", e);
+                return;
+            }
+            getLogger().log(Level.SEVERE, "Could not read " + file + ". It is kept as " + copy.getName() + ".", e);
+        }
+        super.saveConfig();
     }
 
     /** The same seed always gives the same drops, so they stay the same after a restart. */
