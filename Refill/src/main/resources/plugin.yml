@@ -1,0 +1,10 @@
+name: Refill
+version: '1.0'
+main: com.leontab.refill.RefillPlugin
+api-version: '1.20'
+description: Puts new items in your hand when a stack is used up.
+author: LeonTabasco
+commands:
+  refill:
+    description: Turns the refilling on or off for you
+    usage: /refill

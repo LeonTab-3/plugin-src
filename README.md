@@ -2,12 +2,12 @@
 
 # Minecraft Plugins
 
-**150 plugins for Paper servers, made by LeonTabasco**
+**156 plugins for Paper servers, made by LeonTabasco**
 
 [![Build](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml?query=branch%3Amain)
 ![Paper](https://img.shields.io/badge/tested%20on%20Paper-1.20.4%20%7C%201.21.1-blue)
 ![Java](https://img.shields.io/badge/Java-17%20%7C%2021-orange)
-![Plugins](https://img.shields.io/badge/plugins-150-brightgreen)
+![Plugins](https://img.shields.io/badge/plugins-156-brightgreen)
 
 [Installation](#installation) · [Plugins](#plugins) · [Configuration](#configuration) · [Building](#building-from-source)
 
@@ -43,7 +43,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [PvP & Combat](#pvp--combat) | 12 |
 | [Abilities, Gems & Items](#abilities-gems--items) | 18 |
 | [Economy & Rewards](#economy--rewards) | 14 |
-| [World & Survival](#world--survival) | 28 |
+| [World & Survival](#world--survival) | 34 |
 | [Teleport & Travel](#teleport--travel) | 10 |
 | [Chat & Social](#chat--social) | 16 |
 | [Storage & Protection](#storage--protection) | 6 |
@@ -161,21 +161,27 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [DoubleDoors](DoubleDoors) | Opening one half of a double door also opens the other one. | – |
 | [Elevator](Elevator) | Jump or sneak on special blocks to change floors. | – |
 | [ExtraRecipes](ExtraRecipes) | Craft things that have no recipe, such as saddles and name tags. | `/recipes` |
+| [FastLeaves](FastLeaves) | The leaves of a felled tree fall within seconds. | – |
 | [FastRoads](FastRoads) | Players run faster on paths and roads. | – |
+| [ForeverYoung](ForeverYoung) | Baby animals stay small when you feed them a poisonous potato. | – |
+| [HalfSlabs](HalfSlabs) | Break only the half of a double slab that you look at. | – |
 | [HappyHour](HappyHour) | Double experience at certain times of the day. | `/happyhour` |
 | [InvisFrames](InvisFrames) | Make item frames invisible, so that only the item is left. | – |
 | [ItemFilter](ItemFilter) | Decide which items you do not want to pick up. | `/filter` |
 | [JumpPads](JumpPads) | Slime blocks with a pressure plate launch players. | – |
+| [LavaSponge](LavaSponge) | Dry sponges also soak up lava. | – |
 | [LightCheck](LightCheck) | Flames show where monsters can spawn, so you know where a torch is missing. | `/lightcheck` |
 | [Meteor](Meteor) | Meteors full of ore fall from the sky. | `/meteor` |
 | [MobLevels](MobLevels) | Monsters get stronger the further away they are from the spawn. | – |
 | [OneSleep](OneSleep) | One sleeping player is enough to skip the night. | – |
+| [Refill](Refill) | Puts new items in your hand when a stack is used up. | `/refill` |
 | [Seats](Seats) | Right-click stairs to sit down. | – |
 | [SignColors](SignColors) | Write colored signs with codes like &6. | – |
 | [SilkSpawners](SilkSpawners) | Move monster spawners with a Silk Touch pickaxe. | – |
 | [SlimeFinder](SlimeFinder) | A map of the chunks around you where slimes can spawn. | `/slimechunk` |
 | [SupplyDrop](SupplyDrop) | Drops a chest full of loot somewhere in the world. | `/supplydrop` |
 | [Thirst](Thirst) | Players get thirsty and have to drink. | `/thirst` |
+| [ToolSaver](ToolSaver) | Stops you before your best tool breaks. | `/toolsaver` |
 | [VeinMiner](VeinMiner) | Mine a whole ore vein or tree at once while sneaking. | – |
 | [VoteTime](VoteTime) | Players vote for day or good weather. | `/voteday` `/votesun` |
 
