@@ -15,6 +15,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.InventoryOpenEvent;
+import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
@@ -304,9 +305,17 @@ public class GunGamePlugin extends JavaPlugin implements Listener {
         }
     }
 
-    // Item frames and armor stands could take the weapon
+    // Item frames could take the weapon
     @EventHandler(ignoreCancelled = true)
     public void onClickEntity(PlayerInteractEntityEvent event) {
+        if (levels.containsKey(event.getPlayer())) {
+            event.setCancelled(true);
+        }
+    }
+
+    // The click on an armor stand is an event of its own
+    @EventHandler(ignoreCancelled = true)
+    public void onArmorStand(PlayerArmorStandManipulateEvent event) {
         if (levels.containsKey(event.getPlayer())) {
             event.setCancelled(true);
         }

@@ -5,6 +5,10 @@ import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.EntityType;
+import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -95,5 +99,15 @@ class GunGamePluginTest {
         assertTrue(bob.getInventory().isEmpty());
         assertFalse(plugin.isRunning());
         assertTrue(alice.getInventory().contains(Material.DIAMOND, 5));
+    }
+
+    @Test
+    void armorStandsCannotTakeTheWeapon() {
+        start();
+        ArmorStand stand = (ArmorStand) alice.getWorld().spawnEntity(alice.getLocation(), EntityType.ARMOR_STAND);
+        PlayerArmorStandManipulateEvent event = new PlayerArmorStandManipulateEvent(alice, stand,
+                alice.getInventory().getItem(0), new ItemStack(Material.AIR), EquipmentSlot.HAND);
+        server.getPluginManager().callEvent(event);
+        assertTrue(event.isCancelled());
     }
 }
