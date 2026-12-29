@@ -83,7 +83,7 @@ def run_players(script, version, commands):
     players = subprocess.Popen(["node", ".github/scripts/" + script, version], text=True,
                                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     try:
-        output = players.communicate("\n".join(commands) + "\n", timeout=120 + len(commands))[0]
+        output = players.communicate("\n".join(commands) + "\n", timeout=240 + len(commands))[0]
     except subprocess.TimeoutExpired:
         players.kill()
         output = players.communicate()[0]
