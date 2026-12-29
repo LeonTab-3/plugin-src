@@ -312,6 +312,77 @@ const tests = {
     }
   },
 
+  async HalfSlabs () {
+    await goTo(680.5, GROUND, 10.5)
+    await run(`setblock 680 ${GROUND} 12 stone_slab[type=double]`)
+    await give('iron_pickaxe')
+    await wait(700)
+    await bot.lookAt(new Vec3(680.5, GROUND + 0.8, 12), true)
+    await bot.dig(bot.blockAt(new Vec3(680, GROUND, 12)), 'ignore')
+    await wait(500)
+    if (!await isTrue(`block 680 ${GROUND} 12 stone_slab[type=bottom]`)) throw new Error('The lower half is not there')
+    if (!await exists('@e[type=item,distance=..5,nbt={Item:{id:"minecraft:stone_slab"}}]')) throw new Error('The upper half did not drop')
+  },
+
+  async FastLeaves () {
+    await goTo(710.5, GROUND, 10.5)
+    await run(`setblock 710 ${GROUND} 12 oak_log`)
+    await run(`setblock 710 ${GROUND + 1} 12 oak_leaves[distance=1]`)
+    await run(`setblock 710 ${GROUND + 2} 12 oak_leaves[distance=2]`)
+    await run(`setblock 711 ${GROUND + 1} 12 oak_leaves[distance=2,persistent=true]`)
+    await give('iron_axe')
+    await wait(700)
+    await dig(710, GROUND, 12)
+    await wait(4000)
+    if (!await isTrue(`block 710 ${GROUND + 1} 12 air`)) throw new Error('The first leaves did not fall')
+    if (!await isTrue(`block 710 ${GROUND + 2} 12 air`)) throw new Error('The second leaves did not fall')
+    if (!await isTrue(`block 711 ${GROUND + 1} 12 oak_leaves`)) throw new Error('The leaves of a player fell')
+  },
+
+  async LavaSponge () {
+    await goTo(740.5, GROUND, 10.5)
+    await give('sponge')
+    await run(`setblock 740 ${GROUND - 1} 11 air`)
+    await run(`fill 740 ${GROUND - 1} 12 741 ${GROUND - 1} 13 lava`)
+    await placeOn(740, GROUND - 2, 11)
+    if (!await isTrue(`block 740 ${GROUND - 1} 11 wet_sponge`)) throw new Error('The sponge is not full')
+    for (const x of [740, 741]) {
+      for (const z of [12, 13]) {
+        if (!await isTrue(`block ${x} ${GROUND - 1} ${z} air`)) throw new Error('There is still lava')
+      }
+    }
+  },
+
+  async ForeverYoung () {
+    await goTo(770.5, GROUND, 10.5)
+    await run(`summon cow 770.5 ${GROUND} 12.5 {NoAI:1b,Age:-24000}`)
+    await give('poisonous_potato')
+    await clickCow(false)
+    if (!await exists('@e[type=cow,distance=..5,nbt={AgeLocked:1b}]')) throw new Error('The calf still grows up')
+    if (bot.heldItem) throw new Error('The potato is still there')
+  },
+
+  async Refill () {
+    await goTo(800.5, GROUND, 10.5)
+    await give('dirt')
+    await run('item replace entity Tester container.20 with dirt 5')
+    await placeOn(800, GROUND - 1, 12)
+    if (bot.heldItem?.name !== 'dirt' || bot.heldItem.count !== 5) throw new Error('The hand was not refilled')
+  },
+
+  async ToolSaver () {
+    await goTo(830.5, GROUND, 10.5)
+    await run(`setblock 830 ${GROUND} 12 stone`)
+    await give('iron_pickaxe', '{Damage:248,Enchantments:[{id:"minecraft:unbreaking",lvl:1s}]}', '[damage=248,enchantments={levels:{"minecraft:unbreaking":1}}]')
+    await wait(700)
+    await dig(830, GROUND, 12)
+    if (!await isTrue(`block 830 ${GROUND} 12 stone`)) throw new Error('The worn pickaxe still works')
+    await run('toolsaver')
+    await wait(500)
+    await dig(830, GROUND, 12)
+    if (!await isTrue(`block 830 ${GROUND} 12 air`)) throw new Error('The protection cannot be turned off')
+  },
+
   // Hurts the player, so it comes last
   async PocketTotem () {
     await goTo(400.5, GROUND, 10.5)

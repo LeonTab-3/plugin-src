@@ -1,0 +1,10 @@
+name: ToolSaver
+version: '1.0'
+main: com.leontab.toolsaver.ToolSaverPlugin
+api-version: '1.20'
+description: Stops you before your best tool breaks.
+author: LeonTabasco
+commands:
+  toolsaver:
+    description: Turns the protection of your tools on or off
+    usage: /toolsaver

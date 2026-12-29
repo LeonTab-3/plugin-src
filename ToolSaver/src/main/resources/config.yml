@@ -1,0 +1,2 @@
+# true: only saves enchanted tools and weapons, all others may break
+only-enchanted: true
