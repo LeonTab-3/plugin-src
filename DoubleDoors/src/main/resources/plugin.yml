@@ -1,0 +1,6 @@
+name: DoubleDoors
+version: '1.0'
+main: com.leontab.doubledoors.DoubleDoorsPlugin
+api-version: '1.20'
+description: Opening one half of a double door also opens the other one.
+author: LeonTabasco

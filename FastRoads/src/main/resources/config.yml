@@ -1,0 +1,3 @@
+# Blocks that make players faster, and how much: 1 is like a Speed I potion, 2 like Speed II
+roads:
+  DIRT_PATH: 1

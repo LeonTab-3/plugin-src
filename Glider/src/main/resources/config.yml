@@ -1,0 +1,5 @@
+# How fast the glider flies forward, in blocks per tick (at most 2)
+speed: 0.6
+
+# How fast it sinks, in blocks per tick (at least 0.05)
+sink: 0.2

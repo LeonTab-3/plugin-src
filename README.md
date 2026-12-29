@@ -2,12 +2,12 @@
 
 # Minecraft Plugins
 
-**145 plugins for Paper servers, made by LeonTabasco**
+**150 plugins for Paper servers, made by LeonTabasco**
 
 [![Build](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml?query=branch%3Amain)
 ![Paper](https://img.shields.io/badge/tested%20on%20Paper-1.20.4%20%7C%201.21.1-blue)
 ![Java](https://img.shields.io/badge/Java-17%20%7C%2021-orange)
-![Plugins](https://img.shields.io/badge/plugins-145-brightgreen)
+![Plugins](https://img.shields.io/badge/plugins-150-brightgreen)
 
 [Installation](#installation) · [Plugins](#plugins) · [Configuration](#configuration) · [Building](#building-from-source)
 
@@ -41,10 +41,10 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 |---|---:|
 | [Minigames & Events](#minigames--events) | 33 |
 | [PvP & Combat](#pvp--combat) | 12 |
-| [Abilities, Gems & Items](#abilities-gems--items) | 16 |
+| [Abilities, Gems & Items](#abilities-gems--items) | 18 |
 | [Economy & Rewards](#economy--rewards) | 14 |
-| [World & Survival](#world--survival) | 26 |
-| [Teleport & Travel](#teleport--travel) | 9 |
+| [World & Survival](#world--survival) | 28 |
+| [Teleport & Travel](#teleport--travel) | 10 |
 | [Chat & Social](#chat--social) | 16 |
 | [Storage & Protection](#storage--protection) | 6 |
 | [Staff & Server](#staff--server) | 13 |
@@ -114,12 +114,14 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [CustomEnchants](CustomEnchants) | Four new enchantments for tools and swords. | `/cenchant` |
 | [DoubleJump](DoubleJump) | Jump a second time in the air. | `/doublejump` |
 | [GemPlugin](GemPlugin) | The smaller gem plugin: pick one of five gems with `/gem`. | `/gems` `/gem` |
+| [Hammer](Hammer) | A craftable hammer that mines 3x3 blocks at once. | `/hammer` |
 | [Hook](Hook) | Turns the fishing rod into a grappling hook. | – |
 | [ItemNames](ItemNames) | Give your items a colored name and a description. | `/rename` `/lore` |
 | [LuckyBlock](LuckyBlock) | Blocks that contain luck or trouble. | `/luckyblock` |
 | [Magnet](Magnet) | A craftable magnet that pulls dropped items towards you. | – |
 | [MobCatcher](MobCatcher) | Catch mobs in a ball and let them out somewhere else. | `/mobcatcher` |
 | [Pets](Pets) | A little animal that follows you everywhere. | `/pet` |
+| [PocketTotem](PocketTotem) | A totem of undying also saves you from inside your inventory. | – |
 | [Skills](Skills) | Mining, fighting and farming get better with practice. | `/skills` |
 | [Soulbound](Soulbound) | Bind tools and armor to you, so that you keep them when you die. | `/bind` |
 | [Trails](Trails) | Particles that follow you while you walk. | `/trail` |
@@ -156,8 +158,10 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [Compactor](Compactor) | Turns ingots, gems and more in your inventory into blocks. | `/compact` |
 | [CoordsHud](CoordsHud) | Shows your coordinates, the direction and the time above the hotbar. | `/coords` |
 | [DeathChest](DeathChest) | Keeps the items of dead players safe in a chest. | `/deathchest` |
+| [DoubleDoors](DoubleDoors) | Opening one half of a double door also opens the other one. | – |
 | [Elevator](Elevator) | Jump or sneak on special blocks to change floors. | – |
 | [ExtraRecipes](ExtraRecipes) | Craft things that have no recipe, such as saddles and name tags. | `/recipes` |
+| [FastRoads](FastRoads) | Players run faster on paths and roads. | – |
 | [HappyHour](HappyHour) | Double experience at certain times of the day. | `/happyhour` |
 | [InvisFrames](InvisFrames) | Make item frames invisible, so that only the item is left. | – |
 | [ItemFilter](ItemFilter) | Decide which items you do not want to pick up. | `/filter` |
@@ -180,6 +184,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | Plugin | What it does | Commands |
 |---|---|---|
 | [Back](Back) | Go back to the place where you died or teleported away. | `/back` |
+| [Glider](Glider) | A craftable glider that carries falling players through the air. | `/glider` |
 | [Homes](Homes) | Save places as homes and teleport back to them. | `/sethome` `/home` `/delhome` `/homes` |
 | [Portals](Portals) | Build portals that lead to each other. | `/portal` |
 | [rtp-gui](rtp-gui) | Random teleport through a GUI. | `/rtp` |
