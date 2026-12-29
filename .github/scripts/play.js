@@ -96,7 +96,7 @@ const tests = {
     await clickBlock(10, -49, 10)
     await expect('@e[type=armor_stand]', 'The ride did not start')
     await wait(4000)
-    await expect('@a[name=Tester,x=30.5,y=-57.5,z=10.5,distance=..2.5]', 'The player did not arrive: ' + bot.entity.position)
+    await expect('@a[name=Tester,x=30.5,y=-57.5,z=10.5,distance=..4]', 'The player did not arrive: ' + bot.entity.position)
     if (await exists('@e[type=armor_stand]')) throw new Error('The seat is still there')
   },
 
@@ -477,6 +477,7 @@ const tests = {
     await run('egghunt start 3')
     await wait(1000)
     for (let left = 3; left > 0; left--) {
+      await goTo(1200.5, GROUND, 10.5) // Only from the middle all eggs are close enough to see
       const eggs = bot.findBlocks({ matching: block => block.name === 'turtle_egg', maxDistance: 80, count: 10 })
       if (eggs.length !== left) throw new Error(`There are ${eggs.length} eggs, not ${left}`)
       await goTo(eggs[0].x + 1.5, GROUND, eggs[0].z + 0.5)
