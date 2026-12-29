@@ -1,0 +1,15 @@
+name: Pets
+version: '1.0'
+main: com.leontab.pets.PetsPlugin
+api-version: '1.20'
+description: A little animal that follows you everywhere.
+author: LeonTabasco
+commands:
+  pet:
+    description: Chooses your pet or sends it away
+    usage: "/pet <chicken|cow|pig|sheep|rabbit|cat|fox|panda> [name] or /pet off"
+    permission: pets.use
+permissions:
+  pets.use:
+    description: Have a pet
+    default: true

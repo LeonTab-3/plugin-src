@@ -1,0 +1,15 @@
+name: MusicalChairs
+version: '1.0'
+main: com.leontab.musicalchairs.MusicalChairsPlugin
+api-version: '1.20'
+description: When the music stops, everybody needs a chair. But there is always one too few.
+author: LeonTabasco
+commands:
+  musicalchairs:
+    aliases: [chairs]
+    description: Joins or leaves the next game, or starts and stops one
+    usage: "/musicalchairs, /musicalchairs start or /musicalchairs stop"
+permissions:
+  musicalchairs.manage:
+    description: Start and stop a game
+    default: op

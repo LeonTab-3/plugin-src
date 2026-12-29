@@ -2,12 +2,12 @@
 
 # Minecraft Plugins
 
-**140 plugins for Paper servers, made by LeonTabasco**
+**143 plugins for Paper servers, made by LeonTabasco**
 
 [![Build](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml?query=branch%3Amain)
 ![Paper](https://img.shields.io/badge/tested%20on%20Paper-1.20.4%20%7C%201.21.1-blue)
 ![Java](https://img.shields.io/badge/Java-17%20%7C%2021-orange)
-![Plugins](https://img.shields.io/badge/plugins-140-brightgreen)
+![Plugins](https://img.shields.io/badge/plugins-143-brightgreen)
 
 [Installation](#installation) · [Plugins](#plugins) · [Configuration](#configuration) · [Building](#building-from-source)
 
@@ -39,9 +39,9 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 
 | Category | Plugins |
 |---|---:|
-| [Minigames & Events](#minigames--events) | 32 |
+| [Minigames & Events](#minigames--events) | 33 |
 | [PvP & Combat](#pvp--combat) | 12 |
-| [Abilities, Gems & Items](#abilities-gems--items) | 13 |
+| [Abilities, Gems & Items](#abilities-gems--items) | 15 |
 | [Economy & Rewards](#economy--rewards) | 14 |
 | [World & Survival](#world--survival) | 26 |
 | [Teleport & Travel](#teleport--travel) | 8 |
@@ -72,6 +72,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [KingOfTheHill](KingOfTheHill) | Hold the hill long enough to win. | `/koth` |
 | [ManHunt](ManHunt) | One player tries to beat the game while everyone else hunts them. | `/manhunt` |
 | [MobArena](MobArena) | Fight together against waves of monsters. | `/mobarena` |
+| [MusicalChairs](MusicalChairs) | When the music stops, everybody needs a chair. But there is always one too few. | `/musicalchairs` |
 | [OneArrow](OneArrow) | Everybody has a bow and one deadly arrow. Every kill gives you a new one. | `/onearrow` |
 | [Parkour](Parkour) | Build parkours with checkpoints and best times. | `/parkour` |
 | [Pinata](Pinata) | A colorful pinata that everybody can hit until presents fall out. | `/pinata` |
@@ -109,6 +110,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 |---|---|---|
 | [1.20.4gem](1.20.4gem) | Pick one of five gems. Each has special abilities, used with `/usegem`. | `/gems` `/gem` `/usegem` |
 | [battlepass](battlepass) | Kill 2000 spiders to unlock flying while you carry string. | – |
+| [Boomerang](Boomerang) | A craftable boomerang that hits everything on its way and comes back. | `/boomerang` |
 | [CustomEnchants](CustomEnchants) | Four new enchantments for tools and swords. | `/cenchant` |
 | [DoubleJump](DoubleJump) | Jump a second time in the air. | `/doublejump` |
 | [GemPlugin](GemPlugin) | The smaller gem plugin: pick one of five gems with `/gem`. | `/gems` `/gem` |
@@ -116,6 +118,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [ItemNames](ItemNames) | Give your items a colored name and a description. | `/rename` `/lore` |
 | [LuckyBlock](LuckyBlock) | Blocks that contain luck or trouble. | `/luckyblock` |
 | [Magnet](Magnet) | A craftable magnet that pulls dropped items towards you. | – |
+| [Pets](Pets) | A little animal that follows you everywhere. | `/pet` |
 | [Skills](Skills) | Mining, fighting and farming get better with practice. | `/skills` |
 | [Soulbound](Soulbound) | Bind tools and armor to you, so that you keep them when you die. | `/bind` |
 | [Trails](Trails) | Particles that follow you while you walk. | `/trail` |
