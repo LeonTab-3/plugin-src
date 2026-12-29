@@ -4,6 +4,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.block.Block;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -15,10 +16,12 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.ArrayList;
@@ -39,10 +42,12 @@ public class CaptureTheFlagPlugin extends JavaPlugin implements Listener {
     private int capturesToWin;
     private ItemStack reward;
     private boolean running;
+    private NamespacedKey glowKey; // On players who glow because of a flag
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        glowKey = new NamespacedKey(this, "glow");
         capturesToWin = Math.max(1, getConfig().getInt("captures-to-win", 3));
         reward = parseReward(getConfig().getString("reward", "DIAMOND 3"));
         // The worlds of other plugins are only loaded after all plugins have started
@@ -224,10 +229,23 @@ public class CaptureTheFlagPlugin extends JavaPlugin implements Listener {
 
     private void returnFlag(Team team) {
         if (team.thief != null) {
-            team.thief.setGlowing(false);
+            stopGlowing(team.thief);
             team.thief = null;
             team.showFlag();
         }
+    }
+
+    private void stopGlowing(Player player) {
+        if (player.getPersistentDataContainer().has(glowKey, PersistentDataType.BYTE)) {
+            player.getPersistentDataContainer().remove(glowKey);
+            player.setGlowing(false);
+        }
+    }
+
+    // Only after a crash, because the glowing is saved with the player
+    @EventHandler
+    public void onJoin(PlayerJoinEvent event) {
+        stopGlowing(event.getPlayer());
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -241,6 +259,7 @@ public class CaptureTheFlagPlugin extends JavaPlugin implements Listener {
         if (enemy.thief == null && enemy.isAtFlag(event.getTo())) {
             enemy.thief = player;
             enemy.hideFlag();
+            player.getPersistentDataContainer().set(glowKey, PersistentDataType.BYTE, (byte) 1);
             player.setGlowing(true); // Everybody sees who has it
             broadcast(ChatColor.YELLOW + player.getName() + " took the flag of team " + enemy + "!");
         } else if (player.equals(enemy.thief) && own.isAtFlag(event.getTo()) && own.thief == null) {
@@ -276,7 +295,7 @@ public class CaptureTheFlagPlugin extends JavaPlugin implements Listener {
     }
 
     // It is only a game, so nobody loses their items
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onDeath(PlayerDeathEvent event) {
         if (running && teamOf(event.getEntity()) != null) {
             event.setKeepInventory(true);

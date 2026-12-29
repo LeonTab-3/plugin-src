@@ -160,7 +160,7 @@ public class DeathSwapPlugin extends JavaPlugin implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onDeath(PlayerDeathEvent event) {
         if (isRunning() && playing.contains(event.getEntity())) {
             remove(event.getEntity(), " died and is out.");

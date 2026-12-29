@@ -540,7 +540,7 @@ public class BuildBattlePlugin extends JavaPlugin implements Listener {
     }
 
     // For example /kill, which is not damage that can be stopped
-    @EventHandler(priority = EventPriority.LOWEST)
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
     public void onDeath(PlayerDeathEvent event) {
         if (builderOf(event.getEntity()) != null) {
             event.getDrops().clear();

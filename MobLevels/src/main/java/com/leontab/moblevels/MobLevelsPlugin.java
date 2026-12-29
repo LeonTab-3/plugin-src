@@ -100,7 +100,7 @@ public class MobLevelsPlugin extends JavaPlugin implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onDeath(EntityDeathEvent event) {
         int level = levelOf(event.getEntity());
         if (level > 1) {

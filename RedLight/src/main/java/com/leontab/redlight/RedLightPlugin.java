@@ -246,7 +246,7 @@ public class RedLightPlugin extends JavaPlugin implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onDeath(PlayerDeathEvent event) {
         remove(event.getEntity());
     }

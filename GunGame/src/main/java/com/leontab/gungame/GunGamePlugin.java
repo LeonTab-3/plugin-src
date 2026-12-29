@@ -224,7 +224,7 @@ public class GunGamePlugin extends JavaPlugin implements Listener {
         winner.getInventory().addItem(reward.clone()); // The inventory is empty now
     }
 
-    @EventHandler(priority = EventPriority.LOW)
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     public void onDeath(PlayerDeathEvent event) {
         Player victim = event.getEntity();
         if (!levels.containsKey(victim)) {

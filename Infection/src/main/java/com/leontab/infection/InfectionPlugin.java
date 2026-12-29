@@ -223,7 +223,7 @@ public class InfectionPlugin extends JavaPlugin implements Listener {
     }
 
     // Dying is no way out either
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onDeath(PlayerDeathEvent event) {
         if (isRunning() && humans.contains(event.getEntity())) {
             infect(event.getEntity());

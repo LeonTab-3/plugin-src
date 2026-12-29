@@ -292,7 +292,7 @@ public class MobArenaPlugin extends JavaPlugin implements Listener {
     }
 
     // Otherwise the arena would be a farm
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onMonsterDeath(EntityDeathEvent event) {
         if (monsters.contains(event.getEntity())) {
             event.getDrops().clear();
@@ -308,7 +308,7 @@ public class MobArenaPlugin extends JavaPlugin implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onDeath(PlayerDeathEvent event) {
         if (playing.remove(event.getEntity()) != null) {
             broadcast(ChatColor.RED + event.getEntity().getName() + " died.");
