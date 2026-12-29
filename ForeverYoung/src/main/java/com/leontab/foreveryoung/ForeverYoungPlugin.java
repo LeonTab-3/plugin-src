@@ -3,7 +3,7 @@ package com.leontab.foreveryoung;
 import org.bukkit.ChatColor;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
-import org.bukkit.Particle;
+import org.bukkit.Sound;
 import org.bukkit.entity.Animals;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Tameable;
@@ -48,7 +48,6 @@ public class ForeverYoungPlugin extends JavaPlugin implements Listener {
         }
         player.sendMessage(young ? ChatColor.GREEN + "This animal stays young forever."
                 : ChatColor.YELLOW + "This animal grows up again.");
-        animal.getWorld().spawnParticle(young ? Particle.HEART : Particle.CLOUD,
-                animal.getLocation().add(0, 0.7, 0), 5, 0.3, 0.3, 0.3, 0);
+        animal.getWorld().playSound(animal.getLocation(), Sound.ENTITY_GENERIC_EAT, 1, 1);
     }
 }
