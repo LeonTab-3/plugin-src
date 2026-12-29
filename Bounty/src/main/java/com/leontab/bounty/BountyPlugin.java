@@ -143,8 +143,8 @@ public class BountyPlugin extends JavaPlugin implements Listener {
         while (left > 0) {
             ItemStack stack = new ItemStack(currency, Math.min(left, currency.getMaxStackSize()));
             left -= stack.getAmount();
-            // Whatever does not fit into the inventory falls on the ground
-            for (ItemStack rest : player.getInventory().addItem(stack).values()) {
+            // Whatever does not fit into the inventory falls on the ground. Dead players lose what is in it.
+            for (ItemStack rest : player.isDead() ? List.of(stack) : player.getInventory().addItem(stack).values()) {
                 player.getWorld().dropItemNaturally(player.getLocation(), rest);
             }
         }

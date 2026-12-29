@@ -377,7 +377,9 @@ public class BuildBattlePlugin extends JavaPlugin implements Listener {
                 .collect(Collectors.joining(" and ")) + " won Build Battle with the theme " + theme + "!");
         endGame();
         for (Player winner : winners) {
-            for (ItemStack rest : winner.getInventory().addItem(reward.clone()).values()) {
+            // Dead players lose what is in their inventory
+            for (ItemStack rest : winner.isDead() ? List.of(reward.clone())
+                    : winner.getInventory().addItem(reward.clone()).values()) {
                 winner.getWorld().dropItemNaturally(winner.getLocation(), rest);
             }
         }

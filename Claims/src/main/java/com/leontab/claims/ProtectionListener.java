@@ -6,11 +6,12 @@ import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Enderman;
+import org.bukkit.entity.Enemy;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.Monster;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
 import org.bukkit.entity.Ravager;
+import org.bukkit.entity.TNTPrimed;
 import org.bukkit.entity.Wither;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
@@ -37,6 +38,7 @@ import org.bukkit.event.player.PlayerBucketEmptyEvent;
 import org.bukkit.event.player.PlayerBucketFillEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.vehicle.VehicleDamageEvent;
 
 import java.util.EnumSet;
 import java.util.List;
@@ -147,7 +149,7 @@ class ProtectionListener implements Listener {
     // Animals, villagers and armor stands are protected. Fighting monsters and players stays possible.
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     public void onDamage(EntityDamageByEntityEvent event) {
-        if (event.getEntity() instanceof Player || event.getEntity() instanceof Monster) {
+        if (event.getEntity() instanceof Player || event.getEntity() instanceof Enemy) {
             return;
         }
         Player player = playerBehind(event.getDamager());
@@ -156,10 +158,22 @@ class ProtectionListener implements Listener {
         }
     }
 
-    /** Returns the player who attacked or shot, or null. */
+    // Boats and minecarts, some of them with a chest, do not call the event above
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onDamageVehicle(VehicleDamageEvent event) {
+        Player player = event.getAttacker() == null ? null : playerBehind(event.getAttacker());
+        if (player != null) {
+            check(event, player, event.getVehicle().getLocation());
+        }
+    }
+
+    /** Returns the player who attacked, shot or lit the TNT, or null. */
     private static Player playerBehind(Entity attacker) {
         if (attacker instanceof Projectile projectile && projectile.getShooter() instanceof Player shooter) {
             return shooter;
+        }
+        if (attacker instanceof TNTPrimed tnt && tnt.getSource() instanceof Player lighter) {
+            return lighter;
         }
         return attacker instanceof Player player ? player : null;
     }

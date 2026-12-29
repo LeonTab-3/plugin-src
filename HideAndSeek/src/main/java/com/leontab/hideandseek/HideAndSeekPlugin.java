@@ -170,7 +170,9 @@ public class HideAndSeekPlugin extends JavaPlugin implements Listener {
         Bukkit.broadcastMessage(ChatColor.AQUA + who + " won Hide and Seek!");
         endGame();
         for (Player winner : winners) {
-            for (ItemStack rest : winner.getInventory().addItem(reward.clone()).values()) {
+            // Dead players lose what is in their inventory
+            for (ItemStack rest : winner.isDead() ? List.of(reward.clone())
+                    : winner.getInventory().addItem(reward.clone()).values()) {
                 winner.getWorld().dropItemNaturally(winner.getLocation(), rest);
             }
         }

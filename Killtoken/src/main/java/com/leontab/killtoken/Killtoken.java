@@ -10,6 +10,8 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.List;
 import org.bukkit.entity.Player;
 import org.bukkit.ChatColor;
 
@@ -43,7 +45,8 @@ public class Killtoken extends JavaPlugin implements Listener {
                 token.setItemMeta(meta);
             }
             // Drop the token on the ground if the inventory is full, so it cannot get lost
-            for (ItemStack rest : killer.getInventory().addItem(token).values()) {
+            // Dead players lose what is in their inventory
+            for (ItemStack rest : killer.isDead() ? List.of(token) : killer.getInventory().addItem(token).values()) {
                 killer.getWorld().dropItemNaturally(killer.getLocation(), rest);
             }
             killer.sendMessage(ChatColor.GOLD + "You received a " + TOKEN_NAME + ChatColor.BLUE + " for killing a Player!");

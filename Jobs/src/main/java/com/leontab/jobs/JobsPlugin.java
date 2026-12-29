@@ -9,7 +9,7 @@ import org.bukkit.block.BlockState;
 import org.bukkit.block.data.Ageable;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
-import org.bukkit.entity.Monster;
+import org.bukkit.entity.Enemy;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -159,7 +159,7 @@ public class JobsPlugin extends JavaPlugin implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onKill(EntityDeathEvent event) {
-        if (event.getEntity() instanceof Monster && event.getEntity().getKiller() != null) {
+        if (event.getEntity() instanceof Enemy && event.getEntity().getKiller() != null) {
             workDone(event.getEntity().getKiller(), Job.HUNTER);
         }
     }
