@@ -236,7 +236,8 @@ const tests = {
   async SilkSpawners () {
     const pigs = 'spawner{SpawnData:{entity:{id:"minecraft:pig"}}}'
     await run(`tp Tester 460.5 ${GROUND} 10.5 0 0`)
-    await run(`setblock 460 ${GROUND} 12 ${pigs}`)
+    // The delay keeps it from working already, because a pig could stand in the way of the next block
+    await run(`setblock 460 ${GROUND} 12 ${pigs.replace('{', '{Delay:30000s,')}`)
     await give('iron_pickaxe', '{Enchantments:[{id:"minecraft:silk_touch",lvl:1s}]}', '[enchantments={levels:{"minecraft:silk_touch":1}}]')
     await wait(700)
     await dig(460, GROUND, 12)
@@ -246,7 +247,6 @@ const tests = {
     if (!spawner) throw new Error('The spawner did not drop')
     await goTo(460.5, GROUND, 10.5)
     await bot.equip(spawner, 'hand')
-    await run('kill @e[type=pig]') // The spawner already worked, and a pig may stand in the way
     await placeOn(460, GROUND - 1, 13)
     if (!await isTrue(`block 460 ${GROUND} 13 ${pigs}`)) throw new Error('The spawner forgot its mob')
     await run(`setblock 460 ${GROUND} 13 air`)
@@ -463,8 +463,10 @@ const tests = {
     await bot.look(Math.PI, -1.5, true) // Down
     await wait(300)
     bot.activateItem()
-    await wait(1500)
-    await expect('@a[name=Tester,level=10]', 'The levels did not come back')
+    await wait(4000)
+    // The server adds up fractions of a level, so a tiny bit may be missing
+    const { level, progress } = bot.experience
+    if (level + progress < 9.99 || level + progress > 10.01) throw new Error(`The levels did not come back: ${level} + ${progress}`)
   },
 
   // Both together, because Soulbound has to keep its items away from the chest

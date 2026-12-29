@@ -1,5 +1,6 @@
 """Starts a Paper server with all plugins twice and fails when one of them causes an error.
 A third server only has the plugins from PLAYED, and a player really uses them there.
+On a fourth server, two players play the minigames from GAMES against each other.
 
 On the first start two players join, and one of them tries every command.
 The second start checks that the plugins can read the files they saved.
@@ -26,6 +27,8 @@ PLAYED = ["AutoReplant", "Boomerang", "BridgeEgg", "Carry", "Compactor", "DeathC
           "InvisFrames", "JumpPads", "LavaSponge", "LuckyBlock", "Magnet", "MobCatcher", "PocketTotem", "Refill",
           "Seats", "SilkSpawners", "Soulbound", "ThrowTnt", "ToolSaver", "TorchArrows", "VeinMiner", "Wands",
           "XpBottles", "Zipline"]
+# Every one has a test in games.js
+GAMES = ["Duel", "HotPotato", "OneArrow", "SnowFight", "Spleef", "TntRun"]
 RUN_SECONDS = 25  # Long enough for the repeating tasks of the plugins
 
 
@@ -146,6 +149,8 @@ def prepare(folder, version, jars, only=None):
     download_paper(version, folder / "paper.jar")
     (folder / "eula.txt").write_text("eula=true\n")
     (folder / "server.properties").write_text("online-mode=false\nlevel-type=minecraft\\:flat\nview-distance=4\n"
+        # Always the same world, and no village in the way of the players
+        "level-seed=1\ngenerate-structures=false\n"
         'generator-settings={"layers"\\:[{"block"\\:"minecraft\\:bedrock","height"\\:1},'
         '{"block"\\:"minecraft\\:grass_block","height"\\:4}],"biome"\\:"minecraft\\:plains"}\n')
     return install_plugins(version, jars, folder / "plugins", only)
@@ -161,9 +166,10 @@ def main():
         lines = run_server(folder, version, "players.js", commands) if start == "first" else run_server(folder, version)
         problems += [f"{start} start: {problem}" for problem in find_problems(lines, names)]
 
-    folder = pathlib.Path("played-" + version)
-    played = prepare(folder, version, jars, PLAYED)[0]
-    problems += [f"playing: {problem}" for problem in find_problems(run_server(folder, version, "play.js"), played)]
+    for script, chosen in (("play.js", PLAYED), ("games.js", GAMES)):
+        folder = pathlib.Path(f"{script}-{version}")
+        played = prepare(folder, version, jars, chosen)[0]
+        problems += [f"{script}: {problem}" for problem in find_problems(run_server(folder, version, script), played)]
 
     for problem in problems[:40]:
         print(f"::error title=Paper {version}::{problem}")

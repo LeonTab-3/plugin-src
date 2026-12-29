@@ -97,7 +97,7 @@ public class RTPGUIPlugin extends JavaPlugin implements Listener {
         }
 
         // Close one tick later, because Bukkit does not allow it during the click itself
-        Bukkit.getScheduler().runTask(this, player::closeInventory);
+        Bukkit.getScheduler().runTask(this, () -> player.closeInventory());
 
         // Clicking twice must not start two countdowns
         if (!pendingTeleports.containsKey(player.getUniqueId())) {
