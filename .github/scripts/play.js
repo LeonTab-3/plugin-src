@@ -12,13 +12,18 @@ async function run (command) {
   await wait(300)
 }
 
+/** Asks the server, for example: block 1 2 3 stone */
+async function isTrue (condition) {
+  const answer = bot.awaitMessage(/Test (passed|failed)/i)
+  bot.chat(`/execute if ${condition}`)
+  const text = await Promise.race([answer, wait(5000)])
+  if (text === undefined) throw new Error('The server did not answer: ' + condition)
+  return /passed/i.test(text)
+}
+
 /** Whether the server finds an entity like this. */
 async function exists (selector) {
-  const answer = bot.awaitMessage(/Test (passed|failed)/i)
-  bot.chat(`/execute if entity ${selector}`)
-  const text = await Promise.race([answer, wait(5000)])
-  if (text === undefined) throw new Error('The server did not answer: ' + selector)
-  return /passed/i.test(text)
+  return isTrue('entity ' + selector)
 }
 
 async function expect (selector, message) {
@@ -148,6 +153,62 @@ const tests = {
     await run(`setblock 150 ${GROUND} 12 oak_stairs`)
     await clickBlock(150, GROUND, 12)
     await expect('@e[type=armor_stand]', 'The player does not sit')
+  },
+
+  async DoubleDoors () {
+    await run(`tp Tester 240.5 ${GROUND} 10.5 0 0`)
+    await run('clear Tester')
+    for (const [x, hinge] of [[240, 'left'], [239, 'right']]) {
+      await run(`setblock ${x} ${GROUND} 12 oak_door[facing=south,half=lower,hinge=${hinge}]`)
+      await run(`setblock ${x} ${GROUND + 1} 12 oak_door[facing=south,half=upper,hinge=${hinge}]`)
+    }
+    for (const open of [true, false]) {
+      await clickBlock(240, GROUND, 12)
+      if (!await isTrue(`block 240 ${GROUND} 12 oak_door[open=${open}]`)) throw new Error('The clicked door did not move')
+      for (const y of [GROUND, GROUND + 1]) {
+        if (!await isTrue(`block 239 ${y} 12 oak_door[open=${open}]`)) throw new Error('The other door did not move')
+      }
+    }
+  },
+
+  async Hammer () {
+    await run(`tp Tester 270.5 ${GROUND} 10.5 0 0`)
+    await run(`fill 268 ${GROUND} 12 272 ${GROUND + 3} 13 stone`)
+    await giveMarked('iron_pickaxe', 'hammer:hammer')
+    await wait(700)
+    await bot.dig(bot.blockAt(new Vec3(270, GROUND + 1, 12)), true, new Vec3(0, 0, -1))
+    await wait(500)
+    for (const [x, y] of [[269, 0], [270, 0], [271, 0], [269, 1], [270, 1], [271, 1], [269, 2], [270, 2], [271, 2]]) {
+      if (!await isTrue(`block ${x} ${GROUND + y} 12 air`)) throw new Error(`The block at ${x}, ${GROUND + y} is still there`)
+    }
+    if (!await isTrue(`block 268 ${GROUND + 1} 12 stone`)) throw new Error('The hole is too wide')
+    if (!await isTrue(`block 270 ${GROUND + 1} 13 stone`)) throw new Error('The hole is too deep')
+  },
+
+  async FastRoads () {
+    const fast = '@a[name=Tester,nbt={active_effects:[{id:"minecraft:speed"}]}]'
+    await goTo(300.5, GROUND, 10.5)
+    if (await exists(fast)) throw new Error('The player is fast on grass')
+    await run(`fill 299 ${GROUND - 1} 9 301 ${GROUND - 1} 11 dirt_path`)
+    await expect(fast, 'The player is not fast on the road')
+  },
+
+  async Glider () {
+    await giveMarked('warped_fungus_on_a_stick', 'glider:glider')
+    await run(`tp Tester 330.5 ${GROUND + 20} 10.5 0 0`)
+    await wait(9000)
+    await expect(`@a[name=Tester,x=330.5,y=${GROUND},z=10.5,distance=15..,nbt={OnGround:1b,Health:20.0f}]`,
+      `The player did not land safely: ${bot.entity.position}, health ${bot.health}`)
+  },
+
+  // Hurts the player, so it comes last
+  async PocketTotem () {
+    await goTo(400.5, GROUND, 10.5)
+    await run('clear Tester')
+    await run('item replace entity Tester container.20 with totem_of_undying')
+    await run('damage Tester 100')
+    await expect('@a[name=Tester,nbt={active_effects:[{id:"minecraft:regeneration"}]}]', 'The player was not saved')
+    if (await exists('@a[name=Tester,nbt={Inventory:[{id:"minecraft:totem_of_undying"}]}]')) throw new Error('The totem is still there')
   }
 }
 

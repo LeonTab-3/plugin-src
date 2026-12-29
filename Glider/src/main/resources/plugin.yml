@@ -1,0 +1,14 @@
+name: Glider
+version: '1.0'
+main: com.leontab.glider.GliderPlugin
+api-version: '1.20'
+description: A craftable glider that carries falling players through the air.
+author: LeonTabasco
+commands:
+  glider:
+    description: Shows how to craft and use a glider
+    usage: "/glider"
+permissions:
+  glider.use:
+    description: Lets the player glide
+    default: true
