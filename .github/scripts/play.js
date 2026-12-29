@@ -246,6 +246,7 @@ const tests = {
     if (!spawner) throw new Error('The spawner did not drop')
     await goTo(460.5, GROUND, 10.5)
     await bot.equip(spawner, 'hand')
+    await run('kill @e[type=pig]') // The spawner already worked, and a pig may stand in the way
     await placeOn(460, GROUND - 1, 13)
     if (!await isTrue(`block 460 ${GROUND} 13 ${pigs}`)) throw new Error('The spawner forgot its mob')
     await run(`setblock 460 ${GROUND} 13 air`)
