@@ -1,0 +1,6 @@
+name: FastRoads
+version: '1.0'
+main: com.leontab.fastroads.FastRoadsPlugin
+api-version: '1.20'
+description: Players run faster on paths and roads.
+author: LeonTabasco
