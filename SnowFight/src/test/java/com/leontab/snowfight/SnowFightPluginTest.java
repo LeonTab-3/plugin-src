@@ -5,6 +5,7 @@ import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
 import org.bukkit.Material;
 import org.bukkit.entity.EntityType;
+import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Snowball;
 import org.bukkit.event.entity.ProjectileHitEvent;
@@ -69,5 +70,16 @@ class SnowFightPluginTest {
         alice.performCommand("snowfight stop");
         waitSeconds(200);
         assertFalse(alice.getInventory().contains(Material.DIAMOND));
+    }
+
+    @Test
+    void deadWinnersFindTheRewardOnTheGround() {
+        alice.performCommand("snowfight start");
+        hit(alice, bob);
+        alice.setHealth(0);
+        waitSeconds(180);
+        assertFalse(alice.getInventory().contains(Material.DIAMOND));
+        assertTrue(alice.getWorld().getEntitiesByClass(Item.class).stream()
+                .anyMatch(item -> item.getItemStack().getType() == Material.DIAMOND));
     }
 }

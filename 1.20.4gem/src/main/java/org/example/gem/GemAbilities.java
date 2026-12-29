@@ -19,6 +19,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
+import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.EntityTargetEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
@@ -360,6 +361,14 @@ public class GemAbilities implements Listener {
         Player attacker = (Player) event.getDamager();
         boolean sword = attacker.getInventory().getItemInMainHand().getType().name().endsWith("_SWORD");
         if (sword && isActive(swordBlockedUntil, attacker)) {
+            event.setCancelled(true);
+        }
+    }
+
+    // Otherwise the items that a dead player dropped would be gone together with the minion
+    @EventHandler(ignoreCancelled = true)
+    public void onPickup(EntityPickupItemEvent event) {
+        if (minions.containsKey(event.getEntity())) {
             event.setCancelled(true);
         }
     }

@@ -3,6 +3,7 @@ package com.leontab.flytime;
 import be.seeseemelk.mockbukkit.MockBukkit;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
@@ -81,5 +82,22 @@ class FlyTimePluginTest {
         }
         assertEquals(0, plugin.secondsLeft(player));
         assertTrue(player.getInventory().contains(Material.DIAMOND, 5));
+    }
+
+    @Test
+    void timeDoesNotGoOnWithoutTheFlight() {
+        player.performCommand("fly buy 1");
+        player.performCommand("fly");
+        player.setGameMode(GameMode.CREATIVE);
+        player.setAllowFlight(true);
+        waitSeconds(10);
+        assertEquals(120, plugin.secondsLeft(player));
+        // The server does this when the game mode changes
+        player.setGameMode(GameMode.SURVIVAL);
+        player.setAllowFlight(false);
+        waitSeconds(10);
+        assertEquals(120, plugin.secondsLeft(player));
+        player.performCommand("fly");
+        assertTrue(player.getAllowFlight());
     }
 }

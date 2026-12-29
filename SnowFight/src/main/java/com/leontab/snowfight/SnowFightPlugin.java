@@ -107,7 +107,9 @@ public class SnowFightPlugin extends JavaPlugin implements Listener {
             ItemStack stack = item.clone();
             stack.setAmount(Math.min(amount, item.getMaxStackSize()));
             amount -= stack.getAmount();
-            for (ItemStack rest : player.getInventory().addItem(stack).values()) {
+            // Dead players lose what is in their inventory
+            for (ItemStack rest : player.isDead() ? List.of(stack)
+                    : player.getInventory().addItem(stack).values()) {
                 player.getWorld().dropItemNaturally(player.getLocation(), rest);
             }
         }

@@ -122,4 +122,18 @@ class JobsPluginTest {
         assertFalse(isPaid());
         assertEquals(Job.MINER, plugin.jobOf(player));
     }
+
+    @Test
+    void deadHuntersFindTheirPayOnTheGround() {
+        player.performCommand("job hunter");
+        player.setHealth(0);
+        for (int i = 0; i < 10; i++) {
+            LivingEntityMock zombie = (LivingEntityMock) player.getWorld()
+                    .spawnEntity(player.getLocation(), EntityType.ZOMBIE);
+            zombie.setKiller(player);
+            server.getPluginManager().callEvent(new EntityDeathEvent(zombie, new ArrayList<>(), 0));
+        }
+        assertFalse(isPaid());
+        assertEquals(1, player.getWorld().getEntitiesByClass(Item.class).size());
+    }
 }
