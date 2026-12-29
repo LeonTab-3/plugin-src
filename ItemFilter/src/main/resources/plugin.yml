@@ -1,0 +1,10 @@
+name: ItemFilter
+version: '1.0'
+main: com.leontab.itemfilter.ItemFilterPlugin
+api-version: '1.20'
+description: Decide which items you do not want to pick up.
+author: LeonTabasco
+commands:
+  filter:
+    description: Filters the item in your hand, or stops filtering it
+    usage: "/filter or /filter list or /filter clear"

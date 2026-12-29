@@ -1,0 +1,14 @@
+# Every crate has a name and prizes. Every prize is: item, amount, weight.
+# A prize with weight 20 comes twice as often as one with weight 10.
+crates:
+  common:
+    - IRON_INGOT 16 40
+    - GOLD_INGOT 8 30
+    - EXPERIENCE_BOTTLE 16 20
+    - DIAMOND 2 10
+  rare:
+    - DIAMOND 5 40
+    - GOLDEN_APPLE 4 30
+    - NETHERITE_SCRAP 2 20
+    - ENCHANTED_GOLDEN_APPLE 1 8
+    - ELYTRA 1 2

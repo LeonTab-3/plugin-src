@@ -1,0 +1,10 @@
+# When the server restarts every day. Empty = never by itself: times: []
+times:
+  - "04:00"
+# For example Europe/Berlin. Empty = the time of the server computer
+time-zone: ""
+# How many minutes before the players are warned. The last 5 seconds are counted too.
+warnings: [30, 10, 5, 1]
+# true: starts the server again with the restart-script from the spigot.yml.
+# false: only stops it, for hosts that start it again by themselves.
+use-restart-script: true

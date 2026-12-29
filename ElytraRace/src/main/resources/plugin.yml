@@ -1,0 +1,15 @@
+name: ElytraRace
+version: '1.0'
+main: com.leontab.elytrarace.ElytraRacePlugin
+api-version: '1.20'
+description: Fly through rings with your elytra and beat the best times.
+author: LeonTabasco
+commands:
+  elytrarace:
+    description: Shows the best times. Admins build the rings with it.
+    usage: "/elytrarace or /elytrarace addring or /elytrarace removering"
+    aliases: [er]
+permissions:
+  elytrarace.manage:
+    description: Add and remove rings
+    default: op

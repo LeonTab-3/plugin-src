@@ -2,12 +2,12 @@
 
 # Minecraft Plugins
 
-**122 plugins for Paper servers, made by LeonTabasco**
+**134 plugins for Paper servers, made by LeonTabasco**
 
 [![Build](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml?query=branch%3Amain)
 ![Paper](https://img.shields.io/badge/tested%20on%20Paper-1.20.4%20%7C%201.21.1-blue)
 ![Java](https://img.shields.io/badge/Java-17%20%7C%2021-orange)
-![Plugins](https://img.shields.io/badge/plugins-122-brightgreen)
+![Plugins](https://img.shields.io/badge/plugins-134-brightgreen)
 
 [Installation](#installation) · [Plugins](#plugins) · [Configuration](#configuration) · [Building](#building-from-source)
 
@@ -39,15 +39,15 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 
 | Category | Plugins |
 |---|---:|
-| [Minigames & Events](#minigames--events) | 27 |
+| [Minigames & Events](#minigames--events) | 30 |
 | [PvP & Combat](#pvp--combat) | 12 |
 | [Abilities, Gems & Items](#abilities-gems--items) | 13 |
-| [Economy & Rewards](#economy--rewards) | 12 |
-| [World & Survival](#world--survival) | 20 |
-| [Teleport & Travel](#teleport--travel) | 7 |
-| [Chat & Social](#chat--social) | 14 |
+| [Economy & Rewards](#economy--rewards) | 14 |
+| [World & Survival](#world--survival) | 23 |
+| [Teleport & Travel](#teleport--travel) | 8 |
+| [Chat & Social](#chat--social) | 16 |
 | [Storage & Protection](#storage--protection) | 6 |
-| [Staff & Server](#staff--server) | 11 |
+| [Staff & Server](#staff--server) | 12 |
 
 ### Minigames & Events
 
@@ -56,11 +56,13 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [Bingo](Bingo) | Everyone looks for the same items. Three in a row wins. | `/bingo` |
 | [BlockParty](BlockParty) | Run to the right color before the rest of the floor disappears. | `/blockparty` |
 | [BlockShuffle](BlockShuffle) | Everyone has to find and stand on a certain block in time. | `/blockshuffle` |
+| [BuildBattle](BuildBattle) | Everyone builds the same theme, then all players vote for the best building. | `/buildbattle` |
 | [CaptureTheFlag](CaptureTheFlag) | Two teams, two flags. Steal the other flag and bring it home. | `/ctf` |
 | [ChatGames](ChatGames) | Small riddles in the chat with rewards for the fastest. | `/chatgame` |
 | [DeathSwap](DeathSwap) | Players swap places again and again. Set traps and survive. | `/deathswap` |
 | [DropParty](DropParty) | It rains items for everybody. | `/dropparty` |
 | [Duel](Duel) | Fair fights between two players without losing any items. | `/duel` |
+| [ElytraRace](ElytraRace) | Fly through rings with your elytra and beat the best times. | `/elytrarace` |
 | [FishingContest](FishingContest) | Whoever catches the heaviest fish wins. | `/fishing` |
 | [GunGame](GunGame) | Every kill gives you the next weapon. Who gets a kill with the last one wins. | `/gungame` |
 | [HideAndSeek](HideAndSeek) | Hide before the seeker finds you. | `/hideandseek` |
@@ -74,6 +76,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [RandomDrops](RandomDrops) | A challenge where every block drops something else. | `/randomdrops` |
 | [RedLight](RedLight) | Run on green, stand still on red. Who moves goes back to the start. | `/redlight` |
 | [RockPaperScissors](RockPaperScissors) | Play rock, paper, scissors against other players. | `/rps` |
+| [ServerGoals](ServerGoals) | Goals that the whole server reaches together, with a reward for everybody who helped. | `/goal` |
 | [SnowFight](SnowFight) | A snowball fight for the whole server. Every hit is a point. | `/snowfight` |
 | [Spleef](Spleef) | Dig the snow away under the other players. | `/spleef` |
 | [TicTacToe](TicTacToe) | Play tic-tac-toe against another player in a menu. | `/tictactoe` |
@@ -122,6 +125,8 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 |---|---|---|
 | [AuctionHouse](AuctionHouse) | Sell items to all players in one big menu. | `/ah` |
 | [ChestShop](ChestShop) | Players sell items from a chest with a sign. | – |
+| [CoinFlip](CoinFlip) | Bet items against another player. A coin decides who gets everything. | `/coinflip` |
+| [Crates](Crates) | Crates that players open with keys to win random prizes. | `/crate` |
 | [DailyQuests](DailyQuests) | Three small quests every day. | `/quests` |
 | [DailyReward](DailyReward) | A reward for every day a player comes back. | `/daily` |
 | [FlyTime](FlyTime) | Players buy minutes in which they can fly. | `/fly` |
@@ -141,12 +146,15 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [BloodMoon](BloodMoon) | Some nights are far more dangerous, but also more rewarding. | `/bloodmoon` |
 | [BossFight](BossFight) | Spawns a boss that players have to beat together. | `/boss` |
 | [Carry](Carry) | Pick up animals and carry them on your head. | – |
+| [Compactor](Compactor) | Turns ingots, gems and more in your inventory into blocks. | `/compact` |
 | [DeathChest](DeathChest) | Keeps the items of dead players safe in a chest. | `/deathchest` |
 | [Elevator](Elevator) | Jump or sneak on special blocks to change floors. | – |
 | [ExtraRecipes](ExtraRecipes) | Craft things that have no recipe, such as saddles and name tags. | `/recipes` |
 | [HappyHour](HappyHour) | Double experience at certain times of the day. | `/happyhour` |
 | [InvisFrames](InvisFrames) | Make item frames invisible, so that only the item is left. | – |
+| [ItemFilter](ItemFilter) | Decide which items you do not want to pick up. | `/filter` |
 | [JumpPads](JumpPads) | Slime blocks with a pressure plate launch players. | – |
+| [LightCheck](LightCheck) | Flames show where monsters can spawn, so you know where a torch is missing. | `/lightcheck` |
 | [Meteor](Meteor) | Meteors full of ore fall from the sky. | `/meteor` |
 | [MobLevels](MobLevels) | Monsters get stronger the further away they are from the spawn. | – |
 | [OneSleep](OneSleep) | One sleeping player is enough to skip the night. | – |
@@ -162,6 +170,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 
 | Plugin | What it does | Commands |
 |---|---|---|
+| [Back](Back) | Go back to the place where you died or teleported away. | `/back` |
 | [Homes](Homes) | Save places as homes and teleport back to them. | `/sethome` `/home` `/delhome` `/homes` |
 | [Portals](Portals) | Build portals that lead to each other. | `/portal` |
 | [rtp-gui](rtp-gui) | Random teleport through a GUI. | `/rtp` |
@@ -185,6 +194,8 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 | [Marry](Marry) | Two players can marry and teleport to each other. | `/marry` `/divorce` `/partner` |
 | [Mentions](Mentions) | Write the name of a player in the chat, and they hear a sound. | `/mentions` |
 | [Nicknames](Nicknames) | Choose a colored name for the chat. | `/nick` `/realname` |
+| [Polls](Polls) | Ask the whole server a question and let everybody vote. | `/poll` |
+| [PrivateMessages](PrivateMessages) | Write private messages, answer quickly and ignore players. | `/msg` `/r` `/ignore` |
 | [Ranks](Ranks) | Ranks in the chat that players earn by playing. | `/rank` |
 | [ShowItem](ShowItem) | Write [item] in the chat to show what you hold in your hand. | – |
 | [welcomePl](welcomePl) | Greets players when they join the server. | – |
@@ -204,6 +215,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Every plugin works on 
 
 | Plugin | What it does | Commands |
 |---|---|---|
+| [AutoRestart](AutoRestart) | Restarts the server every day and warns the players before. | `/autorestart` |
 | [InvSee](InvSee) | Lets the team look into inventories and ender chests. | `/invsee` `/endersee` |
 | [Maintenance](Maintenance) | Closes the server for everybody but the team. | `/maintenance` |
 | [OreAlert](OreAlert) | Tells the staff when somebody finds suspiciously many ores. | – |
