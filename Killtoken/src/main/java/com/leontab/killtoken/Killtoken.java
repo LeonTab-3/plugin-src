@@ -29,7 +29,7 @@ public class Killtoken extends JavaPlugin implements Listener {
         getLogger().info("KillToken Plugin Disabled!");
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onPlayerKill(PlayerDeathEvent event) {
         Player victim = event.getEntity();
         Player killer = victim.getKiller();

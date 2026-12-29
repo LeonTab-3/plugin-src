@@ -9,10 +9,13 @@ import org.bukkit.block.BlockFace;
 import org.bukkit.event.Event;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockPistonExtendEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -100,5 +103,19 @@ class ChestLockPluginTest {
         alice.performCommand("lock");
         assertTrue(click(alice));
         assertFalse(plugin.isLocked(chest));
+    }
+
+    @Test
+    void pistonsCannotBreakAShulkerBox() {
+        chest.setType(Material.SHULKER_BOX);
+        BlockPistonExtendEvent open = new BlockPistonExtendEvent(chest.getRelative(BlockFace.WEST), List.of(chest),
+                BlockFace.EAST);
+        server.getPluginManager().callEvent(open);
+        assertFalse(open.isCancelled());
+        lock();
+        BlockPistonExtendEvent locked = new BlockPistonExtendEvent(chest.getRelative(BlockFace.WEST), List.of(chest),
+                BlockFace.EAST);
+        server.getPluginManager().callEvent(locked);
+        assertTrue(locked.isCancelled());
     }
 }

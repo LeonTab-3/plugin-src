@@ -6,6 +6,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -33,25 +34,30 @@ public class PlaytimePlugin extends JavaPlugin implements Listener {
     private ItemStack reward;
     private int minutesSinceSave;
     private File dataFile;
+    private boolean loaded; // Saving before that would delete everything in the file
 
     @Override
     public void onEnable() {
+        loaded = false;
         saveDefaultConfig();
         rewardEvery = Math.max(0, getConfig().getInt("reward-every-minutes", 60));
         reward = parseReward(getConfig().getString("reward", "DIAMOND 1"));
         dataFile = new File(getDataFolder(), "playtime.yml");
-        YamlConfiguration data = YamlConfiguration.loadConfiguration(dataFile);
+        YamlConfiguration data = read(dataFile);
         minutes.clear();
         for (String id : data.getKeys(false)) {
             minutes.put(UUID.fromString(id), data.getInt(id));
         }
+        loaded = true;
         getServer().getPluginManager().registerEvents(this, this);
         getServer().getScheduler().runTaskTimer(this, this::countMinute, 1200, 1200);
     }
 
     @Override
     public void onDisable() {
-        save();
+        if (loaded) {
+            save();
+        }
     }
 
     private ItemStack parseReward(String line) {
@@ -139,5 +145,26 @@ public class PlaytimePlugin extends JavaPlugin implements Listener {
         } catch (IOException e) {
             getLogger().log(Level.SEVERE, "Could not save " + dataFile, e);
         }
+    }
+
+    /** A damaged file is kept under another name, because the next save would overwrite it. */
+    private YamlConfiguration read(File file) {
+        YamlConfiguration data = new YamlConfiguration();
+        if (!file.exists()) {
+            return data;
+        }
+        try {
+            data.load(file);
+        } catch (IOException e) {
+            // The file may be fine, so nothing may overwrite it. This stops the plugin.
+            throw new IllegalStateException("Could not read " + file, e);
+        } catch (InvalidConfigurationException e) {
+            File copy = new File(file.getPath() + ".broken-" + System.currentTimeMillis());
+            if (!file.renameTo(copy)) {
+                throw new IllegalStateException("Could not read " + file + " and not rename it", e);
+            }
+            getLogger().log(Level.SEVERE, "Could not read " + file + ". It is kept as " + copy.getName() + ".", e);
+        }
+        return data;
     }
 }

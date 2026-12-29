@@ -5,6 +5,7 @@ import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -152,7 +153,7 @@ public class WarpsPlugin extends JavaPlugin implements Listener {
 
     private void load() {
         warps.clear();
-        YamlConfiguration data = YamlConfiguration.loadConfiguration(dataFile);
+        YamlConfiguration data = read(dataFile);
         for (String name : data.getKeys(false)) {
             ConfigurationSection warp = data.getConfigurationSection(name);
             warps.put(name, new Warp(warp.getString("world"), warp.getDouble("x"), warp.getDouble("y"),
@@ -176,5 +177,26 @@ public class WarpsPlugin extends JavaPlugin implements Listener {
         } catch (IOException e) {
             getLogger().log(Level.SEVERE, "Could not save " + dataFile, e);
         }
+    }
+
+    /** A damaged file is kept under another name, because the next save would overwrite it. */
+    private YamlConfiguration read(File file) {
+        YamlConfiguration data = new YamlConfiguration();
+        if (!file.exists()) {
+            return data;
+        }
+        try {
+            data.load(file);
+        } catch (IOException e) {
+            // The file may be fine, so nothing may overwrite it. This stops the plugin.
+            throw new IllegalStateException("Could not read " + file, e);
+        } catch (InvalidConfigurationException e) {
+            File copy = new File(file.getPath() + ".broken-" + System.currentTimeMillis());
+            if (!file.renameTo(copy)) {
+                throw new IllegalStateException("Could not read " + file + " and not rename it", e);
+            }
+            getLogger().log(Level.SEVERE, "Could not read " + file + ". It is kept as " + copy.getName() + ".", e);
+        }
+        return data;
     }
 }

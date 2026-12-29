@@ -11,6 +11,7 @@ import org.bukkit.block.Sign;
 import org.bukkit.block.data.type.WallSign;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockPistonExtendEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.block.SignChangeEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -20,6 +21,8 @@ import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -137,5 +140,14 @@ class ChestShopPluginTest {
         assertNull(plugin.findShopSign(chest));
         writeSign(seller, "[Shop]", "100 DIRT", "1 DIAMOND", "");
         assertNull(plugin.findShopSign(chest));
+    }
+
+    @Test
+    void pistonsCannotBreakTheSign() {
+        openShop();
+        BlockPistonExtendEvent event = new BlockPistonExtendEvent(sign.getRelative(BlockFace.WEST), List.of(sign),
+                BlockFace.EAST);
+        server.getPluginManager().callEvent(event);
+        assertTrue(event.isCancelled());
     }
 }
