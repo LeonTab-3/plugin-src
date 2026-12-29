@@ -3,6 +3,7 @@ package com.leontab.newbieprotection;
 import be.seeseemelk.mockbukkit.MockBukkit;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import be.seeseemelk.mockbukkit.entity.TNTPrimedMock;
 import org.bukkit.entity.AreaEffectCloud;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
@@ -12,6 +13,8 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -70,7 +73,9 @@ class NewbieProtectionPluginTest {
 
     @Test
     void explosionsAndCloudsOfPlayersDoNotHurtEither() {
-        TNTPrimed tnt = (TNTPrimed) newbie.getWorld().spawnEntity(newbie.getLocation(), EntityType.PRIMED_TNT);
+        // MockBukkit cannot spawn TNT yet
+        TNTPrimed tnt = new TNTPrimedMock(server, UUID.randomUUID()) {
+        };
         assertTrue(canHurt(tnt, newbie));
         tnt.setSource(veteran);
         assertFalse(canHurt(tnt, newbie));
