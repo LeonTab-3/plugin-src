@@ -29,7 +29,7 @@ public class LightCheckPlugin extends JavaPlugin implements Listener {
         saveDefaultConfig();
         radius = Math.max(1, Math.min(16, getConfig().getInt("radius", 10)));
         getServer().getPluginManager().registerEvents(this, this);
-        getServer().getScheduler().runTaskTimer(this, this::showDarkPlaces, 20, 20);
+        getServer().getScheduler().runTaskTimer(this, () -> showDarkPlaces(), 20, 20);
     }
 
     boolean isWatching(Player player) {
