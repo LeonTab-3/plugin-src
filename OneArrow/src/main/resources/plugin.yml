@@ -1,0 +1,14 @@
+name: OneArrow
+version: '1.0'
+main: com.leontab.onearrow.OneArrowPlugin
+api-version: '1.20'
+description: Everybody has a bow and one deadly arrow. Every kill gives you a new one.
+author: LeonTabasco
+commands:
+  onearrow:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/onearrow, /onearrow start, /onearrow stop or /onearrow addspawn"
+permissions:
+  onearrow.manage:
+    description: Set the spawns, start and stop a round
+    default: op

@@ -1,0 +1,4 @@
+# Turn it on for players who never used /coords
+on-by-default: false
+# You can use {x}, {y}, {z}, {direction}, {biome} and {time}
+format: "&6XYZ &f{x} {y} {z}  &6{direction}  &f{biome}  &6{time}"

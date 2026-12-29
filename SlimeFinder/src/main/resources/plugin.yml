@@ -1,0 +1,15 @@
+name: SlimeFinder
+version: '1.0'
+main: com.leontab.slimefinder.SlimeFinderPlugin
+api-version: '1.20'
+description: Shows in which chunks around you slimes can spawn.
+author: LeonTabasco
+commands:
+  slimechunk:
+    description: Shows a map of the slime chunks around you
+    usage: "/slimechunk"
+    permission: slimefinder.use
+permissions:
+  slimefinder.use:
+    description: Use /slimechunk
+    default: true

@@ -1,0 +1,15 @@
+name: Countdown
+version: '1.0'
+main: com.leontab.countdown.CountdownPlugin
+api-version: '1.20'
+description: A countdown for everybody, for example until an event starts.
+author: LeonTabasco
+commands:
+  countdown:
+    description: Starts or stops a countdown
+    usage: "/countdown <time, such as 90s, 10m or 1h30m> [title] or /countdown stop"
+    permission: countdown.manage
+permissions:
+  countdown.manage:
+    description: Start and stop a countdown
+    default: op
