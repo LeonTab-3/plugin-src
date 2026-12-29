@@ -307,6 +307,10 @@ Every change on `main` and every pull request [builds all plugins](.github/workf
 
 Found a bug or have an idea for a plugin? [Open an issue](https://github.com/LeonTab-3/plugin-src/issues/new) with the plugin name, your server version and the error from the console.
 
+## License
+
+Released under the [MIT License](LICENSE).
+
 ---
 
 <div align="center">
