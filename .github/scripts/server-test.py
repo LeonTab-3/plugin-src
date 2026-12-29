@@ -1,4 +1,5 @@
 """Starts a Paper server with all plugins twice and fails when one of them causes an error.
+A third server only has the plugins from PLAYED, and a player really uses them there.
 
 On the first start two players join, and one of them tries every command.
 The second start checks that the plugins can read the files they saved.
@@ -19,6 +20,7 @@ import yaml
 
 PROTOCOL_LIB = "https://github.com/dmulloy2/ProtocolLib/releases/download/5.3.0/ProtocolLib.jar"
 START_SECONDS = 240
+PLAYED = ["Boomerang", "Carry", "MobCatcher", "Seats", "Zipline"]  # Every one has a test in play.js
 RUN_SECONDS = 25  # Long enough for the repeating tasks of the plugins
 
 
@@ -43,11 +45,13 @@ def as_numbers(version):
     return [int(part) for part in version.split(".")]
 
 
-def install_plugins(version, jars, target):
+def install_plugins(version, jars, target, only=None):
     names, commands = [], []
     for jar in sorted(jars.glob("*.jar")):
         with zipfile.ZipFile(jar) as content:
             config = yaml.safe_load(content.read("plugin.yml"))
+        if only and config["name"] not in only:
+            continue
         if as_numbers(str(config["api-version"])) > as_numbers(version):
             print(f"{config['name']} needs a newer server, left out")
             continue
@@ -71,20 +75,21 @@ def examples_of(command, usage):
     return list(dict.fromkeys(examples))
 
 
-def run_players(version, commands):
-    """Lets the players try the commands. Returns the problems."""
-    players = subprocess.Popen(["node", ".github/scripts/players.js", version], text=True,
+def run_players(script, version, commands):
+    """Lets the players do what the script says. Returns the problems."""
+    players = subprocess.Popen(["node", ".github/scripts/" + script, version], text=True,
                                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     try:
-        output = players.communicate("\n".join(commands) + "\n", timeout=60 + len(commands))[0]
+        output = players.communicate("\n".join(commands) + "\n", timeout=120 + len(commands))[0]
     except subprocess.TimeoutExpired:
         players.kill()
         output = players.communicate()[0]
     print(output)
-    return [] if "FINISHED" in output else ["[ERROR]: The players did not finish: " + output[-300:]]
+    problems = [line for line in output.splitlines() if line.startswith("[ERROR]")]
+    return problems if "FINISHED" in output else problems + ["[ERROR]: The players did not finish: " + output[-300:]]
 
 
-def run_server(folder, version, commands):
+def run_server(folder, version, script=None, commands=()):
     """Returns the output of the server, or stops with an error when it does not start."""
     server = subprocess.Popen(["java", "-Xmx4G", "-jar", "paper.jar", "nogui"], cwd=folder, text=True,
                               stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
@@ -104,11 +109,11 @@ def run_server(folder, version, commands):
     while not started.wait(1) and server.poll() is None and time.time() < end:
         pass
     if started.is_set():
-        if commands:
+        if script:
             # Friend too, otherwise /maintenance would kick them
             server.stdin.write("op Tester\nop Friend\n")
             server.stdin.flush()
-            lines += run_players(version, commands)
+            lines += run_players(script, version, commands)
         time.sleep(RUN_SECONDS)
         server.stdin.write("stop\n")
         server.stdin.flush()
@@ -131,21 +136,30 @@ def find_problems(lines, names):
     return problems
 
 
-def main():
-    version, jars = sys.argv[1], pathlib.Path(sys.argv[2])
-    folder = pathlib.Path("server-" + version)
+def prepare(folder, version, jars, only=None):
     (folder / "plugins").mkdir(parents=True)
     download_paper(version, folder / "paper.jar")
-    names, commands = install_plugins(version, jars, folder / "plugins")
     (folder / "eula.txt").write_text("eula=true\n")
     (folder / "server.properties").write_text("online-mode=false\nlevel-type=minecraft\\:flat\nview-distance=4\n"
         'generator-settings={"layers"\\:[{"block"\\:"minecraft\\:bedrock","height"\\:1},'
         '{"block"\\:"minecraft\\:grass_block","height"\\:4}],"biome"\\:"minecraft\\:plains"}\n')
+    return install_plugins(version, jars, folder / "plugins", only)
 
+
+def main():
+    version, jars = sys.argv[1], pathlib.Path(sys.argv[2])
     problems = []
+
+    folder = pathlib.Path("server-" + version)
+    names, commands = prepare(folder, version, jars)
     for start in ("first", "second"):
-        found = find_problems(run_server(folder, version, commands if start == "first" else []), names)
-        problems += [f"{start} start: {problem}" for problem in found]
+        lines = run_server(folder, version, "players.js", commands) if start == "first" else run_server(folder, version)
+        problems += [f"{start} start: {problem}" for problem in find_problems(lines, names)]
+
+    folder = pathlib.Path("played-" + version)
+    played = prepare(folder, version, jars, PLAYED)[0]
+    problems += [f"playing: {problem}" for problem in find_problems(run_server(folder, version, "play.js"), played)]
+
     for problem in problems[:40]:
         print(f"::error title=Paper {version}::{problem}")
     print(f"{len(names)} plugins, {len(problems)} problems")
