@@ -1,0 +1,15 @@
+name: Back
+version: '1.0'
+main: com.leontab.back.BackPlugin
+api-version: '1.20'
+description: Go back to the place where you died or teleported away.
+author: LeonTabasco
+commands:
+  back:
+    description: Takes you back to your last place
+    usage: "/back"
+    permission: back.use
+permissions:
+  back.use:
+    description: Use /back
+    default: true

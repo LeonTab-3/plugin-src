@@ -1,0 +1,6 @@
+# Go back to the place of your last death
+deaths: true
+# Go back to where you were before a teleport, for example with /home or /spawn
+teleports: true
+# How long you have to stand still first. 0 = no waiting
+wait-seconds: 3

@@ -1,0 +1,10 @@
+name: ServerGoals
+version: '1.0'
+main: com.leontab.servergoals.ServerGoalsPlugin
+api-version: '1.20'
+description: Goals that the whole server reaches together. Everybody who helped gets a reward.
+author: LeonTabasco
+commands:
+  goal:
+    description: Shows the goal and how much is done
+    usage: "/goal"

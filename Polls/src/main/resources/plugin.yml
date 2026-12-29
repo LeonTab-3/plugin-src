@@ -1,0 +1,14 @@
+name: Polls
+version: '1.0'
+main: com.leontab.polls.PollsPlugin
+api-version: '1.20'
+description: Ask the whole server a question and let everybody vote.
+author: LeonTabasco
+commands:
+  poll:
+    description: Shows the poll, votes, or starts and ends a poll
+    usage: "/poll or /poll <number> or /poll create Question? / Answer / Answer or /poll end"
+permissions:
+  polls.manage:
+    description: Start and end polls
+    default: op

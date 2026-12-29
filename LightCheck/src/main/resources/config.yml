@@ -1,0 +1,2 @@
+# How many blocks around you are checked, up to 16
+radius: 10
