@@ -238,7 +238,7 @@ public class HideAndSeekPlugin extends JavaPlugin implements Listener {
     }
 
     // Respawning somewhere else would be unfair
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onDeath(PlayerDeathEvent event) {
         if (isRunning() && hiders.contains(event.getEntity())) {
             broadcast(ChatColor.YELLOW + event.getEntity().getName() + " died and is out.");

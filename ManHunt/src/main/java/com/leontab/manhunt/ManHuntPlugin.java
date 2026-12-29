@@ -161,7 +161,7 @@ public class ManHuntPlugin extends JavaPlugin implements Listener {
                 : ChatColor.YELLOW + "The compass points to where " + runnerName + " was last seen in this world.");
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onPlayerDeath(PlayerDeathEvent event) {
         event.getDrops().removeIf(this::isCompass); // Hunters get a new one when they respawn
         if (isRunning() && isRunner(event.getEntity())) {
@@ -170,7 +170,7 @@ public class ManHuntPlugin extends JavaPlugin implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onDragonDeath(EntityDeathEvent event) {
         if (isRunning() && event.getEntityType() == EntityType.ENDER_DRAGON) {
             Bukkit.broadcastMessage(ChatColor.GREEN + "The ender dragon is dead. " + runnerName + " wins!");

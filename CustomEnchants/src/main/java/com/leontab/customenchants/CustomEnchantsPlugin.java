@@ -150,7 +150,7 @@ public class CustomEnchantsPlugin extends JavaPlugin implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onKill(EntityDeathEvent event) {
         Player killer = event.getEntity().getKiller();
         if (killer == null || killer.isDead()

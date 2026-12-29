@@ -120,7 +120,7 @@ public class RTPGUIPlugin extends JavaPlugin implements Listener {
         cancelCountdown(event.getPlayer());
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onPlayerDeath(PlayerDeathEvent event) {
         cancelCountdown(event.getEntity());
     }

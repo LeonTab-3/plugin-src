@@ -26,7 +26,7 @@ public class CustomKillMessages extends JavaPlugin implements Listener {
         getLogger().info("CustomKillMessages plugin has been disabled.");
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onPlayerDeath(PlayerDeathEvent event) {
         Player deadPlayer = event.getEntity();
         Player killer = deadPlayer.getKiller();

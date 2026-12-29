@@ -27,7 +27,7 @@ public class KillMessagePlugin extends JavaPlugin implements Listener {
         getLogger().info("KillMessagePlugin disabled!");
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onPlayerDeath(PlayerDeathEvent event) {
         Player victim = event.getEntity();
         Player killer = victim.getKiller();

@@ -100,7 +100,7 @@ public class CarryPlugin extends JavaPlugin implements Listener {
         release(event.getPlayer());
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onDeath(PlayerDeathEvent event) {
         release(event.getEntity());
     }

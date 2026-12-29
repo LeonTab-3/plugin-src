@@ -134,7 +134,7 @@ public class BloodMoonPlugin extends JavaPlugin implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onMobDeath(EntityDeathEvent event) {
         if (!isStrong(event.getEntity())) {
             return;

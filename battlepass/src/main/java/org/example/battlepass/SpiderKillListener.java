@@ -29,7 +29,7 @@ public class SpiderKillListener implements Listener {
         this.requiredKills = Math.max(1, plugin.getConfig().getInt("required-kills", 2000));
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onEntityDeath(EntityDeathEvent event) {
         if (event.getEntity().getType() != EntityType.SPIDER) {
             return;

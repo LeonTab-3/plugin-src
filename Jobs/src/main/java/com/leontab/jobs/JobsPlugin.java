@@ -157,7 +157,7 @@ public class JobsPlugin extends JavaPlugin implements Listener {
                 && block.getBlockData() instanceof Ageable crop && crop.getAge() == crop.getMaximumAge();
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onKill(EntityDeathEvent event) {
         if (event.getEntity() instanceof Monster && event.getEntity().getKiller() != null) {
             workDone(event.getEntity().getKiller(), Job.HUNTER);
