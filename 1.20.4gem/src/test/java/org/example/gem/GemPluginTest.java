@@ -6,8 +6,10 @@ import be.seeseemelk.mockbukkit.entity.PlayerMock;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.entity.Item;
 import org.bukkit.entity.WitherSkeleton;
 import org.bukkit.event.entity.EntityDeathEvent;
+import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.junit.jupiter.api.AfterEach;
@@ -90,5 +92,17 @@ class GemPluginTest {
                 new ArrayList<>(List.of(new ItemStack(Material.WITHER_SKELETON_SKULL))), 5);
         server.getPluginManager().callEvent(event);
         return event.getDrops().size();
+    }
+
+    @Test
+    void summonedSkeletonsLeaveItemsOnTheGround() {
+        WitherSkeleton skeleton = player.getWorld().spawn(player.getLocation(), WitherSkeleton.class);
+        GemAbilities abilities = new GemAbilities(plugin);
+        server.getPluginManager().registerEvents(abilities, plugin);
+        abilities.addMinion(skeleton, player);
+        Item sword = player.getWorld().dropItem(player.getLocation(), new ItemStack(Material.DIAMOND_SWORD));
+        EntityPickupItemEvent event = new EntityPickupItemEvent(skeleton, sword, 0);
+        server.getPluginManager().callEvent(event);
+        assertTrue(event.isCancelled());
     }
 }

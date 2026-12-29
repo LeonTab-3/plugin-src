@@ -15,6 +15,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityCombustEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
+import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
@@ -289,6 +290,14 @@ public class MobArenaPlugin extends JavaPlugin implements Listener {
 
     private void broadcast(String message) {
         playing.keySet().forEach(player -> player.sendMessage(message));
+    }
+
+    // Otherwise the items that a dead player dropped would be gone together with the monster
+    @EventHandler(ignoreCancelled = true)
+    public void onPickup(EntityPickupItemEvent event) {
+        if (monsters.contains(event.getEntity())) {
+            event.setCancelled(true);
+        }
     }
 
     // Otherwise the arena would be a farm

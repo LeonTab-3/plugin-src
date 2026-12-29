@@ -4,6 +4,7 @@ import be.seeseemelk.mockbukkit.MockBukkit;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
 import org.bukkit.Material;
+import org.bukkit.inventory.Inventory;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -72,5 +73,14 @@ class DailyRewardPluginTest {
         assertTrue(plugin.canClaim(player));
         player.simulateInventoryClick(DailyRewardPlugin.FIRST_SLOT);
         assertFalse(plugin.canClaim(player));
+    }
+
+    @Test
+    void theMenuClosesWithThePlugin() {
+        player.performCommand("daily");
+        assertEquals(27, player.getOpenInventory().getTopInventory().getSize());
+        plugin.onDisable();
+        Inventory top = player.getOpenInventory().getTopInventory();
+        assertTrue(top == null || top.getSize() != 27);
     }
 }

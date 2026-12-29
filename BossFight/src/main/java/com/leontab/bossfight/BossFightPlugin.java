@@ -22,6 +22,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
+import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
@@ -229,6 +230,14 @@ public class BossFightPlugin extends JavaPlugin implements Listener {
         if (attacker != null) {
             // The last hit counts only for the health that was left
             damageDealt.merge(attacker.getUniqueId(), Math.min(event.getFinalDamage(), boss.getHealth()), Double::sum);
+        }
+    }
+
+    // Otherwise the items that a dead player dropped would be gone together with the boss
+    @EventHandler(ignoreCancelled = true)
+    public void onPickup(EntityPickupItemEvent event) {
+        if (event.getEntity().equals(boss) || minions.contains(event.getEntity())) {
+            event.setCancelled(true);
         }
     }
 

@@ -5,7 +5,10 @@ import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.entity.EntityType;
+import org.bukkit.entity.Horse;
 import org.bukkit.event.player.PlayerMoveEvent;
+import org.bukkit.event.vehicle.VehicleEnterEvent;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -84,5 +87,17 @@ class RedLightPluginTest {
         server.getScheduler().performTicks(6000);
         assertFalse(plugin.isRunning());
         assertFalse(player.getInventory().contains(Material.DIAMOND));
+    }
+
+    @Test
+    void nobodyRidesToTheFinish() {
+        Horse horse = (Horse) player.getWorld().spawnEntity(start, EntityType.HORSE);
+        VehicleEnterEvent event = new VehicleEnterEvent(horse, player);
+        server.getPluginManager().callEvent(event);
+        assertTrue(event.isCancelled());
+        player.performCommand("redlight stop");
+        event = new VehicleEnterEvent(horse, player);
+        server.getPluginManager().callEvent(event);
+        assertFalse(event.isCancelled());
     }
 }
