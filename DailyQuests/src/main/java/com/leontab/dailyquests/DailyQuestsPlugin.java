@@ -97,8 +97,9 @@ public class DailyQuestsPlugin extends JavaPlugin implements Listener {
     private void reward(Player player, Quest quest) {
         player.sendMessage(ChatColor.GREEN + "Quest done: " + quest.describe() + "! You get "
                 + describe(quest.reward()) + ".");
-        // Whatever does not fit into the inventory falls on the ground
-        for (ItemStack rest : player.getInventory().addItem(quest.reward().clone()).values()) {
+        // Whatever does not fit into the inventory falls on the ground. Dead players lose what is in it.
+        for (ItemStack rest : player.isDead() ? List.of(quest.reward().clone())
+                : player.getInventory().addItem(quest.reward().clone()).values()) {
             player.getWorld().dropItemNaturally(player.getLocation(), rest);
         }
     }

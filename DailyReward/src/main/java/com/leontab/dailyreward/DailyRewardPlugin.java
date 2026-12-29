@@ -59,6 +59,17 @@ public class DailyRewardPlugin extends JavaPlugin implements Listener {
         getServer().getPluginManager().registerEvents(this, this);
     }
 
+    @Override
+    public void onDisable() {
+        // Without the plugin nothing would stop players from taking the items out of the menu
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            Inventory top = player.getOpenInventory().getTopInventory();
+            if (top != null && top.getHolder() instanceof DailyHolder) {
+                player.closeInventory();
+            }
+        }
+    }
+
     /** Reads an item such as "DIAMOND 4". A mistake must not cost the players their reward, so it becomes bread. */
     private ItemStack parseReward(String line) {
         String[] parts = line.trim().split("\\s+");

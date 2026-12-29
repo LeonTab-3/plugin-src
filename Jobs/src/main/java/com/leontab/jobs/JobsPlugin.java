@@ -24,6 +24,7 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 
 public class JobsPlugin extends JavaPlugin implements Listener {
@@ -108,7 +109,9 @@ public class JobsPlugin extends JavaPlugin implements Listener {
         int done = data.getOrDefault(doneKey, PersistentDataType.INTEGER, 0) + 1;
         if (done >= work.get(job)) {
             done = 0;
-            for (ItemStack rest : player.getInventory().addItem(pay.clone()).values()) {
+            // An arrow can still kill after the hunter died. Dead players lose what is in their inventory.
+            for (ItemStack rest : player.isDead() ? List.of(pay.clone())
+                    : player.getInventory().addItem(pay.clone()).values()) {
                 player.getWorld().dropItemNaturally(player.getLocation(), rest);
             }
             player.sendMessage(ChatColor.GREEN + "Good work! You got paid.");

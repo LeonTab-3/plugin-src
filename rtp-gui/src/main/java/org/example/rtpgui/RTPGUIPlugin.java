@@ -55,6 +55,16 @@ public class RTPGUIPlugin extends JavaPlugin implements Listener {
         getCommand("rtp").setExecutor(new RTPCommand(this));
     }
 
+    @Override
+    public void onDisable() {
+        // Without the plugin nothing would stop players from taking the items out of the menu
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            if (player.getOpenInventory().getTopInventory().getHolder() instanceof RTPHolder) {
+                player.closeInventory();
+            }
+        }
+    }
+
     public void openRTPGUI(Player player) {
         RTPHolder holder = new RTPHolder();
         Inventory gui = Bukkit.createInventory(holder, 27, "Random Teleport");

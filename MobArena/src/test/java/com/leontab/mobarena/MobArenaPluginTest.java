@@ -7,6 +7,10 @@ import be.seeseemelk.mockbukkit.entity.PlayerMock;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.Item;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.event.entity.EntityPickupItemEvent;
+import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -93,5 +97,14 @@ class MobArenaPluginTest {
         assertFalse(plugin.isRunning());
         assertEquals(away, player.getLocation());
         assertFalse(player.getInventory().contains(Material.EMERALD));
+    }
+
+    @Test
+    void monstersLeaveItemsOnTheGround() {
+        waitSeconds(5);
+        Item sword = player.getWorld().dropItem(player.getLocation(), new ItemStack(Material.DIAMOND_SWORD));
+        EntityPickupItemEvent event = new EntityPickupItemEvent((LivingEntity) plugin.getMonsters().get(0), sword, 0);
+        server.getPluginManager().callEvent(event);
+        assertTrue(event.isCancelled());
     }
 }

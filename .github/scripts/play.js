@@ -82,7 +82,7 @@ const tests = {
     await run(`summon cow 60.5 ${GROUND} 12.5 {NoAI:1b,CustomName:'"Berta"'}`)
     await giveMarked('firework_star', 'mobcatcher:ball')
     await clickCow(false)
-    if (await exists('@e[type=cow]')) throw new Error('The cow was not caught')
+    if (await exists('@e[type=cow,distance=..10]')) throw new Error('The cow was not caught')
     if (!JSON.stringify(bot.heldItem).includes('mobcatcher:data')) throw new Error('The cow is not in the ball')
     await clickBlock(62, GROUND - 1, 10)
     await expect(`@e[type=cow,name=Berta,x=62.5,y=${GROUND},z=10.5,distance=..1]`, 'The cow did not come out')
@@ -92,14 +92,15 @@ const tests = {
   async Boomerang () {
     await goTo(90.5, GROUND, 10.5)
     await run(`summon cow 90.5 ${GROUND} 15.5 {NoAI:1b}`)
-    await expect('@e[type=cow,nbt={Health:10.0f}]', 'There is no healthy cow')
+    await expect('@e[type=cow,distance=..10,nbt={Health:10.0f}]', 'There is no healthy cow')
     await giveMarked('warped_fungus_on_a_stick', 'boomerang:boomerang')
     await bot.look(Math.PI, -0.1, true) // To the south
     await wait(300)
     bot.activateItem()
     await wait(3500)
-    if (await exists('@e[type=cow,nbt={Health:10.0f}]')) throw new Error('The boomerang did not hit the cow')
-    if (await exists('@e[type=item]')) throw new Error('The boomerang did not come back')
+    if (await exists('@e[type=cow,distance=..10,nbt={Health:10.0f}]')) throw new Error('The boomerang did not hit the cow')
+    // Villages are part of a flat world, and their chickens lay eggs
+    if (await exists('@e[type=item,nbt={Item:{id:"minecraft:warped_fungus_on_a_stick"}}]')) throw new Error('The boomerang did not come back')
     if (!bot.heldItem) throw new Error('The boomerang is gone')
   },
 

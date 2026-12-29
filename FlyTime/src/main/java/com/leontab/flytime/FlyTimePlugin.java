@@ -74,6 +74,17 @@ public class FlyTimePlugin extends JavaPlugin implements Listener {
             if (!flying.contains(player.getUniqueId())) {
                 continue;
             }
+            // In creative mode flying is free
+            if (player.getGameMode() == GameMode.CREATIVE || player.getGameMode() == GameMode.SPECTATOR) {
+                continue;
+            }
+            // The server ends the flight when the game mode changes. The time must not go on without it.
+            if (!player.getAllowFlight()) {
+                flying.remove(player.getUniqueId());
+                player.sendMessage(ChatColor.YELLOW + "Flying is off. You have " + format(secondsLeft(player))
+                        + " left.");
+                continue;
+            }
             int left = secondsLeft(player) - 1;
             setSeconds(player, Math.max(0, left));
             if (left <= 0) {

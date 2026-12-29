@@ -5,7 +5,10 @@ import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.LivingEntityMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
 import org.bukkit.Material;
+import org.bukkit.entity.Item;
 import org.bukkit.entity.Zombie;
+import org.bukkit.event.entity.EntityPickupItemEvent;
+import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -73,5 +76,13 @@ class BossFightPluginTest {
         server.getScheduler().performTicks(15 * 60 * 20);
         assertNull(plugin.getBoss());
         assertFalse(admin.getInventory().contains(Material.DIAMOND));
+    }
+
+    @Test
+    void theBossLeavesItemsOnTheGround() {
+        Item sword = admin.getWorld().dropItem(admin.getLocation(), new ItemStack(Material.DIAMOND_SWORD));
+        EntityPickupItemEvent event = new EntityPickupItemEvent(plugin.getBoss(), sword, 0);
+        server.getPluginManager().callEvent(event);
+        assertTrue(event.isCancelled());
     }
 }

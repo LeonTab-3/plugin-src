@@ -5,9 +5,11 @@ import org.bukkit.ChatColor;
 import org.bukkit.NamespacedKey;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.AreaEffectCloud;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
+import org.bukkit.entity.TNTPrimed;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -86,6 +88,12 @@ public class NewbieProtectionPlugin extends JavaPlugin implements Listener {
     private static Player playerBehind(Entity attacker) {
         if (attacker instanceof Projectile projectile && projectile.getShooter() instanceof Player shooter) {
             return shooter;
+        }
+        if (attacker instanceof TNTPrimed tnt && tnt.getSource() instanceof Player source) {
+            return source;
+        }
+        if (attacker instanceof AreaEffectCloud cloud && cloud.getSource() instanceof Player source) {
+            return source;
         }
         return attacker instanceof Player player ? player : null;
     }

@@ -4,6 +4,7 @@ import org.bukkit.ChatColor;
 import org.bukkit.NamespacedKey;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.AreaEffectCloud;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
@@ -68,6 +69,9 @@ public class PvpTogglePlugin extends JavaPlugin implements Listener {
             return shooter;
         }
         if (damager instanceof TNTPrimed tnt && tnt.getSource() instanceof Player source) {
+            return source;
+        }
+        if (damager instanceof AreaEffectCloud cloud && cloud.getSource() instanceof Player source) {
             return source;
         }
         return damager instanceof Player player ? player : null;
