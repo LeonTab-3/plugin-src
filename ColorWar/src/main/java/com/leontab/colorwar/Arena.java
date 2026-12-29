@@ -77,8 +77,7 @@ class Arena {
     /** The teams start on opposite sides and look at each other. */
     Location startOf(Team team) {
         int side = team == Team.RED ? -1 : 1;
-        Location start = middle.getLocation().add(0.5 + side * (radius - 1), 1, 0.5);
-        start.setYaw(team == Team.RED ? -90 : 90);
-        return start;
+        return new Location(middle.getWorld(), middle.getX() + 0.5 + side * (radius - 1), middle.getY() + 1,
+                middle.getZ() + 0.5, side * 90, 0);
     }
 }
