@@ -6,13 +6,14 @@ import be.seeseemelk.mockbukkit.entity.PlayerMock;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Arrow;
-import org.bukkit.entity.EntityType;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.lang.reflect.Proxy;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -58,8 +59,9 @@ class OneArrowPluginTest {
     }
 
     private EntityDamageByEntityEvent arrowHits(PlayerMock shooter, PlayerMock victim) {
-        Arrow arrow = (Arrow) shooter.getWorld().spawnEntity(shooter.getLocation(), EntityType.ARROW);
-        arrow.setShooter(shooter);
+        // MockBukkit has no arrows, so this one only knows who shot it
+        Arrow arrow = (Arrow) Proxy.newProxyInstance(Arrow.class.getClassLoader(), new Class<?>[]{Arrow.class},
+                (proxy, method, args) -> method.getName().equals("getShooter") ? shooter : null);
         EntityDamageByEntityEvent event = new EntityDamageByEntityEvent(arrow, victim,
                 EntityDamageEvent.DamageCause.PROJECTILE, 2);
         server.getPluginManager().callEvent(event);

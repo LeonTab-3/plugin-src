@@ -45,13 +45,13 @@ class CountdownPluginTest {
     @Test
     void countsDownToZero() {
         player.performCommand("countdown 10s &bBig event");
-        assertEquals("§6§bBig event§6: 0:10", player.nextMessage());
+        assertEquals("§bBig event§6: 0:10", player.nextMessage());
         server.getScheduler().performTicks(9 * 20);
         assertTrue(plugin.isRunning());
         assertNull(player.nextMessage());
         server.getScheduler().performTicks(20);
         assertFalse(plugin.isRunning());
-        assertEquals("§6§bBig event§6: The time is up!", player.nextMessage());
+        assertEquals("§bBig event§6: The time is up!", player.nextMessage());
     }
 
     @Test
