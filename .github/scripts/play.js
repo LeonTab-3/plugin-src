@@ -92,6 +92,7 @@ const tests = {
   async Boomerang () {
     await goTo(90.5, GROUND, 10.5)
     await run(`summon cow 90.5 ${GROUND} 15.5 {NoAI:1b}`)
+    await expect('@e[type=cow,nbt={Health:10.0f}]', 'There is no healthy cow')
     await giveMarked('warped_fungus_on_a_stick', 'boomerang:boomerang')
     await bot.look(Math.PI, -0.1, true) // To the south
     await wait(300)
@@ -134,6 +135,7 @@ async function main () {
   await new Promise(resolve => bot.once('spawn', resolve))
   await wait(3000)
   await run('gamerule doMobLoot false')
+  await run('gamerule doMobSpawning false')
   for (const [name, test] of Object.entries(tests)) {
     console.log('TEST ' + name)
     try {
@@ -142,6 +144,7 @@ async function main () {
     } catch (error) {
       console.log(`[ERROR]: ${name}: ${error.message}`)
     }
+    bot.clearControlStates()
     await run('kill @e[type=!player]')
   }
   bot.quit()
