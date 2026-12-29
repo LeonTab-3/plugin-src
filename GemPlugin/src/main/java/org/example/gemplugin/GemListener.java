@@ -71,7 +71,7 @@ public class GemListener implements Listener {
     }
 
     // Handle player death (and potentially gem upgrade)
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onPlayerDeath(PlayerDeathEvent event) {
         Player deadPlayer = event.getEntity();
         Player killer = deadPlayer.getKiller();

@@ -203,7 +203,7 @@ public class HotPotatoPlugin extends JavaPlugin implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onDeath(PlayerDeathEvent event) {
         if (holder != null && players.contains(event.getEntity())) {
             removePlayer(event.getEntity(), event.getEntity().getName() + " died and is out.");

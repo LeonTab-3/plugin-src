@@ -283,7 +283,7 @@ public class MusicalChairsPlugin extends JavaPlugin implements Listener {
         event.blockList().removeIf(block -> circle != null && circle.isChair(block));
     }
 
-    @EventHandler(priority = EventPriority.MONITOR)
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onDeath(PlayerDeathEvent event) {
         if (isPlaying(event.getEntity())) {
             leave(event.getEntity());

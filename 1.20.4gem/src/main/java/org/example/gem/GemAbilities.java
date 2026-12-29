@@ -18,10 +18,13 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.entity.EntityTargetEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitTask;
@@ -49,12 +52,14 @@ public class GemAbilities implements Listener {
     // Tasks that end an ability. They are cancelled when it ends early, so that an old one never ends a newer use.
     private final Map<UUID, BukkitTask> flightTasks = new HashMap<>();
     private final Map<UUID, BukkitTask> spectatorTasks = new HashMap<>();
-    private final Map<UUID, GameMode> modeBeforeSpectator = new HashMap<>();
+    // Written on the player, so that nobody stays in spectator mode after a crash
+    private final NamespacedKey modeBeforeSpectatorKey;
     // Summoned mob and the player it belongs to
     private final Map<Mob, UUID> minions = new HashMap<>();
 
     public GemAbilities(GemPlugin plugin) {
         this.plugin = plugin;
+        this.modeBeforeSpectatorKey = new NamespacedKey(plugin, "mode_before_spectator");
     }
 
     /**
@@ -159,7 +164,8 @@ public class GemAbilities implements Listener {
                     return false;
                 }
                 player.sendMessage("Wind Gem Level 3: Entering spectator mode.");
-                modeBeforeSpectator.put(player.getUniqueId(), player.getGameMode());
+                player.getPersistentDataContainer().set(modeBeforeSpectatorKey, PersistentDataType.STRING,
+                        player.getGameMode().name());
                 player.setGameMode(GameMode.SPECTATOR);
                 cancel(spectatorTasks.put(player.getUniqueId(),
                         Bukkit.getScheduler().runTaskLater(plugin, () -> endSpectator(player), 20 * 20L)));
@@ -237,7 +243,7 @@ public class GemAbilities implements Listener {
                 mob.getEquipment().setItemInMainHand(new ItemStack(weapon));
                 mob.getEquipment().setItemInMainHandDropChance(0);
             }
-            minions.put(mob, owner.getUniqueId());
+            addMinion(mob, owner);
             if (target != null) {
                 mob.setTarget(target);
             }
@@ -250,6 +256,10 @@ public class GemAbilities implements Listener {
                 mob.remove();
             }
         }, MINION_LIFETIME_TICKS);
+    }
+
+    void addMinion(Mob mob, Player owner) {
+        minions.put(mob, owner.getUniqueId());
     }
 
     private List<Player> nearbyPlayers(Player player) {
@@ -304,10 +314,20 @@ public class GemAbilities implements Listener {
 
     private void endSpectator(Player player) {
         cancel(spectatorTasks.remove(player.getUniqueId()));
-        GameMode previous = modeBeforeSpectator.remove(player.getUniqueId());
-        if (previous != null && player.getGameMode() == GameMode.SPECTATOR) {
-            player.setGameMode(previous);
+        String previous = player.getPersistentDataContainer().get(modeBeforeSpectatorKey, PersistentDataType.STRING);
+        if (previous == null) {
+            return;
         }
+        player.getPersistentDataContainer().remove(modeBeforeSpectatorKey);
+        if (player.getGameMode() == GameMode.SPECTATOR) {
+            player.setGameMode(GameMode.valueOf(previous));
+        }
+    }
+
+    // Only does something after a crash, because leaving the server ends the spectator mode as well
+    @EventHandler
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        endSpectator(event.getPlayer());
     }
 
     // Without this, a player who leaves early would keep flying or stay in spectator mode
@@ -341,6 +361,15 @@ public class GemAbilities implements Listener {
         boolean sword = attacker.getInventory().getItemInMainHand().getType().name().endsWith("_SWORD");
         if (sword && isActive(swordBlockedUntil, attacker)) {
             event.setCancelled(true);
+        }
+    }
+
+    // Otherwise the gem would be a farm for bones and wither skeleton skulls
+    @EventHandler(ignoreCancelled = true)
+    public void onMinionDeath(EntityDeathEvent event) {
+        if (minions.containsKey(event.getEntity())) {
+            event.getDrops().clear();
+            event.setDroppedExp(0);
         }
     }
 

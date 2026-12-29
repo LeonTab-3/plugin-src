@@ -134,7 +134,7 @@ public class CombatLogPlugin extends JavaPlugin implements Listener {
     }
 
     // The fight is over for the winner too, unless somebody else hit them last
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onDeath(PlayerDeathEvent event) {
         UUID dead = event.getEntity().getUniqueId();
         List<UUID> over = new ArrayList<>();

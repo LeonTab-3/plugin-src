@@ -34,7 +34,7 @@ public class GemListener implements Listener {
     }
 
     // Killing another player upgrades the killer's gem
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onPlayerDeath(PlayerDeathEvent event) {
         Player killer = event.getEntity().getKiller();
         if (killer == null || killer.equals(event.getEntity())) {

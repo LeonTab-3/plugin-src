@@ -128,7 +128,7 @@ public class SkillsPlugin extends JavaPlugin implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onKill(EntityDeathEvent event) {
         if (event.getEntity() instanceof Monster && event.getEntity().getKiller() != null) {
             addPoints(event.getEntity().getKiller(), Skill.FIGHTING, KILL_POINTS);

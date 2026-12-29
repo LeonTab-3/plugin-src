@@ -232,7 +232,7 @@ public class BossFightPlugin extends JavaPlugin implements Listener {
         }
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onDeath(EntityDeathEvent event) {
         if (event.getEntity().getPersistentDataContainer().has(minionKey, PersistentDataType.BYTE)) {
             event.getDrops().clear();

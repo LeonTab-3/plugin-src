@@ -189,7 +189,7 @@ public class DuelPlugin extends JavaPlugin implements Listener {
     }
 
     // For example /kill, which is not damage that can be stopped
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onDeath(PlayerDeathEvent event) {
         Duel duel = duels.get(event.getEntity().getUniqueId());
         if (duel != null) {
