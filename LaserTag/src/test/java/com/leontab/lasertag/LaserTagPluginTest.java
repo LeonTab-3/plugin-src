@@ -152,7 +152,8 @@ class LaserTagPluginTest {
         alice.performCommand("lasertag");
         alice.performCommand("lasertag start");
         assertFalse(plugin.isRunning());
-        for (int slot = 0; slot < 36; slot++) {
+        // MockBukkit also counts the slots of the armor and the other hand
+        for (int slot = 0; slot < bob.getInventory().getSize(); slot++) {
             bob.getInventory().setItem(slot, new ItemStack(Material.DIRT, 64));
         }
         bob.performCommand("lasertag");
