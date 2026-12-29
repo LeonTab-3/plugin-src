@@ -20,7 +20,8 @@ for line in open('README.md', encoding='utf-8'):
             notes += [f'\n## {category}\n', '| Download | What it does | Commands |', '|---|---|---|']
         notes.append(f'| [{name}]({base}/{name}.jar) | {text} | {commands} |')
         plain = re.sub(r'\[([^\]]+)\]\([^)]+\)|`', r'\1', text)
-        assets.append(f'dist/{name}.jar#{name}.jar - {plain}')
+        label = ''.join(c for c in plain if ord(c) < 0x2000).strip()  # GitHub rejects emoji in labels
+        assets.append(f'dist/{name}.jar#{name}.jar - {label}')
         listed.add(f'{name}.jar')
 
 # A jar without a table row is still published.
