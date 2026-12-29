@@ -1,0 +1,5 @@
+# How long the music plays, in seconds. The time is random every round.
+shortest-music: 5
+longest-music: 14
+# The winner gets this
+reward: "DIAMOND 5"
