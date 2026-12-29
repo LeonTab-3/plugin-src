@@ -212,8 +212,9 @@ public class LuckyBlockPlugin extends JavaPlugin implements Listener {
             sender.sendMessage(ChatColor.RED + "The amount must be between 1 and 64.");
             return true;
         }
-        // Whatever does not fit into the inventory falls on the ground
-        for (ItemStack rest : target.getInventory().addItem(createItem(amount)).values()) {
+        // Whatever does not fit into the inventory falls on the ground. Dead players lose what is in it.
+        for (ItemStack rest : target.isDead() ? List.of(createItem(amount))
+                : target.getInventory().addItem(createItem(amount)).values()) {
             target.getWorld().dropItemNaturally(target.getLocation(), rest);
         }
         sender.sendMessage(ChatColor.GREEN + target.getName() + " got " + amount + "x Lucky Block.");

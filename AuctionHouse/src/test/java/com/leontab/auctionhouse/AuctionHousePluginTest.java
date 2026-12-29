@@ -4,6 +4,7 @@ import be.seeseemelk.mockbukkit.MockBukkit;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
 import org.bukkit.Material;
+import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -100,6 +101,16 @@ class AuctionHousePluginTest {
         server.getPluginManager().enablePlugin(plugin);
         seller.reconnect();
         assertTrue(has(seller, Material.DIAMOND, 4));
+    }
+
+    @Test
+    void deadSellerFindsThePayOnTheGround() {
+        sell("4");
+        seller.setHealth(0);
+        buyer.performCommand("ah");
+        buyer.simulateInventoryClick(0);
+        assertFalse(has(seller, Material.DIAMOND, 1));
+        assertEquals(4, seller.getWorld().getEntitiesByClass(Item.class).iterator().next().getItemStack().getAmount());
     }
 
     @Test

@@ -9,6 +9,7 @@ import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
+import org.bukkit.entity.Vehicle;
 import org.bukkit.event.Event;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
@@ -17,6 +18,7 @@ import org.bukkit.event.block.BlockFromToEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.vehicle.VehicleDamageEvent;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -150,5 +152,25 @@ class ClaimsPluginTest {
         plugin.onEnable();
         String[] kept = plugin.getDataFolder().list((folder, name) -> name.startsWith("claims.yml.broken-"));
         assertEquals(1, kept.length);
+    }
+
+    @Test
+    void slimesCanBeFought() {
+        Entity slime = owner.getWorld().spawnEntity(inside.getLocation(), EntityType.SLIME);
+        EntityDamageByEntityEvent event = new EntityDamageByEntityEvent(other, slime,
+                EntityDamageEvent.DamageCause.ENTITY_ATTACK, 5);
+        server.getPluginManager().callEvent(event);
+        assertFalse(event.isCancelled());
+    }
+
+    @Test
+    void minecartsAreProtected() {
+        Vehicle minecart = (Vehicle) owner.getWorld().spawnEntity(inside.getLocation(), EntityType.MINECART_CHEST);
+        VehicleDamageEvent stranger = new VehicleDamageEvent(minecart, other, 5);
+        server.getPluginManager().callEvent(stranger);
+        assertTrue(stranger.isCancelled());
+        VehicleDamageEvent own = new VehicleDamageEvent(minecart, owner, 5);
+        server.getPluginManager().callEvent(own);
+        assertFalse(own.isCancelled());
     }
 }

@@ -221,7 +221,9 @@ public class CaptureTheFlagPlugin extends JavaPlugin implements Listener {
         List<Player> winners = List.copyOf(team.players);
         endGame();
         for (Player winner : winners) {
-            for (ItemStack rest : winner.getInventory().addItem(reward.clone()).values()) {
+            // Dead players lose what is in their inventory
+            for (ItemStack rest : winner.isDead() ? List.of(reward.clone())
+                    : winner.getInventory().addItem(reward.clone()).values()) {
                 winner.getWorld().dropItemNaturally(winner.getLocation(), rest);
             }
         }

@@ -161,8 +161,8 @@ public class LifeStealPlugin extends JavaPlugin implements Listener {
         meta.setLore(List.of(ChatColor.GRAY + "Right-click to get one more heart"));
         meta.getPersistentDataContainer().set(heartItemKey, PersistentDataType.BYTE, (byte) 1);
         item.setItemMeta(meta);
-        // Falls on the ground when the inventory is full
-        for (ItemStack rest : player.getInventory().addItem(item).values()) {
+        // Falls on the ground when the inventory is full. Dead players lose what is in it.
+        for (ItemStack rest : player.isDead() ? List.of(item) : player.getInventory().addItem(item).values()) {
             player.getWorld().dropItemNaturally(player.getLocation(), rest);
         }
     }

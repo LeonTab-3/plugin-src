@@ -100,7 +100,9 @@ public class PlaytimePlugin extends JavaPlugin implements Listener {
 
     private void giveReward(Player player, int total) {
         player.sendMessage(ChatColor.GOLD + "Thank you for playing " + format(total) + "! Here is a reward.");
-        for (ItemStack rest : player.getInventory().addItem(reward.clone()).values()) {
+        // Dead players lose what is in their inventory
+        for (ItemStack rest : player.isDead() ? List.of(reward.clone())
+                : player.getInventory().addItem(reward.clone()).values()) {
             player.getWorld().dropItemNaturally(player.getLocation(), rest);
         }
     }
