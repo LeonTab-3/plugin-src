@@ -22,6 +22,9 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -138,5 +141,14 @@ class ClaimsPluginTest {
         BlockFromToEvent back = new BlockFromToEvent(inside, outside);
         server.getPluginManager().callEvent(back);
         assertFalse(back.isCancelled());
+    }
+
+    @Test
+    void aDamagedFileIsKept() throws IOException {
+        plugin.getDataFolder().mkdirs();
+        Files.writeString(new File(plugin.getDataFolder(), "claims.yml").toPath(), "a: [broken");
+        plugin.onEnable();
+        String[] kept = plugin.getDataFolder().list((folder, name) -> name.startsWith("claims.yml.broken-"));
+        assertEquals(1, kept.length);
     }
 }

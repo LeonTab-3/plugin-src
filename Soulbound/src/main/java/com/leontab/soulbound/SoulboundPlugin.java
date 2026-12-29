@@ -111,14 +111,14 @@ public class SoulboundPlugin extends JavaPlugin implements Listener {
     }
 
     // First, so that no other plugin puts the bound items into a chest
-    @EventHandler(priority = EventPriority.LOWEST)
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
     public void onDeath(PlayerDeathEvent event) {
         event.getDrops().removeIf(this::isBound);
     }
 
     // Last, because "keep inventory" would tell other plugins that nothing drops.
     // The server still drops everything in the list of drops, so the rest only has to leave the inventory.
-    @EventHandler(priority = EventPriority.MONITOR)
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void afterDeath(PlayerDeathEvent event) {
         PlayerInventory inventory = event.getEntity().getInventory();
         if (event.getKeepInventory()) {

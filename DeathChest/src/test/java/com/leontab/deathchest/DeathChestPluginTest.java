@@ -18,6 +18,10 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+
 class DeathChestPluginTest {
 
     private ServerMock server;
@@ -110,5 +114,24 @@ class DeathChestPluginTest {
         dieWithDiamonds();
         assertEquals(Material.STONE, block.getType());
         assertEquals(DeathChestPlugin.CHEST, above.getType());
+    }
+
+    @Test
+    void aDamagedFileIsKept() throws IOException {
+        plugin.getDataFolder().mkdirs();
+        Files.writeString(new File(plugin.getDataFolder(), "chests.yml").toPath(), "a: [broken");
+        plugin.onEnable();
+        String[] kept = plugin.getDataFolder().list((folder, name) -> name.startsWith("chests.yml.broken-"));
+        assertEquals(1, kept.length);
+    }
+
+    @Test
+    void anUnreadableEntryDoesNotDeleteTheOthers() throws IOException {
+        plugin.getDataFolder().mkdirs();
+        File file = new File(plugin.getDataFolder(), "chests.yml");
+        Files.writeString(file.toPath(), "chests:\n  '0':\n    owner: nonsense\n");
+        assertThrows(IllegalArgumentException.class, plugin::onEnable);
+        plugin.onDisable();
+        assertTrue(Files.readString(file.toPath()).contains("nonsense"));
     }
 }

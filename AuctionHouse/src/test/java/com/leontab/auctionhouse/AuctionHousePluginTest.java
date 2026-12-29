@@ -11,6 +11,10 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+
 class AuctionHousePluginTest {
 
     private ServerMock server;
@@ -115,5 +119,14 @@ class AuctionHousePluginTest {
         sell("cheap");
         assertTrue(plugin.getOffers().isEmpty());
         assertTrue(has(seller, Material.ELYTRA, 1));
+    }
+
+    @Test
+    void aDamagedFileIsKept() throws IOException {
+        plugin.getDataFolder().mkdirs();
+        Files.writeString(new File(plugin.getDataFolder(), "offers.yml").toPath(), "a: [broken");
+        plugin.onEnable();
+        String[] kept = plugin.getDataFolder().list((folder, name) -> name.startsWith("offers.yml.broken-"));
+        assertEquals(1, kept.length);
     }
 }

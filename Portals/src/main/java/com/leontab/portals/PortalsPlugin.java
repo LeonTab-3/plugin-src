@@ -9,6 +9,7 @@ import org.bukkit.World;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -46,7 +47,7 @@ public class PortalsPlugin extends JavaPlugin implements Listener {
     @Override
     public void onEnable() {
         dataFile = new File(getDataFolder(), "portals.yml");
-        YamlConfiguration data = YamlConfiguration.loadConfiguration(dataFile);
+        YamlConfiguration data = read(dataFile);
         portals.clear();
         for (String name : data.getKeys(false)) {
             ConfigurationSection portal = data.getConfigurationSection(name);
@@ -179,5 +180,26 @@ public class PortalsPlugin extends JavaPlugin implements Listener {
         if (player.teleport(goal)) {
             world.playSound(goal, Sound.ENTITY_ENDERMAN_TELEPORT, 1, 1);
         }
+    }
+
+    /** A damaged file is kept under another name, because the next save would overwrite it. */
+    private YamlConfiguration read(File file) {
+        YamlConfiguration data = new YamlConfiguration();
+        if (!file.exists()) {
+            return data;
+        }
+        try {
+            data.load(file);
+        } catch (IOException e) {
+            // The file may be fine, so nothing may overwrite it. This stops the plugin.
+            throw new IllegalStateException("Could not read " + file, e);
+        } catch (InvalidConfigurationException e) {
+            File copy = new File(file.getPath() + ".broken-" + System.currentTimeMillis());
+            if (!file.renameTo(copy)) {
+                throw new IllegalStateException("Could not read " + file + " and not rename it", e);
+            }
+            getLogger().log(Level.SEVERE, "Could not read " + file + ". It is kept as " + copy.getName() + ".", e);
+        }
+        return data;
     }
 }
