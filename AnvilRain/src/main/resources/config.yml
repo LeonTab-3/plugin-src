@@ -1,0 +1,6 @@
+# The size of the round floor: blocks from the middle to the edge
+radius: 7
+# Two times a second anvils fall. After this many seconds it is one more each time.
+more-every: 5
+# What the winner gets
+reward: "DIAMOND 5"
