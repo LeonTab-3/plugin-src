@@ -1,0 +1,14 @@
+name: Zipline
+version: '1.0'
+main: com.leontab.zipline.ZiplinePlugin
+api-version: '1.20'
+description: Ropes between two fences that players slide down.
+author: LeonTabasco
+commands:
+  zipline:
+    description: Shows how to build a zipline
+    usage: "/zipline"
+permissions:
+  zipline.use:
+    description: Lets the player ride ziplines
+    default: true
