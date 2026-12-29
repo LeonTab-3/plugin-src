@@ -61,10 +61,15 @@ class ZiplinePluginTest {
         click(high);
     }
 
+    private void buildAndEmptyHand() {
+        build();
+        assertEquals(0, player.getInventory().getItemInMainHand().getAmount());
+        player.getInventory().setItemInMainHand(null);
+    }
+
     @Test
     void itStartsAtTheHigherFence() {
-        build();
-        assertTrue(player.getInventory().getItemInMainHand().getType().isAir());
+        buildAndEmptyHand();
         click(low);
         assertFalse(plugin.isRiding(player));
         click(high);
@@ -74,8 +79,9 @@ class ZiplinePluginTest {
 
     @Test
     void leavingEndsTheRide() {
-        build();
+        buildAndEmptyHand();
         click(high);
+        assertTrue(plugin.isRiding(player));
         player.leaveVehicle();
         server.getScheduler().performOneTick();
         assertFalse(plugin.isRiding(player));
@@ -105,6 +111,7 @@ class ZiplinePluginTest {
     void withoutAFenceTheRopeFallsDown() {
         build();
         low.setType(Material.AIR);
+        low.getChunk().load(); // MockBukkit does not do this on its own
         plugin.checkLines();
         assertTrue(plugin.getLines().isEmpty());
         assertEquals(1, player.getWorld().getEntitiesByClass(Item.class).size());
