@@ -451,6 +451,54 @@ const tests = {
     if (!await isTrue(`blocks 945 ${GROUND - 1} 10 955 ${GROUND - 1} 25 945 ${GROUND + 20} 10 all`)) throw new Error('Blocks are broken')
   },
 
+  async LavaWalker () {
+    await goTo(1060.5, GROUND, 10.5)
+    await run('clear Tester')
+    const boots = 'PublicBukkitValues:{"lavawalker:boots":1b}'
+    await run('item replace entity Tester armor.feet with diamond_boots'
+      + (version.startsWith('1.20') ? `{${boots}}` : `[custom_data={${boots}}]`))
+    await run(`fill 1058 ${GROUND - 1} 12 1062 ${GROUND - 1} 23 lava`)
+    await bot.look(Math.PI, 0, true) // To the south
+    bot.setControlState('forward', true)
+    await wait(1900)
+    bot.clearControlStates()
+    await wait(300)
+    if (bot.entity.position.z < 14 || bot.entity.position.y < GROUND - 0.1) throw new Error('The player sank: ' + bot.entity.position)
+    if (bot.health < 20) throw new Error('The lava hurt: ' + bot.health)
+    if (!await isTrue(`block 1060 ${GROUND - 1} ${Math.floor(bot.entity.position.z)} basalt`)) throw new Error('The lava is not solid')
+    await goTo(1070.5, GROUND, 10.5)
+    await wait(4000)
+    if (!await isTrue(`block 1060 ${GROUND - 1} 14 lava`)) throw new Error('The lava did not come back')
+  },
+
+  async EggHunt () {
+    await goTo(1200.5, GROUND, 10.5)
+    await run('clear Tester')
+    await run('egghunt start 3')
+    await wait(1000)
+    for (let left = 3; left > 0; left--) {
+      const eggs = bot.findBlocks({ matching: block => block.name === 'turtle_egg', maxDistance: 80, count: 10 })
+      if (eggs.length !== left) throw new Error(`There are ${eggs.length} eggs, not ${left}`)
+      await goTo(eggs[0].x + 1.5, GROUND, eggs[0].z + 0.5)
+      await clickBlock(eggs[0].x, eggs[0].y, eggs[0].z)
+    }
+    await wait(500)
+    if (bot.heldItem?.name !== 'diamond' || bot.heldItem.count !== 3) throw new Error('The winner has no reward')
+  },
+
+  async Mines () {
+    await goTo(1300.5, GROUND, 10.5)
+    await run('mine create ores 2 2')
+    await wait(500)
+    if (await isTrue(`block 1300 ${GROUND - 1} 10 grass_block`)) throw new Error('The mine is not filled')
+    await run(`fill 1300 ${GROUND - 2} 10 1300 ${GROUND - 1} 10 air`)
+    await goTo(1300.5, GROUND - 2, 10.5)
+    await run('mine reset ores')
+    await wait(700)
+    if (Math.abs(bot.entity.position.y - GROUND) > 0.1) throw new Error('The player is stuck: ' + bot.entity.position)
+    if (await isTrue(`block 1300 ${GROUND - 1} 10 air`)) throw new Error('The mine was not filled again')
+  },
+
   async XpBottles () {
     await goTo(980.5, GROUND, 10.5)
     await run('experience set Tester 0 points')

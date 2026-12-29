@@ -1,0 +1,12 @@
+# Every mine is filled again after this many minutes. 0 = only when it is nearly empty
+reset-minutes: 15
+# And when less than this many percent of its blocks are left. 0 = only after the time
+reset-percent: 30
+# What the mines are made of. Twice the number = twice as often
+blocks:
+  STONE: 70
+  COAL_ORE: 12
+  IRON_ORE: 9
+  GOLD_ORE: 4
+  LAPIS_ORE: 3
+  DIAMOND_ORE: 2

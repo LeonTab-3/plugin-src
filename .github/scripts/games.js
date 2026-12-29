@@ -64,13 +64,13 @@ async function hit (attacker, victim) {
   attacker.attack(target)
 }
 
-/** Walks over flat ground until the player is at this place. */
-async function walk (bot, x, z, seconds = 8) {
+/** Walks over flat ground until the player is at this place or hears this text. */
+async function walk (bot, x, z, seconds = 8, until = null) {
   const target = new Vec3(x, bot.entity.position.y, z)
   for (let i = 0; i < seconds * 20; i++) {
     target.y = bot.entity.position.y
     const distance = bot.entity.position.distanceTo(target)
-    if (distance < 0.25) break
+    if (distance < 0.25 || until && heard.some(line => until.test(line))) break
     await bot.lookAt(target.offset(0, 1.6, 0), true)
     bot.setControlState('sneak', distance < 1.5) // Slowly, to stop at the right place
     bot.setControlState('forward', true)
@@ -275,7 +275,8 @@ const games = {
       await hear(/Tester took the flag/)
       await wait(200)
       check(tester.blockAt(new Vec3(other, GROUND, 0.5)).name === 'air', 'The flag is still there')
-      await walk(tester, own, 0.5)
+      // After the last point the game is over, so Tester must not walk on
+      await walk(tester, own, 0.5, 8, /scored for team/)
       await hear(isRed ? new RegExp(`Red ${i} : 0 Blue`) : new RegExp(`Red 0 : ${i} Blue`))
     }
     await hear(/Team .*(Red|Blue).* won Capture the Flag/)
@@ -385,6 +386,36 @@ const games = {
     await wait(1000)
     check(monsters() === 0, 'The monsters are still there')
     check(isAtStart(tester, 1200, 0.5) && isAtStart(friend, 1200, 3.5), 'The players are not back')
+  },
+
+  async LaserTag () {
+    await prepare(1600)
+    await run(friend, 'lasertag')
+    await run(tester, 'lasertag')
+    await run(tester, 'lasertag start')
+    await wait(500)
+    for (const bot of [tester, friend]) {
+      bot.setQuickBarSlot(0)
+      check(bot.heldItem?.name === 'blaze_rod', bot.username + ' has no laser')
+    }
+    await run(tester, `tp Friend 1600.5 ${GROUND} 20.5`)
+    await wait(500)
+    await tester.lookAt(friend.entity.position.offset(0, 5, 0), true) // Above the head
+    await wait(200)
+    tester.activateItem()
+    await wait(1000)
+    check(!heard.some(line => /You hit/.test(line)), 'The laser hits everything')
+    await tester.lookAt(friend.entity.position.offset(0, 1.2, 0), true)
+    await wait(200)
+    tester.activateItem()
+    await hear(/You hit Friend! Points: 1/)
+    check(friend.health === 20, 'The laser hurt')
+    await friend.lookAt(tester.entity.position.offset(0, 1.2, 0), true)
+    friend.activateItem()
+    await hear(/You were hit and cannot shoot yet/)
+    await run(friend, 'lasertag stop')
+    await wait(500)
+    check(tester.inventory.items().length === 0 && friend.inventory.items().length === 0, 'The lasers are still there')
   },
 
   async TicTacToe () {

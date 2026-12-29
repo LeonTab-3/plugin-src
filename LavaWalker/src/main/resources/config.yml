@@ -1,0 +1,4 @@
+# How many blocks around the player get solid
+radius: 2
+# After this many seconds they turn into lava again
+seconds: 3
