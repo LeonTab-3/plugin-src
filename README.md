@@ -294,7 +294,7 @@ bash Killtoken/gradlew -p Killtoken build
 
 ### Automatic tests
 
-Every change on `main` and every pull request [builds all plugins](.github/workflows/build.yml) and runs their tests. Then real Paper servers with all plugins that fit the version start on 1.20.4 and 1.21.1, and two test players try the commands. On another server, a player really [uses some of the plugins](.github/scripts/play.js), for example rides a zipline, and two players [play some of the minigames](.github/scripts/games.js) against each other.
+Every change on `main` and every pull request [builds all plugins](.github/workflows/build.yml) and runs their tests. Then real Paper servers with all plugins that fit the version start on 1.20.4 and 1.21.1, and two test players try the commands. On another server, a player really [uses some of the plugins](.github/scripts/play.js), for example rides a zipline, and two players [play many of the minigames](.github/scripts/games.js) against each other.
 
 ## Bugs and ideas
 
