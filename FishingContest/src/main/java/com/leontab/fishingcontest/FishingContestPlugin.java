@@ -155,7 +155,9 @@ public class FishingContestPlugin extends JavaPlugin implements Listener {
             if (winner != null) {
                 Bukkit.broadcastMessage(ChatColor.AQUA + winner.getName() + " won the fishing contest with "
                         + kilos(entry.getValue().grams()) + "!");
-                for (ItemStack rest : winner.getInventory().addItem(reward.clone()).values()) {
+                // Dead players lose what is in their inventory
+                for (ItemStack rest : winner.isDead() ? List.of(reward.clone())
+                        : winner.getInventory().addItem(reward.clone()).values()) {
                     winner.getWorld().dropItemNaturally(winner.getLocation(), rest);
                 }
                 return;

@@ -10,6 +10,7 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.Material;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -83,7 +84,9 @@ public class GemListener implements Listener {
         Gem gem = getGem(killer);
         if (gem != null) {
             // Give a Gem Upgrader (dropped on the ground if the inventory is full) and upgrade the killer's gem
-            for (ItemStack rest : killer.getInventory().addItem(new ItemStack(Material.DIAMOND, 1)).values()) {
+            // Dead players lose what is in their inventory
+            for (ItemStack rest : killer.isDead() ? Collections.singletonList(new ItemStack(Material.DIAMOND, 1))
+                    : killer.getInventory().addItem(new ItemStack(Material.DIAMOND, 1)).values()) {
                 killer.getWorld().dropItemNaturally(killer.getLocation(), rest);
             }
             gem.upgrade();

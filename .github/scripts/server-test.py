@@ -20,7 +20,7 @@ import yaml
 
 PROTOCOL_LIB = "https://github.com/dmulloy2/ProtocolLib/releases/download/5.3.0/ProtocolLib.jar"
 START_SECONDS = 240
-PLAYED = ["Boomerang", "Carry", "MobCatcher", "Seats", "Zipline"]  # Every one has a test in play.js
+PLAYED = ["Boomerang", "Carry", "Elevator", "JumpPads", "MobCatcher", "Seats", "Zipline"]  # Every one has a test in play.js
 RUN_SECONDS = 25  # Long enough for the repeating tasks of the plugins
 
 

@@ -118,6 +118,29 @@ const tests = {
     if (!/passed/i.test(text)) throw new Error('The player does not carry the cow')
   },
 
+  async Elevator () {
+    await run(`tp Tester 178.5 ${GROUND} 10.5 0 0`)
+    await run(`setblock 180 ${GROUND - 1} 10 lapis_block`)
+    await run(`setblock 180 ${GROUND + 9} 10 lapis_block`)
+    await goTo(180.5, GROUND, 10.5)
+    bot.setControlState('jump', true)
+    await wait(200)
+    bot.setControlState('jump', false)
+    await expect(`@a[name=Tester,x=180.5,y=${GROUND + 10},z=10.5,distance=..1.5]`, 'The elevator did not go up')
+    await wait(500)
+    bot.setControlState('sneak', true)
+    await expect(`@a[name=Tester,x=180.5,y=${GROUND},z=10.5,distance=..1.5]`, 'The elevator did not go down')
+  },
+
+  async JumpPads () {
+    await run(`tp Tester 208.5 ${GROUND} 10.5 0 0`)
+    await run(`setblock 210 ${GROUND - 1} 10 slime_block`)
+    await run(`setblock 210 ${GROUND} 10 stone_pressure_plate`)
+    await goTo(210.5, GROUND, 10.5)
+    await wait(3000)
+    await expect(`@a[name=Tester,x=210.5,y=${GROUND},z=10.5,distance=5..40]`, 'The player did not fly')
+  },
+
   async Seats () {
     await goTo(150.5, GROUND, 10.5)
     await run('clear Tester')

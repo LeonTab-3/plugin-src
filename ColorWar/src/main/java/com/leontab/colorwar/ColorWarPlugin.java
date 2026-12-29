@@ -244,7 +244,9 @@ public class ColorWarPlugin extends JavaPlugin implements Listener {
                 + ChatColor.BLUE + blue + ChatColor.AQUA + (winner == null ? ". Nobody wins."
                 : ". Team " + winner.color + winner.title + ChatColor.AQUA + " wins!"));
         for (Player player : winners) {
-            for (ItemStack rest : player.getInventory().addItem(reward.clone()).values()) {
+            // Dead players lose what is in their inventory
+            for (ItemStack rest : player.isDead() ? List.of(reward.clone())
+                    : player.getInventory().addItem(reward.clone()).values()) {
                 player.getWorld().dropItemNaturally(player.getLocation(), rest);
             }
         }

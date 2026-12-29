@@ -8,9 +8,9 @@ import org.bukkit.block.BlockState;
 import org.bukkit.block.data.Ageable;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Enemy;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Item;
-import org.bukkit.entity.Monster;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
@@ -130,7 +130,7 @@ public class SkillsPlugin extends JavaPlugin implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onKill(EntityDeathEvent event) {
-        if (event.getEntity() instanceof Monster && event.getEntity().getKiller() != null) {
+        if (event.getEntity() instanceof Enemy && event.getEntity().getKiller() != null) {
             addPoints(event.getEntity().getKiller(), Skill.FIGHTING, KILL_POINTS);
         }
     }

@@ -186,7 +186,9 @@ public class BlockShufflePlugin extends JavaPlugin implements Listener {
         Player winner = playing.keySet().iterator().next();
         endGame();
         Bukkit.broadcastMessage(ChatColor.LIGHT_PURPLE + winner.getName() + " won Block Shuffle!");
-        for (ItemStack rest : winner.getInventory().addItem(reward.clone()).values()) {
+        // Dead players lose what is in their inventory
+        for (ItemStack rest : winner.isDead() ? List.of(reward.clone())
+                : winner.getInventory().addItem(reward.clone()).values()) {
             winner.getWorld().dropItemNaturally(winner.getLocation(), rest);
         }
         return true;

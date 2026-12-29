@@ -278,8 +278,9 @@ public class BossFightPlugin extends JavaPlugin implements Listener {
 
     private void give(Player player, List<ItemStack> items) {
         for (ItemStack item : items) {
-            // Whatever does not fit into the inventory falls on the ground
-            for (ItemStack rest : player.getInventory().addItem(item.clone()).values()) {
+            // Whatever does not fit into the inventory falls on the ground. Dead players lose what is in it.
+            for (ItemStack rest : player.isDead() ? List.of(item.clone())
+                    : player.getInventory().addItem(item.clone()).values()) {
                 player.getWorld().dropItemNaturally(player.getLocation(), rest);
             }
         }

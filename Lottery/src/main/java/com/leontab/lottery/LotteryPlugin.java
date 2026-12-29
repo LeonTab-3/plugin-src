@@ -19,6 +19,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
@@ -166,8 +167,8 @@ public class LotteryPlugin extends JavaPlugin implements Listener {
         while (left > 0) {
             ItemStack stack = new ItemStack(currency, Math.min(left, currency.getMaxStackSize()));
             left -= stack.getAmount();
-            // Whatever does not fit into the inventory falls on the ground
-            for (ItemStack rest : player.getInventory().addItem(stack).values()) {
+            // Whatever does not fit into the inventory falls on the ground. Dead players lose what is in it.
+            for (ItemStack rest : player.isDead() ? List.of(stack) : player.getInventory().addItem(stack).values()) {
                 player.getWorld().dropItemNaturally(player.getLocation(), rest);
             }
         }

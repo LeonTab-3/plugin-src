@@ -9,7 +9,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Monster;
+import org.bukkit.entity.Enemy;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -163,7 +163,7 @@ public class ServerGoalsPlugin extends JavaPlugin implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onKill(EntityDeathEvent event) {
-        if (event.getEntity() instanceof Monster && event.getEntity().getKiller() != null) {
+        if (event.getEntity() instanceof Enemy && event.getEntity().getKiller() != null) {
             help(event.getEntity().getKiller(), Goal.Type.KILL);
         }
     }

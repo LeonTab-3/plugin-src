@@ -166,7 +166,9 @@ public class InfectionPlugin extends JavaPlugin implements Listener {
         List<Player> rewarded = List.copyOf(winners);
         endGame();
         for (Player winner : rewarded) {
-            for (ItemStack rest : winner.getInventory().addItem(reward.clone()).values()) {
+            // Dead players lose what is in their inventory
+            for (ItemStack rest : winner.isDead() ? List.of(reward.clone())
+                    : winner.getInventory().addItem(reward.clone()).values()) {
                 winner.getWorld().dropItemNaturally(winner.getLocation(), rest);
             }
         }

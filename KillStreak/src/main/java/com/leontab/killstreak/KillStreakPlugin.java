@@ -112,8 +112,9 @@ public class KillStreakPlugin extends JavaPlugin implements Listener {
             Bukkit.broadcastMessage(milestone.message().replace("%player%", killer.getName()));
         }
         if (milestone.reward() != null) {
-            // Whatever does not fit into the inventory falls on the ground
-            for (ItemStack rest : killer.getInventory().addItem(milestone.reward().clone()).values()) {
+            // Whatever does not fit into the inventory falls on the ground. Dead players lose what is in it.
+            for (ItemStack rest : killer.isDead() ? List.of(milestone.reward().clone())
+                    : killer.getInventory().addItem(milestone.reward().clone()).values()) {
                 killer.getWorld().dropItemNaturally(killer.getLocation(), rest);
             }
         }
