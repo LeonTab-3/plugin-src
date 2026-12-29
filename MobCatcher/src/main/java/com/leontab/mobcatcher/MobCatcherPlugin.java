@@ -166,8 +166,12 @@ public class MobCatcherPlugin extends JavaPlugin implements Listener {
         return Character.toUpperCase(name.charAt(0)) + name.substring(1);
     }
 
-    /** Takes one ball and gives the other one. */
+    /** Takes one ball out of the hand and gives the other one. */
     private void exchange(Player player, ItemStack old, ItemStack ball) {
+        if (old.getAmount() == 1) {
+            player.getInventory().setItemInMainHand(ball);
+            return;
+        }
         old.setAmount(old.getAmount() - 1);
         for (ItemStack rest : player.getInventory().addItem(ball).values()) {
             player.getWorld().dropItem(player.getLocation(), rest);
