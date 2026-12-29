@@ -24,12 +24,13 @@ START_SECONDS = 240
 # Every one has a test in play.js
 PLAYED = ["AutoReplant", "Boomerang", "BridgeEgg", "Carry", "Compactor", "DeathChest", "DoubleDoors", "DoubleJump",
           "EggHunt", "Elevator", "FastLeaves", "FastRoads", "ForeverYoung", "Glider", "HalfSlabs", "Hammer", "Hook",
-          "InvisFrames", "JumpPads", "LavaSponge", "LavaWalker", "LuckyBlock", "Magnet", "Mines", "MobCatcher",
-          "PocketTotem", "Refill", "Seats", "SilkSpawners", "Soulbound", "ThrowTnt", "ToolSaver", "TorchArrows",
-          "VeinMiner", "Wands", "XpBottles", "Zipline"]
+          "HorseStats", "InvisFrames", "JumpPads", "LavaSponge", "LavaWalker", "LuckyBlock", "Magnet", "Mines",
+          "MobCatcher", "PocketTotem", "Refill", "Seats", "SilkSpawners", "Soulbound", "ThrowTnt", "ToolSaver",
+          "TorchArrows", "VeinMiner", "Wands", "XpBottles", "Zipline"]
 # Every one has a test in games.js
-GAMES = ["BlockParty", "CaptureTheFlag", "Duel", "GunGame", "HideAndSeek", "HotPotato", "KingOfTheHill", "LaserTag",
-         "MobArena", "OneArrow", "RedLight", "SnowFight", "Spleef", "TicTacToe", "TntRun", "Tpa", "Trade"]
+GAMES = ["AnvilRain", "BlockParty", "CaptureTheFlag", "Duel", "GunGame", "HideAndSeek", "HotPotato", "KingOfTheHill",
+         "LaserTag", "MobArena", "OneArrow", "RedLight", "SnowFight", "Spleef", "Sumo", "TicTacToe", "TntRun", "Tpa",
+         "Trade"]
 RUN_SECONDS = 25  # Long enough for the repeating tasks of the plugins
 
 

@@ -1,0 +1,14 @@
+name: Sumo
+version: '1.0'
+main: com.leontab.sumo.SumoPlugin
+api-version: '1.20'
+description: Push the others off a round arena that gets smaller and smaller.
+author: LeonTabasco
+commands:
+  sumo:
+    description: Joins or leaves the next round, or manages the arena
+    usage: "/sumo, /sumo arena, /sumo start or /sumo stop"
+permissions:
+  sumo.manage:
+    description: Set the arena, start and stop the game
+    default: op

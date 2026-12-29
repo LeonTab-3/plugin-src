@@ -1,0 +1,7 @@
+# The size of the round floor: blocks from the middle to the edge
+radius: 6
+# It loses one block at the edge every few seconds, down to the smallest size
+shrink-seconds: 20
+smallest-radius: 2
+# What the winner gets
+reward: "DIAMOND 5"

@@ -25,8 +25,15 @@ for dir in */; do
 
   if [ -f "$plugin/pom.xml" ]; then
     output=target
-    mvn -B -ntp -f "$plugin/pom.xml" clean package >"$log" 2>&1
-    status=$?
+    # Maven Central sometimes refuses with "too many requests" for a moment
+    for pause in 30 90 0; do
+      mvn -B -ntp -f "$plugin/pom.xml" clean package >"$log" 2>&1
+      status=$?
+      if [ $status -eq 0 ] || ! grep -q 'status code: 429' "$log"; then
+        break
+      fi
+      sleep $pause
+    done
   else
     output=build/libs
     # blacklist has no wrapper script of its own, so both Gradle plugins use the one from Killtoken
