@@ -1,0 +1,158 @@
+// A player tries the plugins that the unit tests cannot cover, because those need real physics and real mobs.
+const mineflayer = require('mineflayer')
+const { Vec3 } = require('vec3')
+
+const version = process.argv[2]
+const GROUND = -59 // Where somebody stands in the flat world
+const wait = millis => new Promise(resolve => setTimeout(resolve, millis))
+let bot
+
+async function run (command) {
+  bot.chat('/' + command)
+  await wait(300)
+}
+
+/** Whether the server finds an entity like this. */
+async function exists (selector) {
+  const answer = bot.awaitMessage(/Test (passed|failed)/i)
+  bot.chat(`/execute if entity ${selector}`)
+  const text = await Promise.race([answer, wait(5000)])
+  if (text === undefined) throw new Error('The server did not answer: ' + selector)
+  return /passed/i.test(text)
+}
+
+async function expect (selector, message) {
+  for (let i = 0; i < 10; i++) {
+    if (await exists(selector)) return
+    await wait(300)
+  }
+  throw new Error(message)
+}
+
+async function goTo (x, y, z) {
+  await run(`tp Tester ${x} ${y} ${z} 0 0`)
+  await wait(700) // The blocks have to arrive
+}
+
+/** Gives an item that the plugin recognizes by this mark. */
+async function giveMarked (item, mark) {
+  await run('clear Tester')
+  const values = `PublicBukkitValues:{"${mark}":1b}`
+  await run(version.startsWith('1.20') ? `give Tester ${item}{${values}}` : `give Tester ${item}[custom_data={${values}}]`)
+  bot.setQuickBarSlot(0)
+  await wait(300)
+  if (!bot.heldItem) throw new Error('The item did not arrive')
+}
+
+async function clickBlock (x, y, z) {
+  await bot.activateBlock(bot.blockAt(new Vec3(x, y, z)), new Vec3(0, 1, 0))
+  await wait(500)
+}
+
+async function clickCow (sneaking) {
+  const cow = bot.nearestEntity(entity => entity.name === 'cow')
+  if (!cow) throw new Error('There is no cow')
+  await bot.lookAt(cow.position.offset(0, 0.7, 0), true)
+  // The function of mineflayer always says that the player is not sneaking
+  bot._client.write('use_entity', { target: cow.id, mouse: 0, hand: 0, sneaking })
+  await wait(500)
+}
+
+const tests = {
+  async Zipline () {
+    await goTo(8, GROUND, 10)
+    await run('setblock 9 -50 10 stone')
+    await run('setblock 10 -49 10 oak_fence')
+    await run(`setblock 30 ${GROUND} 10 oak_fence`)
+    await giveMarked('warped_fungus_on_a_stick', 'zipline:zipline')
+    await goTo(32.5, GROUND, 10.5)
+    await clickBlock(30, GROUND, 10)
+    await goTo(9.5, -49, 10.5)
+    await clickBlock(10, -49, 10)
+    if (bot.heldItem) throw new Error('The zipline was not built')
+    await clickBlock(10, -49, 10)
+    await expect('@e[type=armor_stand]', 'The ride did not start')
+    await wait(4000)
+    await expect('@a[name=Tester,x=30.5,y=-57.5,z=10.5,distance=..2.5]', 'The player did not arrive: ' + bot.entity.position)
+    if (await exists('@e[type=armor_stand]')) throw new Error('The seat is still there')
+  },
+
+  async MobCatcher () {
+    await goTo(60.5, GROUND, 10.5)
+    await run(`summon cow 60.5 ${GROUND} 12.5 {NoAI:1b,CustomName:'"Berta"'}`)
+    await giveMarked('firework_star', 'mobcatcher:ball')
+    await clickCow(false)
+    if (await exists('@e[type=cow]')) throw new Error('The cow was not caught')
+    if (!JSON.stringify(bot.heldItem).includes('mobcatcher:data')) throw new Error('The cow is not in the ball')
+    await clickBlock(62, GROUND - 1, 10)
+    await expect(`@e[type=cow,name=Berta,x=62.5,y=${GROUND},z=10.5,distance=..1]`, 'The cow did not come out')
+    if (JSON.stringify(bot.heldItem).includes('mobcatcher:data')) throw new Error('The ball is still full')
+  },
+
+  async Boomerang () {
+    await goTo(90.5, GROUND, 10.5)
+    await run(`summon cow 90.5 ${GROUND} 15.5 {NoAI:1b}`)
+    await giveMarked('warped_fungus_on_a_stick', 'boomerang:boomerang')
+    await bot.look(Math.PI, -0.1, true) // To the south
+    await wait(300)
+    bot.activateItem()
+    await wait(3500)
+    if (await exists('@e[type=cow,nbt={Health:10.0f}]')) throw new Error('The boomerang did not hit the cow')
+    if (await exists('@e[type=item]')) throw new Error('The boomerang did not come back')
+    if (!bot.heldItem) throw new Error('The boomerang is gone')
+  },
+
+  async Carry () {
+    await goTo(120.5, GROUND, 10.5)
+    await run('clear Tester')
+    await run(`summon cow 120.5 ${GROUND} 12.5 {NoAI:1b}`)
+    bot.setControlState('sneak', true)
+    await wait(300)
+    await clickCow(true)
+    const carried = '@e[type=cow] on vehicle if entity @s[name=Tester]'
+    const answer = bot.awaitMessage(/Test (passed|failed)/i)
+    bot.chat(`/execute as ${carried}`)
+    const text = await Promise.race([answer, wait(3000)])
+    bot.setControlState('sneak', false)
+    if (!/passed/i.test(text)) throw new Error('The player does not carry the cow')
+  },
+
+  async Seats () {
+    await goTo(150.5, GROUND, 10.5)
+    await run('clear Tester')
+    await run(`setblock 150 ${GROUND} 12 oak_stairs`)
+    await clickBlock(150, GROUND, 12)
+    await expect('@e[type=armor_stand]', 'The player does not sit')
+  }
+}
+
+async function main () {
+  bot = mineflayer.createBot({ host: '127.0.0.1', username: 'Tester', version, auth: 'offline' })
+  bot.on('messagestr', text => console.log('  ' + text))
+  bot.on('kicked', reason => fail('The player was kicked: ' + JSON.stringify(reason)))
+  bot.on('error', error => fail('The player lost the connection: ' + error))
+  await new Promise(resolve => bot.once('spawn', resolve))
+  await wait(3000)
+  await run('gamerule doMobLoot false')
+  for (const [name, test] of Object.entries(tests)) {
+    console.log('TEST ' + name)
+    try {
+      await test()
+      console.log('PASSED ' + name)
+    } catch (error) {
+      console.log(`[ERROR]: ${name}: ${error.message}`)
+    }
+    await run('kill @e[type=!player]')
+  }
+  bot.quit()
+  console.log('FINISHED')
+  await wait(1000)
+  process.exit(0)
+}
+
+function fail (message) {
+  console.log('[ERROR]: ' + message)
+  process.exit(1)
+}
+
+main()
