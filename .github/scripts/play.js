@@ -55,6 +55,8 @@ async function giveMarked (item, mark, value = '1b') {
 }
 
 async function dig (x, y, z) {
+  // Mineflayer can't read the enchantments of 1.21 and fails to compute the dig time
+  bot.heldItem?.componentMap?.delete('enchantments')
   await bot.dig(bot.blockAt(new Vec3(x, y, z)), true, new Vec3(0, 0, -1))
   await wait(500)
 }
