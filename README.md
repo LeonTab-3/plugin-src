@@ -2,7 +2,7 @@
 
 # ⛏️ Minecraft Plugins
 
-**405 ready-to-use plugins for Paper servers**<br>
+**430 ready-to-use plugins for Paper servers**<br>
 Minigames, PvP, economy, teleports, staff tools and more. Install only the ones you want.
 
 [![Build](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml?query=branch%3Amain)
@@ -41,7 +41,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 
 | Category | Plugins |
 |---|---:|
-| [Minigames & Events](#minigames--events) | 82 |
+| [Minigames & Events](#minigames--events) | 107 |
 | [PvP & Combat](#pvp--combat) | 19 |
 | [Abilities, Gems & Items](#abilities-gems--items) | 62 |
 | [Economy & Rewards](#economy--rewards) | 33 |
@@ -58,6 +58,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [AnvilRain](AnvilRain) | Anvils fall from the sky. The last player who is not hit wins. | `/anvilrain` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AnvilRain-v1.0) |
 | [Assassins](Assassins) | Everybody has one secret target. Kill it and get the next one. | `/assassins` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Assassins-v1.0) |
 | [Battleship](Battleship) | Two players hide their ships and try to hit the ones of the other. | `/battleship` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Battleship-v1.0) |
+| [BinaryPuzzle](BinaryPuzzle) | Fill the grid with two colors. Never three in a row, and every line has half of each. | `/binarypuzzle` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/BinaryPuzzle-v1.0) |
 | [Bingo](Bingo) | Everyone looks for the same items. Three in a row wins. | `/bingo` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Bingo-v1.0) |
 | [Blackjack](Blackjack) | Play cards against the server. Come close to 21, but not over it. | `/blackjack` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Blackjack-v1.0) |
 | [BlockParty](BlockParty) | Run to the right color before the rest of the floor disappears. | `/blockparty` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/BlockParty-v1.0) |
@@ -67,12 +68,16 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [CakeRace](CakeRace) | Eat your cakes faster than everybody else. | `/cakerace` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/CakeRace-v1.0) |
 | [CaptureTheFlag](CaptureTheFlag) | Two teams, two flags. Steal the other flag and bring it home. | `/ctf` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/CaptureTheFlag-v1.0) |
 | [ChatGames](ChatGames) | Small riddles in the chat with rewards for the fastest. | `/chatgame` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ChatGames-v1.0) |
+| [Checkers](Checkers) | Two players jump over each other's pieces on a small checkers board. | `/checkers` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Checkers-v1.0) |
 | [ChickenHunt](ChickenHunt) | Shoot the chickens that fly over the field. Golden ones count five times. | `/chickenhunt` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ChickenHunt-v1.0) |
 | [CoinRush](CoinRush) | Coins appear everywhere. Who collects the most before the time is over? | `/coinrush` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/CoinRush-v1.0) |
+| [ColorSort](ColorSort) | Pour the colors from glass to glass until every glass has only one color. | `/colorsort` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ColorSort-v1.0) |
 | [ColorWar](ColorWar) | Two teams paint the floor by walking over it. Who has more of it at the end wins. | `/colorwar` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ColorWar-v1.0) |
 | [ConnectFour](ConnectFour) | Two players drop pieces into a grid. Four in a row wins. | `/connectfour` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ConnectFour-v1.0) |
+| [CookieClicker](CookieClicker) | Click the cookie, hire helpers and get more and more cookies. | `/cookieclicker` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/CookieClicker-v1.0) |
 | [DeathSwap](DeathSwap) | Players swap places again and again. Set traps and survive. | `/deathswap` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DeathSwap-v1.0) |
 | [Dodgeball](Dodgeball) | Three lives, many snowballs. Who is hit too often is out. | `/dodgeball` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Dodgeball-v1.0) |
+| [DotsAndBoxes](DotsAndBoxes) | Draw lines between dots. Who closes a box gets it and goes on. | `/dotsandboxes` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DotsAndBoxes-v1.0) |
 | [DropParty](DropParty) | It rains items for everybody. | `/dropparty` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DropParty-v1.0) |
 | [Dropper](Dropper) | Fall through a tall shaft without touching the bars. Water waits at the bottom. | `/dropper` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Dropper-v1.0) |
 | [Duel](Duel) | Fair fights between two players without losing any items. | `/duel` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Duel-v1.0) |
@@ -81,31 +86,43 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [FishingContest](FishingContest) | Whoever catches the heaviest fish wins. | `/fishing` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/FishingContest-v1.0) |
 | [FloodIt](FloodIt) | Fill the whole field with one color in as few moves as possible. | `/floodit` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/FloodIt-v1.0) |
 | [FreezeTag](FreezeTag) | The catchers freeze everybody they touch, and free players thaw their friends. | `/freezetag` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/FreezeTag-v1.0) |
+| [Frogger](Frogger) | Bring the frog over the busy road. Every crossing makes the cars faster. | `/frogger` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Frogger-v1.0) |
 | [Game2048](Game2048) | Push equal numbers together until you reach 2048. | `/2048` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Game2048-v1.0) |
+| [GoldDigger](GoldDigger) | Dig for gold with a stake of diamonds. Every gold makes the prize bigger, a creeper takes all. | `/golddigger` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/GoldDigger-v1.0) |
 | [Gomoku](Gomoku) | Two players, one big board. Five in a row wins. | `/gomoku` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Gomoku-v1.0) |
 | [GunGame](GunGame) | Every kill gives you the next weapon. Who gets a kill with the last one wins. | `/gungame` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/GunGame-v1.0) |
 | [Hangman](Hangman) | Guess a word letter by letter in the chat before the man hangs. | `/hangman` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Hangman-v1.0) |
 | [HideAndSeek](HideAndSeek) | Hide before the seeker finds you. | `/hideandseek` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/HideAndSeek-v1.0) |
 | [HigherLower](HigherLower) | Is the next number higher or lower? See how often you are right. | `/higherlower` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/HigherLower-v1.0) |
 | [HotPotato](HotPotato) | Pass on the hot potato before it explodes. | `/hotpotato` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/HotPotato-v1.0) |
+| [IceSlide](IceSlide) | Slide over the ice until a rock stops you. How do you get to the goal? | `/iceslide` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/IceSlide-v1.0) |
 | [Infection](Infection) | One zombie infects all the others. | `/infection` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Infection-v1.0) |
+| [Isolation](Isolation) | Every field that a player leaves breaks. Who cannot move any more loses. | `/isolation` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Isolation-v1.0) |
 | [Juggernaut](Juggernaut) | One player is very strong. Who beats the juggernaut becomes the next one. | `/juggernaut` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Juggernaut-v1.0) |
 | [KingOfTheHill](KingOfTheHill) | Hold the hill long enough to win. | `/koth` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/KingOfTheHill-v1.0) |
+| [KnightsTour](KnightsTour) | Jump with a knight over the whole board without visiting a field twice. | `/knightstour` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/KnightsTour-v1.0) |
 | [LaserTag](LaserTag) | Shoot others with a laser. Nobody gets hurt, but every hit is a point. | `/lasertag` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LaserTag-v1.0) |
 | [LavaRising](LavaRising) | The lava rises. Build yourself up, because the last one alive wins. | `/lavarising` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LavaRising-v1.0) |
 | [LightsOut](LightsOut) | A puzzle: every click switches five lamps. Turn all of them off. | `/lightsout` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LightsOut-v1.0) |
+| [Mancala](Mancala) | The old game with seeds in small holes. Collect more of them than the other player. | `/mancala` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Mancala-v1.0) |
 | [ManHunt](ManHunt) | One player tries to beat the game while everyone else hunts them. | `/manhunt` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ManHunt-v1.0) |
 | [Mastermind](Mastermind) | Crack the secret code of four colors in ten tries. | `/mastermind` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Mastermind-v1.0) |
+| [MatchThree](MatchThree) | Swap two gems so that three of the same kind stand in a row. You have 20 moves. | `/matchthree` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MatchThree-v1.0) |
 | [MazeRun](MazeRun) | A new maze every round. Who finds the gold in the middle first? | `/mazerun` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MazeRun-v1.0) |
 | [MemoryGame](MemoryGame) | Find all pairs. The menu only shows two items at a time. | `/memory` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MemoryGame-v1.0) |
 | [MicroGames](MicroGames) | Small tasks, one after another: jump, sneak, look up. Do them quickly. | `/microgames` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MicroGames-v1.0) |
 | [Minesweeper](Minesweeper) | The classic game in a menu. Find all fields without a mine. | `/minesweeper` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Minesweeper-v1.0) |
+| [MiniChess](MiniChess) | Quick chess on a board with 36 fields. Catch the king to win. | `/minichess` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MiniChess-v1.0) |
 | [MobArena](MobArena) | Fight together against waves of monsters. | `/mobarena` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MobArena-v1.0) |
 | [MurderMystery](MurderMystery) | One player is the murderer, one has a bow, and all others have to survive. | `/murder` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MurderMystery-v1.0) |
 | [MusicalChairs](MusicalChairs) | When the music stops, everybody needs a chair. But there is always one too few. | `/musicalchairs` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MusicalChairs-v1.0) |
+| [Nim](Nim) | Two players take sticks away. Who has to take the last one loses. | `/nim` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Nim-v1.0) |
+| [Nonogram](Nonogram) | The numbers tell how many fields in a row are filled. Find the hidden picture. | `/nonogram` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Nonogram-v1.0) |
 | [NumberGuess](NumberGuess) | Everybody guesses a number in the chat. The server says higher or lower. | `/guessnumber` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/NumberGuess-v1.0) |
 | [OneArrow](OneArrow) | Everybody has a bow and one deadly arrow. Every kill gives you a new one. | `/onearrow` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/OneArrow-v1.0) |
 | [Parkour](Parkour) | Build parkours with checkpoints and best times. | `/parkour` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Parkour-v1.0) |
+| [PegSolitaire](PegSolitaire) | Jump over pegs to remove them until only one is left. | `/pegsolitaire` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PegSolitaire-v1.0) |
+| [PigDice](PigDice) | Roll as often as you dare, but a one takes everything. Who has 50 points first? | `/pigdice` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PigDice-v1.0) |
 | [PigRace](PigRace) | Ride a pig with a carrot on a stick to the finish line. | `/pigrace` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PigRace-v1.0) |
 | [PillarsOfFortune](PillarsOfFortune) | Everybody stands on a tall pillar and gets a random item every few seconds. | `/pillars` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PillarsOfFortune-v1.0) |
 | [Pinata](Pinata) | A colorful pinata that everybody can hit until presents fall out. | `/pinata` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Pinata-v1.0) |
@@ -116,6 +133,8 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [RedLight](RedLight) | Run on green, stand still on red. Who moves goes back to the start. | `/redlight` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/RedLight-v1.0) |
 | [Reversi](Reversi) | Two players turn the pieces of each other around. The most pieces win. | `/reversi` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Reversi-v1.0) |
 | [RockPaperScissors](RockPaperScissors) | Play rock, paper, scissors against other players. | `/rps` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/RockPaperScissors-v1.0) |
+| [Roulette](Roulette) | Put diamonds on red, black, even, odd or one number and let the ball roll. | `/roulette` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Roulette-v1.0) |
+| [SameGame](SameGame) | Remove groups of the same color. Big groups give many more points. | `/samegame` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SameGame-v1.0) |
 | [ServerGoals](ServerGoals) | Goals that the whole server reaches together, with a reward for everybody who helped. | `/goal` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ServerGoals-v1.0) |
 | [SimonSays](SimonSays) | Watch the colors light up and repeat them. The row gets longer and longer. | `/simonsays` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SimonSays-v1.0) |
 | [SkyWars](SkyWars) | Everybody begins on an own island in the sky. Loot the chests and be the last one. | `/skywars` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SkyWars-v1.0) |
@@ -123,20 +142,26 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [SlimeSoccer](SlimeSoccer) | Two teams, one slime. Kick it into the goal of the others. | `/soccer` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SlimeSoccer-v1.0) |
 | [Snake](Snake) | The snake in a menu eats apples and gets longer. Do not bite yourself. | `/snake` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Snake-v1.0) |
 | [SnowFight](SnowFight) | A snowball fight for the whole server. Every hit is a point. | `/snowfight` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SnowFight-v1.0) |
+| [Sokoban](Sokoban) | Push all boxes onto the marked fields. Every puzzle is new and can be solved. | `/sokoban` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Sokoban-v1.0) |
+| [SpaceInvaders](SpaceInvaders) | Shoot the aliens before they reach the ground. Every wave is faster. | `/spaceinvaders` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SpaceInvaders-v1.0) |
 | [SpeedBuilders](SpeedBuilders) | Remember a pattern and build it again as exactly as you can. | `/speedbuilders` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SpeedBuilders-v1.0) |
 | [Spleef](Spleef) | Dig the snow away under the other players. | `/spleef` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Spleef-v1.0) |
 | [Splegg](Splegg) | Shoot eggs at the floor under the others until they fall down. | `/splegg` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Splegg-v1.0) |
 | [Sudoku](Sudoku) | Small sudokus in a menu, always with exactly one solution. | `/sudoku` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Sudoku-v1.0) |
 | [Sumo](Sumo) | Push the others off a round arena that gets smaller and smaller. | `/sumo` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Sumo-v1.0) |
 | [TheBridge](TheBridge) | Two islands, one bridge. Jump into the hole of the others to score. | `/thebridge` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TheBridge-v1.0) |
+| [ThreeMorris](ThreeMorris) | Like tic-tac-toe, but with three stones that you can move. It never ends in a draw. | `/threemorris` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ThreeMorris-v1.0) |
 | [TicTacToe](TicTacToe) | Play tic-tac-toe against another player in a menu. | `/tictactoe` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TicTacToe-v1.0) |
 | [TntRun](TntRun) | The floor falls away behind you. The last one on it wins. | `/tntrun` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TntRun-v1.0) |
+| [TowerOfHanoi](TowerOfHanoi) | Move the whole tower to the right. A big disc never lies on a small one. | `/towerofhanoi` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TowerOfHanoi-v1.0) |
 | [TowerRace](TowerRace) | Build a tower as fast as you can. Who reaches the height first wins. | `/towerrace` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TowerRace-v1.0) |
 | [TreasureHunt](TreasureHunt) | A buried treasure that players find with hot and cold hints. | `/treasure` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TreasureHunt-v1.0) |
 | [untitled2](untitled2) | A dungeon event with a countdown. 🚧 Work in progress, the dungeon itself is still missing. | `/dungeon` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/untitled2-v1.0.0) |
+| [VideoPoker](VideoPoker) | Five cards, one exchange. A good hand pays up to 250 diamonds. | `/videopoker` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/VideoPoker-v1.0) |
 | [WhackAMole](WhackAMole) | Hit the moles in the menu as fast as you can. You have 30 seconds. | `/whackamole` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/WhackAMole-v1.0) |
 | [WoolGather](WoolGather) | Shear as many sheep as you can. Rare colors count more. | `/woolgather` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/WoolGather-v1.0) |
 | [WordGuess](WordGuess) | Guess the word with five letters in six tries. Colors show how close you are. | `/wordguess` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/WordGuess-v1.0) |
+| [Yahtzee](Yahtzee) | Five dice, three throws and thirteen rows. How many points can you get? | `/yahtzee` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Yahtzee-v1.0) |
 
 ### PvP & Combat
 

@@ -1,0 +1,10 @@
+name: DotsAndBoxes
+version: '1.0'
+main: com.leontab.dotsandboxes.DotsAndBoxesPlugin
+api-version: '1.20'
+description: Draw lines between dots. Who closes a box gets it and goes on.
+author: LeonTabasco
+commands:
+  dotsandboxes:
+    description: Asks a player for a game
+    usage: "/dotsandboxes <player> or /dotsandboxes accept"

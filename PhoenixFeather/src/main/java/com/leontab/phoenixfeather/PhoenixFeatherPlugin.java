@@ -47,7 +47,7 @@ public class PhoenixFeatherPlugin extends JavaPlugin implements Listener {
         }
         for (ItemStack item : player.getInventory().getContents()) {
             if (feather.is(item)) {
-                item.setAmount(item.getAmount() - 1);
+                player.getInventory().removeItem(feather.create(1));
                 event.setCancelled(true);
                 rise(player);
                 return;

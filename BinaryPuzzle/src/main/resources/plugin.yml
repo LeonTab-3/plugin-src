@@ -1,0 +1,10 @@
+name: BinaryPuzzle
+version: '1.0'
+main: com.leontab.binarypuzzle.BinaryPuzzlePlugin
+api-version: '1.20'
+description: Fill the grid with two colors. Never three in a row, and every line has half of each.
+author: LeonTabasco
+commands:
+  binarypuzzle:
+    description: Starts a new puzzle
+    usage: "/binarypuzzle"

@@ -328,7 +328,7 @@ abstract class Match implements Listener {
 
     /** A place in the air above the first spawn, for games that build their own arena. */
     Location sky() {
-        Location place = middle.getBlock().getLocation();
+        Location place = new Location(middle.getWorld(), middle.getBlockX(), middle.getBlockY(), middle.getBlockZ());
         place.setY(Math.min(place.getWorld().getMaxHeight() - 30, place.getY() + 50));
         return place;
     }

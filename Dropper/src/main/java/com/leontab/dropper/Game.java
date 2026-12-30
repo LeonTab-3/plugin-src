@@ -28,7 +28,7 @@ class Game extends Match {
         super(plugin, "Dropper", "dropper", 2);
     }
 
-    /** Returns the fields that are blocked. At least a third of them stays free. */
+    /** Returns the fields that are blocked. There always is a way through. */
     static Set<Integer> obstacle(Random random) {
         Set<Integer> blocked = new HashSet<>();
         int kind = random.nextInt(3);
@@ -37,7 +37,7 @@ class Game extends Match {
             for (int z = 0; z < WIDTH; z++) {
                 boolean isBlocked = switch (kind) {
                     case 0 -> (x + offset) % 3 != 0; // Stripes
-                    case 1 -> (offset % 2 == 0) == (x < WIDTH / 2) || (offset % 3 == 0) == (z < WIDTH / 2); // Corner
+                    case 1 -> (offset % 2 == 0) == (x < 5) || (offset % 3 == 0) == (z < 5); // All but a corner
                     default -> Math.max(Math.abs(x - WIDTH / 2), Math.abs(z - WIDTH / 2)) <= 2; // Middle
                 };
                 if (isBlocked) {

@@ -1,0 +1,10 @@
+name: Isolation
+version: '1.0'
+main: com.leontab.isolation.IsolationPlugin
+api-version: '1.20'
+description: Every field that a player leaves breaks. Who cannot move any more loses.
+author: LeonTabasco
+commands:
+  isolation:
+    description: Asks a player for a game
+    usage: "/isolation <player> or /isolation accept"

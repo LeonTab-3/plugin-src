@@ -1,0 +1,10 @@
+name: IceSlide
+version: '1.0'
+main: com.leontab.iceslide.IceSlidePlugin
+api-version: '1.20'
+description: Slide over the ice until a rock stops you. How do you get to the goal?
+author: LeonTabasco
+commands:
+  iceslide:
+    description: Starts a new puzzle
+    usage: "/iceslide"

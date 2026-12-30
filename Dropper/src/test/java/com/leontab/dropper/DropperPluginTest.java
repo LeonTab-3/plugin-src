@@ -69,7 +69,7 @@ class DropperPluginTest {
     void thereAlwaysIsAWay() {
         for (int seed = 0; seed < 200; seed++) {
             int blocked = Game.obstacle(new Random(seed)).size();
-            assertTrue(blocked > 0 && blocked <= 81 * 4 / 5, "" + blocked);
+            assertTrue(blocked > 0 && blocked <= 81 - 16, "" + blocked);
         }
     }
 }

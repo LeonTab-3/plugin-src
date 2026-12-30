@@ -1,0 +1,10 @@
+name: Sokoban
+version: '1.0'
+main: com.leontab.sokoban.SokobanPlugin
+api-version: '1.20'
+description: Push all boxes onto the marked fields. Every puzzle is new and can be solved.
+author: LeonTabasco
+commands:
+  sokoban:
+    description: Starts a new puzzle
+    usage: "/sokoban"
