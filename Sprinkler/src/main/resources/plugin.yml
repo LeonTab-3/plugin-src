@@ -1,0 +1,15 @@
+name: Sprinkler
+version: '1.0'
+main: com.leontab.sprinkler.SprinklerPlugin
+api-version: '1.20'
+description: A block that waters fields and lets plants in a big circle grow faster.
+author: LeonTabasco
+commands:
+  sprinkler:
+    description: Gives you or another player a sprinkler
+    usage: "/sprinkler [player]"
+    permission: sprinkler.give
+permissions:
+  sprinkler.give:
+    description: Get a sprinkler by command
+    default: op

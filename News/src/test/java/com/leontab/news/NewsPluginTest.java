@@ -31,12 +31,12 @@ class NewsPluginTest {
     @Test
     void everybodySeesNewsOnce() {
         player.performCommand("news add &aA new arena");
-        assertEquals("§6News: §f§aA new arena", player.nextMessage());
+        assertEquals("§6News: §aA new arena", player.nextMessage());
         server.getPluginManager().callEvent(new PlayerJoinEvent(player, ""));
         assertNull(player.nextMessage());
         PlayerMock other = server.addPlayer();
         assertEquals("§6New since your last visit:", other.nextMessage());
-        assertEquals("§e- §f§aA new arena", other.nextMessage());
+        assertEquals("§e- §aA new arena", other.nextMessage());
         server.getPluginManager().callEvent(new PlayerJoinEvent(other, ""));
         assertNull(other.nextMessage());
         other.performCommand("news add I am the boss");

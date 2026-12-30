@@ -1,0 +1,15 @@
+name: TimeStone
+version: '1.0'
+main: com.leontab.timestone.TimeStonePlugin
+api-version: '1.20'
+description: Brings you back to where you were five seconds ago, with the same health.
+author: LeonTabasco
+commands:
+  timestone:
+    description: Gives you or another player a time stone
+    usage: "/timestone [player]"
+    permission: timestone.give
+permissions:
+  timestone.give:
+    description: Get a time stone by command
+    default: op

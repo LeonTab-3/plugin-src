@@ -1,0 +1,4 @@
+# Percent chance every minute at night
+chance: 15
+# What a star turns into when you pick it up
+wishes: ["DIAMOND 2", "EMERALD 8", "GOLDEN_APPLE 1", "EXPERIENCE_BOTTLE 12", "ENDER_PEARL 6", "NAME_TAG 1"]

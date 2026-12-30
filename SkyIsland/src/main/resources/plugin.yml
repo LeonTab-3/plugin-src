@@ -1,0 +1,10 @@
+name: SkyIsland
+version: '1.0'
+main: com.leontab.skyisland.SkyIslandPlugin
+api-version: '1.20'
+description: Every player gets an own small island in the sky.
+author: LeonTabasco
+commands:
+  island:
+    description: Teleports you to your island and creates it the first time
+    usage: "/island or /island visit <player>"

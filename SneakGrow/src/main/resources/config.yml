@@ -1,0 +1,4 @@
+# Blocks around you
+radius: 3
+# Percent chance for every sneak and plant
+chance: 10

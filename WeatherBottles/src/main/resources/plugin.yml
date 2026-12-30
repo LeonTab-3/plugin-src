@@ -1,0 +1,15 @@
+name: WeatherBottles
+version: '1.0'
+main: com.leontab.weatherbottles.WeatherBottlesPlugin
+api-version: '1.20'
+description: Bottles that change the weather when you throw them away.
+author: LeonTabasco
+commands:
+  weatherbottle:
+    description: Gives you a bottle
+    usage: "/weatherbottle <sun|rain|thunder>"
+    permission: weatherbottles.give
+permissions:
+  weatherbottles.give:
+    description: Get bottles without crafting
+    default: op

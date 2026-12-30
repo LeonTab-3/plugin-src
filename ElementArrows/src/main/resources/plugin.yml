@@ -1,0 +1,15 @@
+name: ElementArrows
+version: '1.0'
+main: com.leontab.elementarrows.ElementArrowsPlugin
+api-version: '1.20'
+description: "Four new arrows: ice, fire storm, healing and rope."
+author: LeonTabasco
+commands:
+  elementarrow:
+    description: Gives you arrows
+    usage: "/elementarrow <ice|storm|healing|rope>"
+    permission: elementarrows.give
+permissions:
+  elementarrows.give:
+    description: Get arrows without crafting
+    default: op

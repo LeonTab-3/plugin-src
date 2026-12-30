@@ -1,0 +1,15 @@
+name: Decoy
+version: '1.0'
+main: com.leontab.decoy.DecoyPlugin
+api-version: '1.20'
+description: Place a copy of yourself that distracts monsters.
+author: LeonTabasco
+commands:
+  decoy:
+    description: Gives you or another player a decoy
+    usage: "/decoy [player]"
+    permission: decoy.give
+permissions:
+  decoy.give:
+    description: Get a decoy by command
+    default: op

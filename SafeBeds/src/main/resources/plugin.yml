@@ -1,0 +1,6 @@
+name: SafeBeds
+version: '1.0'
+main: com.leontab.safebeds.SafeBedsPlugin
+api-version: '1.20'
+description: Beds in the Nether and the End do not explode. They become a place to come back to.
+author: LeonTabasco

@@ -1,0 +1,15 @@
+name: SplashMilk
+version: '1.0'
+main: com.leontab.splashmilk.SplashMilkPlugin
+api-version: '1.20'
+description: A bottle of milk to throw. It takes away all effects of everybody it hits.
+author: LeonTabasco
+commands:
+  splashmilk:
+    description: Gives you or another player a bottle of splash milk
+    usage: "/splashmilk [player]"
+    permission: splashmilk.give
+permissions:
+  splashmilk.give:
+    description: Get a bottle of splash milk by command
+    default: op

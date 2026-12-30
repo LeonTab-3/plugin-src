@@ -1,0 +1,6 @@
+name: GoodSleep
+version: '1.0'
+main: com.leontab.goodsleep.GoodSleepPlugin
+api-version: '1.20'
+description: Waking up in the morning makes you strong and healthy.
+author: LeonTabasco

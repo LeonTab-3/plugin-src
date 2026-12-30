@@ -1,0 +1,4 @@
+# Blocks around you, up to 16
+radius: 10
+ores: [COAL_ORE, IRON_ORE, GOLD_ORE, REDSTONE_ORE, LAPIS_ORE, DIAMOND_ORE, EMERALD_ORE]
+cooldown: 5

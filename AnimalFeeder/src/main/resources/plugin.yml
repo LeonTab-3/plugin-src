@@ -1,0 +1,6 @@
+name: AnimalFeeder
+version: '1.0'
+main: com.leontab.animalfeeder.AnimalFeederPlugin
+api-version: '1.20'
+description: A barrel named "Feeder" feeds the animals around it, so they have babies on their own.
+author: LeonTabasco

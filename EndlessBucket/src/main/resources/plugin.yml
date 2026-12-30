@@ -1,0 +1,15 @@
+name: EndlessBucket
+version: '1.0'
+main: com.leontab.endlessbucket.EndlessBucketPlugin
+api-version: '1.20'
+description: A water bucket that never gets empty.
+author: LeonTabasco
+commands:
+  endlessbucket:
+    description: Gives you or another player an endless bucket
+    usage: "/endlessbucket [player]"
+    permission: endlessbucket.give
+permissions:
+  endlessbucket.give:
+    description: Get an endless bucket by command
+    default: op

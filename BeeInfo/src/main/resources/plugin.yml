@@ -1,0 +1,6 @@
+name: BeeInfo
+version: '1.0'
+main: com.leontab.beeinfo.BeeInfoPlugin
+api-version: '1.20'
+description: Shows how much honey and how many bees are in a hive before you take something.
+author: LeonTabasco

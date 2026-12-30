@@ -1,0 +1,3 @@
+radius: 5
+# Percent of all plants that grow one step every ten seconds
+chance: 5

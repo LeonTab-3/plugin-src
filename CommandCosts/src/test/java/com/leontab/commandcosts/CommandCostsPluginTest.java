@@ -43,7 +43,7 @@ class CommandCostsPluginTest {
         assertEquals("§eThis costs 1 diamonds. Enter it again to pay.", player.nextMessage());
         assertTrue(isStopped("/tpa Bob"));
         assertTrue(isStopped("/rtp"));
-        assertFalse(isStopped("/RTP") && isStopped("/rtp"));
+        assertFalse(isStopped("/rtp"));
         assertTrue(isStopped("/rtp"));
     }
 

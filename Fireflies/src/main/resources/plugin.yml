@@ -1,0 +1,6 @@
+name: Fireflies
+version: '1.0'
+main: com.leontab.fireflies.FirefliesPlugin
+api-version: '1.20'
+description: Little lights dance above the grass at night and make the world look nicer.
+author: LeonTabasco

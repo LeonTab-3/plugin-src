@@ -23,8 +23,9 @@ class QuietChatPluginTest {
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        MockBukkit.load(QuietChatPlugin.class);
+        QuietChatPlugin plugin = MockBukkit.load(QuietChatPlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "quietchat.team", true);
         other = server.addPlayer("Other");
     }
 

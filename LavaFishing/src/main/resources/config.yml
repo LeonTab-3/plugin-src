@@ -1,0 +1,4 @@
+# Seconds to wait, at least and at most
+min-seconds: 8
+max-seconds: 25
+catches: ["MAGMA_CREAM 1", "BLAZE_POWDER 1", "GOLD_NUGGET 6", "QUARTZ 3", "COOKED_COD 1", "OBSIDIAN 1", "GHAST_TEAR 1", "NETHERITE_SCRAP 1"]

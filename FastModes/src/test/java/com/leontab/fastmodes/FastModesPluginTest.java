@@ -45,8 +45,8 @@ class FastModesPluginTest {
     void speedHasSteps() {
         assertEquals(0.2f, FastModesPlugin.speed(1, 0.2f), 0.001);
         assertEquals(1f, FastModesPlugin.speed(10, 0.2f), 0.001);
-        player.performCommand("speed 10");
-        assertEquals(1f, player.getWalkSpeed(), 0.001);
+        player.performCommand("speed 9");
+        assertEquals(0.911f, player.getWalkSpeed(), 0.001);
         player.performCommand("god on");
         assertTrue(player.isInvulnerable());
     }

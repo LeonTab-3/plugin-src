@@ -1,0 +1,6 @@
+name: Revenge
+version: '1.0'
+main: com.leontab.revenge.RevengePlugin
+api-version: '1.20'
+description: You are stronger against the player who killed you the last time.
+author: LeonTabasco

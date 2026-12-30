@@ -1,0 +1,15 @@
+name: RepairScroll
+version: '1.0'
+main: com.leontab.repairscroll.RepairScrollPlugin
+api-version: '1.20'
+description: A scroll that repairs the item in your other hand completely.
+author: LeonTabasco
+commands:
+  repairscroll:
+    description: Gives you or another player a repair scroll
+    usage: "/repairscroll [player]"
+    permission: repairscroll.give
+permissions:
+  repairscroll.give:
+    description: Get a repair scroll by command
+    default: op
