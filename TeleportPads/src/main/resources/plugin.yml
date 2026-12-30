@@ -1,0 +1,9 @@
+name: TeleportPads
+version: '1.0'
+main: com.leontab.teleportpads.TeleportPadsPlugin
+api-version: '1.20'
+description: Two gold blocks with pressure plates on top take you from one to the other.
+author: LeonTabasco
+commands:
+  pad:
+    description: Links the plate that you stand on with the last one

@@ -1,0 +1,10 @@
+name: CommandCooldowns
+version: '1.0'
+main: com.leontab.commandcooldowns.CommandCooldownsPlugin
+api-version: '1.20'
+description: Players have to wait before they can use certain commands again.
+author: LeonTabasco
+permissions:
+  commandcooldowns.bypass:
+    description: Use commands without waiting
+    default: op

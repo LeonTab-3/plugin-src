@@ -1,0 +1,13 @@
+name: Party
+version: '1.0'
+main: com.leontab.party.PartyPlugin
+api-version: '1.20'
+description: Play together in a group with an own chat and without hurting each other.
+author: LeonTabasco
+commands:
+  party:
+    description: Creates a group, invites players, or shows who is in it
+    usage: "/party, /party invite <player>, /party join <player> or /party leave"
+  pc:
+    description: Writes to your group
+    usage: "/pc <message>"

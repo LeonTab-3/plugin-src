@@ -1,0 +1,3 @@
+minutes: 20
+# Only kick when at least this many percent of all places are taken. 0 for always.
+only-when-full: 0

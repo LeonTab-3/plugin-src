@@ -1,0 +1,4 @@
+# Seconds that a message stays there
+seconds: 5
+# Longer messages are cut
+max-length: 60

@@ -1,0 +1,7 @@
+# Nothing happens until this is true
+enabled: false
+world: world
+# Blocks from one side to the other
+start-size: 1000
+blocks-per-day: 100
+max-size: 10000

@@ -1,0 +1,10 @@
+name: Quotes
+version: '1.0'
+main: com.leontab.quotes.QuotesPlugin
+api-version: '1.20'
+description: Save the funniest sentences of your players and read them again later.
+author: LeonTabasco
+commands:
+  quote:
+    description: Shows a random quote, one of a player, or saves the last message of somebody
+    usage: "/quote [player] or /quote save <player>"

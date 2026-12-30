@@ -1,0 +1,10 @@
+name: LocalChat
+version: '1.0'
+main: com.leontab.localchat.LocalChatPlugin
+api-version: '1.20'
+description: Only players nearby hear what you say. Shout to reach everybody.
+author: LeonTabasco
+commands:
+  shout:
+    description: Writes to all players
+    usage: "/shout <message>"

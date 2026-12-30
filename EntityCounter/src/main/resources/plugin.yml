@@ -1,0 +1,15 @@
+name: EntityCounter
+version: '1.0'
+main: com.leontab.entitycounter.EntityCounterPlugin
+api-version: '1.20'
+description: Finds out where too many animals, items or monsters are.
+author: LeonTabasco
+commands:
+  entities:
+    description: Counts everything in your world and shows the fullest chunks
+    usage: "/entities [kind]"
+    permission: entitycounter.use
+permissions:
+  entitycounter.use:
+    description: Count entities
+    default: op

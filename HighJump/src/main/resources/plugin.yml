@@ -1,0 +1,20 @@
+name: HighJump
+version: '1.0'
+main: com.leontab.highjump.HighJumpPlugin
+api-version: '1.20'
+description: Jump to the surface, up to the next floor or down to the floor below.
+author: LeonTabasco
+commands:
+  top:
+    description: Teleports you to the highest place above you
+    permission: highjump.use
+  ascend:
+    description: Teleports you to the next floor above you
+    permission: highjump.use
+  descend:
+    description: Teleports you to the next floor below you
+    permission: highjump.use
+permissions:
+  highjump.use:
+    description: Move up and down with commands
+    default: op

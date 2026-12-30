@@ -1,0 +1,10 @@
+name: ChatRooms
+version: '1.0'
+main: com.leontab.chatrooms.ChatRoomsPlugin
+api-version: '1.20'
+description: Own chat rooms for groups. Everything you write only goes to your room.
+author: LeonTabasco
+commands:
+  room:
+    description: Joins or leaves a room, or shows who is inside
+    usage: "/room, /room join <name> [password] or /room leave"

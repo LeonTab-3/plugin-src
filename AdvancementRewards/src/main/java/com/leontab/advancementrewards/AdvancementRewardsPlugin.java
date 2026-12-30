@@ -25,10 +25,10 @@ public class AdvancementRewardsPlugin extends JavaPlugin implements Listener {
     public void onAdvancement(PlayerAdvancementDoneEvent event) {
         // Recipes are advancements without a picture, nobody sees them
         AdvancementDisplay display = event.getAdvancement().getDisplay();
-        if (display == null || !display.shouldAnnounceChat()) {
+        if (display == null || !display.doesAnnounceToChat()) {
             return;
         }
-        int diamonds = rewardFor(display.getType().name());
+        int diamonds = rewardFor(display.frame().name());
         if (diamonds > 0) {
             Diamonds.give(event.getPlayer(), diamonds);
             event.getPlayer().sendMessage(ChatColor.AQUA + "You get " + diamonds + " diamonds for this advancement.");

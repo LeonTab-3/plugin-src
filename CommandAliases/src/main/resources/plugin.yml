@@ -1,0 +1,6 @@
+name: CommandAliases
+version: '1.0'
+main: com.leontab.commandaliases.CommandAliasesPlugin
+api-version: '1.20'
+description: Create your own short commands that run others.
+author: LeonTabasco

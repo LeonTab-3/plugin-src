@@ -1,0 +1,15 @@
+name: NearCommand
+version: '1.0'
+main: com.leontab.nearcommand.NearCommandPlugin
+api-version: '1.20'
+description: Shows which players are near you and how far away they are.
+author: LeonTabasco
+commands:
+  near:
+    description: Lists the players around you
+    usage: "/near [blocks]"
+    permission: near.use
+permissions:
+  near.use:
+    description: See who is near
+    default: op

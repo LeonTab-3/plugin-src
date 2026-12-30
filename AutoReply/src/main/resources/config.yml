@@ -1,0 +1,8 @@
+# When a message contains all words, the answer is sent. Words can be joined with +.
+answers:
+  "how+claim": "Use a golden shovel to protect your land."
+  "how+home": "Set your home with /sethome and come back with /home."
+  "where+spawn": "Use /spawn to get there."
+  "server+ip": "You find the address in your server list."
+# Seconds before the same answer is sent again
+cooldown: 30

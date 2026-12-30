@@ -1,0 +1,29 @@
+name: FastModes
+version: '1.0'
+main: com.leontab.fastmodes.FastModesPlugin
+api-version: '1.20'
+description: Short commands for the game mode, the speed and being invulnerable.
+author: LeonTabasco
+commands:
+  gm:
+    description: Changes your game mode
+    usage: "/gm <0|1|2|3|s|c|a|sp> [player]"
+    permission: fastmodes.gamemode
+  speed:
+    description: Changes how fast you walk or fly
+    usage: "/speed <1-10>"
+    permission: fastmodes.speed
+  god:
+    description: Makes you invulnerable, or not anymore
+    usage: "/god <on|off>"
+    permission: fastmodes.god
+permissions:
+  fastmodes.gamemode:
+    description: Change the game mode
+    default: op
+  fastmodes.speed:
+    description: Change the own speed
+    default: op
+  fastmodes.god:
+    description: Be invulnerable
+    default: op

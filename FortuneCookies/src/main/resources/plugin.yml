@@ -1,0 +1,6 @@
+name: FortuneCookies
+version: '1.0'
+main: com.leontab.fortunecookies.FortuneCookiesPlugin
+api-version: '1.20'
+description: Some cookies have a little message inside.
+author: LeonTabasco

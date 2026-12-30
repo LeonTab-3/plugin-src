@@ -1,0 +1,7 @@
+# {online}, {max}, {name}, {ping} and {time} are replaced. Use & for colors.
+header:
+  - "&b&lMy Server"
+  - "&7Hello {name}!"
+footer:
+  - "&7Players: &f{online}/{max}  &7Ping: &f{ping} ms"
+  - "&7Time in the world: &f{time}"

@@ -1,0 +1,5 @@
+# One of these words has to be in the message
+words: [welcome, hello, hi, hey]
+# Seconds to greet
+seconds: 60
+reward: "EMERALD 1"

@@ -2,7 +2,7 @@
 
 # ⛏️ Minecraft Plugins
 
-**297 ready-to-use plugins for Paper servers**<br>
+**335 ready-to-use plugins for Paper servers**<br>
 Minigames, PvP, economy, teleports, staff tools and more. Install only the ones you want.
 
 [![Build](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml?query=branch%3Amain)
@@ -46,10 +46,10 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [Abilities, Gems & Items](#abilities-gems--items) | 45 |
 | [Economy & Rewards](#economy--rewards) | 33 |
 | [World & Survival](#world--survival) | 68 |
-| [Teleport & Travel](#teleport--travel) | 13 |
-| [Chat & Social](#chat--social) | 18 |
+| [Teleport & Travel](#teleport--travel) | 16 |
+| [Chat & Social](#chat--social) | 42 |
 | [Storage & Protection](#storage--protection) | 10 |
-| [Staff & Server](#staff--server) | 39 |
+| [Staff & Server](#staff--server) | 50 |
 
 ### Minigames & Events
 
@@ -300,14 +300,17 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [Back](Back) | Go back to the place where you died or teleported away. | `/back` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Back-v1.0) |
 | [FastRails](FastRails) | Minecarts drive faster on some blocks. Build slow and fast parts. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/FastRails-v1.0) |
 | [Glider](Glider) | A craftable glider that carries falling players through the air. | `/glider` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Glider-v1.0) |
+| [HighJump](HighJump) | Jump to the surface, up to the next floor or down to the floor below. | `/top` `/ascend` `/descend` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/HighJump-v1.0) |
 | [Homes](Homes) | Save places as homes and teleport back to them. | `/sethome` `/home` `/delhome` `/homes` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Homes-v1.0) |
 | [HorseWhistle](HorseWhistle) | Whistle, and the horse you rode last comes to you. | `/whistle` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/HorseWhistle-v1.0) |
 | [Portals](Portals) | Build portals that lead to each other. | `/portal` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Portals-v1.0) |
 | [rtp-gui](rtp-gui) | Random teleport through a GUI. | `/rtp` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/rtp-gui-v1.0) |
 | [Spawn](Spawn) | One place where everybody starts, with /spawn to come back. | `/spawn` `/setspawn` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Spawn-v1.0) |
+| [TeleportPads](TeleportPads) | Two gold blocks with pressure plates on top take you from one to the other. | `/pad` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TeleportPads-v1.0) |
 | [Tpa](Tpa) | Ask other players if you may teleport to them. | `/tpa` `/tpahere` `/tpaccept` `/tpdeny` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Tpa-v1.0) |
 | [VoidSaver](VoidSaver) | Who falls into the void lands at the spawn instead of dying. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/VoidSaver-v1.0) |
 | [Warps](Warps) | Public places that everyone can teleport to. | `/warp` `/setwarp` `/delwarp` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Warps-v1.0) |
+| [WarpSigns](WarpSigns) | Signs that take players to a fixed place with one click. | `/warpsign` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/WarpSigns-v1.0) |
 | [Waypoints](Waypoints) | Save places and let an arrow show you the way. | `/waypoint` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Waypoints-v1.0) |
 | [Zipline](Zipline) | Ropes between two fences that players slide down. | `/zipline` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Zipline-v1.0) |
 
@@ -317,21 +320,45 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 |---|---|---|---|
 | [Afk](Afk) | Shows who is away from the keyboard. | `/afk` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Afk-v1.0) |
 | [Announcer](Announcer) | Shows your messages in the chat again and again. | `/announce` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Announcer-v1.0) |
+| [AutoReply](AutoReply) | Answers questions that players ask in the chat again and again. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AutoReply-v1.0) |
+| [Badges](Badges) | Badges for special things, such as the first diamond or a killed dragon. Wear one in the chat. | `/badges` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Badges-v1.0) |
+| [Birthdays](Birthdays) | Players tell their birthday, and the whole server celebrates with a present. | `/birthday` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Birthdays-v1.0) |
 | [blacklist](blacklist) | Blocks chat messages with blacklisted words and reports them to Discord. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/blacklist-v${version}) |
+| [ChatBubbles](ChatBubbles) | Messages appear above the head of the player who wrote them. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ChatBubbles-v1.0) |
+| [ChatColors](ChatColors) | Every player chooses the color of their own chat messages in a menu. | `/chatcolor` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ChatColors-v1.0) |
 | [ChatCooldown](ChatCooldown) | Players have to wait between two chat messages (5 seconds by default). | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ChatCooldown-v1.0) |
 | [ChatGuard](ChatGuard) | Stops shouting, repeated messages and advertising in the chat. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ChatGuard-v1.0) |
+| [ChatHistory](ChatHistory) | New arrivals see the last messages, so they know what everybody talks about. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ChatHistory-v1.0) |
+| [ChatRooms](ChatRooms) | Own chat rooms for groups. Everything you write only goes to your room. | `/room` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ChatRooms-v1.0) |
 | [Clans](Clans) | Players found clans with their own chat and no friendly fire. | `/clan` `/clanchat` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Clans-v1.0) |
 | [ClearChat](ClearChat) | Clears the chat for everyone. | `/clearchat` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ClearChat-v1.0) |
 | [Dice](Dice) | Roll one or more dice so that everybody near you sees the result. | `/dice` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Dice-v1.0) |
+| [EightBall](EightBall) | Ask the magic ball a question. | `/8ball` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/EightBall-v1.0) |
+| [Emoji](Emoji) | Turns short words like :heart: into real symbols. | `/emoji` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Emoji-v1.0) |
 | [Emotes](Emotes) | Hug, wave, dance and more. | `/emote` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Emotes-v1.0) |
+| [FirstWords](FirstWords) | Players choose their own join and quit messages. | `/joinmessage` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/FirstWords-v1.0) |
+| [FortuneCookies](FortuneCookies) | Some cookies have a little message inside. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/FortuneCookies-v1.0) |
+| [Friends](Friends) | A list of friends. You see when they come online. | `/friend` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Friends-v1.0) |
+| [Karma](Karma) | Thank other players for their help. The most helpful ones stand on a list. | `/thank` `/karma` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Karma-v1.0) |
+| [LocalChat](LocalChat) | Only players nearby hear what you say. Shout to reach everybody. | `/shout` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LocalChat-v1.0) |
 | [Mailbox](Mailbox) | Send letters and items to players, even when they are offline. | `/mail` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Mailbox-v1.0) |
 | [Marry](Marry) | Two players can marry and teleport to each other. | `/marry` `/divorce` `/partner` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Marry-v1.0) |
 | [Mentions](Mentions) | Write the name of a player in the chat, and they hear a sound. | `/mentions` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Mentions-v1.0) |
+| [Moods](Moods) | Show the others how you feel or what you are doing with a word behind your name. | `/mood` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Moods-v1.0) |
+| [MotdRotator](MotdRotator) | The server list shows another text every time. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MotdRotator-v1.0) |
+| [News](News) | Players see what is new when they come back. | `/news` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/News-v1.0) |
 | [Nicknames](Nicknames) | Choose a colored name for the chat. | `/nick` `/realname` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Nicknames-v1.0) |
+| [Party](Party) | Play together in a group with an own chat and without hurting each other. | `/party` `/pc` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Party-v1.0) |
 | [Polls](Polls) | Ask the whole server a question and let everybody vote. | `/poll` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Polls-v1.0) |
 | [PrivateMessages](PrivateMessages) | Write private messages, answer quickly and ignore players. | `/msg` `/r` `/ignore` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PrivateMessages-v1.0) |
+| [QuietChat](QuietChat) | Hide the chat while you build or record, only for yourself. | `/quietchat` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/QuietChat-v1.0) |
+| [Quotes](Quotes) | Save the funniest sentences of your players and read them again later. | `/quote` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Quotes-v1.0) |
 | [Ranks](Ranks) | Ranks in the chat that players earn by playing. | `/rank` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Ranks-v1.0) |
+| [Riddles](Riddles) | The server asks a riddle, and the first right answer wins a prize. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Riddles-v1.0) |
 | [ShowItem](ShowItem) | Write [item] in the chat to show what you hold in your hand. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ShowItem-v1.0) |
+| [SuggestionBox](SuggestionBox) | Players hand in ideas and vote for the ideas of others. | `/suggest` `/suggestions` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SuggestionBox-v1.0) |
+| [TabDesign](TabDesign) | Writes your own text above and below the player list. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TabDesign-v1.0) |
+| [WelcomeBonus](WelcomeBonus) | Whoever greets a new player in the chat gets a small reward. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/WelcomeBonus-v1.0) |
 | [welcomePl](welcomePl) | Greets players when they join the server. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/welcomePl-v1.0) |
 
 ### Storage & Protection
@@ -353,16 +380,24 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 
 | Plugin | What it does | Commands | Release |
 |---|---|---|---|
+| [AfkKick](AfkKick) | Players who do nothing for a long time make room for others. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AfkKick-v1.0) |
 | [AltLimit](AltLimit) | Limits how many accounts can join from the same internet connection. | `/alts` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AltLimit-v1.0) |
 | [AntiBot](AntiBot) | Stops attacks where many new accounts join at the same time. | `/antibot` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AntiBot-v1.0) |
 | [AntiCheat](AntiCheat) | Notices flying, speeding, too long arms and auto clickers, and tells the team. | `/anticheat` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AntiCheat-v1.0) |
 | [AutoBackup](AutoBackup) | Saves a copy of your worlds as a zip file every few hours. | `/backupnow` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AutoBackup-v1.0) |
 | [AutoRestart](AutoRestart) | Restarts the server every day and warns the players before. | `/autorestart` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AutoRestart-v1.0) |
+| [CommandAliases](CommandAliases) | Create your own short commands that run others. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/CommandAliases-v1.0) |
 | [CommandBlocker](CommandBlocker) | Hides and blocks commands that players should not know, such as /plugins. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/CommandBlocker-v1.0) |
+| [CommandCooldowns](CommandCooldowns) | Players have to wait before they can use certain commands again. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/CommandCooldowns-v1.0) |
+| [CommandCosts](CommandCosts) | Commands that cost diamonds, such as the random teleport. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/CommandCosts-v1.0) |
+| [CommandPlanner](CommandPlanner) | Runs commands at fixed times or again and again. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/CommandPlanner-v1.0) |
 | [CommandSpy](CommandSpy) | Lets the team see which commands the players use. | `/commandspy` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/CommandSpy-v1.0) |
 | [Countdown](Countdown) | A countdown for everybody, for example until an event starts. | `/countdown` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Countdown-v1.0) |
 | [DimensionLock](DimensionLock) | Keeps the Nether or the End closed until you open it. | `/dimension` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DimensionLock-v1.0) |
+| [EntityCounter](EntityCounter) | Finds out where too many animals, items or monsters are. | `/entities` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/EntityCounter-v1.0) |
 | [EntityLimit](EntityLimit) | Stops farms with too many animals, monsters or armor stands in one chunk. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/EntityLimit-v1.0) |
+| [FastModes](FastModes) | Short commands for the game mode, the speed and being invulnerable. | `/gm` `/speed` `/god` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/FastModes-v1.0) |
+| [GrowingBorder](GrowingBorder) | The world border grows a little every day, so everybody discovers the world together. | `/growborder` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/GrowingBorder-v1.0) |
 | [HelpOp](HelpOp) | Players can ask the team a question that nobody else sees. | `/helpop` `/answer` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/HelpOp-v1.0) |
 | [IllegalItems](IllegalItems) | Finds items with impossible enchantments or stacks and repairs them. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/IllegalItems-v1.0) |
 | [InviteOnly](InviteOnly) | Only invited players can join, and every player can invite some friends. | `/invite` `/inviteonly` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/InviteOnly-v1.0) |
@@ -375,12 +410,14 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [Maintenance](Maintenance) | Closes the server for everybody but the team. | `/maintenance` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Maintenance-v1.0) |
 | [Mute](Mute) | Silences single players for some time, or the whole chat. | `/mute` `/unmute` `/mutechat` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Mute-v1.0) |
 | [NameFilter](NameFilter) | Players with forbidden words in their name cannot join. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/NameFilter-v1.0) |
+| [NearCommand](NearCommand) | Shows which players are near you and how far away they are. | `/near` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/NearCommand-v1.0) |
 | [OpGuard](OpGuard) | Only names on a list can be operator. Everybody else loses it at once. | `/opguard` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/OpGuard-v1.0) |
 | [OreAlert](OreAlert) | Tells the staff when somebody finds suspiciously many ores. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/OreAlert-v1.0) |
 | [PingKick](PingKick) | Warns players with a very slow connection and kicks them if it stays slow. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PingKick-v1.0) |
 | [PlayerInfo](PlayerInfo) | Shows the health, place, ping and more of a player. | `/playerinfo` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PlayerInfo-v1.0) |
 | [PlayerNotes](PlayerNotes) | The team can write notes about players that only the team sees. | `/note` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PlayerNotes-v1.0) |
 | [Playtime](Playtime) | Counts how long everyone plays and rewards it. | `/playtime` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Playtime-v1.0) |
+| [Pregenerator](Pregenerator) | Creates the land around the spawn before the first player walks there. | `/pregen` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Pregenerator-v1.0) |
 | [QuickHelp](QuickHelp) | Heal, feed, repair and see in the dark. | `/heal` `/feed` `/repair` `/nightvision` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/QuickHelp-v1.0) |
 | [RedstoneLimit](RedstoneLimit) | Finds redstone clocks that never stop, and switches them off. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/RedstoneLimit-v1.0) |
 | [Seen](Seen) | Shows when a player was here the last time. | `/seen` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Seen-v1.0) |
@@ -390,6 +427,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [StaffTools](StaffTools) | Reports, a secret staff chat and freezing for moderators. | `/report` `/reports` `/staffchat` `/freeze` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/StaffTools-v1.0) |
 | [Stats](Stats) | Shows how well you play: kills, deaths, blocks and more. | `/stats` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Stats-v1.0) |
 | [TempBan](TempBan) | Bans players for some hours or days. | `/tempban` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TempBan-v1.0) |
+| [TimeLock](TimeLock) | Keeps the day, the night or the good weather for as long as you want. | `/timelock` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TimeLock-v1.0) |
 | [Vanish](Vanish) | Become invisible for other players. | `/vanish` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Vanish-v1.0) |
 | [Warns](Warns) | Warnings for players. Too many of them lead to a kick or a ban for some time. | `/warn` `/unwarn` `/warns` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Warns-v1.0) |
 

@@ -1,0 +1,14 @@
+name: News
+version: '1.0'
+main: com.leontab.news.NewsPlugin
+api-version: '1.20'
+description: Players see what is new when they come back.
+author: LeonTabasco
+commands:
+  news:
+    description: Shows the last news or adds some
+    usage: "/news or /news add <text>"
+permissions:
+  news.write:
+    description: Write news
+    default: op
