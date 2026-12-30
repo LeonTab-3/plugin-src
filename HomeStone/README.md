@@ -18,6 +18,18 @@ Craft it from an ender pearl in the middle with amethyst shards on all four side
 - Paper 1.20.4 or newer
 - Java 17, and 21 for Minecraft 1.20.5 and newer
 
+## Commands
+
+| Command | What it does | Usage |
+|---|---|---|
+| `/homestone` | Gives you or another player a home stone | `/homestone [player]` |
+
+## Permissions
+
+| Permission | What it allows | Default |
+|---|---|---|
+| `homestone.give` | Get a home stone by command | op |
+
 ## Configuration
 
 After the first start the settings are in `plugins/HomeStone/config.yml`.

@@ -19,8 +19,9 @@ class PortableWorkbenchPluginTest {
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        MockBukkit.load(PortableWorkbenchPlugin.class);
+        PortableWorkbenchPlugin plugin = MockBukkit.load(PortableWorkbenchPlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "portableworkbench.give", true);
     }
 
     @AfterEach

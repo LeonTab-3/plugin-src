@@ -21,8 +21,9 @@ class VampireSwordPluginTest {
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        MockBukkit.load(VampireSwordPlugin.class);
+        VampireSwordPlugin plugin = MockBukkit.load(VampireSwordPlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "vampiresword.give", true);
     }
 
     @AfterEach

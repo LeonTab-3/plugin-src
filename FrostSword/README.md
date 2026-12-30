@@ -18,6 +18,18 @@ Craft it from a diamond sword with a blue ice block on all four sides. Every hit
 - Paper 1.20.4 or newer
 - Java 17, and 21 for Minecraft 1.20.5 and newer
 
+## Commands
+
+| Command | What it does | Usage |
+|---|---|---|
+| `/frostsword` | Gives you or another player a frost sword | `/frostsword [player]` |
+
+## Permissions
+
+| Permission | What it allows | Default |
+|---|---|---|
+| `frostsword.give` | Get a frost sword by command | op |
+
 ---
 
 [All plugins](../README.md) · [All versions](https://github.com/LeonTab-3/plugin-src/releases)

@@ -18,6 +18,18 @@ Craft it from a bow with TNT on all four sides and gunpowder in the corners.
 - Paper 1.20.4 or newer
 - Java 17, and 21 for Minecraft 1.20.5 and newer
 
+## Commands
+
+| Command | What it does | Usage |
+|---|---|---|
+| `/explosivebow` | Gives you or another player an explosive bow | `/explosivebow [player]` |
+
+## Permissions
+
+| Permission | What it allows | Default |
+|---|---|---|
+| `explosivebow.give` | Get an explosive bow by command | op |
+
 ## Configuration
 
 After the first start the settings are in `plugins/ExplosiveBow/config.yml`.

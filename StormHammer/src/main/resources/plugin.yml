@@ -4,3 +4,12 @@ main: com.leontab.stormhammer.StormHammerPlugin
 api-version: '1.20'
 description: A hammer that calls lightning where you look.
 author: LeonTabasco
+commands:
+  stormhammer:
+    description: Gives you or another player a storm hammer
+    usage: "/stormhammer [player]"
+    permission: stormhammer.give
+permissions:
+  stormhammer.give:
+    description: Get a storm hammer by command
+    default: op

@@ -21,6 +21,7 @@ class PlayerTrackerPluginTest {
         server = MockBukkit.mock();
         plugin = MockBukkit.load(PlayerTrackerPlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "playertracker.give", true);
     }
 
     @AfterEach

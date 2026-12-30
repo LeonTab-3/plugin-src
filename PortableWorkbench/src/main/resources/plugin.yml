@@ -4,3 +4,12 @@ main: com.leontab.portableworkbench.PortableWorkbenchPlugin
 api-version: '1.20'
 description: "Craft everywhere: a workbench that you carry with you."
 author: LeonTabasco
+commands:
+  portableworkbench:
+    description: Gives you or another player a portable workbench
+    usage: "/portableworkbench [player]"
+    permission: portableworkbench.give
+permissions:
+  portableworkbench.give:
+    description: Get a portable workbench by command
+    default: op

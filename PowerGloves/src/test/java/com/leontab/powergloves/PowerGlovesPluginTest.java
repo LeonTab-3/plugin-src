@@ -19,8 +19,9 @@ class PowerGlovesPluginTest {
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        MockBukkit.load(PowerGlovesPlugin.class);
+        PowerGlovesPlugin plugin = MockBukkit.load(PowerGlovesPlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "powergloves.give", true);
     }
 
     @AfterEach

@@ -20,8 +20,9 @@ class SwapStickPluginTest {
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        MockBukkit.load(SwapStickPlugin.class);
+        SwapStickPlugin plugin = MockBukkit.load(SwapStickPlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "swapstick.give", true);
     }
 
     @AfterEach

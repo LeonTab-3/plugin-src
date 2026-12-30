@@ -21,8 +21,9 @@ class PoisonDaggerPluginTest {
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        MockBukkit.load(PoisonDaggerPlugin.class);
+        PoisonDaggerPlugin plugin = MockBukkit.load(PoisonDaggerPlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "poisondagger.give", true);
     }
 
     @AfterEach

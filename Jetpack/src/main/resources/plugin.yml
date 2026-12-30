@@ -4,3 +4,12 @@ main: com.leontab.jetpack.JetpackPlugin
 api-version: '1.20'
 description: A chestplate that lets you fly upwards. It burns coal.
 author: LeonTabasco
+commands:
+  jetpack:
+    description: Gives you or another player a jetpack
+    usage: "/jetpack [player]"
+    permission: jetpack.give
+permissions:
+  jetpack.give:
+    description: Get a jetpack by command
+    default: op

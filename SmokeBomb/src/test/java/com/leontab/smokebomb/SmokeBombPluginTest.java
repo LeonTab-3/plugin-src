@@ -22,6 +22,7 @@ class SmokeBombPluginTest {
         server = MockBukkit.mock();
         plugin = MockBukkit.load(SmokeBombPlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "smokebomb.give", true);
     }
 
     @AfterEach

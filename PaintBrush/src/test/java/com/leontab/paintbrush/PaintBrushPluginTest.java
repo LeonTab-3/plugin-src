@@ -24,8 +24,9 @@ class PaintBrushPluginTest {
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        MockBukkit.load(PaintBrushPlugin.class);
+        PaintBrushPlugin plugin = MockBukkit.load(PaintBrushPlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "paintbrush.give", true);
     }
 
     @AfterEach

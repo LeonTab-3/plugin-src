@@ -18,6 +18,18 @@ Craft it from a glass block in the middle, copper ingots around it and a turtle 
 - Paper 1.20.4 or newer
 - Java 17, and 21 for Minecraft 1.20.5 and newer
 
+## Commands
+
+| Command | What it does | Usage |
+|---|---|---|
+| `/divinghelmet` | Gives you or another player a diving helmet | `/divinghelmet [player]` |
+
+## Permissions
+
+| Permission | What it allows | Default |
+|---|---|---|
+| `divinghelmet.give` | Get a diving helmet by command | op |
+
 ---
 
 [All plugins](../README.md) · [All versions](https://github.com/LeonTab-3/plugin-src/releases)

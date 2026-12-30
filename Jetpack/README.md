@@ -18,6 +18,18 @@ Craft it from an iron chestplate in the middle, a blaze powder on both sides bel
 - Paper 1.20.4 or newer
 - Java 17, and 21 for Minecraft 1.20.5 and newer
 
+## Commands
+
+| Command | What it does | Usage |
+|---|---|---|
+| `/jetpack` | Gives you or another player a jetpack | `/jetpack [player]` |
+
+## Permissions
+
+| Permission | What it allows | Default |
+|---|---|---|
+| `jetpack.give` | Get a jetpack by command | op |
+
 ## Configuration
 
 After the first start the settings are in `plugins/Jetpack/config.yml`.

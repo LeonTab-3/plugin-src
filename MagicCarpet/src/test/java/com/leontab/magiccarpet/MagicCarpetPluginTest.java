@@ -24,8 +24,9 @@ class MagicCarpetPluginTest {
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        MockBukkit.load(MagicCarpetPlugin.class);
+        MagicCarpetPlugin plugin = MockBukkit.load(MagicCarpetPlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "magiccarpet.give", true);
     }
 
     @AfterEach

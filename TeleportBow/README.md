@@ -18,6 +18,18 @@ Craft it from a bow with an ender pearl on all four sides and gold ingots in the
 - Paper 1.20.4 or newer
 - Java 17, and 21 for Minecraft 1.20.5 and newer
 
+## Commands
+
+| Command | What it does | Usage |
+|---|---|---|
+| `/teleportbow` | Gives you or another player a teleport bow | `/teleportbow [player]` |
+
+## Permissions
+
+| Permission | What it allows | Default |
+|---|---|---|
+| `teleportbow.give` | Get a teleport bow by command | op |
+
 ## Configuration
 
 After the first start the settings are in `plugins/TeleportBow/config.yml`.

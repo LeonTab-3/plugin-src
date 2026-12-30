@@ -22,8 +22,9 @@ class BuildersWandPluginTest {
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        MockBukkit.load(BuildersWandPlugin.class);
+        BuildersWandPlugin plugin = MockBukkit.load(BuildersWandPlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "builderswand.give", true);
     }
 
     @AfterEach

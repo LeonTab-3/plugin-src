@@ -23,8 +23,9 @@ class HomeStonePluginTest {
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        MockBukkit.load(HomeStonePlugin.class);
+        HomeStonePlugin plugin = MockBukkit.load(HomeStonePlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "homestone.give", true);
         player.performCommand("homestone");
         player.setLocation(new Location(player.getWorld(), 500, 5, 500));
         player.setBedSpawnLocation(new Location(player.getWorld(), 20, 5, 20), true);

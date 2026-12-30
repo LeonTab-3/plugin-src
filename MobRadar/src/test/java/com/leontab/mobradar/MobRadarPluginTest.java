@@ -22,6 +22,7 @@ class MobRadarPluginTest {
         server = MockBukkit.mock();
         plugin = MockBukkit.load(MobRadarPlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "mobradar.give", true);
     }
 
     @AfterEach

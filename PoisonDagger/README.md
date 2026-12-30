@@ -18,6 +18,18 @@ Craft it from a spider eye above an iron ingot above a stick. A hit poisons the 
 - Paper 1.20.4 or newer
 - Java 17, and 21 for Minecraft 1.20.5 and newer
 
+## Commands
+
+| Command | What it does | Usage |
+|---|---|---|
+| `/poisondagger` | Gives you or another player a poison dagger | `/poisondagger [player]` |
+
+## Permissions
+
+| Permission | What it allows | Default |
+|---|---|---|
+| `poisondagger.give` | Get a poison dagger by command | op |
+
 ---
 
 [All plugins](../README.md) · [All versions](https://github.com/LeonTab-3/plugin-src/releases)

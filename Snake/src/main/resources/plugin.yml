@@ -1,0 +1,10 @@
+name: Snake
+version: '1.0'
+main: com.leontab.snake.SnakePlugin
+api-version: '1.20'
+description: The snake in a menu eats apples and gets longer. Do not bite yourself.
+author: LeonTabasco
+commands:
+  snake:
+    description: Starts a new game
+    usage: "/snake"

@@ -1,0 +1,10 @@
+name: ReactionTest
+version: '1.0'
+main: com.leontab.reactiontest.ReactionTestPlugin
+api-version: '1.20'
+description: Click as soon as the field turns green. Your time is measured.
+author: LeonTabasco
+commands:
+  reaction:
+    description: Starts a new test
+    usage: "/reaction"

@@ -19,8 +19,9 @@ class NightGogglesPluginTest {
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        MockBukkit.load(NightGogglesPlugin.class);
+        NightGogglesPlugin plugin = MockBukkit.load(NightGogglesPlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "nightgoggles.give", true);
     }
 
     @AfterEach

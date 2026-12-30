@@ -18,6 +18,18 @@ Craft it from a compass with an ender eye above, below, left and right. It shows
 - Paper 1.20.4 or newer
 - Java 17, and 21 for Minecraft 1.20.5 and newer
 
+## Commands
+
+| Command | What it does | Usage |
+|---|---|---|
+| `/playertracker` | Gives you or another player a player tracker | `/playertracker [player]` |
+
+## Permissions
+
+| Permission | What it allows | Default |
+|---|---|---|
+| `playertracker.give` | Get a player tracker by command | op |
+
 ## Configuration
 
 After the first start the settings are in `plugins/PlayerTracker/config.yml`.

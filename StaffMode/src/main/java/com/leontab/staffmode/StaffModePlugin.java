@@ -28,8 +28,10 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /** In the staff mode players fly, cannot be hurt and cannot change the world. Afterwards everything is as before. */
 public class StaffModePlugin extends JavaPlugin implements Listener {
@@ -77,7 +79,8 @@ public class StaffModePlugin extends JavaPlugin implements Listener {
     private void enter(Player player) {
         player.closeInventory();
         String id = player.getUniqueId().toString();
-        data.yaml.set(id + ".items", Arrays.asList(player.getInventory().getContents()));
+        data.yaml.set(id + ".items", Stream.of(player.getInventory().getContents())
+                .map(item -> item == null ? null : item.clone()).collect(Collectors.toCollection(ArrayList::new)));
         data.yaml.set(id + ".place", player.getLocation());
         data.yaml.set(id + ".mode", player.getGameMode().name());
         data.yaml.set(id + ".health", player.getHealth());

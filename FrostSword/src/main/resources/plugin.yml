@@ -4,3 +4,12 @@ main: com.leontab.frostsword.FrostSwordPlugin
 api-version: '1.20'
 description: A sword that slows enemies down until they freeze completely.
 author: LeonTabasco
+commands:
+  frostsword:
+    description: Gives you or another player a frost sword
+    usage: "/frostsword [player]"
+    permission: frostsword.give
+permissions:
+  frostsword.give:
+    description: Get a frost sword by command
+    default: op

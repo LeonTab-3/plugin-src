@@ -4,3 +4,12 @@ main: com.leontab.homestone.HomeStonePlugin
 api-version: '1.20'
 description: A stone that takes you to your bed. It needs some time to work.
 author: LeonTabasco
+commands:
+  homestone:
+    description: Gives you or another player a home stone
+    usage: "/homestone [player]"
+    permission: homestone.give
+permissions:
+  homestone.give:
+    description: Get a home stone by command
+    default: op

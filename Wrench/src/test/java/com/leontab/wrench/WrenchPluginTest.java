@@ -23,8 +23,9 @@ class WrenchPluginTest {
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        MockBukkit.load(WrenchPlugin.class);
+        WrenchPlugin plugin = MockBukkit.load(WrenchPlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "wrench.give", true);
     }
 
     @AfterEach

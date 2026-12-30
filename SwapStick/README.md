@@ -18,6 +18,18 @@ Craft it from a stick with an ender pearl above and below. Hit a player or a mob
 - Paper 1.20.4 or newer
 - Java 17, and 21 for Minecraft 1.20.5 and newer
 
+## Commands
+
+| Command | What it does | Usage |
+|---|---|---|
+| `/swapstick` | Gives you or another player a swap stick | `/swapstick [player]` |
+
+## Permissions
+
+| Permission | What it allows | Default |
+|---|---|---|
+| `swapstick.give` | Get a swap stick by command | op |
+
 ## Configuration
 
 After the first start the settings are in `plugins/SwapStick/config.yml`.

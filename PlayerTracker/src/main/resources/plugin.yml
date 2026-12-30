@@ -4,3 +4,12 @@ main: com.leontab.playertracker.PlayerTrackerPlugin
 api-version: '1.20'
 description: A compass that points to the closest other player.
 author: LeonTabasco
+commands:
+  playertracker:
+    description: Gives you or another player a player tracker
+    usage: "/playertracker [player]"
+    permission: playertracker.give
+permissions:
+  playertracker.give:
+    description: Get a player tracker by command
+    default: op

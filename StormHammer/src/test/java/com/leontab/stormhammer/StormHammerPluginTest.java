@@ -29,6 +29,7 @@ class StormHammerPluginTest {
         server = MockBukkit.mock();
         plugin = MockBukkit.load(StormHammerPlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "stormhammer.give", true);
     }
 
     @AfterEach

@@ -18,6 +18,18 @@ Craft it from a clock in the middle, bones on all four sides and redstone in the
 - Paper 1.20.4 or newer
 - Java 17, and 21 for Minecraft 1.20.5 and newer
 
+## Commands
+
+| Command | What it does | Usage |
+|---|---|---|
+| `/mobradar` | Gives you or another player a mob radar | `/mobradar [player]` |
+
+## Permissions
+
+| Permission | What it allows | Default |
+|---|---|---|
+| `mobradar.give` | Get a mob radar by command | op |
+
 ## Configuration
 
 After the first start the settings are in `plugins/MobRadar/config.yml`.

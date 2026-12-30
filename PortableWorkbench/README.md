@@ -18,6 +18,18 @@ Craft it from a crafting table with leather on the left and right. Right-click i
 - Paper 1.20.4 or newer
 - Java 17, and 21 for Minecraft 1.20.5 and newer
 
+## Commands
+
+| Command | What it does | Usage |
+|---|---|---|
+| `/portableworkbench` | Gives you or another player a portable workbench | `/portableworkbench [player]` |
+
+## Permissions
+
+| Permission | What it allows | Default |
+|---|---|---|
+| `portableworkbench.give` | Get a portable workbench by command | op |
+
 ---
 
 [All plugins](../README.md) · [All versions](https://github.com/LeonTab-3/plugin-src/releases)

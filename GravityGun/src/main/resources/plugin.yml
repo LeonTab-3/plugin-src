@@ -4,3 +4,12 @@ main: com.leontab.gravitygun.GravityGunPlugin
 api-version: '1.20'
 description: Picks up animals and monsters from far away and throws them.
 author: LeonTabasco
+commands:
+  gravitygun:
+    description: Gives you or another player a gravity gun
+    usage: "/gravitygun [player]"
+    permission: gravitygun.give
+permissions:
+  gravitygun.give:
+    description: Get a gravity gun by command
+    default: op

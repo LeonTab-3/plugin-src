@@ -22,8 +22,9 @@ class FrostSwordPluginTest {
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        MockBukkit.load(FrostSwordPlugin.class);
+        FrostSwordPlugin plugin = MockBukkit.load(FrostSwordPlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "frostsword.give", true);
     }
 
     @AfterEach

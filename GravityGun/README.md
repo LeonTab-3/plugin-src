@@ -18,6 +18,18 @@ Craft it from an ender eye on the left, an iron block in the middle and a blaze 
 - Paper 1.20.4 or newer
 - Java 17, and 21 for Minecraft 1.20.5 and newer
 
+## Commands
+
+| Command | What it does | Usage |
+|---|---|---|
+| `/gravitygun` | Gives you or another player a gravity gun | `/gravitygun [player]` |
+
+## Permissions
+
+| Permission | What it allows | Default |
+|---|---|---|
+| `gravitygun.give` | Get a gravity gun by command | op |
+
 ## Configuration
 
 After the first start the settings are in `plugins/GravityGun/config.yml`.

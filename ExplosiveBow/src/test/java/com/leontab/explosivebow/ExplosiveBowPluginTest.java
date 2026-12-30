@@ -23,8 +23,9 @@ class ExplosiveBowPluginTest {
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        MockBukkit.load(ExplosiveBowPlugin.class);
+        ExplosiveBowPlugin plugin = MockBukkit.load(ExplosiveBowPlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "explosivebow.give", true);
     }
 
     @AfterEach

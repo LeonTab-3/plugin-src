@@ -26,8 +26,9 @@ class TeleportBowPluginTest {
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        MockBukkit.load(TeleportBowPlugin.class);
+        TeleportBowPlugin plugin = MockBukkit.load(TeleportBowPlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "teleportbow.give", true);
     }
 
     @AfterEach

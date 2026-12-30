@@ -1,0 +1,10 @@
+name: BlockStack
+version: '1.0'
+main: com.leontab.blockstack.BlockStackPlugin
+api-version: '1.20'
+description: Falling blocks in a menu. Turn them and fill whole rows.
+author: LeonTabasco
+commands:
+  blockstack:
+    description: Starts a new game
+    usage: "/blockstack"

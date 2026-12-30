@@ -19,8 +19,9 @@ class SlimeBootsPluginTest {
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        MockBukkit.load(SlimeBootsPlugin.class);
+        SlimeBootsPlugin plugin = MockBukkit.load(SlimeBootsPlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "slimeboots.give", true);
     }
 
     @AfterEach

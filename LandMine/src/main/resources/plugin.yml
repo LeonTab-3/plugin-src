@@ -4,3 +4,12 @@ main: com.leontab.landmine.LandMinePlugin
 api-version: '1.20'
 description: A pressure plate that explodes. Only the one who placed it is safe.
 author: LeonTabasco
+commands:
+  landmine:
+    description: Gives you or another player a land mine
+    usage: "/landmine [player]"
+    permission: landmine.give
+permissions:
+  landmine.give:
+    description: Get a land mine by command
+    default: op

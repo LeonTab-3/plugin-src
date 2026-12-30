@@ -18,6 +18,18 @@ Craft it from three iron blocks in the upper row, a lightning rod in the middle 
 - Paper 1.20.4 or newer
 - Java 17, and 21 for Minecraft 1.20.5 and newer
 
+## Commands
+
+| Command | What it does | Usage |
+|---|---|---|
+| `/stormhammer` | Gives you or another player a storm hammer | `/stormhammer [player]` |
+
+## Permissions
+
+| Permission | What it allows | Default |
+|---|---|---|
+| `stormhammer.give` | Get a storm hammer by command | op |
+
 ## Configuration
 
 After the first start the settings are in `plugins/StormHammer/config.yml`.

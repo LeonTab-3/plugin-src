@@ -24,6 +24,7 @@ class GravityGunPluginTest {
         server = MockBukkit.mock();
         plugin = MockBukkit.load(GravityGunPlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "gravitygun.give", true);
         player.performCommand("gravitygun");
         player.getInventory().setHeldItemSlot(0);
         player.setLocation(new Location(player.getWorld(), 0, 5, 0, 0, 0));

@@ -18,6 +18,18 @@ Craft it from a feather, a stick and white wool in one column. Hold a dye in you
 - Paper 1.20.4 or newer
 - Java 17, and 21 for Minecraft 1.20.5 and newer
 
+## Commands
+
+| Command | What it does | Usage |
+|---|---|---|
+| `/paintbrush` | Gives you or another player a paint brush | `/paintbrush [player]` |
+
+## Permissions
+
+| Permission | What it allows | Default |
+|---|---|---|
+| `paintbrush.give` | Get a paint brush by command | op |
+
 ---
 
 [All plugins](../README.md) · [All versions](https://github.com/LeonTab-3/plugin-src/releases)

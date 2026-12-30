@@ -20,8 +20,9 @@ class JetpackPluginTest {
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        MockBukkit.load(JetpackPlugin.class);
+        JetpackPlugin plugin = MockBukkit.load(JetpackPlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "jetpack.give", true);
         pilot = new PlayerMock(server, "Pilot") {
             @Override
             public boolean isOnGround() {

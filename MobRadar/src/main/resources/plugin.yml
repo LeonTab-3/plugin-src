@@ -4,3 +4,12 @@ main: com.leontab.mobradar.MobRadarPlugin
 api-version: '1.20'
 description: Hold it to see how many monsters are around you and where the closest is.
 author: LeonTabasco
+commands:
+  mobradar:
+    description: Gives you or another player a mob radar
+    usage: "/mobradar [player]"
+    permission: mobradar.give
+permissions:
+  mobradar.give:
+    description: Get a mob radar by command
+    default: op

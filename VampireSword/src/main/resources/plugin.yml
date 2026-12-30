@@ -4,3 +4,12 @@ main: com.leontab.vampiresword.VampireSwordPlugin
 api-version: '1.20'
 description: A sword that gives you back some of the health that you take.
 author: LeonTabasco
+commands:
+  vampiresword:
+    description: Gives you or another player a vampire sword
+    usage: "/vampiresword [player]"
+    permission: vampiresword.give
+permissions:
+  vampiresword.give:
+    description: Get a vampire sword by command
+    default: op

@@ -18,6 +18,18 @@ Craft two from gunpowder in the middle, with a gray dye above and paper left, ri
 - Paper 1.20.4 or newer
 - Java 17, and 21 for Minecraft 1.20.5 and newer
 
+## Commands
+
+| Command | What it does | Usage |
+|---|---|---|
+| `/smokebomb` | Gives you or another player a smoke bomb | `/smokebomb [player]` |
+
+## Permissions
+
+| Permission | What it allows | Default |
+|---|---|---|
+| `smokebomb.give` | Get a smoke bomb by command | op |
+
 ## Configuration
 
 After the first start the settings are in `plugins/SmokeBomb/config.yml`.

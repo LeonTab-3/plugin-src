@@ -18,6 +18,18 @@ Craft two from a stone pressure plate above TNT above an iron ingot. Place it li
 - Paper 1.20.4 or newer
 - Java 17, and 21 for Minecraft 1.20.5 and newer
 
+## Commands
+
+| Command | What it does | Usage |
+|---|---|---|
+| `/landmine` | Gives you or another player a land mine | `/landmine [player]` |
+
+## Permissions
+
+| Permission | What it allows | Default |
+|---|---|---|
+| `landmine.give` | Get a land mine by command | op |
+
 ## Configuration
 
 After the first start the settings are in `plugins/LandMine/config.yml`.

@@ -1,0 +1,10 @@
+name: FloodIt
+version: '1.0'
+main: com.leontab.floodit.FloodItPlugin
+api-version: '1.20'
+description: Fill the whole field with one color in as few moves as possible.
+author: LeonTabasco
+commands:
+  floodit:
+    description: Starts a new game
+    usage: "/floodit"

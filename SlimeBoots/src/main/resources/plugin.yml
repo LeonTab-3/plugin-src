@@ -4,3 +4,12 @@ main: com.leontab.slimeboots.SlimeBootsPlugin
 api-version: '1.20'
 description: Boots without fall damage. You bounce up again instead.
 author: LeonTabasco
+commands:
+  slimeboots:
+    description: Gives you or another player slime boots
+    usage: "/slimeboots [player]"
+    permission: slimeboots.give
+permissions:
+  slimeboots.give:
+    description: Get slime boots by command
+    default: op

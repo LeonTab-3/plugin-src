@@ -27,6 +27,7 @@ class LandMinePluginTest {
         server = MockBukkit.mock();
         plugin = MockBukkit.load(LandMinePlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "landmine.give", true);
         block = player.getWorld().getBlockAt(5, 10, 5);
         player.performCommand("landmine");
         block.setType(Material.STONE_PRESSURE_PLATE);

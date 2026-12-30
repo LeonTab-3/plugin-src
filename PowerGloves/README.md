@@ -18,6 +18,18 @@ Craft them from slime balls on the left and right, a spider eye in the middle an
 - Paper 1.20.4 or newer
 - Java 17, and 21 for Minecraft 1.20.5 and newer
 
+## Commands
+
+| Command | What it does | Usage |
+|---|---|---|
+| `/powergloves` | Gives you or another player climbing gloves | `/powergloves [player]` |
+
+## Permissions
+
+| Permission | What it allows | Default |
+|---|---|---|
+| `powergloves.give` | Get climbing gloves by command | op |
+
 ---
 
 [All plugins](../README.md) · [All versions](https://github.com/LeonTab-3/plugin-src/releases)

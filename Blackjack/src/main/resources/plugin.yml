@@ -1,0 +1,10 @@
+name: Blackjack
+version: '1.0'
+main: com.leontab.blackjack.BlackjackPlugin
+api-version: '1.20'
+description: Play cards against the server. Come close to 21, but not over it.
+author: LeonTabasco
+commands:
+  blackjack:
+    description: Starts a new round
+    usage: "/blackjack"

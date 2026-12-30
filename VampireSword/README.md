@@ -18,6 +18,18 @@ Craft it from a netherite sword with a ghast tear above and below and a fermente
 - Paper 1.20.4 or newer
 - Java 17, and 21 for Minecraft 1.20.5 and newer
 
+## Commands
+
+| Command | What it does | Usage |
+|---|---|---|
+| `/vampiresword` | Gives you or another player a vampire sword | `/vampiresword [player]` |
+
+## Permissions
+
+| Permission | What it allows | Default |
+|---|---|---|
+| `vampiresword.give` | Get a vampire sword by command | op |
+
 ## Configuration
 
 After the first start the settings are in `plugins/VampireSword/config.yml`.

@@ -1,0 +1,10 @@
+name: SlidePuzzle
+version: '1.0'
+main: com.leontab.slidepuzzle.SlidePuzzlePlugin
+api-version: '1.20'
+description: Slide the numbers from 1 to 15 back into the right order.
+author: LeonTabasco
+commands:
+  slidepuzzle:
+    description: Starts a new puzzle
+    usage: "/slidepuzzle"

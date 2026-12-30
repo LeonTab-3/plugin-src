@@ -24,8 +24,9 @@ class DivingHelmetPluginTest {
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        MockBukkit.load(DivingHelmetPlugin.class);
+        DivingHelmetPlugin plugin = MockBukkit.load(DivingHelmetPlugin.class);
         player = server.addPlayer("Player");
+        player.addAttachment(plugin, "divinghelmet.give", true);
         player.performCommand("divinghelmet");
         player.getInventory().setHeldItemSlot(0);
         server.getPluginManager().callEvent(new PlayerInteractEvent(player, Action.RIGHT_CLICK_AIR,

@@ -4,3 +4,12 @@ main: com.leontab.magiccarpet.MagicCarpetPlugin
 api-version: '1.20'
 description: A carpet of blocks that flies under your feet.
 author: LeonTabasco
+commands:
+  magiccarpet:
+    description: Gives you or another player a magic carpet
+    usage: "/magiccarpet [player]"
+    permission: magiccarpet.give
+permissions:
+  magiccarpet.give:
+    description: Get a magic carpet by command
+    default: op

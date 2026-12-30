@@ -18,6 +18,18 @@ Craft it from a diamond in the upper right corner and two sticks diagonally belo
 - Paper 1.20.4 or newer
 - Java 17, and 21 for Minecraft 1.20.5 and newer
 
+## Commands
+
+| Command | What it does | Usage |
+|---|---|---|
+| `/builderswand` | Gives you or another player a builder's wand | `/builderswand [player]` |
+
+## Permissions
+
+| Permission | What it allows | Default |
+|---|---|---|
+| `builderswand.give` | Get a builder's wand by command | op |
+
 ## Configuration
 
 After the first start the settings are in `plugins/BuildersWand/config.yml`.
