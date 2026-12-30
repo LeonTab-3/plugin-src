@@ -3,7 +3,6 @@ package com.leontab.elementarrows;
 import be.seeseemelk.mockbukkit.MockBukkit;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
-import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Snowball;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -64,6 +63,6 @@ class ElementArrowsPluginTest {
     @Test
     void theCommandGivesThem() {
         player.performCommand("elementarrow ice");
-        assertTrue(player.getInventory().contains(Material.ARROW, 16));
+        assertEquals(16, player.getInventory().getItem(0).getAmount());
     }
 }

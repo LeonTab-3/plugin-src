@@ -304,7 +304,7 @@ abstract class Match implements Listener {
         List.copyOf(points.keySet()).forEach(this::sendBack);
         entities.forEach(Entity::remove);
         entities.clear();
-        changed.forEach((block, before) -> block.setBlockData(before, false));
+        changed.forEach((block, before) -> block.setBlockData(before));
         changed.clear();
     }
 

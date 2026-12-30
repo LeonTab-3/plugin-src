@@ -55,7 +55,7 @@ public class FirefliesPlugin extends JavaPlugin {
             for (int step = 0; step < 20; step++) {
                 Location place = player.getLocation().add(x + Math.sin(step / 3.0) * 6, 50, step * 4 - 40);
                 player.spawnParticle(Particle.REDSTONE, place, 4, 1, 4, 1, 0,
-                        new Particle.DustOptions(Color.fromRGB(60, 255 - step * 6, 120 + step * 6), 4), true);
+                        new Particle.DustOptions(Color.fromRGB(60, 255 - step * 6, 120 + step * 6), 4));
             }
         }
     }

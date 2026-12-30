@@ -59,7 +59,7 @@ public class PhoenixFeatherPlugin extends JavaPlugin implements Listener {
         player.setHealth(Math.max(1, Math.min(player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getValue(),
                 getConfig().getDouble("health", 10))));
         player.addPotionEffect(new PotionEffect(PotionEffectType.FIRE_RESISTANCE, 200, 0));
-        player.setNoDamageTicks(40);
+        player.addPotionEffect(new PotionEffect(PotionEffectType.DAMAGE_RESISTANCE, 40, 4));
         double radius = Math.max(0, Math.min(30, getConfig().getDouble("radius", 5)));
         for (Entity entity : player.getNearbyEntities(radius, radius, radius)) {
             if (entity instanceof LivingEntity) {
