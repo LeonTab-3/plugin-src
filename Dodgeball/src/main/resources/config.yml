@@ -1,0 +1,5 @@
+lives: 3
+# The longest time of a round
+seconds: 300
+# For the winner
+reward: "DIAMOND 5"

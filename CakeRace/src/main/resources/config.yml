@@ -1,0 +1,6 @@
+# Every cake has seven slices
+slices: 21
+# The longest time of a round
+seconds: 120
+# For the winner
+reward: "DIAMOND 5"

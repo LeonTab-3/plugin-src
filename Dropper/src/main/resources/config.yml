@@ -1,0 +1,8 @@
+# Blocks to fall and blocks between two obstacles
+height: 60
+distance: 9
+levels: 3
+# The longest time of a round
+seconds: 300
+# For the winner
+reward: "DIAMOND 5"

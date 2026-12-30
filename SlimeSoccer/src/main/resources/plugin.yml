@@ -1,0 +1,14 @@
+name: SlimeSoccer
+version: '1.0'
+main: com.leontab.slimesoccer.SlimeSoccerPlugin
+api-version: '1.20'
+description: Two teams, one slime. Kick it into the goal of the others.
+author: LeonTabasco
+commands:
+  soccer:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/soccer, or /soccer <start|stop|addspawn|clearspawns>"
+permissions:
+  soccer.manage:
+    description: Start and stop a round and set its places
+    default: op

@@ -1,0 +1,14 @@
+name: PillarsOfFortune
+version: '1.0'
+main: com.leontab.pillarsoffortune.PillarsOfFortunePlugin
+api-version: '1.20'
+description: Everybody stands on a tall pillar and gets a random item every few seconds.
+author: LeonTabasco
+commands:
+  pillars:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/pillars, or /pillars <start|stop|addspawn|clearspawns>"
+permissions:
+  pillars.manage:
+    description: Start and stop a round and set its places
+    default: op

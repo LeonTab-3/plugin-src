@@ -1,0 +1,14 @@
+name: Splegg
+version: '1.0'
+main: com.leontab.splegg.SpleggPlugin
+api-version: '1.20'
+description: Shoot eggs at the floor under the others until they fall down.
+author: LeonTabasco
+commands:
+  splegg:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/splegg, or /splegg <start|stop|addspawn|clearspawns>"
+permissions:
+  splegg.manage:
+    description: Start and stop a round and set its places
+    default: op

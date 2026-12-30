@@ -1,0 +1,7 @@
+kills-to-win: 15
+# Seconds between two shots
+reload: 1.2
+# The longest time of a round
+seconds: 300
+# For the winner
+reward: "DIAMOND 5"

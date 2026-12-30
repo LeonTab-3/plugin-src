@@ -1,0 +1,7 @@
+# Seconds for one task
+task-seconds: 5
+points-to-win: 10
+# The longest time of a round
+seconds: 300
+# For the winner
+reward: "DIAMOND 5"

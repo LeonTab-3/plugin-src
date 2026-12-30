@@ -1,0 +1,14 @@
+name: Quake
+version: '1.0'
+main: com.leontab.quake.QuakePlugin
+api-version: '1.20'
+description: Everybody has a railgun that kills with one shot. Who has the most kills?
+author: LeonTabasco
+commands:
+  quake:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/quake, or /quake <start|stop|addspawn|clearspawns>"
+permissions:
+  quake.manage:
+    description: Start and stop a round and set its places
+    default: op

@@ -1,0 +1,6 @@
+# Blocks from the middle to the edge
+radius: 12
+# The longest time of a round
+seconds: 300
+# For the winner
+reward: "DIAMOND 5"

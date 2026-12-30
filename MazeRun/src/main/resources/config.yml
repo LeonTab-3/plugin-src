@@ -1,0 +1,6 @@
+# Paths from one side to the other, an odd number
+size: 15
+# The longest time of a round
+seconds: 300
+# For the winner
+reward: "DIAMOND 5"

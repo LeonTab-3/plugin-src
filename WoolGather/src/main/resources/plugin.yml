@@ -1,0 +1,14 @@
+name: WoolGather
+version: '1.0'
+main: com.leontab.woolgather.WoolGatherPlugin
+api-version: '1.20'
+description: Shear as many sheep as you can. Rare colors count more.
+author: LeonTabasco
+commands:
+  woolgather:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/woolgather, or /woolgather <start|stop|addspawn|clearspawns>"
+permissions:
+  woolgather.manage:
+    description: Start and stop a round and set its places
+    default: op

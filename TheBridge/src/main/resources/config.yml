@@ -1,0 +1,5 @@
+goals-to-win: 5
+# The longest time of a round
+seconds: 600
+# For the winner
+reward: "DIAMOND 5"

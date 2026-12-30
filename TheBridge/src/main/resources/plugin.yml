@@ -1,0 +1,14 @@
+name: TheBridge
+version: '1.0'
+main: com.leontab.thebridge.TheBridgePlugin
+api-version: '1.20'
+description: Two islands, one bridge. Jump into the hole of the others to score.
+author: LeonTabasco
+commands:
+  thebridge:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/thebridge, or /thebridge <start|stop|addspawn|clearspawns>"
+permissions:
+  thebridge.manage:
+    description: Start and stop a round and set its places
+    default: op

@@ -1,0 +1,14 @@
+name: FreezeTag
+version: '1.0'
+main: com.leontab.freezetag.FreezeTagPlugin
+api-version: '1.20'
+description: The catchers freeze everybody they touch, and free players thaw their friends.
+author: LeonTabasco
+commands:
+  freezetag:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/freezetag, or /freezetag <start|stop|addspawn|clearspawns>"
+permissions:
+  freezetag.manage:
+    description: Start and stop a round and set its places
+    default: op

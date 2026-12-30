@@ -1,0 +1,14 @@
+name: MurderMystery
+version: '1.0'
+main: com.leontab.murdermystery.MurderMysteryPlugin
+api-version: '1.20'
+description: One player is the murderer, one has a bow, and all others have to survive.
+author: LeonTabasco
+commands:
+  murder:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/murder, or /murder <start|stop|addspawn|clearspawns>"
+permissions:
+  murder.manage:
+    description: Start and stop a round and set its places
+    default: op

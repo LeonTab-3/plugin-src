@@ -1,0 +1,7 @@
+# Seconds to look and to build
+look: 6
+build: 25
+# The longest time of a round
+seconds: 600
+# For the winner
+reward: "DIAMOND 5"

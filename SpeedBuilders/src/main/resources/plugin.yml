@@ -1,0 +1,14 @@
+name: SpeedBuilders
+version: '1.0'
+main: com.leontab.speedbuilders.SpeedBuildersPlugin
+api-version: '1.20'
+description: Remember a pattern and build it again as exactly as you can.
+author: LeonTabasco
+commands:
+  speedbuilders:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/speedbuilders, or /speedbuilders <start|stop|addspawn|clearspawns>"
+permissions:
+  speedbuilders.manage:
+    description: Start and stop a round and set its places
+    default: op

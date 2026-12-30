@@ -1,0 +1,6 @@
+# Gold ingots appear, and ten of them give a bow with one arrow
+gold-seconds: 4
+# The longest time of a round
+seconds: 300
+# For the winner
+reward: "DIAMOND 5"
