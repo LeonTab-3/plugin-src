@@ -49,10 +49,15 @@ public class ShulkerOpenPlugin extends JavaPlugin implements Listener {
     @Override
     public void onDisable() {
         for (Player player : Bukkit.getOnlinePlayers()) {
-            if (player.getOpenInventory().getTopInventory().getHolder() instanceof Box) {
+            if (hasOpenBox(player)) {
                 player.closeInventory();
             }
         }
+    }
+
+    static boolean hasOpenBox(Player player) {
+        Inventory top = player.getOpenInventory().getTopInventory();
+        return top != null && top.getHolder() instanceof Box;
     }
 
     static boolean isBox(ItemStack item) {
@@ -95,7 +100,7 @@ public class ShulkerOpenPlugin extends JavaPlugin implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onDrop(PlayerDropItemEvent event) {
-        if (event.getPlayer().getOpenInventory().getTopInventory().getHolder() instanceof Box
+        if (hasOpenBox(event.getPlayer())
                 && isBox(event.getItemDrop().getItemStack())) {
             event.setCancelled(true);
         }
@@ -125,7 +130,7 @@ public class ShulkerOpenPlugin extends JavaPlugin implements Listener {
     @EventHandler(priority = EventPriority.LOWEST)
     public void onDamage(EntityDamageEvent event) {
         if (event.getEntity() instanceof Player player
-                && player.getOpenInventory().getTopInventory().getHolder() instanceof Box) {
+                && hasOpenBox(player)) {
             player.closeInventory();
         }
     }

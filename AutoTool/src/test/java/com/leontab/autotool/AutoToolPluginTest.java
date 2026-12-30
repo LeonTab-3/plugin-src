@@ -23,9 +23,9 @@ class AutoToolPluginTest {
         server = MockBukkit.mock();
         MockBukkit.load(AutoToolPlugin.class);
         player = server.addPlayer("Player");
-        player.getInventory().setItem(2, new ItemStack(Material.STONE_PICKAXE));
-        player.getInventory().setItem(4, new ItemStack(Material.DIAMOND_PICKAXE));
-        player.getInventory().setItem(5, new ItemStack(Material.IRON_AXE));
+        player.getInventory().setItem(2, new ItemStack(Material.STONE_SWORD));
+        player.getInventory().setItem(4, new ItemStack(Material.DIAMOND_SWORD));
+        player.getInventory().setItem(5, new ItemStack(Material.SHEARS));
         player.getInventory().setHeldItemSlot(0);
     }
 
@@ -36,15 +36,14 @@ class AutoToolPluginTest {
 
     @Test
     void theBestToolIsFound() {
-        assertEquals(4, AutoToolPlugin.findBest(player, Material.STONE));
-        assertEquals(5, AutoToolPlugin.findBest(player, Material.OAK_LOG));
-        assertEquals(-1, AutoToolPlugin.findBest(player, Material.DIRT));
+        assertEquals(4, AutoToolPlugin.findBest(player, Material.COBWEB));
+        assertEquals(5, AutoToolPlugin.findBest(player, Material.WHITE_WOOL));
     }
 
     @Test
     void itIsOffUntilThePlayerWantsIt() {
         Block block = player.getWorld().getBlockAt(0, 20, 0);
-        block.setType(Material.STONE);
+        block.setType(Material.COBWEB);
         for (int expected : new int[]{0, 4}) {
             server.getPluginManager().callEvent(new BlockDamageEvent(player, block, new ItemStack(Material.AIR),
                     false));

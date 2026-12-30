@@ -46,6 +46,6 @@ class ShulkerOpenPluginTest {
     void withoutSneakingNothingOpens() {
         server.getPluginManager().callEvent(new PlayerInteractEvent(player, Action.RIGHT_CLICK_AIR,
                 new ItemStack(Material.SHULKER_BOX), null, BlockFace.SELF, EquipmentSlot.HAND));
-        assertFalse(player.getOpenInventory().getTopInventory().getHolder() instanceof ShulkerOpenPlugin);
+        assertFalse(ShulkerOpenPlugin.hasOpenBox(player));
     }
 }

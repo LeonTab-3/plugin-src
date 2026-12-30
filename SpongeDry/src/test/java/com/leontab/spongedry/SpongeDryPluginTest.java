@@ -28,6 +28,7 @@ class SpongeDryPluginTest {
         plugin = MockBukkit.load(SpongeDryPlugin.class);
         player = server.addPlayer("Player");
         block = player.getWorld().getBlockAt(5, 20, 5);
+        player.getWorld().loadChunk(0, 0);
         block.setType(Material.WET_SPONGE);
         server.getPluginManager().callEvent(new BlockPlaceEvent(block, block.getState(), block,
                 new ItemStack(Material.WET_SPONGE), player, true, EquipmentSlot.HAND));

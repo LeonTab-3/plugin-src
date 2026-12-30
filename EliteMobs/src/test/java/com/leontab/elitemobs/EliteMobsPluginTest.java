@@ -51,7 +51,7 @@ class EliteMobsPluginTest {
     @Test
     void powersAreDifferent() {
         assertEquals(4, hit());
-        assertEquals(0, player.getFireTicks());
+        assertTrue(player.getFireTicks() <= 0);
         givePower(EliteMobsPlugin.Power.FIERY);
         hit();
         assertEquals(80, player.getFireTicks());

@@ -26,7 +26,7 @@ class DisenchanterPluginTest {
         player = server.addPlayer("Player");
         player.setGameMode(GameMode.SURVIVAL);
         sword = new ItemStack(Material.DIAMOND_SWORD);
-        sword.addEnchantment(Enchantment.FIRE_ASPECT, 2);
+        sword.addUnsafeEnchantment(Enchantment.FIRE_ASPECT, 2);
         player.getInventory().setItem(0, sword);
         player.getInventory().setHeldItemSlot(0);
         player.getInventory().setItem(1, new ItemStack(Material.BOOK, 2));
