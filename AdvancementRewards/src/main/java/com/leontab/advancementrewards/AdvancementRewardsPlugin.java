@@ -1,7 +1,7 @@
 package com.leontab.advancementrewards;
 
+import io.papermc.paper.advancement.AdvancementDisplay;
 import org.bukkit.ChatColor;
-import org.bukkit.advancement.AdvancementDisplay;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerAdvancementDoneEvent;
