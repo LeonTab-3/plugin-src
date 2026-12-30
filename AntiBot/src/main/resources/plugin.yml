@@ -1,0 +1,15 @@
+name: AntiBot
+version: '1.0'
+main: com.leontab.antibot.AntiBotPlugin
+api-version: '1.20'
+description: Stops attacks where many new accounts join at the same time.
+author: LeonTabasco
+commands:
+  antibot:
+    description: Shows the state, or lets new players in again
+    usage: "/antibot or /antibot open"
+    permission: antibot.manage
+permissions:
+  antibot.manage:
+    description: See the state and end the protection
+    default: op

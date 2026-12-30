@@ -1,0 +1,18 @@
+name: SafeZones
+version: '1.0'
+main: com.leontab.safezones.SafeZonesPlugin
+api-version: '1.20'
+description: Zones without fights, monsters or building, for example around the spawn.
+author: LeonTabasco
+commands:
+  safezone:
+    description: Creates a round zone around you, or changes one
+    usage: "/safezone create <zone> <radius>, /safezone delete <zone>, /safezone toggle <zone> <pvp|build|monsters> or /safezone list"
+    permission: safezones.manage
+permissions:
+  safezones.manage:
+    description: Manage the zones
+    default: op
+  safezones.build:
+    description: Build inside all zones
+    default: op

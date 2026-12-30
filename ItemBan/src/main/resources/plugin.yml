@@ -1,0 +1,18 @@
+name: ItemBan
+version: '1.0'
+main: com.leontab.itemban.ItemBanPlugin
+api-version: '1.20'
+description: Forbids items that nobody should craft or use.
+author: LeonTabasco
+commands:
+  itemban:
+    description: Forbids or allows an item. Without a name it is the one in your hand.
+    usage: "/itemban add [item], /itemban remove [item] or /itemban list"
+    permission: itemban.manage
+permissions:
+  itemban.manage:
+    description: Choose the forbidden items
+    default: op
+  itemban.bypass:
+    description: Use forbidden items
+    default: op

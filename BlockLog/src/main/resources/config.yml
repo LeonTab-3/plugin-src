@@ -1,0 +1,2 @@
+# Changes that are remembered for every chunk. The oldest are forgotten first.
+changes-per-chunk: 400

@@ -1,0 +1,4 @@
+# Without this everybody can join as usual. The command changes it.
+enabled: false
+# How many friends every player can invite
+invites: 3

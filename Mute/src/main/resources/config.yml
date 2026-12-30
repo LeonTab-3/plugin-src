@@ -1,0 +1,9 @@
+# Muted players cannot use these commands either
+blocked-commands:
+  - msg
+  - tell
+  - w
+  - r
+  - me
+  - say
+  - mail

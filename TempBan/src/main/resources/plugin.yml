@@ -1,0 +1,18 @@
+name: TempBan
+version: '1.0'
+main: com.leontab.tempban.TempBanPlugin
+api-version: '1.20'
+description: Bans players for some hours or days.
+author: LeonTabasco
+commands:
+  tempban:
+    description: Bans a player for some time
+    usage: "/tempban <player> <time, for example 2d> [reason]"
+    permission: tempban.use
+permissions:
+  tempban.use:
+    description: Ban players for some time
+    default: op
+  tempban.exempt:
+    description: Cannot be banned with /tempban while online
+    default: op

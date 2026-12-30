@@ -1,0 +1,10 @@
+# Messages with more capital letters than this become small, in percent. 100 = off
+max-capitals: 60
+# The same message is not sent twice within these seconds. 0 = off
+repeat-seconds: 30
+# Links and addresses of other servers
+block-links: true
+# These are allowed anyway
+allowed-links:
+  - "youtube.com"
+  - "discord.gg"

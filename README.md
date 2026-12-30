@@ -2,7 +2,7 @@
 
 # ⛏️ Minecraft Plugins
 
-**167 ready-to-use plugins for Paper servers**<br>
+**182 ready-to-use plugins for Paper servers**<br>
 Minigames, PvP, economy, teleports, staff tools and more. Install only the ones you want.
 
 [![Build](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml?query=branch%3Amain)
@@ -47,9 +47,9 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [Economy & Rewards](#economy--rewards) | 15 |
 | [World & Survival](#world--survival) | 38 |
 | [Teleport & Travel](#teleport--travel) | 10 |
-| [Chat & Social](#chat--social) | 16 |
-| [Storage & Protection](#storage--protection) | 6 |
-| [Staff & Server](#staff--server) | 13 |
+| [Chat & Social](#chat--social) | 17 |
+| [Storage & Protection](#storage--protection) | 10 |
+| [Staff & Server](#staff--server) | 23 |
 
 ### Minigames & Events
 
@@ -221,6 +221,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [Announcer](Announcer) | Shows your messages in the chat again and again. | `/announce` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Announcer-v1.0) |
 | [blacklist](blacklist) | Blocks chat messages with blacklisted words and reports them to Discord. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/blacklist-v${version}) |
 | [ChatCooldown](ChatCooldown) | Players have to wait between two chat messages (5 seconds by default). | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ChatCooldown-v1.0) |
+| [ChatGuard](ChatGuard) | Stops shouting, repeated messages and advertising in the chat. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ChatGuard-v1.0) |
 | [Clans](Clans) | Players found clans with their own chat and no friendly fire. | `/clan` `/clanchat` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Clans-v1.0) |
 | [ClearChat](ClearChat) | Clears the chat for everyone. | `/clearchat` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ClearChat-v1.0) |
 | [Emotes](Emotes) | Hug, wave, dance and more. | `/emote` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Emotes-v1.0) |
@@ -240,19 +241,32 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 |---|---|---|---|
 | [AntiGrief](AntiGrief) | Creepers, endermen and jumping players no longer destroy the world. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AntiGrief-v1.0) |
 | [Backpack](Backpack) | A backpack for every player that is safe after death. | `/backpack` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Backpack-v1.0) |
+| [BlockLog](BlockLog) | Remembers who placed and broke blocks. Click one to see its story. | `/blocklog` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/BlockLog-v1.0) |
 | [ChestLock](ChestLock) | Lock your chests, barrels and shulker boxes. | `/lock` `/unlock` `/chesttrust` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ChestLock-v1.0) |
+| [ChestLog](ChestLog) | Remembers who took something out of a chest or put something in. | `/chestlog` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ChestLog-v1.0) |
 | [ChestSort](ChestSort) | Sorts chests and inventories with one click. | `/sort` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ChestSort-v1.0) |
 | [Claims](Claims) | Players protect their land chunk by chunk. | `/claim` `/unclaim` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Claims-v1.0) |
+| [PinLock](PinLock) | Protect your account with a PIN that you type in a menu. | `/pin` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PinLock-v1.0) |
+| [SafeZones](SafeZones) | Zones without fights, monsters or building, for example around the spawn. | `/safezone` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SafeZones-v1.0) |
 | [TrashCan](TrashCan) | A menu for everything you do not need anymore. | `/trash` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TrashCan-v1.0) |
 
 ### Staff & Server
 
 | Plugin | What it does | Commands | Release |
 |---|---|---|---|
+| [AltLimit](AltLimit) | Limits how many accounts can join from the same internet connection. | `/alts` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AltLimit-v1.0) |
+| [AntiBot](AntiBot) | Stops attacks where many new accounts join at the same time. | `/antibot` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AntiBot-v1.0) |
+| [AntiCheat](AntiCheat) | Notices flying, speeding, too long arms and auto clickers, and tells the team. | `/anticheat` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AntiCheat-v1.0) |
 | [AutoRestart](AutoRestart) | Restarts the server every day and warns the players before. | `/autorestart` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AutoRestart-v1.0) |
+| [CommandSpy](CommandSpy) | Lets the team see which commands the players use. | `/commandspy` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/CommandSpy-v1.0) |
 | [Countdown](Countdown) | A countdown for everybody, for example until an event starts. | `/countdown` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Countdown-v1.0) |
+| [DimensionLock](DimensionLock) | Keeps the Nether or the End closed until you open it. | `/dimension` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DimensionLock-v1.0) |
+| [InviteOnly](InviteOnly) | Only invited players can join, and every player can invite some friends. | `/invite` `/inviteonly` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/InviteOnly-v1.0) |
 | [InvSee](InvSee) | Lets the team look into inventories and ender chests. | `/invsee` `/endersee` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/InvSee-v1.0) |
+| [ItemBan](ItemBan) | Forbids items that nobody should craft or use. | `/itemban` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ItemBan-v1.0) |
+| [Jail](Jail) | Puts players into a jail for some minutes. | `/jail` `/unjail` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Jail-v1.0) |
 | [Maintenance](Maintenance) | Closes the server for everybody but the team. | `/maintenance` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Maintenance-v1.0) |
+| [Mute](Mute) | Silences single players for some time, or the whole chat. | `/mute` `/unmute` `/mutechat` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Mute-v1.0) |
 | [OreAlert](OreAlert) | Tells the staff when somebody finds suspiciously many ores. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/OreAlert-v1.0) |
 | [Playtime](Playtime) | Counts how long everyone plays and rewards it. | `/playtime` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Playtime-v1.0) |
 | [QuickHelp](QuickHelp) | Heal, feed, repair and see in the dark. | `/heal` `/feed` `/repair` `/nightvision` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/QuickHelp-v1.0) |
@@ -260,6 +274,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [Sidebar](Sidebar) | Shows kills, deaths and playtime on the right side of the screen. | `/sidebar` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Sidebar-v1.0) |
 | [StaffTools](StaffTools) | Reports, a secret staff chat and freezing for moderators. | `/report` `/reports` `/staffchat` `/freeze` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/StaffTools-v1.0) |
 | [Stats](Stats) | Shows how well you play: kills, deaths, blocks and more. | `/stats` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Stats-v1.0) |
+| [TempBan](TempBan) | Bans players for some hours or days. | `/tempban` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TempBan-v1.0) |
 | [Vanish](Vanish) | Become invisible for other players. | `/vanish` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Vanish-v1.0) |
 | [Warns](Warns) | Warnings for players. Too many of them lead to a kick or a ban for some time. | `/warn` `/unwarn` `/warns` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Warns-v1.0) |
 

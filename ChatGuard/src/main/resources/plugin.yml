@@ -1,0 +1,10 @@
+name: ChatGuard
+version: '1.0'
+main: com.leontab.chatguard.ChatGuardPlugin
+api-version: '1.20'
+description: Stops shouting, repeated messages and advertising in the chat.
+author: LeonTabasco
+permissions:
+  chatguard.bypass:
+    description: Write whatever you want
+    default: op

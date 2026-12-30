@@ -1,0 +1,14 @@
+# A check that is false is turned off
+checks:
+  fly: true
+  speed: true
+  reach: true
+  clicks: true
+# Blocks per second. Normal players reach about 7 while they sprint and jump.
+max-speed: 10.0
+# Blocks between the eyes and the enemy. The game allows 3, but lag makes it look like more.
+max-reach: 3.7
+# Clicks per second
+max-clicks: 18
+# Players are kicked after this many alerts within five minutes. 0 = never
+kick-at: 30

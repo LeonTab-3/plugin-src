@@ -1,0 +1,26 @@
+name: Mute
+version: '1.0'
+main: com.leontab.mute.MutePlugin
+api-version: '1.20'
+description: Silences single players for some time, or the whole chat.
+author: LeonTabasco
+commands:
+  mute:
+    description: A player cannot write for some time
+    usage: "/mute <player> <time, for example 10m>"
+    permission: mute.use
+  unmute:
+    description: A player can write again
+    usage: "/unmute <player>"
+    permission: mute.use
+  mutechat:
+    description: Only the team can write, until you use it again
+    usage: "/mutechat"
+    permission: mute.use
+permissions:
+  mute.use:
+    description: Silence players and the chat
+    default: op
+  mute.exempt:
+    description: Can always write
+    default: op
