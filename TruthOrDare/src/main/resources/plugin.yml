@@ -1,0 +1,17 @@
+name: TruthOrDare
+version: '1.0'
+main: com.leontab.truthordare.TruthOrDarePlugin
+api-version: '1.20'
+description: The classic party game. The server picks a player, who chooses truth or dare.
+author: LeonTabasco
+commands:
+  truthordare:
+    description: Joins or leaves the game, or spins for the next player
+    usage: "/truthordare <join|leave|spin>"
+    aliases: [tod]
+  truth:
+    description: Chooses a question
+    usage: "/truth"
+  dare:
+    description: Chooses a task
+    usage: "/dare"

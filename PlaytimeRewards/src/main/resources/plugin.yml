@@ -1,0 +1,10 @@
+name: PlaytimeRewards
+version: '1.0'
+main: com.leontab.playtimerewards.PlaytimeRewardsPlugin
+api-version: '1.20'
+description: The longer you play on a day, the better the presents get.
+author: LeonTabasco
+commands:
+  rewards:
+    description: Shows which presents you already have today
+    usage: "/rewards"

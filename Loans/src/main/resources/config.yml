@@ -1,0 +1,4 @@
+max-diamonds: 32
+# Percent on top of what you borrow
+interest: 20
+days: 3

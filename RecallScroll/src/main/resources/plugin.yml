@@ -1,0 +1,15 @@
+name: RecallScroll
+version: '1.0'
+main: com.leontab.recallscroll.RecallScrollPlugin
+api-version: '1.20'
+description: A scroll that takes you home. It burns up after one use, and damage stops it.
+author: LeonTabasco
+commands:
+  recallscroll:
+    description: Gives you or another player a recall scroll
+    usage: "/recallscroll [player]"
+    permission: recallscroll.give
+permissions:
+  recallscroll.give:
+    description: Get a recall scroll by command
+    default: op

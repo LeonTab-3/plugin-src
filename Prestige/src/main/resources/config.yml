@@ -1,0 +1,6 @@
+# Levels for the first star, and how many more for every other one
+levels: 50
+more-levels: 10
+max-stars: 5
+# Half hearts for every star
+health: 2.0

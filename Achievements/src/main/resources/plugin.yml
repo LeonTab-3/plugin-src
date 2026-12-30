@@ -1,0 +1,10 @@
+name: Achievements
+version: '1.0'
+main: com.leontab.achievements.AchievementsPlugin
+api-version: '1.20'
+description: Own goals next to the ones of the game, with levels, titles in a menu and diamonds.
+author: LeonTabasco
+commands:
+  achievements:
+    description: Shows your achievements
+    usage: "/achievements"

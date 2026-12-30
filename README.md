@@ -2,7 +2,7 @@
 
 # ⛏️ Minecraft Plugins
 
-**430 ready-to-use plugins for Paper servers**<br>
+**466 ready-to-use plugins for Paper servers**<br>
 Minigames, PvP, economy, teleports, staff tools and more. Install only the ones you want.
 
 [![Build](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml?query=branch%3Amain)
@@ -44,11 +44,11 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [Minigames & Events](#minigames--events) | 107 |
 | [PvP & Combat](#pvp--combat) | 19 |
 | [Abilities, Gems & Items](#abilities-gems--items) | 62 |
-| [Economy & Rewards](#economy--rewards) | 33 |
+| [Economy & Rewards](#economy--rewards) | 44 |
 | [World & Survival](#world--survival) | 91 |
-| [Teleport & Travel](#teleport--travel) | 16 |
-| [Chat & Social](#chat--social) | 42 |
-| [Storage & Protection](#storage--protection) | 10 |
+| [Teleport & Travel](#teleport--travel) | 24 |
+| [Chat & Social](#chat--social) | 57 |
+| [Storage & Protection](#storage--protection) | 12 |
 | [Staff & Server](#staff--server) | 50 |
 
 ### Minigames & Events
@@ -258,11 +258,14 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 
 | Plugin | What it does | Commands | Release |
 |---|---|---|---|
+| [Achievements](Achievements) | Own goals next to the ones of the game, with levels, titles in a menu and diamonds. | `/achievements` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Achievements-v1.0) |
 | [AdvancementRewards](AdvancementRewards) | Advancements give experience and diamonds, hard ones more than easy ones. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AdvancementRewards-v1.0) |
 | [AdventCalendar](AdventCalendar) | Open a door every day in December and find a present behind it. | `/advent` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AdventCalendar-v1.0) |
 | [AuctionHouse](AuctionHouse) | Sell items to all players in one big menu. | `/ah` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AuctionHouse-v1.0) |
 | [Bank](Bank) | Keep your diamonds safe in a bank and get interest every day. | `/bank` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Bank-v1.0) |
+| [BonusBlock](BonusBlock) | Every hour another block is worth a bonus. Dig it and find diamonds. | `/bonusblock` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/BonusBlock-v1.0) |
 | [BuyOrders](BuyOrders) | Tell everybody what you need and pay for it. Others deliver when they have time. | `/order` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/BuyOrders-v1.0) |
+| [Cheques](Cheques) | Write diamonds on a piece of paper. Whoever holds it can cash it in. | `/cheque` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Cheques-v1.0) |
 | [ChestShop](ChestShop) | Players sell items from a chest with a sign. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ChestShop-v1.0) |
 | [CoinFlip](CoinFlip) | Bet items against another player. A coin decides who gets everything. | `/coinflip` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/CoinFlip-v1.0) |
 | [Collections](Collections) | Collect as much as possible of every item. Every step gives diamonds. | `/collections` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Collections-v1.0) |
@@ -274,19 +277,27 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [FishBook](FishBook) | An album for fish. Catch different sizes and kinds and beat the records of others. | `/fishbook` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/FishBook-v1.0) |
 | [FlyTime](FlyTime) | Players buy minutes in which they can fly. | `/fly` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/FlyTime-v1.0) |
 | [Giveaway](Giveaway) | Give away an item. One random player wins it. | `/giveaway` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Giveaway-v1.0) |
+| [JobBoard](JobBoard) | Players offer small jobs with a prize, and others do them. | `/jobboard` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/JobBoard-v1.0) |
 | [Jobs](Jobs) | Work as a miner, lumberjack, farmer or hunter and get paid. | `/job` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Jobs-v1.0) |
 | [KeepLevels](KeepLevels) | Pay a few diamonds so that you keep your experience when you die. | `/insurance` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/KeepLevels-v1.0) |
 | [Kits](Kits) | Sets of items that players can get again and again. | `/kit` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Kits-v1.0) |
 | [LevelRewards](LevelRewards) | Reaching a new experience level for the first time gives a reward. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LevelRewards-v1.0) |
+| [Loans](Loans) | Borrow diamonds from the server and pay them back with interest before the time is over. | `/loan` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Loans-v1.0) |
 | [LoginStreak](LoginStreak) | The more days in a row you come back, the better the reward. | `/streak` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LoginStreak-v1.0) |
 | [Lottery](Lottery) | Buy tickets with diamonds and win the whole pot. | `/lottery` `/lotterydraw` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Lottery-v1.0) |
 | [LuckyWheel](LuckyWheel) | Every player can turn a wheel once a day and always wins something. | `/wheel` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LuckyWheel-v1.0) |
+| [PiggyBank](PiggyBank) | A pig for your diamonds. You put them in one by one, but only a hammer gets them out. | `/piggybank` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PiggyBank-v1.0) |
+| [PlaytimeRewards](PlaytimeRewards) | The longer you play on a day, the better the presents get. | `/rewards` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PlaytimeRewards-v1.0) |
+| [Prestige](Prestige) | Give all your levels away for a star next to your name and a bigger life. | `/prestige` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Prestige-v1.0) |
 | [Recycler](Recycler) | Turn old tools and armor back into materials. | `/recycle` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Recycler-v1.0) |
 | [Referral](Referral) | New players say who invited them, and both get a present. | `/referral` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Referral-v1.0) |
+| [Salary](Salary) | Active players get paid every hour. Different groups can earn different amounts. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Salary-v1.0) |
 | [ScratchCards](ScratchCards) | Buy a scratch card and find three equal pictures. | `/scratchcard` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ScratchCards-v1.0) |
+| [SellHand](SellHand) | Sell your loot to the server for diamonds. The team sets all prices. | `/sell` `/worth` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SellHand-v1.0) |
 | [SlotMachine](SlotMachine) | A slot machine in a menu. Three equal pictures win diamonds. | `/slotmachine` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SlotMachine-v1.0) |
 | [StarterKit](StarterKit) | New players get a set of items that the team chooses in the game. | `/starterkit` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/StarterKit-v1.0) |
 | [StockMarket](StockMarket) | Buy and sell shares. The prices change all the time. | `/stocks` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/StockMarket-v1.0) |
+| [TipJar](TipJar) | Put a flower pot down as your tip jar. Others click it to give you diamonds. | `/tipjar` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TipJar-v1.0) |
 | [Trade](Trade) | Two players swap items safely in one window. | `/trade` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Trade-v1.0) |
 | [WantedMob](WantedMob) | Every day another monster is wanted. Killing it pays diamonds. | `/wanted` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/WantedMob-v1.0) |
 | [XpBank](XpBank) | Keeps experience safe from death. | `/xpbank` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/XpBank-v1.0) |
@@ -398,8 +409,16 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [HighJump](HighJump) | Jump to the surface, up to the next floor or down to the floor below. | `/top` `/ascend` `/descend` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/HighJump-v1.0) |
 | [Homes](Homes) | Save places as homes and teleport back to them. | `/sethome` `/home` `/delhome` `/homes` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Homes-v1.0) |
 | [HorseWhistle](HorseWhistle) | Whistle, and the horse you rode last comes to you. | `/whistle` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/HorseWhistle-v1.0) |
+| [JumpTo](JumpTo) | Jump to the block that you are looking at. | `/jumpto` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/JumpTo-v1.0) |
+| [NetherCoords](NetherCoords) | Tells you where a portal has to stand in the other world. | `/nethercoords` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/NetherCoords-v1.0) |
+| [PearlRider](PearlRider) | Ride on your ender pearls instead of teleporting. Sneak to get off. | `/pearlrider` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PearlRider-v1.0) |
+| [PlayerWarps](PlayerWarps) | Players open their own public places, such as shops and farms, for some diamonds. | `/pwarp` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PlayerWarps-v1.0) |
 | [Portals](Portals) | Build portals that lead to each other. | `/portal` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Portals-v1.0) |
+| [RandomSpawn](RandomSpawn) | New players and players without a bed begin at a random place. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/RandomSpawn-v1.0) |
+| [RecallScroll](RecallScroll) | A scroll that takes you home. It burns up after one use, and damage stops it. | `/recallscroll` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/RecallScroll-v1.0) |
+| [RespawnChoice](RespawnChoice) | After your death you choose where to begin again: bed, spawn or a friend. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/RespawnChoice-v1.0) |
 | [rtp-gui](rtp-gui) | Random teleport through a GUI. | `/rtp` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/rtp-gui-v1.0) |
+| [Slingshot](Slingshot) | Sneak on a slime block to load it and let go to fly in the direction you look. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Slingshot-v1.0) |
 | [Spawn](Spawn) | One place where everybody starts, with /spawn to come back. | `/spawn` `/setspawn` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Spawn-v1.0) |
 | [TeleportPads](TeleportPads) | Two gold blocks with pressure plates on top take you from one to the other. | `/pad` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TeleportPads-v1.0) |
 | [Tpa](Tpa) | Ask other players if you may teleport to them. | `/tpa` `/tpahere` `/tpaccept` `/tpdeny` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Tpa-v1.0) |
@@ -415,6 +434,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 |---|---|---|---|
 | [Afk](Afk) | Shows who is away from the keyboard. | `/afk` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Afk-v1.0) |
 | [Announcer](Announcer) | Shows your messages in the chat again and again. | `/announce` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Announcer-v1.0) |
+| [Autographs](Autographs) | Famous players sign the items of their fans. Every autograph is real. | `/autograph` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Autographs-v1.0) |
 | [AutoReply](AutoReply) | Answers questions that players ask in the chat again and again. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AutoReply-v1.0) |
 | [Badges](Badges) | Badges for special things, such as the first diamond or a killed dragon. Wear one in the chat. | `/badges` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Badges-v1.0) |
 | [Birthdays](Birthdays) | Players tell their birthday, and the whole server celebrates with a present. | `/birthday` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Birthdays-v1.0) |
@@ -427,6 +447,8 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [ChatRooms](ChatRooms) | Own chat rooms for groups. Everything you write only goes to your room. | `/room` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ChatRooms-v1.0) |
 | [Clans](Clans) | Players found clans with their own chat and no friendly fire. | `/clan` `/clanchat` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Clans-v1.0) |
 | [ClearChat](ClearChat) | Clears the chat for everyone. | `/clearchat` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ClearChat-v1.0) |
+| [Compliments](Compliments) | Say something nice to a player, and both of you feel better for a while. | `/compliment` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Compliments-v1.0) |
+| [Counting](Counting) | Count together in the chat, always another player. One mistake and you begin again. | `/counting` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Counting-v1.0) |
 | [Dice](Dice) | Roll one or more dice so that everybody near you sees the result. | `/dice` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Dice-v1.0) |
 | [EightBall](EightBall) | Ask the magic ball a question. | `/8ball` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/EightBall-v1.0) |
 | [Emoji](Emoji) | Turns short words like :heart: into real symbols. | `/emoji` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Emoji-v1.0) |
@@ -434,8 +456,12 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [FirstWords](FirstWords) | Players choose their own join and quit messages. | `/joinmessage` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/FirstWords-v1.0) |
 | [FortuneCookies](FortuneCookies) | Some cookies have a little message inside. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/FortuneCookies-v1.0) |
 | [Friends](Friends) | A list of friends. You see when they come online. | `/friend` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Friends-v1.0) |
+| [Gifts](Gifts) | Wrap an item in nice paper and write a name on it. Only that player can open it. | `/gift` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Gifts-v1.0) |
+| [Horoscope](Horoscope) | What do the stars say today? Every player gets a new answer each day. | `/horoscope` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Horoscope-v1.0) |
+| [Jokes](Jokes) | Players tell jokes, and the others vote for the best ones. | `/joke` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Jokes-v1.0) |
 | [Karma](Karma) | Thank other players for their help. The most helpful ones stand on a list. | `/thank` `/karma` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Karma-v1.0) |
 | [LocalChat](LocalChat) | Only players nearby hear what you say. Shout to reach everybody. | `/shout` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LocalChat-v1.0) |
+| [LoveMeter](LoveMeter) | How well do two players fit together? The meter always gives the same answer. | `/lovemeter` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LoveMeter-v1.0) |
 | [Mailbox](Mailbox) | Send letters and items to players, even when they are offline. | `/mail` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Mailbox-v1.0) |
 | [Marry](Marry) | Two players can marry and teleport to each other. | `/marry` `/divorce` `/partner` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Marry-v1.0) |
 | [Mentions](Mentions) | Write the name of a player in the chat, and they hear a sound. | `/mentions` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Mentions-v1.0) |
@@ -450,11 +476,19 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [Quotes](Quotes) | Save the funniest sentences of your players and read them again later. | `/quote` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Quotes-v1.0) |
 | [Ranks](Ranks) | Ranks in the chat that players earn by playing. | `/rank` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Ranks-v1.0) |
 | [Riddles](Riddles) | The server asks a riddle, and the first right answer wins a prize. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Riddles-v1.0) |
+| [RolePlay](RolePlay) | Commands for playing a role: describe what you do, try something or whisper. | `/act` `/describe` `/attempt` `/whisperto` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/RolePlay-v1.0) |
+| [SecretChat](SecretChat) | Write in a secret code. Only players who know your code word can read it. | `/secretword` `/secret` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SecretChat-v1.0) |
 | [ShowItem](ShowItem) | Write [item] in the chat to show what you hold in your hand. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ShowItem-v1.0) |
+| [SpinBottle](SpinBottle) | Spin a glass bottle, and it points at a random player near you. | `/spinbottle` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SpinBottle-v1.0) |
+| [Story](Story) | All players write one story together, always one sentence after the other. | `/story` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Story-v1.0) |
 | [SuggestionBox](SuggestionBox) | Players hand in ideas and vote for the ideas of others. | `/suggest` `/suggestions` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SuggestionBox-v1.0) |
 | [TabDesign](TabDesign) | Writes your own text above and below the player list. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TabDesign-v1.0) |
+| [TruthOrDare](TruthOrDare) | The classic party game. The server picks a player, who chooses truth or dare. | `/truthordare` `/truth` `/dare` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TruthOrDare-v1.0) |
+| [TypingRace](TypingRace) | The server writes a sentence, and everybody types it as fast as possible. | `/typingrace` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TypingRace-v1.0) |
 | [WelcomeBonus](WelcomeBonus) | Whoever greets a new player in the chat gets a small reward. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/WelcomeBonus-v1.0) |
 | [welcomePl](welcomePl) | Greets players when they join the server. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/welcomePl-v1.0) |
+| [WordChain](WordChain) | Every word begins with the last letter of the one before. How long can the chain get? | `/wordchain` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/WordChain-v1.0) |
+| [WouldYouRather](WouldYouRather) | Difficult questions with two answers. Which one do most players choose? | `/wouldyourather` `/choose` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/WouldYouRather-v1.0) |
 
 ### Storage & Protection
 
@@ -467,6 +501,8 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [ChestLog](ChestLog) | Remembers who took something out of a chest or put something in. | `/chestlog` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ChestLog-v1.0) |
 | [ChestSort](ChestSort) | Sorts chests and inventories with one click. | `/sort` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ChestSort-v1.0) |
 | [Claims](Claims) | Players protect their land chunk by chunk. | `/claim` `/unclaim` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Claims-v1.0) |
+| [CommunityChest](CommunityChest) | One big chest for the whole server. Everybody can take and give. | `/communitychest` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/CommunityChest-v1.0) |
+| [LostAndFound](LostAndFound) | Items that would disappear on the ground wait in a menu for everybody. | `/lostandfound` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LostAndFound-v1.0) |
 | [PinLock](PinLock) | Protect your account with a PIN that you type in a menu. | `/pin` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PinLock-v1.0) |
 | [SafeZones](SafeZones) | Zones without fights, monsters or building, for example around the spawn. | `/safezone` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SafeZones-v1.0) |
 | [TrashCan](TrashCan) | A menu for everything you do not need anymore. | `/trash` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TrashCan-v1.0) |

@@ -1,0 +1,10 @@
+name: SpinBottle
+version: '1.0'
+main: com.leontab.spinbottle.SpinBottlePlugin
+api-version: '1.20'
+description: Spin a glass bottle, and it points at a random player near you.
+author: LeonTabasco
+commands:
+  spinbottle:
+    description: Spins a bottle
+    usage: "/spinbottle"

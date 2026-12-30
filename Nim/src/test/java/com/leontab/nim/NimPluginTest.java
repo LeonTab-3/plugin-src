@@ -26,7 +26,7 @@ class NimPluginTest {
         player.performCommand("nim Other");
         other.performCommand("nim accept");
         board = (Board) player.getOpenInventory().getTopInventory().getHolder();
-        while (player.nextMessage() != null) {
+        while (player.nextMessage() != null || other.nextMessage() != null) {
             // Only later messages count
         }
     }

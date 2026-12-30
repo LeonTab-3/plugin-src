@@ -25,7 +25,7 @@ class IsolationPluginTest {
         player.performCommand("isolation Other");
         other.performCommand("isolation accept");
         board = (Board) player.getOpenInventory().getTopInventory().getHolder();
-        while (player.nextMessage() != null) {
+        while (player.nextMessage() != null || other.nextMessage() != null) {
             // Only later messages count
         }
     }

@@ -1,0 +1,10 @@
+name: PearlRider
+version: '1.0'
+main: com.leontab.pearlrider.PearlRiderPlugin
+api-version: '1.20'
+description: Ride on your ender pearls instead of teleporting. Sneak to get off.
+author: LeonTabasco
+commands:
+  pearlrider:
+    description: Turns riding on or off for you
+    usage: "/pearlrider"

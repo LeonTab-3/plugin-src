@@ -1,0 +1,11 @@
+name: NetherCoords
+version: '1.0'
+main: com.leontab.nethercoords.NetherCoordsPlugin
+api-version: '1.20'
+description: Tells you where a portal has to stand in the other world.
+author: LeonTabasco
+commands:
+  nethercoords:
+    description: Calculates the place in the other world
+    usage: "/nethercoords or /nethercoords <x> <z>"
+    aliases: [ncoords]

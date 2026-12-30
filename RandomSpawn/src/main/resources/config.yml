@@ -1,0 +1,4 @@
+first-join: true
+death: false
+# Blocks around the world spawn
+radius: 1000

@@ -1,0 +1,10 @@
+name: TipJar
+version: '1.0'
+main: com.leontab.tipjar.TipJarPlugin
+api-version: '1.20'
+description: Put a flower pot down as your tip jar. Others click it to give you diamonds.
+author: LeonTabasco
+commands:
+  tipjar:
+    description: Makes the flower pot that you look at your tip jar, or empties your jars
+    usage: "/tipjar or /tipjar collect"

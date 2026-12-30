@@ -1,0 +1,10 @@
+name: LostAndFound
+version: '1.0'
+main: com.leontab.lostandfound.LostAndFoundPlugin
+api-version: '1.20'
+description: Items that would disappear on the ground wait in a menu for everybody.
+author: LeonTabasco
+commands:
+  lostandfound:
+    description: Shows items that somebody has lost
+    usage: "/lostandfound"

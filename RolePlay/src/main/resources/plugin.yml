@@ -1,0 +1,19 @@
+name: RolePlay
+version: '1.0'
+main: com.leontab.roleplay.RolePlayPlugin
+api-version: '1.20'
+description: "Commands for playing a role: describe what you do, try something or whisper."
+author: LeonTabasco
+commands:
+  act:
+    description: Describes what you are doing
+    usage: "/act <text>"
+  describe:
+    description: Describes what the others see
+    usage: "/describe <text>"
+  attempt:
+    description: Tries something that can fail
+    usage: "/attempt <text>"
+  whisperto:
+    description: Only players next to you can hear it
+    usage: "/whisperto <text>"

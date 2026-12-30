@@ -1,0 +1,14 @@
+name: PlayerWarps
+version: '1.0'
+main: com.leontab.playerwarps.PlayerWarpsPlugin
+api-version: '1.20'
+description: Players open their own public places, such as shops and farms, for some diamonds.
+author: LeonTabasco
+commands:
+  pwarp:
+    description: Shows all places, visits one or manages your own
+    usage: "/pwarp, /pwarp <name>, /pwarp create <name> or /pwarp delete <name>"
+permissions:
+  playerwarps.delete:
+    description: Delete the places of all players
+    default: op

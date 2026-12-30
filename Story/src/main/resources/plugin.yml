@@ -1,0 +1,14 @@
+name: Story
+version: '1.0'
+main: com.leontab.story.StoryPlugin
+api-version: '1.20'
+description: All players write one story together, always one sentence after the other.
+author: LeonTabasco
+commands:
+  story:
+    description: Reads the end of the story, adds a sentence or gives you the whole book
+    usage: "/story, /story add <sentence>, /story book or /story new"
+permissions:
+  story.new:
+    description: Begin a new story
+    default: op

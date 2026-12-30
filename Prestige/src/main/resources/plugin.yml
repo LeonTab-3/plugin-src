@@ -1,0 +1,10 @@
+name: Prestige
+version: '1.0'
+main: com.leontab.prestige.PrestigePlugin
+api-version: '1.20'
+description: Give all your levels away for a star next to your name and a bigger life.
+author: LeonTabasco
+commands:
+  prestige:
+    description: Shows what it costs or starts again with a star
+    usage: "/prestige or /prestige confirm"
