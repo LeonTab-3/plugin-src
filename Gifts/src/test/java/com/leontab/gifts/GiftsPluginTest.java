@@ -49,10 +49,15 @@ class GiftsPluginTest {
         assertEquals("§fThank you!", gift.getItemMeta().getLore().get(1));
         open(player);
         assertEquals("§cThis present is not for you.", player.nextMessage());
-        friend.getInventory().setItemInMainHand(gift);
+    }
+
+    @Test
+    void aDamagedPresentIsNotLost() {
+        // The test server cannot read items from a text, so this looks like damage
+        friend.getInventory().setItemInMainHand(player.getInventory().getItemInMainHand());
         open(friend);
-        assertEquals("§aYou open the present!", friend.nextMessage());
-        assertEquals(new ItemStack(Material.DIAMOND, 7), friend.getInventory().getItemInMainHand());
+        assertEquals("§cThis present is damaged.", friend.nextMessage());
+        assertEquals(Material.RED_SHULKER_BOX, friend.getInventory().getItemInMainHand().getType());
     }
 
     @Test

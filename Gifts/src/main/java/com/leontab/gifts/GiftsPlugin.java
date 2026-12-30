@@ -94,12 +94,15 @@ public class GiftsPlugin extends JavaPlugin implements Listener {
         try {
             yaml.loadFromString(content);
         } catch (InvalidConfigurationException e) {
-            player.sendMessage(ChatColor.RED + "This present is damaged.");
             getLogger().warning("Could not open a present: " + e.getMessage());
+        }
+        ItemStack inside = yaml.getItemStack("item");
+        if (inside == null) {
+            player.sendMessage(ChatColor.RED + "This present is damaged.");
             return;
         }
         player.getInventory().setItem(event.getHand(), null);
-        Items.give(player, yaml.getItemStack("item"));
+        Items.give(player, inside);
         player.sendMessage(ChatColor.GREEN + "You open the present!");
         player.playSound(player.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1, 1.5f);
     }

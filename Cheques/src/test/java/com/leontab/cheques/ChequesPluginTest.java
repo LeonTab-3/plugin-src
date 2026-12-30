@@ -48,6 +48,7 @@ class ChequesPluginTest {
         click();
         assertEquals("§aYou got 15 diamonds.", player.nextMessage());
         assertEquals(20, Diamonds.count(player));
+        player.getInventory().setHeldItemSlot(3);
         player.getInventory().setItemInMainHand(copy);
         click();
         assertEquals("§cSomebody already cashed this cheque in.", player.nextMessage());
