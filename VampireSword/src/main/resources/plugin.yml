@@ -1,0 +1,6 @@
+name: VampireSword
+version: '1.0'
+main: com.leontab.vampiresword.VampireSwordPlugin
+api-version: '1.20'
+description: A sword that gives you back some of the health that you take.
+author: LeonTabasco

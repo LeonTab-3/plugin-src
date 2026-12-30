@@ -1,0 +1,6 @@
+name: HomeStone
+version: '1.0'
+main: com.leontab.homestone.HomeStonePlugin
+api-version: '1.20'
+description: A stone that takes you to your bed. It needs some time to work.
+author: LeonTabasco

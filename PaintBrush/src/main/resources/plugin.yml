@@ -1,0 +1,6 @@
+name: PaintBrush
+version: '1.0'
+main: com.leontab.paintbrush.PaintBrushPlugin
+api-version: '1.20'
+description: Changes the color of wool, concrete, glass and more with a click.
+author: LeonTabasco

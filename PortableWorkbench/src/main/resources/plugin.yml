@@ -1,0 +1,6 @@
+name: PortableWorkbench
+version: '1.0'
+main: com.leontab.portableworkbench.PortableWorkbenchPlugin
+api-version: '1.20'
+description: "Craft everywhere: a workbench that you carry with you."
+author: LeonTabasco

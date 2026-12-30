@@ -2,7 +2,7 @@
 
 # ⛏️ Minecraft Plugins
 
-**198 ready-to-use plugins for Paper servers**<br>
+**222 ready-to-use plugins for Paper servers**<br>
 Minigames, PvP, economy, teleports, staff tools and more. Install only the ones you want.
 
 [![Build](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml?query=branch%3Amain)
@@ -43,7 +43,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 |---|---:|
 | [Minigames & Events](#minigames--events) | 37 |
 | [PvP & Combat](#pvp--combat) | 12 |
-| [Abilities, Gems & Items](#abilities-gems--items) | 20 |
+| [Abilities, Gems & Items](#abilities-gems--items) | 44 |
 | [Economy & Rewards](#economy--rewards) | 15 |
 | [World & Survival](#world--survival) | 38 |
 | [Teleport & Travel](#teleport--travel) | 10 |
@@ -118,22 +118,46 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [battlepass](battlepass) | Kill 2000 spiders to unlock flying while you carry string. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/battlepass-v1.0) |
 | [Boomerang](Boomerang) | A craftable boomerang that hits everything on its way and comes back. | `/boomerang` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Boomerang-v1.0) |
 | [BridgeEgg](BridgeEgg) | Throw an egg that builds a bridge behind it for some seconds. | `/bridgeegg` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/BridgeEgg-v1.0) |
+| [BuildersWand](BuildersWand) | Extends a wall or a floor by a whole row with one click. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/BuildersWand-v1.0) |
 | [CustomEnchants](CustomEnchants) | Four new enchantments for tools and swords. | `/cenchant` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/CustomEnchants-v1.0) |
+| [DeathCompass](DeathCompass) | Players come back with a compass that shows where they died. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DeathCompass-v1.0) |
+| [DivingHelmet](DivingHelmet) | Breathe and work faster under water. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DivingHelmet-v1.0) |
 | [DoubleJump](DoubleJump) | Jump a second time in the air. | `/doublejump` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DoubleJump-v1.0) |
+| [ExplosiveBow](ExplosiveBow) | A bow whose arrows explode. Blocks stay whole if you want. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ExplosiveBow-v1.0) |
+| [FrostSword](FrostSword) | A sword that slows enemies down until they freeze completely. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/FrostSword-v1.0) |
 | [GemPlugin](GemPlugin) | The smaller gem plugin: pick one of five gems with `/gem`. | `/gems` `/gem` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/GemPlugin-v1.0) |
+| [GravityGun](GravityGun) | Picks up animals and monsters from far away and throws them. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/GravityGun-v1.0) |
 | [Hammer](Hammer) | A craftable hammer that mines 3x3 blocks at once. | `/hammer` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Hammer-v1.0) |
+| [HomeStone](HomeStone) | A stone that takes you to your bed. It needs some time to work. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/HomeStone-v1.0) |
 | [Hook](Hook) | Turns the fishing rod into a grappling hook. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Hook-v1.0) |
 | [ItemNames](ItemNames) | Give your items a colored name and a description. | `/rename` `/lore` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ItemNames-v1.0) |
+| [Jetpack](Jetpack) | A chestplate that lets you fly upwards. It burns coal. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Jetpack-v1.0) |
+| [LandMine](LandMine) | A pressure plate that explodes. Only the one who placed it is safe. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LandMine-v1.0) |
 | [LuckyBlock](LuckyBlock) | Blocks that contain luck or trouble. | `/luckyblock` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LuckyBlock-v1.0) |
+| [MagicCarpet](MagicCarpet) | A carpet of blocks that flies under your feet. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MagicCarpet-v1.0) |
 | [Magnet](Magnet) | A craftable magnet that pulls dropped items towards you. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Magnet-v1.0) |
 | [MobCatcher](MobCatcher) | Catch mobs in a ball and let them out somewhere else. | `/mobcatcher` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MobCatcher-v1.0) |
+| [MobRadar](MobRadar) | Hold it to see how many monsters are around you and where the closest is. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MobRadar-v1.0) |
+| [NightGoggles](NightGoggles) | A helmet with which you see in the dark. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/NightGoggles-v1.0) |
+| [PaintBrush](PaintBrush) | Changes the color of wool, concrete, glass and more with a click. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PaintBrush-v1.0) |
 | [Pets](Pets) | A little animal that follows you everywhere. | `/pet` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Pets-v1.0) |
+| [PlayerTracker](PlayerTracker) | A compass that points to the closest other player. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PlayerTracker-v1.0) |
 | [PocketTotem](PocketTotem) | A totem of undying also saves you from inside your inventory. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PocketTotem-v1.0) |
+| [PoisonDagger](PoisonDagger) | A small dagger that poisons, best from behind. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PoisonDagger-v1.0) |
+| [PortableWorkbench](PortableWorkbench) | Craft everywhere: a workbench that you carry with you. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PortableWorkbench-v1.0) |
+| [PowerGloves](PowerGloves) | Climb up walls like a spider. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PowerGloves-v1.0) |
 | [Skills](Skills) | Mining, fighting and farming get better with practice. | `/skills` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Skills-v1.0) |
+| [SlimeBoots](SlimeBoots) | Boots without fall damage. You bounce up again instead. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SlimeBoots-v1.0) |
+| [SmokeBomb](SmokeBomb) | Throw it to vanish in a cloud and make enemies blind. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SmokeBomb-v1.0) |
 | [Soulbound](Soulbound) | Bind tools and armor to you, so that you keep them when you die. | `/bind` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Soulbound-v1.0) |
+| [StormHammer](StormHammer) | A hammer that calls lightning where you look. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/StormHammer-v1.0) |
+| [SwapStick](SwapStick) | A stick that swaps your place with the one you hit. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SwapStick-v1.0) |
+| [TeleportBow](TeleportBow) | A bow whose arrows take you with them. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TeleportBow-v1.0) |
 | [ThrowTnt](ThrowTnt) | Right-click into the air with TNT to throw it. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ThrowTnt-v1.0) |
 | [Trails](Trails) | Particles that follow you while you walk. | `/trail` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Trails-v1.0) |
+| [VampireSword](VampireSword) | A sword that gives you back some of the health that you take. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/VampireSword-v1.0) |
 | [Wands](Wands) | Three magic wands to craft: blink, frost and healing. | `/wands` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Wands-v1.0) |
+| [Wrench](Wrench) | Turns blocks around with a click, without breaking them. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Wrench-v1.0) |
 
 ### Economy & Rewards
 

@@ -1,0 +1,6 @@
+name: MobRadar
+version: '1.0'
+main: com.leontab.mobradar.MobRadarPlugin
+api-version: '1.20'
+description: Hold it to see how many monsters are around you and where the closest is.
+author: LeonTabasco

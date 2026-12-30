@@ -1,0 +1,4 @@
+# Seconds of flight for one piece of coal
+seconds-per-coal: 8
+# Blocks per tick upwards. 0.4 is about as fast as a jump.
+power: 0.4

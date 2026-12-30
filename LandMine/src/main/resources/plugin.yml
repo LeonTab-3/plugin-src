@@ -1,0 +1,6 @@
+name: LandMine
+version: '1.0'
+main: com.leontab.landmine.LandMinePlugin
+api-version: '1.20'
+description: A pressure plate that explodes. Only the one who placed it is safe.
+author: LeonTabasco

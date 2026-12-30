@@ -1,0 +1,6 @@
+name: FrostSword
+version: '1.0'
+main: com.leontab.frostsword.FrostSwordPlugin
+api-version: '1.20'
+description: A sword that slows enemies down until they freeze completely.
+author: LeonTabasco

@@ -1,0 +1,6 @@
+name: Jetpack
+version: '1.0'
+main: com.leontab.jetpack.JetpackPlugin
+api-version: '1.20'
+description: A chestplate that lets you fly upwards. It burns coal.
+author: LeonTabasco

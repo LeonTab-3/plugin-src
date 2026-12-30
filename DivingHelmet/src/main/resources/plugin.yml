@@ -1,0 +1,6 @@
+name: DivingHelmet
+version: '1.0'
+main: com.leontab.divinghelmet.DivingHelmetPlugin
+api-version: '1.20'
+description: Breathe and work faster under water.
+author: LeonTabasco
