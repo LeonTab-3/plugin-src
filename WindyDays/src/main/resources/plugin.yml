@@ -1,0 +1,10 @@
+name: WindyDays
+version: '1.0'
+main: com.leontab.windydays.WindyDaysPlugin
+api-version: '1.20'
+description: A wind blows in a direction that changes. It carries gliders, arrows and items.
+author: LeonTabasco
+commands:
+  wind:
+    description: Shows where the wind blows and how strong it is
+    usage: "/wind"

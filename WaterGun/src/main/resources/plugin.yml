@@ -1,0 +1,15 @@
+name: WaterGun
+version: '1.0'
+main: com.leontab.watergun.WaterGunPlugin
+api-version: '1.20'
+description: Puts out fires, pushes mobs away and hurts endermen and blazes.
+author: LeonTabasco
+commands:
+  watergun:
+    description: Gives you or another player a water gun
+    usage: "/watergun [player]"
+    permission: watergun.give
+permissions:
+  watergun.give:
+    description: Get a water gun by command
+    default: op

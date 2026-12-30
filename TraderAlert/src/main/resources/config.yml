@@ -1,0 +1,4 @@
+# Players in this distance hear about it
+radius: 150
+# The trader glows for so many seconds
+glow: 30

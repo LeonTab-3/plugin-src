@@ -1,0 +1,6 @@
+name: Sandstorm
+version: '1.0'
+main: com.leontab.sandstorm.SandstormPlugin
+api-version: '1.20'
+description: When it rains elsewhere, sand flies through the desert and blinds everybody without protection.
+author: LeonTabasco

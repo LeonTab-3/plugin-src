@@ -1,0 +1,15 @@
+name: ErrorWatch
+version: '1.0'
+main: com.leontab.errorwatch.ErrorWatchPlugin
+api-version: '1.20'
+description: Collects the errors of all plugins, so you see at once which plugin has a problem.
+author: LeonTabasco
+commands:
+  errorwatch:
+    description: Shows the last errors
+    usage: "/errorwatch [clear]"
+    permission: errorwatch.use
+permissions:
+  errorwatch.use:
+    description: See the errors of all plugins
+    default: op

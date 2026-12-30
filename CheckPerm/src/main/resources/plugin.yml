@@ -1,0 +1,15 @@
+name: CheckPerm
+version: '1.0'
+main: com.leontab.checkperm.CheckPermPlugin
+api-version: '1.20'
+description: Explains if a player has a permission and where it comes from.
+author: LeonTabasco
+commands:
+  checkperm:
+    description: Checks a permission of a player
+    usage: "/checkperm <player> <permission>"
+    permission: checkperm.use
+permissions:
+  checkperm.use:
+    description: Check the permissions of players
+    default: op

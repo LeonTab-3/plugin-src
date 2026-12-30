@@ -1,0 +1,15 @@
+name: SummonStaff
+version: '1.0'
+main: com.leontab.summonstaff.SummonStaffPlugin
+api-version: '1.20'
+description: A staff that calls three ghost wolves. They fight for you and disappear after a while.
+author: LeonTabasco
+commands:
+  summonstaff:
+    description: Gives you or another player a summoner's staff
+    usage: "/summonstaff [player]"
+    permission: summonstaff.give
+permissions:
+  summonstaff.give:
+    description: Get a summoner's staff by command
+    default: op

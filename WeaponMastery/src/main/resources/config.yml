@@ -1,0 +1,4 @@
+# Damage that you have to do for level 1. Level 2 needs four times as much, level 3 nine times and so on
+damage-for-level-one: 200
+percent-per-level: 2
+max-level: 10

@@ -1,0 +1,5 @@
+# Layers, 8 are a whole block
+most-layers: 5
+# Blocks around every player that change per second
+speed: 6
+melts: true

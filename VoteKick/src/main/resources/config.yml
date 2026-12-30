@@ -1,0 +1,7 @@
+seconds: 45
+# Percent of all votes that have to be yes
+percent: 70
+# With fewer players there is no vote
+min-players: 4
+# Minutes until the same player can begin another vote
+pause-minutes: 10

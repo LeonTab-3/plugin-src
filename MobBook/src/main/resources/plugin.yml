@@ -1,0 +1,10 @@
+name: MobBook
+version: '1.0'
+main: com.leontab.mobbook.MobBookPlugin
+api-version: '1.20'
+description: An album for all mobs that you have defeated, with a number for every kind.
+author: LeonTabasco
+commands:
+  mobbook:
+    description: Opens your album
+    usage: "/mobbook"

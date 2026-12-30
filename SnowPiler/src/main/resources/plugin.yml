@@ -1,0 +1,6 @@
+name: SnowPiler
+version: '1.0'
+main: com.leontab.snowpiler.SnowPilerPlugin
+api-version: '1.20'
+description: Snow gets deeper and deeper while it is snowing, and melts again in the sun.
+author: LeonTabasco

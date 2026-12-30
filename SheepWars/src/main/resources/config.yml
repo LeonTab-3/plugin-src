@@ -1,0 +1,8 @@
+# Blocks around the sheep that disappear
+radius: 2.5
+# Seconds until everybody gets the next sheep
+seconds-per-sheep: 4
+# The longest time of a round
+seconds: 420
+# For the winner
+reward: "DIAMOND 5"

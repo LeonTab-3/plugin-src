@@ -1,0 +1,3 @@
+# The last slots are only for players with the permission slotreserve.join
+reserved: 2
+message: "The server is full. The last slots are reserved."

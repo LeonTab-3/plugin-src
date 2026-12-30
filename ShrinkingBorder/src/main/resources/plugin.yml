@@ -1,0 +1,15 @@
+name: ShrinkingBorder
+version: '1.0'
+main: com.leontab.shrinkingborder.ShrinkingBorderPlugin
+api-version: '1.20'
+description: Lets the world border shrink step by step, for a battle that has to end.
+author: LeonTabasco
+commands:
+  shrinkborder:
+    description: Lets the border around you shrink
+    usage: "/shrinkborder <from> <to> <minutes> | /shrinkborder stop"
+    permission: shrinkingborder.use
+permissions:
+  shrinkingborder.use:
+    description: Let the border shrink
+    default: op

@@ -1,0 +1,14 @@
+name: SheepWars
+version: '1.0'
+main: com.leontab.sheepwars.SheepWarsPlugin
+api-version: '1.20'
+description: Shoot flying sheep at the island of the others until they have no ground left.
+author: LeonTabasco
+commands:
+  sheepwars:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/sheepwars, or /sheepwars <start|stop|addspawn|clearspawns>"
+permissions:
+  sheepwars.manage:
+    description: Start and stop a round and set its places
+    default: op

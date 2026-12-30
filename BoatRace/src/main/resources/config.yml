@@ -1,0 +1,5 @@
+length: 120
+# The longest time of a round
+seconds: 240
+# For the winner
+reward: "DIAMOND 5"

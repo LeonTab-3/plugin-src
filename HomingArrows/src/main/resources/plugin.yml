@@ -1,0 +1,15 @@
+name: HomingArrows
+version: '1.0'
+main: com.leontab.homingarrows.HomingArrowsPlugin
+api-version: '1.20'
+description: A bow whose arrows turn towards the closest monster while they fly.
+author: LeonTabasco
+commands:
+  homingbow:
+    description: Gives you or another player a homing bow
+    usage: "/homingbow [player]"
+    permission: homingarrows.give
+permissions:
+  homingarrows.give:
+    description: Get a homing bow by command
+    default: op

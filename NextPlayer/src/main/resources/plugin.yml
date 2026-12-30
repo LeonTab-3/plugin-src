@@ -1,0 +1,19 @@
+name: NextPlayer
+version: '1.0'
+main: com.leontab.nextplayer.NextPlayerPlugin
+api-version: '1.20'
+description: Jump from player to player as a spectator, to look after everybody quickly.
+author: LeonTabasco
+commands:
+  nextplayer:
+    description: Takes you to the next player
+    usage: "/nextplayer [stop]"
+    aliases: [np]
+    permission: nextplayer.use
+permissions:
+  nextplayer.use:
+    description: Jump from player to player
+    default: op
+  nextplayer.hidden:
+    description: Is left out by /nextplayer
+    default: false

@@ -1,0 +1,4 @@
+# A higher number means bigger steps
+k: 32
+# Kills of the same player within this many minutes do not count again
+minutes: 10

@@ -1,0 +1,15 @@
+name: Holograms
+version: '1.0'
+main: com.leontab.holograms.HologramsPlugin
+api-version: '1.20'
+description: Floating texts in the air, for example above a shop or at the spawn.
+author: LeonTabasco
+commands:
+  hologram:
+    description: Makes floating texts
+    usage: "/hologram <create|line|move|delete> <name> [text] | /hologram list"
+    permission: holograms.use
+permissions:
+  holograms.use:
+    description: Make floating texts
+    default: op

@@ -1,0 +1,15 @@
+name: HealingTotem
+version: '1.0'
+main: com.leontab.healingtotem.HealingTotemPlugin
+api-version: '1.20'
+description: A totem for the ground that heals you and your friends around it for a while.
+author: LeonTabasco
+commands:
+  healingtotem:
+    description: Gives you or another player a healing totem
+    usage: "/healingtotem [player]"
+    permission: healingtotem.give
+permissions:
+  healingtotem.give:
+    description: Get a healing totem by command
+    default: op

@@ -1,0 +1,6 @@
+name: JoinTitles
+version: '1.0'
+main: com.leontab.jointitles.JoinTitlesPlugin
+api-version: '1.20'
+description: A big title on the screen for everybody who joins, with another one for new players.
+author: LeonTabasco

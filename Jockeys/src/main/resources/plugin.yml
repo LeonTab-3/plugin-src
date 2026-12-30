@@ -1,0 +1,6 @@
+name: Jockeys
+version: '1.0'
+main: com.leontab.jockeys.JockeysPlugin
+api-version: '1.20'
+description: Some monsters ride on others. Skeletons sit on spiders and small zombies on almost everything.
+author: LeonTabasco

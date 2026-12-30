@@ -1,0 +1,14 @@
+name: Domination
+version: '1.0'
+main: com.leontab.domination.DominationPlugin
+api-version: '1.20'
+description: Two teams fight for three places. Every place that you hold gives points.
+author: LeonTabasco
+commands:
+  domination:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/domination, or /domination <start|stop|addspawn|clearspawns>"
+permissions:
+  domination.manage:
+    description: Start and stop a round and set its places
+    default: op

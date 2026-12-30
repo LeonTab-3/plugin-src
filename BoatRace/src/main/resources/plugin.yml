@@ -1,0 +1,14 @@
+name: BoatRace
+version: '1.0'
+main: com.leontab.boatrace.BoatRacePlugin
+api-version: '1.20'
+description: Race over a track of ice in a boat and steer around the blocks.
+author: LeonTabasco
+commands:
+  boatrace:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/boatrace, or /boatrace <start|stop|addspawn|clearspawns>"
+permissions:
+  boatrace.manage:
+    description: Start and stop a round and set its places
+    default: op

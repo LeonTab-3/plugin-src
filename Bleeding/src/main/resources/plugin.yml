@@ -1,0 +1,6 @@
+name: Bleeding
+version: '1.0'
+main: com.leontab.bleeding.BleedingPlugin
+api-version: '1.20'
+description: Hits with an axe can cause a wound that hurts for some seconds.
+author: LeonTabasco

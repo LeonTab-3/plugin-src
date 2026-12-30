@@ -1,0 +1,10 @@
+name: Diary
+version: '1.0'
+main: com.leontab.diary.DiaryPlugin
+api-version: '1.20'
+description: Write down what you did today. Only you can read your diary.
+author: LeonTabasco
+commands:
+  diary:
+    description: 0 Shows your last days, or saves the text behind it
+    usage: "/diary"

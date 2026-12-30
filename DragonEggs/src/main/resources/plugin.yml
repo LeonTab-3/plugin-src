@@ -1,0 +1,6 @@
+name: DragonEggs
+version: '1.0'
+main: com.leontab.dragoneggs.DragonEggsPlugin
+api-version: '1.20'
+description: Every ender dragon leaves an egg, not only the first one, and all fighters share the reward.
+author: LeonTabasco

@@ -1,0 +1,15 @@
+name: FishingNet
+version: '1.0'
+main: com.leontab.fishingnet.FishingNetPlugin
+api-version: '1.20'
+description: A net to throw. Mobs and players inside are stuck for some seconds.
+author: LeonTabasco
+commands:
+  fishingnet:
+    description: Gives you or another player a net
+    usage: "/fishingnet [player]"
+    permission: fishingnet.give
+permissions:
+  fishingnet.give:
+    description: Get a net by command
+    default: op

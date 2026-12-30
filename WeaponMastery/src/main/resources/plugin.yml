@@ -1,0 +1,10 @@
+name: WeaponMastery
+version: '1.0'
+main: com.leontab.weaponmastery.WeaponMasteryPlugin
+api-version: '1.20'
+description: Every kind of weapon has its own level. The more you use it, the better you get.
+author: LeonTabasco
+commands:
+  mastery:
+    description: Shows your levels
+    usage: "/mastery"

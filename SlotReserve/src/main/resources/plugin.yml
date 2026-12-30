@@ -1,0 +1,6 @@
+name: SlotReserve
+version: '1.0'
+main: com.leontab.slotreserve.SlotReservePlugin
+api-version: '1.20'
+description: Keeps some slots free for the team and for friends, even when the server is full.
+author: LeonTabasco

@@ -1,0 +1,16 @@
+# Percent of all caught fish and of all killed zombies with a map
+fishing: 4
+zombies: 1
+# How far away the treasure is
+nearest: 100
+farthest: 400
+loot:
+  - "DIAMOND 3"
+  - "EMERALD 6"
+  - "GOLD_INGOT 12"
+  - "GOLDEN_APPLE 2"
+  - "EXPERIENCE_BOTTLE 16"
+  - "ENDER_PEARL 6"
+  - "NAME_TAG"
+# How many of them are in one treasure
+pieces: 3

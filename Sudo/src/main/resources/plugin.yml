@@ -1,0 +1,18 @@
+name: Sudo
+version: '1.0'
+main: com.leontab.sudo.SudoPlugin
+api-version: '1.20'
+description: Lets another player run a command, for example to help them or to test permissions.
+author: LeonTabasco
+commands:
+  sudo:
+    description: Runs a command as another player
+    usage: "/sudo <player> <command>"
+    permission: sudo.use
+permissions:
+  sudo.use:
+    description: Run commands as another player
+    default: op
+  sudo.exempt:
+    description: Nobody can run commands as this player
+    default: op

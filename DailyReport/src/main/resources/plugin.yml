@@ -1,0 +1,15 @@
+name: DailyReport
+version: '1.0'
+main: com.leontab.dailyreport.DailyReportPlugin
+api-version: '1.20'
+description: "Writes a small report about every day: players, new players, messages, deaths and more."
+author: LeonTabasco
+commands:
+  dailyreport:
+    description: Shows the numbers of today
+    usage: "/dailyreport"
+    permission: dailyreport.see
+permissions:
+  dailyreport.see:
+    description: See the numbers of today
+    default: op

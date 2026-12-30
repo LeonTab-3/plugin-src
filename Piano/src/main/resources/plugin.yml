@@ -1,0 +1,10 @@
+name: Piano
+version: '1.0'
+main: com.leontab.piano.PianoPlugin
+api-version: '1.20'
+description: A small piano in a menu. Everybody near you can hear what you play.
+author: LeonTabasco
+commands:
+  piano:
+    description: Opens the piano
+    usage: "/piano"

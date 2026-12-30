@@ -1,0 +1,4 @@
+# Seconds in the dark until it hurts
+seconds: 15
+# Half hearts every five seconds. It never kills
+damage: 1.0

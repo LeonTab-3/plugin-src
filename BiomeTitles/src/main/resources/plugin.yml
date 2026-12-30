@@ -1,0 +1,10 @@
+name: BiomeTitles
+version: '1.0'
+main: com.leontab.biometitles.BiomeTitlesPlugin
+api-version: '1.20'
+description: Shows the name of a biome when you enter it, like in a big adventure game.
+author: LeonTabasco
+commands:
+  biometitles:
+    description: Turns the titles on or off for you
+    usage: "/biometitles"

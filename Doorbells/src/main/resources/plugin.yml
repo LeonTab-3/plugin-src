@@ -1,0 +1,6 @@
+name: Doorbells
+version: '1.0'
+main: com.leontab.doorbells.DoorbellsPlugin
+api-version: '1.20'
+description: A button with a sign becomes a doorbell. The owner hears it everywhere.
+author: LeonTabasco
