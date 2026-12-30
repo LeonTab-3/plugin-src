@@ -1,0 +1,14 @@
+name: VoteKick
+version: '1.0'
+main: com.leontab.votekick.VoteKickPlugin
+api-version: '1.20'
+description: When no team member is there, players can vote to kick somebody who annoys them.
+author: LeonTabasco
+commands:
+  votekick:
+    description: Begins a vote or votes
+    usage: "/votekick <player> <reason> | /votekick yes | /votekick no"
+permissions:
+  votekick.exempt:
+    description: Cannot be kicked by a vote, and stops votes while online
+    default: op

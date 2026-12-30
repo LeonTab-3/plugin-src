@@ -1,0 +1,15 @@
+name: FireworkWand
+version: '1.0'
+main: com.leontab.fireworkwand.FireworkWandPlugin
+api-version: '1.20'
+description: Every click shoots a firework with random colors and shapes. It never runs out.
+author: LeonTabasco
+commands:
+  fireworkwand:
+    description: Gives you or another player a firework wand
+    usage: "/fireworkwand [player]"
+    permission: fireworkwand.give
+permissions:
+  fireworkwand.give:
+    description: Get a firework wand by command
+    default: op

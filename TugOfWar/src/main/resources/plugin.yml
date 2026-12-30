@@ -1,0 +1,14 @@
+name: TugOfWar
+version: '1.0'
+main: com.leontab.tugofwar.TugOfWarPlugin
+api-version: '1.20'
+description: Two teams pull a rope. Sneak as fast as you can to pull harder.
+author: LeonTabasco
+commands:
+  tugofwar:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/tugofwar, or /tugofwar <start|stop|addspawn|clearspawns>"
+permissions:
+  tugofwar.manage:
+    description: Start and stop a round and set its places
+    default: op

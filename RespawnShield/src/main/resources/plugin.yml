@@ -1,0 +1,6 @@
+name: RespawnShield
+version: '1.0'
+main: com.leontab.respawnshield.RespawnShieldPlugin
+api-version: '1.20'
+description: After a death nobody can hurt you for some seconds, so there is no spawn killing.
+author: LeonTabasco

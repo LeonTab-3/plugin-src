@@ -1,0 +1,15 @@
+name: BlackHole
+version: '1.0'
+main: com.leontab.blackhole.BlackHolePlugin
+api-version: '1.20'
+description: A bomb that pulls everything around it together before it collapses.
+author: LeonTabasco
+commands:
+  blackhole:
+    description: Gives you or another player a black hole bomb
+    usage: "/blackhole [player]"
+    permission: blackhole.give
+permissions:
+  blackhole.give:
+    description: Get a black hole bomb by command
+    default: op

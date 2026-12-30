@@ -1,0 +1,15 @@
+name: SonarPulse
+version: '1.0'
+main: com.leontab.sonarpulse.SonarPulsePlugin
+api-version: '1.20'
+description: A device that shows all mobs around you through the walls for some seconds.
+author: LeonTabasco
+commands:
+  sonar:
+    description: Gives you or another player a sonar device
+    usage: "/sonar [player]"
+    permission: sonarpulse.give
+permissions:
+  sonarpulse.give:
+    description: Get a sonar device by command
+    default: op

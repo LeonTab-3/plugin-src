@@ -1,0 +1,10 @@
+name: TraderAlert
+version: '1.0'
+main: com.leontab.traderalert.TraderAlertPlugin
+api-version: '1.20'
+description: Tells you when a wandering trader has come and where to find it.
+author: LeonTabasco
+commands:
+  trader:
+    description: Shows where the closest wandering trader is
+    usage: "/trader"

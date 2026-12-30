@@ -1,0 +1,14 @@
+name: EventCalendar
+version: '1.0'
+main: com.leontab.eventcalendar.EventCalendarPlugin
+api-version: '1.20'
+description: A calendar for server events. Everybody gets a reminder before they start.
+author: LeonTabasco
+commands:
+  events:
+    description: Shows the next events
+    usage: "/events [add <dd.MM.yyyy> <HH:mm> <name> | remove <number>]"
+permissions:
+  eventcalendar.manage:
+    description: Add and remove events
+    default: op

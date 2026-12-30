@@ -1,0 +1,14 @@
+name: MineRace
+version: '1.0'
+main: com.leontab.minerace.MineRacePlugin
+api-version: '1.20'
+description: Everybody gets the same big cube of stone. Who digs out the most valuable ores?
+author: LeonTabasco
+commands:
+  minerace:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/minerace, or /minerace <start|stop|addspawn|clearspawns>"
+permissions:
+  minerace.manage:
+    description: Start and stop a round and set its places
+    default: op

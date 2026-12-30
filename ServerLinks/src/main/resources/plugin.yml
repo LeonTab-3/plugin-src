@@ -1,0 +1,10 @@
+name: ServerLinks
+version: '1.0'
+main: com.leontab.serverlinks.ServerLinksPlugin
+api-version: '1.20'
+description: Shows your Discord, your website and more as links that everybody can click.
+author: LeonTabasco
+commands:
+  links:
+    description: Shows all links of the server
+    usage: "/links"

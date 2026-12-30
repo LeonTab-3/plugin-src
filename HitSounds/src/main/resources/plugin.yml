@@ -1,0 +1,10 @@
+name: HitSounds
+version: '1.0'
+main: com.leontab.hitsounds.HitSoundsPlugin
+api-version: '1.20'
+description: Pick a sound that you hear whenever you hit another player.
+author: LeonTabasco
+commands:
+  hitsound:
+    description: Opens the menu with the sounds
+    usage: "/hitsound"

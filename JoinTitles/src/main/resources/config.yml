@@ -1,0 +1,8 @@
+# {player}, {online} and {max} are filled in. Colors work with "&"
+title: "&6Welcome back!"
+subtitle: "&e{player}, {online} of {max} players are here"
+new-title: "&aHello {player}!"
+new-subtitle: "&7Nice that you are here for the first time"
+seconds: 4
+# A sound for the player, or "" for none
+sound: ENTITY_PLAYER_LEVELUP

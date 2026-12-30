@@ -1,0 +1,5 @@
+# You have to begin to sneak at most this long before the hit
+milliseconds: 300
+cooldown: 3.0
+# Half hearts for the attacker
+damage: 2.0

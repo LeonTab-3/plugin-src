@@ -1,0 +1,15 @@
+name: TreasureMaps
+version: '1.0'
+main: com.leontab.treasuremaps.TreasureMapsPlugin
+api-version: '1.20'
+description: Fish or find old maps and dig for the treasure that they show.
+author: LeonTabasco
+commands:
+  treasuremap:
+    description: Gives you or another player a treasure map
+    usage: "/treasuremap [player]"
+    permission: treasuremaps.give
+permissions:
+  treasuremaps.give:
+    description: Get a treasure map by command
+    default: op

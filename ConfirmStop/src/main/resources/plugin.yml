@@ -1,0 +1,6 @@
+name: ConfirmStop
+version: '1.0'
+main: com.leontab.confirmstop.ConfirmStopPlugin
+api-version: '1.20'
+description: Asks before the server stops or reloads, so nobody does it by accident.
+author: LeonTabasco

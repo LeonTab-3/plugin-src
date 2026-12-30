@@ -1,0 +1,15 @@
+name: BlockText
+version: '1.0'
+main: com.leontab.blocktext.BlockTextPlugin
+api-version: '1.20'
+description: Writes words with real blocks, for signs that everybody can read from far away.
+author: LeonTabasco
+commands:
+  blocktext:
+    description: Writes a word with the block in your hand
+    usage: "/blocktext <text> | /blocktext undo"
+    permission: blocktext.use
+permissions:
+  blocktext.use:
+    description: Write words with blocks
+    default: op

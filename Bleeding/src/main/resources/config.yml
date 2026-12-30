@@ -1,0 +1,5 @@
+# Percent of all hits with an axe
+chance: 25
+seconds: 5
+# Half hearts every second
+damage: 1.0

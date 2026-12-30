@@ -1,0 +1,15 @@
+name: Tornado
+version: '1.0'
+main: com.leontab.tornado.TornadoPlugin
+api-version: '1.20'
+description: A tornado wanders over the land and throws everything into the air. Blocks stay whole.
+author: LeonTabasco
+commands:
+  tornado:
+    description: Lets a tornado start where you stand, or stops it
+    usage: "/tornado [stop]"
+    permission: tornado.start
+permissions:
+  tornado.start:
+    description: Start and stop tornadoes
+    default: op

@@ -1,0 +1,10 @@
+name: BiomeHunt
+version: '1.0'
+main: com.leontab.biomehunt.BiomeHuntPlugin
+api-version: '1.20'
+description: Visit every biome of the world. Every new one gives experience, and there is a list of the best.
+author: LeonTabasco
+commands:
+  biomehunt:
+    description: Shows how many biomes you have found
+    usage: "/biomehunt"

@@ -1,0 +1,15 @@
+name: RemoteTnt
+version: '1.0'
+main: com.leontab.remotetnt.RemoteTntPlugin
+api-version: '1.20'
+description: Mark TNT blocks with a detonator and let all of them explode with one click.
+author: LeonTabasco
+commands:
+  detonator:
+    description: Gives you or another player a detonator
+    usage: "/detonator [player]"
+    permission: remotetnt.give
+permissions:
+  remotetnt.give:
+    description: Get a detonator by command
+    default: op

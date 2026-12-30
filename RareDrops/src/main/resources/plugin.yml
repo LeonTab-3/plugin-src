@@ -1,0 +1,10 @@
+name: RareDrops
+version: '1.0'
+main: com.leontab.raredrops.RareDropsPlugin
+api-version: '1.20'
+description: Every monster has a rare thing that it only drops once in a long time.
+author: LeonTabasco
+commands:
+  raredrops:
+    description: Shows what the monsters can drop
+    usage: "/raredrops"

@@ -1,0 +1,10 @@
+name: GameOfLife
+version: '1.0'
+main: com.leontab.gameoflife.GameOfLifePlugin
+api-version: '1.20'
+description: Conway's famous Game of Life in a menu. Draw some cells and see what they do.
+author: LeonTabasco
+commands:
+  gameoflife:
+    description: Opens an empty field
+    usage: "/gameoflife"

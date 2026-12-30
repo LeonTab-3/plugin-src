@@ -1,0 +1,15 @@
+name: IceSkates
+version: '1.0'
+main: com.leontab.iceskates.IceSkatesPlugin
+api-version: '1.20'
+description: Boots that are very fast on ice and slow on the ground.
+author: LeonTabasco
+commands:
+  iceskates:
+    description: Gives you or another player ice skates
+    usage: "/iceskates [player]"
+    permission: iceskates.give
+permissions:
+  iceskates.give:
+    description: Get ice skates by command
+    default: op

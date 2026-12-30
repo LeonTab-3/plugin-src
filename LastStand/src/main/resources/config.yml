@@ -1,0 +1,4 @@
+# Below this many half hearts it begins
+below: 8.0
+# Percent more damage with only half a heart left
+max-percent: 40

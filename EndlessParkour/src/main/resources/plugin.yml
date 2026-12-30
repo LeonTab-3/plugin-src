@@ -1,0 +1,10 @@
+name: EndlessParkour
+version: '1.0'
+main: com.leontab.endlessparkour.EndlessParkourPlugin
+api-version: '1.20'
+description: Jump from block to block high in the air. The next one appears when you land.
+author: LeonTabasco
+commands:
+  endlessparkour:
+    description: Begins a run or ends it
+    usage: "/endlessparkour"

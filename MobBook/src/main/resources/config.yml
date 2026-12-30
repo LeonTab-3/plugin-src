@@ -1,0 +1,4 @@
+# Diamonds for the first mob of a kind, and for every step after it
+first: 1
+steps: [100, 1000]
+step-diamonds: 5

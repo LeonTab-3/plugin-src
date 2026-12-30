@@ -43,15 +43,19 @@ def publish(name, category, text, meta, existing, sha):
 
 def main(sha):
     failed = []
+    existing = None  # Asking for every plugin again would use up the hourly limit
     for plugin in plugins():
         for attempt in range(1, 8):
             try:
-                if publish(*plugin, releases(), sha):
+                if existing is None:
+                    existing = releases()
+                if publish(*plugin, existing, sha):
                     print('published', plugin[0], flush=True)
                     time.sleep(PAUSE)
                 break
             except subprocess.CalledProcessError as error:
                 print(plugin[0], 'attempt', attempt, error.stderr.strip()[:300], flush=True)
+                existing = None  # There may be a draft now
                 time.sleep(RETRY_AFTER)
         else:
             failed.append(plugin[0])

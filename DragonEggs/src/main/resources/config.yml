@@ -1,0 +1,5 @@
+# Percent. 100 means every dragon leaves an egg
+egg-chance: 100
+# For everybody who hit the dragon
+diamonds: 5
+levels: 10

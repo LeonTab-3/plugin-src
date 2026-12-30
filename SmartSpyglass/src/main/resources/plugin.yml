@@ -1,0 +1,10 @@
+name: SmartSpyglass
+version: '1.0'
+main: com.leontab.smartspyglass.SmartSpyglassPlugin
+api-version: '1.20'
+description: Look at something through a spyglass to see its name, health and distance.
+author: LeonTabasco
+commands:
+  smartspyglass:
+    description: Turns the extra display on or off for you
+    usage: "/smartspyglass"

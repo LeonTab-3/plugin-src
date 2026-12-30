@@ -1,0 +1,4 @@
+seconds: 30
+radius: 6.0
+# Half hearts every second
+heals: 1.0

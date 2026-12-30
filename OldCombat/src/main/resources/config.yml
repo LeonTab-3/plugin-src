@@ -1,0 +1,5 @@
+# The normal speed is 4. With 24 there is no waiting
+attack-speed: 24.0
+sweeping: false
+# Axes do as much damage as a sword of the same material
+weak-axes: true

@@ -1,0 +1,5 @@
+seconds: 10
+# These commands have to be sent twice
+commands: [stop, restart, reload, rl, op, deop, ban-ip, whitelist]
+# Ask in the console too. Most hosts stop the server by sending "stop" there, so this is off
+console: false

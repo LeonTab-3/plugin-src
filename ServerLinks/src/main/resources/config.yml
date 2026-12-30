@@ -1,0 +1,6 @@
+# Name and address. Remove what you do not need
+links:
+  Discord: "https://discord.gg/example"
+  Website: "https://example.com"
+# Show the links to everybody who joins for the first time
+on-first-join: true

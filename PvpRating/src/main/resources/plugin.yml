@@ -1,0 +1,10 @@
+name: PvpRating
+version: '1.0'
+main: com.leontab.pvprating.PvpRatingPlugin
+api-version: '1.20'
+description: Every player has a rating like in chess. Beating strong players counts more.
+author: LeonTabasco
+commands:
+  rating:
+    description: 1 Shows your rating, the one of somebody else or the best ones with "top"
+    usage: "/rating"

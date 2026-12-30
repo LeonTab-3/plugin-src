@@ -1,0 +1,14 @@
+name: Basketball
+version: '1.0'
+main: com.leontab.basketball.BasketballPlugin
+api-version: '1.20'
+description: Throw balls at the basket. Hits from far away count more, and the basket moves.
+author: LeonTabasco
+commands:
+  basketball:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/basketball, or /basketball <start|stop|addspawn|clearspawns>"
+permissions:
+  basketball.manage:
+    description: Start and stop a round and set its places
+    default: op

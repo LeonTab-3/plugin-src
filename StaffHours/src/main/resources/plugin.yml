@@ -1,0 +1,18 @@
+name: StaffHours
+version: '1.0'
+main: com.leontab.staffhours.StaffHoursPlugin
+api-version: '1.20'
+description: Shows how long every team member was online this week and last week.
+author: LeonTabasco
+commands:
+  staffhours:
+    description: Shows the hours of the team
+    usage: "/staffhours"
+    permission: staffhours.see
+permissions:
+  staffhours.see:
+    description: See the hours of the team
+    default: op
+  staffhours.member:
+    description: The time of this player is counted
+    default: op

@@ -1,0 +1,10 @@
+name: KillEffects
+version: '1.0'
+main: com.leontab.killeffects.KillEffectsPlugin
+api-version: '1.20'
+description: Pick an effect that shows up where you defeat somebody.
+author: LeonTabasco
+commands:
+  killeffect:
+    description: Opens the menu with the effects
+    usage: "/killeffect"

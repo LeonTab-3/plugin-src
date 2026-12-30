@@ -1,0 +1,15 @@
+name: MinersHelmet
+version: '1.0'
+main: com.leontab.minershelmet.MinersHelmetPlugin
+api-version: '1.20'
+description: A helmet with a lamp. The light goes with you through every cave.
+author: LeonTabasco
+commands:
+  minershelmet:
+    description: Gives you or another player a miner's helmet
+    usage: "/minershelmet [player]"
+    permission: minershelmet.give
+permissions:
+  minershelmet.give:
+    description: Get a miner's helmet by command
+    default: op

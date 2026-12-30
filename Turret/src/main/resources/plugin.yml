@@ -1,0 +1,6 @@
+name: Turret
+version: '1.0'
+main: com.leontab.turret.TurretPlugin
+api-version: '1.20'
+description: A block that shoots at monsters on its own. Fill it with arrows.
+author: LeonTabasco

@@ -1,0 +1,6 @@
+name: Parry
+version: '1.0'
+main: com.leontab.parry.ParryPlugin
+api-version: '1.20'
+description: Sneak in the right moment, and the hit goes back to the attacker.
+author: LeonTabasco

@@ -1,0 +1,6 @@
+# The length of one side
+size: 9
+# The longest time of a round
+seconds: 180
+# For the winner
+reward: "DIAMOND 5"

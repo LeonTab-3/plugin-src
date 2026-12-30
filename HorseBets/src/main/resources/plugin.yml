@@ -1,0 +1,10 @@
+name: HorseBets
+version: '1.0'
+main: com.leontab.horsebets.HorseBetsPlugin
+api-version: '1.20'
+description: Five horses, one race. Bet your diamonds on the horse that you like most.
+author: LeonTabasco
+commands:
+  horsebet:
+    description: Bets on a horse with "/horsebet <1-5> <diamonds>"
+    usage: "/horsebet <player> or /horsebet accept"

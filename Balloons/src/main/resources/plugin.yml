@@ -1,0 +1,14 @@
+name: Balloons
+version: '1.0'
+main: com.leontab.balloons.BalloonsPlugin
+api-version: '1.20'
+description: Colorful balloons rise into the sky. Shoot them before they are gone.
+author: LeonTabasco
+commands:
+  balloons:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/balloons, or /balloons <start|stop|addspawn|clearspawns>"
+permissions:
+  balloons.manage:
+    description: Start and stop a round and set its places
+    default: op

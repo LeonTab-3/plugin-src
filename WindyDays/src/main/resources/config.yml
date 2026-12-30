@@ -1,0 +1,4 @@
+# Minutes until the wind changes
+minutes: 10
+# 1 is normal, 0 turns the wind off for everything
+power: 1.0

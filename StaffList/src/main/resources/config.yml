@@ -1,0 +1,4 @@
+# Every role needs its own permission: stafflist.role.<name>. The first one that fits is shown
+roles: [owner, admin, moderator, helper]
+# For team members without one of these roles
+other: team

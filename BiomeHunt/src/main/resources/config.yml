@@ -1,0 +1,4 @@
+experience: 30
+# A bigger reward after this many new biomes
+diamonds: 3
+every: 10

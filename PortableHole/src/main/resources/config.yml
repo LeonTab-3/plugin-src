@@ -1,0 +1,4 @@
+seconds: 5
+# How thick the wall can be
+depth: 6
+cooldown: 15

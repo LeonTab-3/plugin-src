@@ -1,0 +1,5 @@
+seconds: 60
+radius: 7.0
+power: 1.2
+# Percent for a tornado near a random player in every minute of a thunderstorm
+chance: 2

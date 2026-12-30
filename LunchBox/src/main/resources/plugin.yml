@@ -1,0 +1,15 @@
+name: LunchBox
+version: '1.0'
+main: com.leontab.lunchbox.LunchBoxPlugin
+api-version: '1.20'
+description: Fill it with food, and it feeds you on its own when you are hungry.
+author: LeonTabasco
+commands:
+  lunchbox:
+    description: Gives you or another player a lunch box
+    usage: "/lunchbox [player]"
+    permission: lunchbox.give
+permissions:
+  lunchbox.give:
+    description: Get a lunch box by command
+    default: op

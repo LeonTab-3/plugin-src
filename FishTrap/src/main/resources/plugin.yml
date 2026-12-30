@@ -1,0 +1,6 @@
+name: FishTrap
+version: '1.0'
+main: com.leontab.fishtrap.FishTrapPlugin
+api-version: '1.20'
+description: Put a barrel under water, and it catches fish on its own.
+author: LeonTabasco

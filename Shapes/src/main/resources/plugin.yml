@@ -1,0 +1,15 @@
+name: Shapes
+version: '1.0'
+main: com.leontab.shapes.ShapesPlugin
+api-version: '1.20'
+description: Builds circles, balls, domes, pyramids and walls out of the block in your hand.
+author: LeonTabasco
+commands:
+  shape:
+    description: Builds a shape around you
+    usage: "/shape <circle|disc|ball|dome|pyramid|cylinder> <radius> [height] | /shape undo"
+    permission: shapes.use
+permissions:
+  shapes.use:
+    description: Build shapes
+    default: op

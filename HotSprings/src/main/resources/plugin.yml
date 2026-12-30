@@ -1,0 +1,6 @@
+name: HotSprings
+version: '1.0'
+main: com.leontab.hotsprings.HotSpringsPlugin
+api-version: '1.20'
+description: Water above magma or a campfire is warm and heals everybody who sits in it.
+author: LeonTabasco

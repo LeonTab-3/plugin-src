@@ -1,0 +1,10 @@
+name: TimeCapsule
+version: '1.0'
+main: com.leontab.timecapsule.TimeCapsulePlugin
+api-version: '1.20'
+description: Bury items for some days. Nobody can open the capsule earlier, not even you.
+author: LeonTabasco
+commands:
+  capsule:
+    description: 1 Buries what you hold, for example "/capsule 7d", or opens what is ready with "open"
+    usage: "/capsule"

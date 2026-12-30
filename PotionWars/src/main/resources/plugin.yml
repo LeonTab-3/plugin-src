@@ -1,0 +1,14 @@
+name: PotionWars
+version: '1.0'
+main: com.leontab.potionwars.PotionWarsPlugin
+api-version: '1.20'
+description: Everybody gets random potions to throw. Heal yourself and hurt the others.
+author: LeonTabasco
+commands:
+  potionwars:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/potionwars, or /potionwars <start|stop|addspawn|clearspawns>"
+permissions:
+  potionwars.manage:
+    description: Start and stop a round and set its places
+    default: op

@@ -1,0 +1,14 @@
+name: LightCycles
+version: '1.0'
+main: com.leontab.lightcycles.LightCyclesPlugin
+api-version: '1.20'
+description: Everybody leaves a wall of light behind. Do not run into a wall, and never stand still.
+author: LeonTabasco
+commands:
+  lightcycles:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/lightcycles, or /lightcycles <start|stop|addspawn|clearspawns>"
+permissions:
+  lightcycles.manage:
+    description: Start and stop a round and set its places
+    default: op

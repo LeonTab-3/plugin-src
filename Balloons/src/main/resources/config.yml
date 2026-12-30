@@ -1,0 +1,5 @@
+points-to-win: 25
+# The longest time of a round
+seconds: 120
+# For the winner
+reward: "DIAMOND 5"

@@ -47,6 +47,11 @@ public class BlockBreakerPlugin extends JavaPlugin implements Listener {
         getServer().getScheduler().runTask(this, () -> breakBlock(block, block.getRelative(side)));
     }
 
+    /** The kind of data depends on the version of the server. */
+    private static Object data(Material material) {
+        return Effect.STEP_SOUND.getData() == Material.class ? material : material.createBlockData();
+    }
+
     private void breakBlock(Block block, Block target) {
         if (!(block.getState() instanceof org.bukkit.block.Dispenser dispenser) || target.getType().isAir()
                 || target.isLiquid() || target.getType().getHardness() < 0 || target.getState() instanceof Container) {
@@ -56,7 +61,7 @@ public class BlockBreakerPlugin extends JavaPlugin implements Listener {
         for (int slot = 0; slot < inventory.getSize(); slot++) {
             ItemStack tool = inventory.getItem(slot);
             if (tool != null && isTool(tool.getType()) && target.isPreferredTool(tool)) {
-                target.getWorld().playEffect(target.getLocation(), Effect.STEP_SOUND, target.getType());
+                target.getWorld().playEffect(target.getLocation(), Effect.STEP_SOUND, data(target.getType()));
                 target.breakNaturally(tool);
                 inventory.setItem(slot, use(tool));
                 return;

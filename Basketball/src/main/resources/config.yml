@@ -1,0 +1,7 @@
+points-to-win: 30
+# The basket goes to another place after this many seconds
+move-seconds: 15
+# The longest time of a round
+seconds: 120
+# For the winner
+reward: "DIAMOND 5"
