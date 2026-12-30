@@ -1,0 +1,6 @@
+# 0 = only by command
+hours: 6
+# Older backups are deleted, so that the disk does not fill up
+keep: 5
+# Worlds to save. Empty = all
+worlds: []

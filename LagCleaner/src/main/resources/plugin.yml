@@ -1,0 +1,16 @@
+name: LagCleaner
+version: '1.0'
+main: com.leontab.lagcleaner.LagCleanerPlugin
+api-version: '1.20'
+description: Removes items from the ground from time to time, after a warning.
+author: LeonTabasco
+commands:
+  lagcleaner:
+    aliases: [cleanitems]
+    description: Removes the items now
+    usage: "/lagcleaner"
+    permission: lagcleaner.use
+permissions:
+  lagcleaner.use:
+    description: Remove the items by command
+    default: op

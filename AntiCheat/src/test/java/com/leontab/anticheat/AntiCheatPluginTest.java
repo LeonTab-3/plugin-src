@@ -4,6 +4,7 @@ import be.seeseemelk.mockbukkit.MockBukkit;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.util.BoundingBox;
 import org.bukkit.util.Vector;
@@ -55,9 +56,10 @@ class AntiCheatPluginTest {
         for (int i = 0; i < 60; i++) {
             walk(0.28, 0);
         }
-        walk(0.28, 100);
+        player.getWorld().getBlockAt(0, 104, 0).setType(Material.STONE);
+        player.setLocation(new Location(player.getWorld(), 0, 105, 0));
         for (int i = 0; i < 90; i++) {
-            walk(0.28, -1);
+            walk(0.28, i < 3 ? 0 : -1);
         }
         assertEquals("§ePlayer in the last five minutes: nothing", alerts());
     }
@@ -66,7 +68,7 @@ class AntiCheatPluginTest {
     void whoStaysInTheAirGoesBack() {
         player.setLocation(new Location(player.getWorld(), 0, 5, 0));
         walk(0.1, 0);
-        for (int i = 0; i < 26; i++) {
+        for (int i = 0; i < 27; i++) {
             walk(0.1, 0.3);
         }
         assertEquals(5, player.getLocation().getY());

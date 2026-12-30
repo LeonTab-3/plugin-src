@@ -26,6 +26,8 @@ class AntiBotPluginTest {
         plugin = MockBukkit.load(AntiBotPlugin.class);
         player = server.addPlayer("Player");
         player.addAttachment(plugin, "antibot.manage", true);
+        // The join of the player already counted with the real time
+        now = System.currentTimeMillis() + 60_000;
         plugin.clock = new Clock() {
             @Override
             public ZoneId getZone() {
@@ -57,7 +59,6 @@ class AntiBotPluginTest {
 
     @Test
     void manyNewAccountsCloseTheDoor() {
-        now = 1_000_000;
         assertTrue(attack(6));
         assertFalse(plugin.mayJoin());
         now += 60_000;
@@ -76,7 +77,6 @@ class AntiBotPluginTest {
 
     @Test
     void theTeamCanOpenAgain() {
-        now = 1_000_000;
         attack(8);
         player.performCommand("antibot open");
         assertTrue(plugin.mayJoin());

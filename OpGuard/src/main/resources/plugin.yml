@@ -1,0 +1,15 @@
+name: OpGuard
+version: '1.0'
+main: com.leontab.opguard.OpGuardPlugin
+api-version: '1.20'
+description: Only names on a list can be operator. Everybody else loses it at once.
+author: LeonTabasco
+commands:
+  opguard:
+    description: Shows who can be operator
+    usage: "/opguard"
+    permission: opguard.see
+permissions:
+  opguard.see:
+    description: See the list
+    default: op

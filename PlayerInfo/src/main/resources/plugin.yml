@@ -1,0 +1,16 @@
+name: PlayerInfo
+version: '1.0'
+main: com.leontab.playerinfo.PlayerInfoPlugin
+api-version: '1.20'
+description: Shows the health, place, ping and more of a player.
+author: LeonTabasco
+commands:
+  playerinfo:
+    aliases: [whois]
+    description: Shows everything important about a player
+    usage: "/playerinfo <player>"
+    permission: playerinfo.use
+permissions:
+  playerinfo.use:
+    description: See details about players
+    default: op

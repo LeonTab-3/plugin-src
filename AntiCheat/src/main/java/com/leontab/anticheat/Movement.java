@@ -24,6 +24,12 @@ class Movement {
         way = 0;
     }
 
+    /** Someone who was moved high up may fall for a long time, so the last ground does not count anymore. */
+    void forget() {
+        reset();
+        safePlace = null;
+    }
+
     /** Returns the name of the check that failed, or null. */
     String check(Location from, Location to, double maxSpeed) {
         Material ground = groundBelow(to);

@@ -6,7 +6,9 @@ import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Boat;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Shulker;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -127,18 +129,18 @@ public class AntiCheatPlugin extends JavaPlugin implements Listener {
         Movement movement = movementOf(player);
         if (to == null || !to.getWorld().equals(event.getFrom().getWorld()) || player.getAllowFlight()
                 || player.isGliding() || player.isInsideVehicle() || player.isDead()
-                || player.hasPotionEffect(PotionEffectType.LEVITATION)
+                || player.hasPotionEffect(PotionEffectType.LEVITATION) || player.hasPotionEffect(PotionEffectType.JUMP)
                 || player.hasPotionEffect(PotionEffectType.SLOW_FALLING)
                 || player.hasPotionEffect(PotionEffectType.DOLPHINS_GRACE)
                 || System.currentTimeMillis() < movement.freeUntil) {
-            movement.reset();
+            movement.forget();
             return;
         }
         PotionEffect speed = player.getPotionEffect(PotionEffectType.SPEED);
         double limit = maxSpeed * Math.max(1, player.getWalkSpeed() / 0.2)
                 * (1 + 0.2 * (speed == null ? 0 : speed.getAmplifier() + 1));
         String problem = movement.check(event.getFrom(), to, limit);
-        if (problem != null && isChecked(player, problem)) {
+        if (problem != null && isChecked(player, problem) && !(problem.equals("fly") && isOnEntity(player))) {
             alert(player, problem);
             if (movement.safePlace != null) {
                 event.setTo(movement.safePlace.clone());
@@ -147,6 +149,12 @@ public class AntiCheatPlugin extends JavaPlugin implements Listener {
         if (problem != null) {
             movement.reset();
         }
+    }
+
+    /** Players can stand on boats and shulkers, which are no blocks. */
+    private static boolean isOnEntity(Player player) {
+        return player.getNearbyEntities(1, 2, 1).stream()
+                .anyMatch(entity -> entity instanceof Boat || entity instanceof Shulker);
     }
 
     /** Something else moves the player now, so the checks wait. */

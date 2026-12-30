@@ -1,0 +1,22 @@
+name: HelpOp
+version: '1.0'
+main: com.leontab.helpop.HelpOpPlugin
+api-version: '1.20'
+description: Players can ask the team a question that nobody else sees.
+author: LeonTabasco
+commands:
+  helpop:
+    description: Asks the team, or shows open questions
+    usage: "/helpop <question> or /helpop"
+    permission: helpop.ask
+  answer:
+    description: Answers the question of a player
+    usage: "/answer <player> <text>"
+    permission: helpop.answer
+permissions:
+  helpop.ask:
+    description: Ask the team
+    default: true
+  helpop.answer:
+    description: See and answer questions
+    default: op

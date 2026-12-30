@@ -2,7 +2,7 @@
 
 # ⛏️ Minecraft Plugins
 
-**182 ready-to-use plugins for Paper servers**<br>
+**198 ready-to-use plugins for Paper servers**<br>
 Minigames, PvP, economy, teleports, staff tools and more. Install only the ones you want.
 
 [![Build](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml?query=branch%3Amain)
@@ -49,7 +49,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [Teleport & Travel](#teleport--travel) | 10 |
 | [Chat & Social](#chat--social) | 17 |
 | [Storage & Protection](#storage--protection) | 10 |
-| [Staff & Server](#staff--server) | 23 |
+| [Staff & Server](#staff--server) | 39 |
 
 ### Minigames & Events
 
@@ -257,21 +257,37 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [AltLimit](AltLimit) | Limits how many accounts can join from the same internet connection. | `/alts` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AltLimit-v1.0) |
 | [AntiBot](AntiBot) | Stops attacks where many new accounts join at the same time. | `/antibot` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AntiBot-v1.0) |
 | [AntiCheat](AntiCheat) | Notices flying, speeding, too long arms and auto clickers, and tells the team. | `/anticheat` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AntiCheat-v1.0) |
+| [AutoBackup](AutoBackup) | Saves a copy of your worlds as a zip file every few hours. | `/backupnow` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AutoBackup-v1.0) |
 | [AutoRestart](AutoRestart) | Restarts the server every day and warns the players before. | `/autorestart` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AutoRestart-v1.0) |
+| [CommandBlocker](CommandBlocker) | Hides and blocks commands that players should not know, such as /plugins. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/CommandBlocker-v1.0) |
 | [CommandSpy](CommandSpy) | Lets the team see which commands the players use. | `/commandspy` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/CommandSpy-v1.0) |
 | [Countdown](Countdown) | A countdown for everybody, for example until an event starts. | `/countdown` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Countdown-v1.0) |
 | [DimensionLock](DimensionLock) | Keeps the Nether or the End closed until you open it. | `/dimension` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DimensionLock-v1.0) |
+| [EntityLimit](EntityLimit) | Stops farms with too many animals, monsters or armor stands in one chunk. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/EntityLimit-v1.0) |
+| [HelpOp](HelpOp) | Players can ask the team a question that nobody else sees. | `/helpop` `/answer` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/HelpOp-v1.0) |
+| [IllegalItems](IllegalItems) | Finds items with impossible enchantments or stacks and repairs them. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/IllegalItems-v1.0) |
 | [InviteOnly](InviteOnly) | Only invited players can join, and every player can invite some friends. | `/invite` `/inviteonly` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/InviteOnly-v1.0) |
 | [InvSee](InvSee) | Lets the team look into inventories and ender chests. | `/invsee` `/endersee` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/InvSee-v1.0) |
 | [ItemBan](ItemBan) | Forbids items that nobody should craft or use. | `/itemban` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ItemBan-v1.0) |
 | [Jail](Jail) | Puts players into a jail for some minutes. | `/jail` `/unjail` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Jail-v1.0) |
+| [LagCleaner](LagCleaner) | Removes items from the ground from time to time, after a warning. | `/lagcleaner` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LagCleaner-v1.0) |
+| [LagMeter](LagMeter) | Measures how fast the server runs and shows it, also as a bar that stays. | `/lag` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LagMeter-v1.0) |
+| [LoginAlert](LoginAlert) | Tells you when your account joins from a new internet connection. | `/logins` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LoginAlert-v1.0) |
 | [Maintenance](Maintenance) | Closes the server for everybody but the team. | `/maintenance` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Maintenance-v1.0) |
 | [Mute](Mute) | Silences single players for some time, or the whole chat. | `/mute` `/unmute` `/mutechat` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Mute-v1.0) |
+| [NameFilter](NameFilter) | Players with forbidden words in their name cannot join. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/NameFilter-v1.0) |
+| [OpGuard](OpGuard) | Only names on a list can be operator. Everybody else loses it at once. | `/opguard` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/OpGuard-v1.0) |
 | [OreAlert](OreAlert) | Tells the staff when somebody finds suspiciously many ores. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/OreAlert-v1.0) |
+| [PingKick](PingKick) | Warns players with a very slow connection and kicks them if it stays slow. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PingKick-v1.0) |
+| [PlayerInfo](PlayerInfo) | Shows the health, place, ping and more of a player. | `/playerinfo` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PlayerInfo-v1.0) |
+| [PlayerNotes](PlayerNotes) | The team can write notes about players that only the team sees. | `/note` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PlayerNotes-v1.0) |
 | [Playtime](Playtime) | Counts how long everyone plays and rewards it. | `/playtime` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Playtime-v1.0) |
 | [QuickHelp](QuickHelp) | Heal, feed, repair and see in the dark. | `/heal` `/feed` `/repair` `/nightvision` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/QuickHelp-v1.0) |
+| [RedstoneLimit](RedstoneLimit) | Finds redstone clocks that never stop, and switches them off. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/RedstoneLimit-v1.0) |
+| [Seen](Seen) | Shows when a player was here the last time. | `/seen` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Seen-v1.0) |
 | [ServerRules](ServerRules) | New players have to accept the rules before they can play. | `/rules` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ServerRules-v1.0) |
 | [Sidebar](Sidebar) | Shows kills, deaths and playtime on the right side of the screen. | `/sidebar` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Sidebar-v1.0) |
+| [StaffMode](StaffMode) | Switches between playing and helping. Your own items wait until you are back. | `/staffmode` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/StaffMode-v1.0) |
 | [StaffTools](StaffTools) | Reports, a secret staff chat and freezing for moderators. | `/report` `/reports` `/staffchat` `/freeze` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/StaffTools-v1.0) |
 | [Stats](Stats) | Shows how well you play: kills, deaths, blocks and more. | `/stats` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Stats-v1.0) |
 | [TempBan](TempBan) | Bans players for some hours or days. | `/tempban` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TempBan-v1.0) |

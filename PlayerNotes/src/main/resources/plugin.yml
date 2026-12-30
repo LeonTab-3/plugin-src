@@ -1,0 +1,15 @@
+name: PlayerNotes
+version: '1.0'
+main: com.leontab.playernotes.PlayerNotesPlugin
+api-version: '1.20'
+description: The team can write notes about players that only the team sees.
+author: LeonTabasco
+commands:
+  note:
+    description: Writes, shows or deletes notes about a player
+    usage: "/note <player> [text] or /note <player> delete <number>"
+    permission: playernotes.use
+permissions:
+  playernotes.use:
+    description: Read and write notes
+    default: op
