@@ -1,0 +1,2 @@
+# A torch is placed when the light is this low or lower. Monsters need 0.
+light: 3

@@ -1,0 +1,6 @@
+name: AutoPlant
+version: '1.0'
+main: com.leontab.autoplant.AutoPlantPlugin
+api-version: '1.20'
+description: Saplings and seeds that nobody picks up plant themselves.
+author: LeonTabasco

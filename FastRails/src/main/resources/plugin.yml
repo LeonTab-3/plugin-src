@@ -1,0 +1,6 @@
+name: FastRails
+version: '1.0'
+main: com.leontab.fastrails.FastRailsPlugin
+api-version: '1.20'
+description: Minecarts drive faster on some blocks. Build slow and fast parts.
+author: LeonTabasco

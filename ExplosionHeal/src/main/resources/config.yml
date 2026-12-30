@@ -1,0 +1,4 @@
+# Seconds until the first block comes back
+seconds: 20
+# Also TNT, not only creepers and other monsters
+tnt: false

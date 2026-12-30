@@ -1,0 +1,10 @@
+name: Disenchanter
+version: '1.0'
+main: com.leontab.disenchanter.DisenchanterPlugin
+api-version: '1.20'
+description: Moves the enchantments of an item onto a book.
+author: LeonTabasco
+commands:
+  disenchant:
+    description: Moves an enchantment from your item onto a book
+    usage: "/disenchant"

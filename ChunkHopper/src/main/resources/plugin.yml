@@ -1,0 +1,6 @@
+name: ChunkHopper
+version: '1.0'
+main: com.leontab.chunkhopper.ChunkHopperPlugin
+api-version: '1.20'
+description: A named hopper collects all items that lie in its chunk.
+author: LeonTabasco

@@ -1,0 +1,10 @@
+name: HorseWhistle
+version: '1.0'
+main: com.leontab.horsewhistle.HorseWhistlePlugin
+api-version: '1.20'
+description: Whistle, and the horse you rode last comes to you.
+author: LeonTabasco
+commands:
+  whistle:
+    description: Calls your horse
+    usage: "/whistle"

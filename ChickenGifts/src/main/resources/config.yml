@@ -1,0 +1,10 @@
+# Percent of the eggs
+chance: 5
+gifts:
+  - "IRON_NUGGET 5"
+  - "GOLD_NUGGET 3"
+  - "EMERALD 1"
+  - "DIAMOND 1"
+  - "COOKIE 4"
+  - "NAME_TAG 1"
+  - "EXPERIENCE_BOTTLE 2"

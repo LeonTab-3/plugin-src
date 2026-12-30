@@ -1,0 +1,10 @@
+name: AutoTool
+version: '1.0'
+main: com.leontab.autotool.AutoToolPlugin
+api-version: '1.20'
+description: Puts the best tool from your hotbar into your hand when you hit a block.
+author: LeonTabasco
+commands:
+  autotool:
+    description: Turns it on or off for you
+    usage: "/autotool"

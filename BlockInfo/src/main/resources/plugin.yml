@@ -1,0 +1,10 @@
+name: BlockInfo
+version: '1.0'
+main: com.leontab.blockinfo.BlockInfoPlugin
+api-version: '1.20'
+description: Shows the name of the block or animal you look at, and how far a plant has grown.
+author: LeonTabasco
+commands:
+  blockinfo:
+    description: Turns the bar on or off for you
+    usage: "/blockinfo"

@@ -1,0 +1,4 @@
+seconds: 10
+radius: 25
+# Percent chance for an earthquake somewhere every hour
+chance-per-hour: 10

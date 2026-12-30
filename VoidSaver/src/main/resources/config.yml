@@ -1,0 +1,4 @@
+# The End needs the void, so it only counts there if you want it
+worlds: [world]
+# Hearts that the fall costs anyway
+damage-hearts: 0

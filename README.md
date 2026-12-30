@@ -2,7 +2,7 @@
 
 # ⛏️ Minecraft Plugins
 
-**246 ready-to-use plugins for Paper servers**<br>
+**280 ready-to-use plugins for Paper servers**<br>
 Minigames, PvP, economy, teleports, staff tools and more. Install only the ones you want.
 
 [![Build](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml?query=branch%3Amain)
@@ -43,10 +43,10 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 |---|---:|
 | [Minigames & Events](#minigames--events) | 59 |
 | [PvP & Combat](#pvp--combat) | 12 |
-| [Abilities, Gems & Items](#abilities-gems--items) | 44 |
+| [Abilities, Gems & Items](#abilities-gems--items) | 45 |
 | [Economy & Rewards](#economy--rewards) | 16 |
-| [World & Survival](#world--survival) | 38 |
-| [Teleport & Travel](#teleport--travel) | 10 |
+| [World & Survival](#world--survival) | 68 |
+| [Teleport & Travel](#teleport--travel) | 13 |
 | [Chat & Social](#chat--social) | 18 |
 | [Storage & Protection](#storage--protection) | 10 |
 | [Staff & Server](#staff--server) | 39 |
@@ -143,6 +143,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [BuildersWand](BuildersWand) | Extends a wall or a floor by a whole row with one click. | `/builderswand` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/BuildersWand-v1.0) |
 | [CustomEnchants](CustomEnchants) | Four new enchantments for tools and swords. | `/cenchant` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/CustomEnchants-v1.0) |
 | [DeathCompass](DeathCompass) | Players come back with a compass that shows where they died. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DeathCompass-v1.0) |
+| [Disenchanter](Disenchanter) | Moves the enchantments of an item onto a book. | `/disenchant` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Disenchanter-v1.0) |
 | [DivingHelmet](DivingHelmet) | Breathe and work faster under water. | `/divinghelmet` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DivingHelmet-v1.0) |
 | [DoubleJump](DoubleJump) | Jump a second time in the air. | `/doublejump` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DoubleJump-v1.0) |
 | [ExplosiveBow](ExplosiveBow) | A bow whose arrows explode. Blocks stay whole if you want. | `/explosivebow` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ExplosiveBow-v1.0) |
@@ -206,16 +207,35 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 
 | Plugin | What it does | Commands | Release |
 |---|---|---|---|
+| [AcidRain](AcidRain) | Rain hurts everybody who has no roof and no helmet. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AcidRain-v1.0) |
+| [AnvilRepair](AnvilRepair) | Repair a damaged anvil with iron blocks. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AnvilRepair-v1.0) |
 | [ArmorStands](ArmorStands) | Give armor stands arms, make them small and let them wave. | `/armorstand` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ArmorStands-v1.0) |
+| [AutoPlant](AutoPlant) | Saplings and seeds that nobody picks up plant themselves. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AutoPlant-v1.0) |
 | [AutoReplant](AutoReplant) | Ripe crops plant themselves again after the harvest. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AutoReplant-v1.0) |
+| [AutoTool](AutoTool) | Puts the best tool from your hotbar into your hand when you hit a block. | `/autotool` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AutoTool-v1.0) |
+| [AutoTorch](AutoTorch) | Places torches from your inventory where it gets too dark. | `/autotorch` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AutoTorch-v1.0) |
+| [BlockBreaker](BlockBreaker) | Dispensers with a tool inside break the block in front of them. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/BlockBreaker-v1.0) |
+| [BlockInfo](BlockInfo) | Shows the name of the block or animal you look at, and how far a plant has grown. | `/blockinfo` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/BlockInfo-v1.0) |
+| [BlockPlacer](BlockPlacer) | Dispensers that place blocks and plant seeds in front of them. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/BlockPlacer-v1.0) |
 | [BloodMoon](BloodMoon) | Some nights are far more dangerous, but also more rewarding. | `/bloodmoon` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/BloodMoon-v1.0) |
+| [BoneMealPlus](BoneMealPlus) | Bone meal also works on sugar cane, cactus, nether wart, vines and small flowers. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/BoneMealPlus-v1.0) |
 | [BossFight](BossFight) | Spawns a boss that players have to beat together. | `/boss` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/BossFight-v1.0) |
 | [Carry](Carry) | Pick up animals and carry them on your head. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Carry-v1.0) |
+| [CauldronWash](CauldronWash) | Throw concrete powder or colored wool into a cauldron with water. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/CauldronWash-v1.0) |
+| [CheapAnvil](CheapAnvil) | Anvils never say "Too expensive!" again. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/CheapAnvil-v1.0) |
+| [ChickenGifts](ChickenGifts) | Sometimes a chicken lays something better than an egg. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ChickenGifts-v1.0) |
+| [ChunkHopper](ChunkHopper) | A named hopper collects all items that lie in its chunk. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ChunkHopper-v1.0) |
+| [ChunkLoader](ChunkLoader) | A block that keeps its surroundings running, so that farms work while you are away. | `/chunkloader` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ChunkLoader-v1.0) |
 | [Compactor](Compactor) | Turns ingots, gems and more in your inventory into blocks. | `/compact` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Compactor-v1.0) |
 | [CoordsHud](CoordsHud) | Shows your coordinates, the direction and the time above the hotbar. | `/coords` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/CoordsHud-v1.0) |
+| [CreeperFireworks](CreeperFireworks) | Creepers explode as colorful fireworks and break nothing. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/CreeperFireworks-v1.0) |
 | [DeathChest](DeathChest) | Keeps the items of dead players safe in a chest. | `/deathchest` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DeathChest-v1.0) |
+| [DoorCloser](DoorCloser) | Doors, gates and trapdoors close themselves after some seconds. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DoorCloser-v1.0) |
 | [DoubleDoors](DoubleDoors) | Opening one half of a double door also opens the other one. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DoubleDoors-v1.0) |
+| [Earthquake](Earthquake) | The ground shakes, loose blocks fall and everybody stumbles. | `/earthquake` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Earthquake-v1.0) |
 | [Elevator](Elevator) | Jump or sneak on special blocks to change floors. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Elevator-v1.0) |
+| [EliteMobs](EliteMobs) | Rare monsters with a name, special powers and better loot. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/EliteMobs-v1.0) |
+| [ExplosionHeal](ExplosionHeal) | Holes from explosions repair themselves after a while, block by block. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ExplosionHeal-v1.0) |
 | [ExtraRecipes](ExtraRecipes) | Craft things that have no recipe, such as saddles and name tags. | `/recipes` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ExtraRecipes-v1.0) |
 | [FastLeaves](FastLeaves) | The leaves of a felled tree fall within seconds. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/FastLeaves-v1.0) |
 | [FastRoads](FastRoads) | Players run faster on paths and roads. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/FastRoads-v1.0) |
@@ -223,39 +243,53 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [HalfSlabs](HalfSlabs) | Break only the half of a double slab that you look at. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/HalfSlabs-v1.0) |
 | [HappyHour](HappyHour) | Double experience at certain times of the day. | `/happyhour` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/HappyHour-v1.0) |
 | [HorseStats](HorseStats) | Shows how fast your horse is, how high it jumps and how healthy it is. | `/horsestats` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/HorseStats-v1.0) |
+| [HotFurnaces](HotFurnaces) | Furnaces above lava or magma smelt much faster. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/HotFurnaces-v1.0) |
 | [InvisFrames](InvisFrames) | Make item frames invisible, so that only the item is left. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/InvisFrames-v1.0) |
 | [ItemFilter](ItemFilter) | Decide which items you do not want to pick up. | `/filter` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ItemFilter-v1.0) |
 | [JumpPads](JumpPads) | Slime blocks with a pressure plate launch players. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/JumpPads-v1.0) |
 | [LavaSponge](LavaSponge) | Dry sponges also soak up lava. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LavaSponge-v1.0) |
 | [LavaWalker](LavaWalker) | Craftable boots that let you walk over lava. | `/lavawalker` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LavaWalker-v1.0) |
+| [LeashAll](LeashAll) | Put a lead on villagers, monsters and other mobs that normally refuse. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LeashAll-v1.0) |
 | [LightCheck](LightCheck) | Flames show where monsters can spawn, so you know where a torch is missing. | `/lightcheck` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LightCheck-v1.0) |
+| [LongDays](LongDays) | Choose how many minutes the day and the night take. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LongDays-v1.0) |
 | [Meteor](Meteor) | Meteors full of ore fall from the sky. | `/meteor` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Meteor-v1.0) |
 | [Mines](Mines) | Mines that fill themselves with new ore again and again. | `/mine` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Mines-v1.0) |
+| [MobArmor](MobArmor) | Some monsters wear armor and carry weapons. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MobArmor-v1.0) |
 | [MobLevels](MobLevels) | Monsters get stronger the further away they are from the spawn. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MobLevels-v1.0) |
 | [OneSleep](OneSleep) | One sleeping player is enough to skip the night. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/OneSleep-v1.0) |
+| [OreGenerator](OreGenerator) | Cobblestone generators also make ores. Perfect for islands in the sky. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/OreGenerator-v1.0) |
+| [PathMaker](PathMaker) | Grass turns into a path where players walk again and again. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PathMaker-v1.0) |
+| [PhantomOff](PhantomOff) | Every player decides whether phantoms attack them at night. | `/phantoms` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PhantomOff-v1.0) |
+| [RealTime](RealTime) | The time in the game is the same as the real time. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/RealTime-v1.0) |
 | [Refill](Refill) | Puts new items in your hand when a stack is used up. | `/refill` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Refill-v1.0) |
 | [Seats](Seats) | Right-click stairs to sit down. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Seats-v1.0) |
+| [ShulkerOpen](ShulkerOpen) | Open a shulker box in your hand without placing it. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ShulkerOpen-v1.0) |
 | [SignColors](SignColors) | Write colored signs with codes like &6. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SignColors-v1.0) |
 | [SilkSpawners](SilkSpawners) | Move monster spawners with a Silk Touch pickaxe. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SilkSpawners-v1.0) |
 | [SlimeFinder](SlimeFinder) | A map of the chunks around you where slimes can spawn. | `/slimechunk` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SlimeFinder-v1.0) |
+| [SpongeDry](SpongeDry) | Wet sponges dry in the sun or above a campfire. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SpongeDry-v1.0) |
 | [SupplyDrop](SupplyDrop) | Drops a chest full of loot somewhere in the world. | `/supplydrop` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SupplyDrop-v1.0) |
 | [Thirst](Thirst) | Players get thirsty and have to drink. | `/thirst` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Thirst-v1.0) |
 | [ToolSaver](ToolSaver) | Stops you before your best tool breaks. | `/toolsaver` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ToolSaver-v1.0) |
 | [TorchArrows](TorchArrows) | Shoot arrows that place a torch where they land. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TorchArrows-v1.0) |
 | [VeinMiner](VeinMiner) | Mine a whole ore vein or tree at once while sneaking. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/VeinMiner-v1.0) |
 | [VoteTime](VoteTime) | Players vote for day or good weather. | `/voteday` `/votesun` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/VoteTime-v1.0) |
+| [WirelessRedstone](WirelessRedstone) | Signs send a redstone signal to other signs, no matter how far away. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/WirelessRedstone-v1.0) |
 
 ### Teleport & Travel
 
 | Plugin | What it does | Commands | Release |
 |---|---|---|---|
 | [Back](Back) | Go back to the place where you died or teleported away. | `/back` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Back-v1.0) |
+| [FastRails](FastRails) | Minecarts drive faster on some blocks. Build slow and fast parts. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/FastRails-v1.0) |
 | [Glider](Glider) | A craftable glider that carries falling players through the air. | `/glider` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Glider-v1.0) |
 | [Homes](Homes) | Save places as homes and teleport back to them. | `/sethome` `/home` `/delhome` `/homes` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Homes-v1.0) |
+| [HorseWhistle](HorseWhistle) | Whistle, and the horse you rode last comes to you. | `/whistle` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/HorseWhistle-v1.0) |
 | [Portals](Portals) | Build portals that lead to each other. | `/portal` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Portals-v1.0) |
 | [rtp-gui](rtp-gui) | Random teleport through a GUI. | `/rtp` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/rtp-gui-v1.0) |
 | [Spawn](Spawn) | One place where everybody starts, with /spawn to come back. | `/spawn` `/setspawn` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Spawn-v1.0) |
 | [Tpa](Tpa) | Ask other players if you may teleport to them. | `/tpa` `/tpahere` `/tpaccept` `/tpdeny` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Tpa-v1.0) |
+| [VoidSaver](VoidSaver) | Who falls into the void lands at the spawn instead of dying. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/VoidSaver-v1.0) |
 | [Warps](Warps) | Public places that everyone can teleport to. | `/warp` `/setwarp` `/delwarp` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Warps-v1.0) |
 | [Waypoints](Waypoints) | Save places and let an arrow show you the way. | `/waypoint` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Waypoints-v1.0) |
 | [Zipline](Zipline) | Ropes between two fences that players slide down. | `/zipline` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Zipline-v1.0) |
