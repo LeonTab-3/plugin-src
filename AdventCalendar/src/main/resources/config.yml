@@ -1,0 +1,13 @@
+# The present for each day. Days without a present use the first one.
+presents:
+  1: "COOKIE 8"
+  5: "GOLD_INGOT 6"
+  6: "DIAMOND 2"
+  10: "GOLDEN_CARROT 16"
+  12: "EMERALD 8"
+  15: "EXPERIENCE_BOTTLE 16"
+  18: "GOLDEN_APPLE 3"
+  20: "DIAMOND 4"
+  22: "ENDER_PEARL 16"
+  23: "NAME_TAG 2"
+  24: "NETHERITE_INGOT 1"

@@ -1,0 +1,8 @@
+# Every time only for the first time a player reaches the level
+rewards:
+  5: "IRON_INGOT 5"
+  10: "GOLD_INGOT 5"
+  20: "DIAMOND 2"
+  30: "DIAMOND 5"
+  50: "NETHERITE_SCRAP 2"
+  100: "NETHERITE_INGOT 1"

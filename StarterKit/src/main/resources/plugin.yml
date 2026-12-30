@@ -1,0 +1,15 @@
+name: StarterKit
+version: '1.0'
+main: com.leontab.starterkit.StarterKitPlugin
+api-version: '1.20'
+description: New players get a set of items that the team chooses in the game.
+author: LeonTabasco
+commands:
+  starterkit:
+    description: Saves your inventory as the kit for new players, or gives it to you
+    usage: "/starterkit <save|test>"
+    permission: starterkit.manage
+permissions:
+  starterkit.manage:
+    description: Choose the items for new players
+    default: op

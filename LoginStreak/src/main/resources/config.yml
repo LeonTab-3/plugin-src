@@ -1,0 +1,9 @@
+# The number is the day. After the last one the last reward repeats.
+rewards:
+  1: "BREAD 5"
+  2: "IRON_INGOT 5"
+  3: "GOLD_INGOT 5"
+  5: "DIAMOND 1"
+  7: "DIAMOND 3"
+  14: "GOLDEN_APPLE 3"
+  30: "NETHERITE_SCRAP 1"

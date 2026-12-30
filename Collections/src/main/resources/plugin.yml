@@ -1,0 +1,10 @@
+name: Collections
+version: '1.0'
+main: com.leontab.collections.CollectionsPlugin
+api-version: '1.20'
+description: Collect as much as possible of every item. Every step gives diamonds.
+author: LeonTabasco
+commands:
+  collections:
+    description: Shows your collections
+    usage: "/collections"

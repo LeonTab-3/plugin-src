@@ -1,0 +1,4 @@
+# Percent for every day
+interest: 2
+# Diamonds above this amount get no interest
+interest-limit: 1000

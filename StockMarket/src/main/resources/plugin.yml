@@ -1,0 +1,10 @@
+name: StockMarket
+version: '1.0'
+main: com.leontab.stockmarket.StockMarketPlugin
+api-version: '1.20'
+description: Buy and sell shares. The prices change all the time.
+author: LeonTabasco
+commands:
+  stocks:
+    description: Shows the prices, buys or sells shares
+    usage: "/stocks, /stocks buy <company> <amount> or /stocks sell <company> <amount>"

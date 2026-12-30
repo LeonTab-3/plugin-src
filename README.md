@@ -2,7 +2,7 @@
 
 # ⛏️ Minecraft Plugins
 
-**280 ready-to-use plugins for Paper servers**<br>
+**297 ready-to-use plugins for Paper servers**<br>
 Minigames, PvP, economy, teleports, staff tools and more. Install only the ones you want.
 
 [![Build](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml?query=branch%3Amain)
@@ -44,7 +44,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [Minigames & Events](#minigames--events) | 59 |
 | [PvP & Combat](#pvp--combat) | 12 |
 | [Abilities, Gems & Items](#abilities-gems--items) | 45 |
-| [Economy & Rewards](#economy--rewards) | 16 |
+| [Economy & Rewards](#economy--rewards) | 33 |
 | [World & Survival](#world--survival) | 68 |
 | [Teleport & Travel](#teleport--travel) | 13 |
 | [Chat & Social](#chat--social) | 18 |
@@ -186,20 +186,37 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 
 | Plugin | What it does | Commands | Release |
 |---|---|---|---|
+| [AdvancementRewards](AdvancementRewards) | Advancements give experience and diamonds, hard ones more than easy ones. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AdvancementRewards-v1.0) |
+| [AdventCalendar](AdventCalendar) | Open a door every day in December and find a present behind it. | `/advent` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AdventCalendar-v1.0) |
 | [AuctionHouse](AuctionHouse) | Sell items to all players in one big menu. | `/ah` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/AuctionHouse-v1.0) |
+| [Bank](Bank) | Keep your diamonds safe in a bank and get interest every day. | `/bank` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Bank-v1.0) |
+| [BuyOrders](BuyOrders) | Tell everybody what you need and pay for it. Others deliver when they have time. | `/order` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/BuyOrders-v1.0) |
 | [ChestShop](ChestShop) | Players sell items from a chest with a sign. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ChestShop-v1.0) |
 | [CoinFlip](CoinFlip) | Bet items against another player. A coin decides who gets everything. | `/coinflip` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/CoinFlip-v1.0) |
+| [Collections](Collections) | Collect as much as possible of every item. Every step gives diamonds. | `/collections` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Collections-v1.0) |
+| [Coupons](Coupons) | Codes for your videos and events. Every player can use a code once. | `/redeem` `/coupon` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Coupons-v1.0) |
 | [Crates](Crates) | Crates that players open with keys to win random prizes. | `/crate` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Crates-v1.0) |
+| [DailyDeals](DailyDeals) | A small shop with new offers every day. | `/deals` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DailyDeals-v1.0) |
 | [DailyQuests](DailyQuests) | Three small quests every day. | `/quests` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DailyQuests-v1.0) |
 | [DailyReward](DailyReward) | A reward for every day a player comes back. | `/daily` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DailyReward-v1.0) |
+| [FishBook](FishBook) | An album for fish. Catch different sizes and kinds and beat the records of others. | `/fishbook` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/FishBook-v1.0) |
 | [FlyTime](FlyTime) | Players buy minutes in which they can fly. | `/fly` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/FlyTime-v1.0) |
 | [Giveaway](Giveaway) | Give away an item. One random player wins it. | `/giveaway` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Giveaway-v1.0) |
 | [Jobs](Jobs) | Work as a miner, lumberjack, farmer or hunter and get paid. | `/job` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Jobs-v1.0) |
+| [KeepLevels](KeepLevels) | Pay a few diamonds so that you keep your experience when you die. | `/insurance` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/KeepLevels-v1.0) |
 | [Kits](Kits) | Sets of items that players can get again and again. | `/kit` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Kits-v1.0) |
+| [LevelRewards](LevelRewards) | Reaching a new experience level for the first time gives a reward. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LevelRewards-v1.0) |
+| [LoginStreak](LoginStreak) | The more days in a row you come back, the better the reward. | `/streak` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LoginStreak-v1.0) |
 | [Lottery](Lottery) | Buy tickets with diamonds and win the whole pot. | `/lottery` `/lotterydraw` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Lottery-v1.0) |
+| [LuckyWheel](LuckyWheel) | Every player can turn a wheel once a day and always wins something. | `/wheel` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LuckyWheel-v1.0) |
 | [Recycler](Recycler) | Turn old tools and armor back into materials. | `/recycle` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Recycler-v1.0) |
+| [Referral](Referral) | New players say who invited them, and both get a present. | `/referral` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Referral-v1.0) |
+| [ScratchCards](ScratchCards) | Buy a scratch card and find three equal pictures. | `/scratchcard` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ScratchCards-v1.0) |
 | [SlotMachine](SlotMachine) | A slot machine in a menu. Three equal pictures win diamonds. | `/slotmachine` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SlotMachine-v1.0) |
+| [StarterKit](StarterKit) | New players get a set of items that the team chooses in the game. | `/starterkit` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/StarterKit-v1.0) |
+| [StockMarket](StockMarket) | Buy and sell shares. The prices change all the time. | `/stocks` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/StockMarket-v1.0) |
 | [Trade](Trade) | Two players swap items safely in one window. | `/trade` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Trade-v1.0) |
+| [WantedMob](WantedMob) | Every day another monster is wanted. Killing it pays diamonds. | `/wanted` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/WantedMob-v1.0) |
 | [XpBank](XpBank) | Keeps experience safe from death. | `/xpbank` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/XpBank-v1.0) |
 | [XpBottles](XpBottles) | Fill your experience into bottles and get all of it back. | `/bottlexp` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/XpBottles-v1.0) |
 

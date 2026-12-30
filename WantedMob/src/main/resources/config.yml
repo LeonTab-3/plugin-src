@@ -1,0 +1,6 @@
+monsters: [ZOMBIE, SKELETON, SPIDER, CREEPER, ENDERMAN, WITCH, SLIME, DROWNED, HUSK, BLAZE, PIGLIN, PHANTOM]
+# Diamonds are paid after this many kills
+kills: 10
+diamonds: 3
+# How often a player can get the diamonds a day
+times: 3

@@ -6,8 +6,8 @@ import be.seeseemelk.mockbukkit.entity.PlayerMock;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.BlockFace;
-import org.bukkit.entity.Arrow;
 import org.bukkit.entity.EntityType;
+import org.bukkit.entity.Snowball;
 import org.bukkit.event.entity.EntityShootBowEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.inventory.EquipmentSlot;
@@ -21,12 +21,13 @@ import static org.junit.jupiter.api.Assertions.*;
 class TeleportBowPluginTest {
 
     private ServerMock server;
+    private TeleportBowPlugin plugin;
     private PlayerMock player;
 
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        TeleportBowPlugin plugin = MockBukkit.load(TeleportBowPlugin.class);
+        plugin = MockBukkit.load(TeleportBowPlugin.class);
         player = server.addPlayer("Player");
         player.addAttachment(plugin, "teleportbow.give", true);
     }
@@ -36,10 +37,11 @@ class TeleportBowPluginTest {
         MockBukkit.unmock();
     }
 
-    private Arrow shoot() {
+    /** The kind of projectile is not important for the plugin. */
+    private Snowball shoot() {
         player.performCommand("teleportbow");
         Location place = new Location(player.getWorld(), 30, 9, 0);
-        Arrow arrow = (Arrow) player.getWorld().spawnEntity(place, EntityType.ARROW);
+        Snowball arrow = (Snowball) player.getWorld().spawnEntity(place, EntityType.SNOWBALL);
         arrow.setShooter(player);
         server.getPluginManager().callEvent(new EntityShootBowEvent(player, player.getInventory().getItem(0),
                 new ItemStack(Material.ARROW), arrow, EquipmentSlot.HAND, 1, true));

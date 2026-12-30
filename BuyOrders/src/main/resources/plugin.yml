@@ -1,0 +1,10 @@
+name: BuyOrders
+version: '1.0'
+main: com.leontab.buyorders.BuyOrdersPlugin
+api-version: '1.20'
+description: Tell everybody what you need and pay for it. Others deliver when they have time.
+author: LeonTabasco
+commands:
+  order:
+    description: Shows all orders, creates one, delivers or gets your things
+    usage: "/order, /order create <item> <amount> <diamonds>, /order deliver <number>, /order cancel <number> or /order collect"
