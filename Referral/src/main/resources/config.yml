@@ -1,0 +1,4 @@
+# Only players with less playtime than this can still use it
+max-minutes: 300
+reward-new: "IRON_INGOT 16"
+reward-friend: "DIAMOND 2"

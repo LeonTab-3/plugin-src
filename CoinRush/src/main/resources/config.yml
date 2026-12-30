@@ -1,0 +1,7 @@
+# Blocks around the first place
+radius: 16
+coins-per-second: 2
+# The longest time of a round
+seconds: 90
+# For the winner
+reward: "DIAMOND 5"

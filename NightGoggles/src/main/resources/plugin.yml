@@ -1,0 +1,15 @@
+name: NightGoggles
+version: '1.0'
+main: com.leontab.nightgoggles.NightGogglesPlugin
+api-version: '1.20'
+description: A helmet with which you see in the dark.
+author: LeonTabasco
+commands:
+  nightgoggles:
+    description: Gives you or another player night goggles
+    usage: "/nightgoggles [player]"
+    permission: nightgoggles.give
+permissions:
+  nightgoggles.give:
+    description: Get night goggles by command
+    default: op

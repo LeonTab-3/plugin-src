@@ -1,0 +1,15 @@
+name: PhoenixFeather
+version: '1.0'
+main: com.leontab.phoenixfeather.PhoenixFeatherPlugin
+api-version: '1.20'
+description: A feather that saves you from death once and burns everybody around.
+author: LeonTabasco
+commands:
+  phoenixfeather:
+    description: Gives you or another player a phoenix feather
+    usage: "/phoenixfeather [player]"
+    permission: phoenixfeather.give
+permissions:
+  phoenixfeather.give:
+    description: Get a phoenix feather by command
+    default: op

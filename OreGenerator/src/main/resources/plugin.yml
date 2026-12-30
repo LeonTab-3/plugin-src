@@ -1,0 +1,6 @@
+name: OreGenerator
+version: '1.0'
+main: com.leontab.oregenerator.OreGeneratorPlugin
+api-version: '1.20'
+description: Cobblestone generators also make ores. Perfect for islands in the sky.
+author: LeonTabasco

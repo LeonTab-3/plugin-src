@@ -1,0 +1,7 @@
+# The most living things of one kind in a single chunk
+limit: 40
+# Other limits for some kinds
+limits:
+  VILLAGER: 20
+  ARMOR_STAND: 60
+  BEE: 25

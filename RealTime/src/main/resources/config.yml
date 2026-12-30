@@ -1,0 +1,5 @@
+# Turn it on when you want real days
+enabled: false
+# Your time zone, for example Europe/Berlin
+time-zone: "Europe/Berlin"
+worlds: [world]

@@ -1,0 +1,15 @@
+name: Sickle
+version: '1.0'
+main: com.leontab.sickle.SicklePlugin
+api-version: '1.20'
+description: Harvests ripe crops in a big square and plants them again.
+author: LeonTabasco
+commands:
+  sickle:
+    description: Gives you or another player a sickle
+    usage: "/sickle [player]"
+    permission: sickle.give
+permissions:
+  sickle.give:
+    description: Get a sickle by command
+    default: op

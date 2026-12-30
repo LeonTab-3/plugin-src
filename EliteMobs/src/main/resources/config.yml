@@ -1,0 +1,9 @@
+# Percent of the monsters
+chance: 3
+# One of these falls down
+loot:
+  - "DIAMOND 2"
+  - "GOLDEN_APPLE 1"
+  - "EXPERIENCE_BOTTLE 8"
+  - "ENDER_PEARL 4"
+  - "EMERALD 6"

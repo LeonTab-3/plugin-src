@@ -1,0 +1,22 @@
+name: Jail
+version: '1.0'
+main: com.leontab.jail.JailPlugin
+api-version: '1.20'
+description: Puts players into a jail for some minutes.
+author: LeonTabasco
+commands:
+  jail:
+    description: Jails a player, or sets the place of the jail
+    usage: "/jail <player> <time, for example 10m> or /jail set"
+    permission: jail.manage
+  unjail:
+    description: Lets a player out of the jail
+    usage: "/unjail <player>"
+    permission: jail.manage
+permissions:
+  jail.manage:
+    description: Put players into the jail
+    default: op
+  jail.exempt:
+    description: Cannot be jailed
+    default: op

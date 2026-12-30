@@ -1,0 +1,10 @@
+name: VideoPoker
+version: '1.0'
+main: com.leontab.videopoker.VideoPokerPlugin
+api-version: '1.20'
+description: Five cards, one exchange. A good hand pays up to 250 diamonds.
+author: LeonTabasco
+commands:
+  videopoker:
+    description: Opens the machine
+    usage: "/videopoker"

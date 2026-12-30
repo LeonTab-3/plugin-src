@@ -1,0 +1,12 @@
+name: Karma
+version: '1.0'
+main: com.leontab.karma.KarmaPlugin
+api-version: '1.20'
+description: Thank other players for their help. The most helpful ones stand on a list.
+author: LeonTabasco
+commands:
+  thank:
+    description: Gives a point to a player who helped you
+    usage: "/thank <player>"
+  karma:
+    description: Shows your points and the most helpful players

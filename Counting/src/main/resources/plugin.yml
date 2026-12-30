@@ -1,0 +1,10 @@
+name: Counting
+version: '1.0'
+main: com.leontab.counting.CountingPlugin
+api-version: '1.20'
+description: Count together in the chat, always another player. One mistake and you begin again.
+author: LeonTabasco
+commands:
+  counting:
+    description: Shows the next number and the record
+    usage: "/counting"

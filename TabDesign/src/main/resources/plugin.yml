@@ -1,0 +1,6 @@
+name: TabDesign
+version: '1.0'
+main: com.leontab.tabdesign.TabDesignPlugin
+api-version: '1.20'
+description: Writes your own text above and below the player list.
+author: LeonTabasco

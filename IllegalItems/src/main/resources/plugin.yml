@@ -1,0 +1,13 @@
+name: IllegalItems
+version: '1.0'
+main: com.leontab.illegalitems.IllegalItemsPlugin
+api-version: '1.20'
+description: Finds items with impossible enchantments or stacks and repairs them.
+author: LeonTabasco
+permissions:
+  illegalitems.bypass:
+    description: Can have every item
+    default: op
+  illegalitems.alerts:
+    description: Is told about found items
+    default: op

@@ -1,0 +1,7 @@
+# Parts of names that are forbidden. Numbers that look like letters count too: "4dmin" is "admin".
+words:
+  - admin
+  - owner
+  - moderator
+# These players can join anyway
+allowed: []

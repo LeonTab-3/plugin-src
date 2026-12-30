@@ -1,0 +1,10 @@
+name: LoginStreak
+version: '1.0'
+main: com.leontab.loginstreak.LoginStreakPlugin
+api-version: '1.20'
+description: The more days in a row you come back, the better the reward.
+author: LeonTabasco
+commands:
+  streak:
+    description: Shows how many days in a row you were here
+    usage: "/streak"

@@ -1,0 +1,6 @@
+# Active minutes until the next payment
+minutes: 60
+# Diamonds for everybody and for players with the permission salary.<group>
+everybody: 1
+groups:
+  vip: 3

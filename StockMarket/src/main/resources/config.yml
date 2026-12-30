@@ -1,0 +1,8 @@
+# Minutes between two changes of the prices
+minutes: 10
+# The names and the usual price in diamonds
+companies:
+  CreeperCorp: 10
+  PickaxeInc: 25
+  RedstoneLabs: 40
+  EnderTravel: 80

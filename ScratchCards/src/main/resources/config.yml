@@ -1,0 +1,4 @@
+# Diamonds for a card
+price: 2
+# The pictures and how many diamonds they win. The first ones appear more often.
+prizes: [2, 5, 12, 40]

@@ -1,0 +1,15 @@
+name: FlashBang
+version: '1.0'
+main: com.leontab.flashbang.FlashBangPlugin
+api-version: '1.20'
+description: Throw it, and everybody who looks at it sees nothing for a while.
+author: LeonTabasco
+commands:
+  flashbang:
+    description: Gives you or another player a flash bang
+    usage: "/flashbang [player]"
+    permission: flashbang.give
+permissions:
+  flashbang.give:
+    description: Get a flash bang by command
+    default: op

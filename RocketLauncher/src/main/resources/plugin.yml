@@ -1,0 +1,15 @@
+name: RocketLauncher
+version: '1.0'
+main: com.leontab.rocketlauncher.RocketLauncherPlugin
+api-version: '1.20'
+description: Shoots firework rockets that hurt whoever is near.
+author: LeonTabasco
+commands:
+  rocketlauncher:
+    description: Gives you or another player a rocket launcher
+    usage: "/rocketlauncher [player]"
+    permission: rocketlauncher.give
+permissions:
+  rocketlauncher.give:
+    description: Get a rocket launcher by command
+    default: op

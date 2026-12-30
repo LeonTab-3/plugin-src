@@ -1,0 +1,6 @@
+name: RespawnChoice
+version: '1.0'
+main: com.leontab.respawnchoice.RespawnChoicePlugin
+api-version: '1.20'
+description: "After your death you choose where to begin again: bed, spawn or a friend."
+author: LeonTabasco

@@ -1,0 +1,4 @@
+# Blocks
+distance: 100
+# Food points that a shout costs, 0 for none
+shout-hunger: 1

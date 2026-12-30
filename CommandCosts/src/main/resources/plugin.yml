@@ -1,0 +1,10 @@
+name: CommandCosts
+version: '1.0'
+main: com.leontab.commandcosts.CommandCostsPlugin
+api-version: '1.20'
+description: Commands that cost diamonds, such as the random teleport.
+author: LeonTabasco
+permissions:
+  commandcosts.free:
+    description: Use all commands for free
+    default: op

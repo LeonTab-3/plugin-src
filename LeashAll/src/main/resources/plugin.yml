@@ -1,0 +1,6 @@
+name: LeashAll
+version: '1.0'
+main: com.leontab.leashall.LeashAllPlugin
+api-version: '1.20'
+description: Put a lead on villagers, monsters and other mobs that normally refuse.
+author: LeonTabasco

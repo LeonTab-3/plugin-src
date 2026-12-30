@@ -1,0 +1,10 @@
+name: KnightsTour
+version: '1.0'
+main: com.leontab.knightstour.KnightsTourPlugin
+api-version: '1.20'
+description: Jump with a knight over the whole board without visiting a field twice.
+author: LeonTabasco
+commands:
+  knightstour:
+    description: Starts a new tour
+    usage: "/knightstour"

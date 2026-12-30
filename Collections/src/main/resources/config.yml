@@ -1,0 +1,4 @@
+# Pieces for every step
+steps: [50, 250, 1000, 5000, 20000]
+# Diamonds for the steps
+rewards: [1, 2, 4, 8, 16]

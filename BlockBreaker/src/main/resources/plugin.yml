@@ -1,0 +1,6 @@
+name: BlockBreaker
+version: '1.0'
+main: com.leontab.blockbreaker.BlockBreakerPlugin
+api-version: '1.20'
+description: Dispensers with a tool inside break the block in front of them.
+author: LeonTabasco

@@ -1,0 +1,10 @@
+name: Hangman
+version: '1.0'
+main: com.leontab.hangman.HangmanPlugin
+api-version: '1.20'
+description: Guess a word letter by letter in the chat before the man hangs.
+author: LeonTabasco
+commands:
+  hangman:
+    description: Starts a round for everybody, or guesses a letter or the word
+    usage: "/hangman or /hangman <letter or word>"

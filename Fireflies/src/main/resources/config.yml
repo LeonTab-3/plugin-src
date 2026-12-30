@@ -1,0 +1,4 @@
+# Lights around every player each second
+amount: 6
+# Colored lights in the sky of cold places
+northern-lights: true

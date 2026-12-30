@@ -1,0 +1,9 @@
+moods:
+  happy: "&e☺"
+  sad: "&9☹"
+  busy: "&c[busy]"
+  building: "&6[building]"
+  mining: "&7[mining]"
+  recording: "&4[rec]"
+  eating: "&a[eating]"
+  bored: "&8[bored]"

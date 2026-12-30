@@ -1,0 +1,5 @@
+# TNT has 4
+power: 2.0
+# true = the explosions also destroy blocks
+break-blocks: false
+wait-seconds: 3

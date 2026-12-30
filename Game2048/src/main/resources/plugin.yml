@@ -1,0 +1,10 @@
+name: Game2048
+version: '1.0'
+main: com.leontab.game2048.Game2048Plugin
+api-version: '1.20'
+description: Push equal numbers together until you reach 2048.
+author: LeonTabasco
+commands:
+  '2048':
+    description: Starts a new game
+    usage: "/2048"

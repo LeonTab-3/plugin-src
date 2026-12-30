@@ -1,0 +1,15 @@
+name: DogWhistle
+version: '1.0'
+main: com.leontab.dogwhistle.DogWhistlePlugin
+api-version: '1.20'
+description: Calls all your sitting and running dogs, cats and parrots back to you.
+author: LeonTabasco
+commands:
+  dogwhistle:
+    description: Gives you or another player a dog whistle
+    usage: "/dogwhistle [player]"
+    permission: dogwhistle.give
+permissions:
+  dogwhistle.give:
+    description: Get a dog whistle by command
+    default: op

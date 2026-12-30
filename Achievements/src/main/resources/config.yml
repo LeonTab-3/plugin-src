@@ -1,0 +1,9 @@
+# Every goal has three levels. The diamonds are for each of them.
+goals:
+  mined: [100, 1000, 10000]
+  placed: [100, 1000, 10000]
+  monsters: [10, 100, 1000]
+  eaten: [10, 100, 500]
+  fish: [5, 50, 250]
+  crafted: [50, 500, 5000]
+diamonds: [1, 5, 20]

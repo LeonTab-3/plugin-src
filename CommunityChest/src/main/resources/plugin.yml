@@ -1,0 +1,11 @@
+name: CommunityChest
+version: '1.0'
+main: com.leontab.communitychest.CommunityChestPlugin
+api-version: '1.20'
+description: One big chest for the whole server. Everybody can take and give.
+author: LeonTabasco
+commands:
+  communitychest:
+    description: Opens the chest of the whole server
+    usage: "/communitychest"
+    aliases: [cchest]

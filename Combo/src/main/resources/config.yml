@@ -1,0 +1,5 @@
+# Percent more damage for every hit after the first one
+percent: 5
+max-percent: 30
+# Seconds until the row ends
+seconds: 3

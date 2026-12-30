@@ -1,0 +1,14 @@
+name: MicroGames
+version: '1.0'
+main: com.leontab.microgames.MicroGamesPlugin
+api-version: '1.20'
+description: "Small tasks, one after another: jump, sneak, look up. Do them quickly."
+author: LeonTabasco
+commands:
+  microgames:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/microgames, or /microgames <start|stop|addspawn|clearspawns>"
+permissions:
+  microgames.manage:
+    description: Start and stop a round and set its places
+    default: op

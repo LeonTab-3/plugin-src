@@ -1,0 +1,10 @@
+name: Cheques
+version: '1.0'
+main: com.leontab.cheques.ChequesPlugin
+api-version: '1.20'
+description: Write diamonds on a piece of paper. Whoever holds it can cash it in.
+author: LeonTabasco
+commands:
+  cheque:
+    description: Turns diamonds into a cheque
+    usage: "/cheque <diamonds>"

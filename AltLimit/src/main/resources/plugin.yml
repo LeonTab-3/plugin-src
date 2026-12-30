@@ -1,0 +1,15 @@
+name: AltLimit
+version: '1.0'
+main: com.leontab.altlimit.AltLimitPlugin
+api-version: '1.20'
+description: Limits how many accounts can join from the same internet connection.
+author: LeonTabasco
+commands:
+  alts:
+    description: Shows the other accounts of a player
+    usage: "/alts <player>"
+    permission: altlimit.see
+permissions:
+  altlimit.see:
+    description: See the other accounts of players
+    default: op

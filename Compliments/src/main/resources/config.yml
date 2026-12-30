@@ -1,0 +1,10 @@
+# Minutes until you can do it again
+wait: 10
+compliments:
+  - "%player% builds the nicest houses."
+  - "Without %player% this server would be boring."
+  - "%player% always has a torch for you."
+  - "Even creepers like %player%."
+  - "%player% shares the last piece of bread."
+  - "Nobody digs as straight as %player%."
+  - "%player% is worth more than a beacon."

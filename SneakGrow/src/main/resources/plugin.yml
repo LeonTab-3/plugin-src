@@ -1,0 +1,6 @@
+name: SneakGrow
+version: '1.0'
+main: com.leontab.sneakgrow.SneakGrowPlugin
+api-version: '1.20'
+description: Sneak up and down next to plants to make them grow faster.
+author: LeonTabasco

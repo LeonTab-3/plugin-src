@@ -1,0 +1,6 @@
+name: MotdRotator
+version: '1.0'
+main: com.leontab.motdrotator.MotdRotatorPlugin
+api-version: '1.20'
+description: The server list shows another text every time.
+author: LeonTabasco

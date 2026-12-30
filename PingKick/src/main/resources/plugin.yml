@@ -1,0 +1,10 @@
+name: PingKick
+version: '1.0'
+main: com.leontab.pingkick.PingKickPlugin
+api-version: '1.20'
+description: Warns players with a very slow connection and kicks them if it stays slow.
+author: LeonTabasco
+permissions:
+  pingkick.bypass:
+    description: Is never kicked
+    default: op

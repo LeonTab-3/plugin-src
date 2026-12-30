@@ -1,0 +1,11 @@
+minutes: 15
+# Nothing happens while there are fewer items than this
+minimum: 150
+# These are never removed
+keep:
+  - NETHERITE_INGOT
+  - NETHERITE_SCRAP
+  - DIAMOND
+  - ELYTRA
+  - TOTEM_OF_UNDYING
+  - NETHER_STAR

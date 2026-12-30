@@ -1,0 +1,18 @@
+name: DimensionLock
+version: '1.0'
+main: com.leontab.dimensionlock.DimensionLockPlugin
+api-version: '1.20'
+description: Keeps the Nether or the End closed until you open it.
+author: LeonTabasco
+commands:
+  dimension:
+    description: Opens or closes the Nether or the End
+    usage: "/dimension <open|close> <nether|end>"
+    permission: dimensionlock.manage
+permissions:
+  dimensionlock.manage:
+    description: Open and close dimensions
+    default: op
+  dimensionlock.bypass:
+    description: Enter closed dimensions
+    default: op

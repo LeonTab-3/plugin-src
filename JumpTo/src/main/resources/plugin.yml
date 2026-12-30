@@ -1,0 +1,15 @@
+name: JumpTo
+version: '1.0'
+main: com.leontab.jumpto.JumpToPlugin
+api-version: '1.20'
+description: Jump to the block that you are looking at.
+author: LeonTabasco
+commands:
+  jumpto:
+    description: Teleports you to the block that you look at
+    usage: "/jumpto"
+    permission: jumpto.use
+permissions:
+  jumpto.use:
+    description: Jump to blocks
+    default: op

@@ -1,0 +1,9 @@
+# Without the /. Commands with a plugin in front, like /bukkit:plugins, are blocked too.
+commands:
+  - plugins
+  - pl
+  - version
+  - ver
+  - about
+  - icanhasbukkit
+message: "&cThis command does not exist."

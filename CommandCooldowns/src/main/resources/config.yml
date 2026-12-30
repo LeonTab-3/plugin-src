@@ -1,0 +1,5 @@
+# Seconds
+commands:
+  rtp: 60
+  home: 10
+  spawn: 10

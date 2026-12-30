@@ -1,0 +1,6 @@
+name: ChatHistory
+version: '1.0'
+main: com.leontab.chathistory.ChatHistoryPlugin
+api-version: '1.20'
+description: New arrivals see the last messages, so they know what everybody talks about.
+author: LeonTabasco

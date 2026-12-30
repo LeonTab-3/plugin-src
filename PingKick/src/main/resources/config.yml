@@ -1,0 +1,4 @@
+# Milliseconds
+max-ping: 500
+# This many slow checks in a row are too many. One check takes 15 seconds.
+checks: 4

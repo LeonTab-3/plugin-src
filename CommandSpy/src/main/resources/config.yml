@@ -1,0 +1,8 @@
+# Nobody should read these, for example because of passwords
+hidden-commands:
+  - login
+  - register
+  - msg
+  - tell
+  - w
+  - r

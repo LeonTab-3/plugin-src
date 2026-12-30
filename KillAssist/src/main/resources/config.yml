@@ -1,0 +1,5 @@
+# Percent of all damage that is needed
+percent: 25
+# Seconds after which a hit does not count anymore
+seconds: 20
+experience: 10

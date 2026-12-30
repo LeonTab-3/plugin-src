@@ -1,0 +1,10 @@
+name: FishBook
+version: '1.0'
+main: com.leontab.fishbook.FishBookPlugin
+api-version: '1.20'
+description: An album for fish. Catch different sizes and kinds and beat the records of others.
+author: LeonTabasco
+commands:
+  fishbook:
+    description: Shows your album or the best catches of the server
+    usage: "/fishbook or /fishbook top"

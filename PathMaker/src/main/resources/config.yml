@@ -1,0 +1,4 @@
+# Steps until grass becomes dirt, and again until it becomes a path
+steps: 30
+# Trodden places recover when nobody walked there for so long
+forget-minutes: 60

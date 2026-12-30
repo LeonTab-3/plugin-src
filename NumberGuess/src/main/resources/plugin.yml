@@ -1,0 +1,15 @@
+name: NumberGuess
+version: '1.0'
+main: com.leontab.numberguess.NumberGuessPlugin
+api-version: '1.20'
+description: Everybody guesses a number in the chat. The server says higher or lower.
+author: LeonTabasco
+commands:
+  guessnumber:
+    description: Starts a round
+    usage: "/guessnumber"
+    permission: numberguess.start
+permissions:
+  numberguess.start:
+    description: Start a round
+    default: op

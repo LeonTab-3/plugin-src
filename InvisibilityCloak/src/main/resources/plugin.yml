@@ -1,0 +1,15 @@
+name: InvisibilityCloak
+version: '1.0'
+main: com.leontab.invisibilitycloak.InvisibilityCloakPlugin
+api-version: '1.20'
+description: A cloak that hides you completely, with all your armor, as long as you sneak.
+author: LeonTabasco
+commands:
+  cloak:
+    description: Gives you or another player an invisibility cloak
+    usage: "/cloak [player]"
+    permission: invisibilitycloak.give
+permissions:
+  invisibilitycloak.give:
+    description: Get an invisibility cloak by command
+    default: op

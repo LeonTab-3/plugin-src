@@ -1,0 +1,3 @@
+radius: 8
+# No more babies when this many animals of a kind are near
+max-animals: 16

@@ -1,0 +1,15 @@
+name: PoisonDagger
+version: '1.0'
+main: com.leontab.poisondagger.PoisonDaggerPlugin
+api-version: '1.20'
+description: A small dagger that poisons, best from behind.
+author: LeonTabasco
+commands:
+  poisondagger:
+    description: Gives you or another player a poison dagger
+    usage: "/poisondagger [player]"
+    permission: poisondagger.give
+permissions:
+  poisondagger.give:
+    description: Get a poison dagger by command
+    default: op

@@ -1,0 +1,10 @@
+name: Emoji
+version: '1.0'
+main: com.leontab.emoji.EmojiPlugin
+api-version: '1.20'
+description: "Turns short words like :heart: into real symbols."
+author: LeonTabasco
+commands:
+  emoji:
+    description: Shows all symbols
+    usage: "/emoji"

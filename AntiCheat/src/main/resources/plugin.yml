@@ -1,0 +1,19 @@
+name: AntiCheat
+version: '1.0'
+main: com.leontab.anticheat.AntiCheatPlugin
+api-version: '1.20'
+description: Notices flying, speeding, too long arms and auto clickers, and tells the team.
+author: LeonTabasco
+commands:
+  anticheat:
+    aliases: [ac]
+    description: Shows what a player was noticed for
+    usage: "/anticheat <player>"
+    permission: anticheat.alerts
+permissions:
+  anticheat.alerts:
+    description: See alerts and use /anticheat
+    default: op
+  anticheat.bypass:
+    description: Is never checked
+    default: op

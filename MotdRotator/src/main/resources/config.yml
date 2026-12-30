@@ -1,0 +1,6 @@
+# One of them is chosen. Use | for the second line and & for colors.
+texts:
+  - "&a&lWelcome!|&7Come in and build something nice."
+  - "&b&lA world full of blocks|&7And you are still missing."
+  - "&6&lNew games every day|&7Who will win today?"
+# Also show {online} players in the text if you like

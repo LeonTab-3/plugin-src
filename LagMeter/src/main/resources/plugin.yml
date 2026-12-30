@@ -1,0 +1,15 @@
+name: LagMeter
+version: '1.0'
+main: com.leontab.lagmeter.LagMeterPlugin
+api-version: '1.20'
+description: Measures how fast the server runs and shows it, also as a bar that stays.
+author: LeonTabasco
+commands:
+  lag:
+    description: Shows the speed of the server and what is in the worlds
+    usage: "/lag or /lag bar"
+    permission: lagmeter.use
+permissions:
+  lagmeter.use:
+    description: See the speed of the server
+    default: op

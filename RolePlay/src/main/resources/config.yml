@@ -1,0 +1,3 @@
+# Blocks in which others can read it
+radius: 30.0
+whisper-radius: 4.0

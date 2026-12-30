@@ -1,0 +1,15 @@
+name: ExplosiveBow
+version: '1.0'
+main: com.leontab.explosivebow.ExplosiveBowPlugin
+api-version: '1.20'
+description: A bow whose arrows explode. Blocks stay whole if you want.
+author: LeonTabasco
+commands:
+  explosivebow:
+    description: Gives you or another player an explosive bow
+    usage: "/explosivebow [player]"
+    permission: explosivebow.give
+permissions:
+  explosivebow.give:
+    description: Get an explosive bow by command
+    default: op

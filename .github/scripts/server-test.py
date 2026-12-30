@@ -55,7 +55,8 @@ def as_numbers(version):
     return [int(part) for part in version.split(".")]
 
 
-def install_plugins(version, jars, target, only=None):
+def install_plugins(version, jars, target, only=None, part=0, parts=1):
+    """Installs all plugins, but only returns the commands of every n-th plugin."""
     names, commands = [], []
     for jar in sorted(jars.glob("*.jar")):
         with zipfile.ZipFile(jar) as content:
@@ -67,6 +68,8 @@ def install_plugins(version, jars, target, only=None):
             continue
         shutil.copy(jar, target)
         names.append(config["name"])
+        if len(names) % parts != part:
+            continue
         for command, details in (config.get("commands") or {}).items():
             commands += examples_of(command, (details or {}).get("usage", ""))
     (target / "ProtocolLib.jar").write_bytes(fetch(PROTOCOL_LIB))
@@ -146,7 +149,7 @@ def find_problems(lines, names):
     return problems
 
 
-def prepare(folder, version, jars, only=None):
+def prepare(folder, version, jars, only=None, part=0, parts=1):
     (folder / "plugins").mkdir(parents=True)
     download_paper(version, folder / "paper.jar")
     (folder / "eula.txt").write_text("eula=true\n")
@@ -155,20 +158,24 @@ def prepare(folder, version, jars, only=None):
         "level-seed=1\ngenerate-structures=false\n"
         'generator-settings={"layers"\\:[{"block"\\:"minecraft\\:bedrock","height"\\:1},'
         '{"block"\\:"minecraft\\:grass_block","height"\\:4}],"biome"\\:"minecraft\\:plains"}\n')
-    return install_plugins(version, jars, folder / "plugins", only)
+    return install_plugins(version, jars, folder / "plugins", only, part, parts)
 
 
 def main():
     version, jars = sys.argv[1], pathlib.Path(sys.argv[2])
+    # The commands of all plugins take long, so several servers share them: "server-test.py 1.20.4 dist 0 3"
+    part, parts = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (0, 1)
     problems = []
 
     folder = pathlib.Path("server-" + version)
-    names, commands = prepare(folder, version, jars)
+    names, commands = prepare(folder, version, jars, part=part, parts=parts)
     for start in ("first", "second"):
         lines = run_server(folder, version, "players.js", commands) if start == "first" else run_server(folder, version)
         problems += [f"{start} start: {problem}" for problem in find_problems(lines, names)]
 
-    for script, chosen in (("play.js", PLAYED), ("games.js", GAMES)):
+    for number, (script, chosen) in enumerate((("play.js", PLAYED), ("games.js", GAMES))):
+        if number % parts != part:
+            continue
         folder = pathlib.Path(f"{script}-{version}")
         played = prepare(folder, version, jars, chosen)[0]
         problems += [f"{script}: {problem}" for problem in find_problems(run_server(folder, version, script), played)]

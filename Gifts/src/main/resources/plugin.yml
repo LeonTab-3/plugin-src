@@ -1,0 +1,10 @@
+name: Gifts
+version: '1.0'
+main: com.leontab.gifts.GiftsPlugin
+api-version: '1.20'
+description: Wrap an item in nice paper and write a name on it. Only that player can open it.
+author: LeonTabasco
+commands:
+  gift:
+    description: Wraps the item in your hand for somebody
+    usage: "/gift <player> [text]"

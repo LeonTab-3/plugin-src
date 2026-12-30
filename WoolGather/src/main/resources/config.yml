@@ -1,0 +1,6 @@
+sheep: 20
+radius: 14
+# The longest time of a round
+seconds: 120
+# For the winner
+reward: "DIAMOND 5"

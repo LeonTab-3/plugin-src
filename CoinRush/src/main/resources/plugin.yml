@@ -1,0 +1,14 @@
+name: CoinRush
+version: '1.0'
+main: com.leontab.coinrush.CoinRushPlugin
+api-version: '1.20'
+description: Coins appear everywhere. Who collects the most before the time is over?
+author: LeonTabasco
+commands:
+  coinrush:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/coinrush, or /coinrush <start|stop|addspawn|clearspawns>"
+permissions:
+  coinrush.manage:
+    description: Start and stop a round and set its places
+    default: op

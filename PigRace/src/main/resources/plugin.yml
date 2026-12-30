@@ -1,0 +1,14 @@
+name: PigRace
+version: '1.0'
+main: com.leontab.pigrace.PigRacePlugin
+api-version: '1.20'
+description: Ride a pig with a carrot on a stick to the finish line.
+author: LeonTabasco
+commands:
+  pigrace:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/pigrace, or /pigrace <start|stop|addspawn|clearspawns>"
+permissions:
+  pigrace.manage:
+    description: Start and stop a round and set its places
+    default: op

@@ -1,0 +1,10 @@
+name: AfkKick
+version: '1.0'
+main: com.leontab.afkkick.AfkKickPlugin
+api-version: '1.20'
+description: Players who do nothing for a long time make room for others.
+author: LeonTabasco
+permissions:
+  afkkick.stay:
+    description: Never be kicked for doing nothing
+    default: op

@@ -1,0 +1,15 @@
+name: PaintBrush
+version: '1.0'
+main: com.leontab.paintbrush.PaintBrushPlugin
+api-version: '1.20'
+description: Changes the color of wool, concrete, glass and more with a click.
+author: LeonTabasco
+commands:
+  paintbrush:
+    description: Gives you or another player a paint brush
+    usage: "/paintbrush [player]"
+    permission: paintbrush.give
+permissions:
+  paintbrush.give:
+    description: Get a paint brush by command
+    default: op

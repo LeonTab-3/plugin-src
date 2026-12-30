@@ -1,0 +1,10 @@
+name: Mancala
+version: '1.0'
+main: com.leontab.mancala.MancalaPlugin
+api-version: '1.20'
+description: The old game with seeds in small holes. Collect more of them than the other player.
+author: LeonTabasco
+commands:
+  mancala:
+    description: Asks a player for a game
+    usage: "/mancala <player> or /mancala accept"

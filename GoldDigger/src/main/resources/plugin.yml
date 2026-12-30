@@ -1,0 +1,10 @@
+name: GoldDigger
+version: '1.0'
+main: com.leontab.golddigger.GoldDiggerPlugin
+api-version: '1.20'
+description: Dig for gold with a stake of diamonds. Every gold makes the prize bigger, a creeper takes all.
+author: LeonTabasco
+commands:
+  golddigger:
+    description: Opens the mine
+    usage: "/golddigger"

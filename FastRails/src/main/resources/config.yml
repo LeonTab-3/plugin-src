@@ -1,0 +1,5 @@
+# The block below the rail decides. A normal minecart has 0.4.
+blocks:
+  GOLD_BLOCK: 0.8
+  DIAMOND_BLOCK: 1.2
+  SOUL_SAND: 0.15

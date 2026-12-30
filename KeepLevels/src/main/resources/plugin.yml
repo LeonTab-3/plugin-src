@@ -1,0 +1,10 @@
+name: KeepLevels
+version: '1.0'
+main: com.leontab.keeplevels.KeepLevelsPlugin
+api-version: '1.20'
+description: Pay a few diamonds so that you keep your experience when you die.
+author: LeonTabasco
+commands:
+  insurance:
+    description: Buys an insurance for your next death
+    usage: "/insurance"

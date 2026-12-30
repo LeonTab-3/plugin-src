@@ -1,0 +1,10 @@
+name: ConnectFour
+version: '1.0'
+main: com.leontab.connectfour.ConnectFourPlugin
+api-version: '1.20'
+description: Two players drop pieces into a grid. Four in a row wins.
+author: LeonTabasco
+commands:
+  connectfour:
+    description: Asks a player for a game
+    usage: "/connectfour <player> or /connectfour accept"

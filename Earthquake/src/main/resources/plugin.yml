@@ -1,0 +1,15 @@
+name: Earthquake
+version: '1.0'
+main: com.leontab.earthquake.EarthquakePlugin
+api-version: '1.20'
+description: The ground shakes, loose blocks fall and everybody stumbles.
+author: LeonTabasco
+commands:
+  earthquake:
+    description: Starts an earthquake around you or another player
+    usage: "/earthquake [player]"
+    permission: earthquake.use
+permissions:
+  earthquake.use:
+    description: Start earthquakes
+    default: op

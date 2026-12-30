@@ -1,0 +1,10 @@
+seconds: 60
+# Seconds until the next race can start
+wait: 60
+sentences:
+  - "The quick brown fox jumps over the lazy creeper"
+  - "Never dig straight down without a bucket of water"
+  - "A good farmer always closes the gate behind the cows"
+  - "Seven skeletons sing a song under the full moon"
+  - "Diamonds are deep but redstone is deeper"
+  - "My house is made of wood and that was a mistake"

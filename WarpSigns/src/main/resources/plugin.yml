@@ -1,0 +1,14 @@
+name: WarpSigns
+version: '1.0'
+main: com.leontab.warpsigns.WarpSignsPlugin
+api-version: '1.20'
+description: Signs that take players to a fixed place with one click.
+author: LeonTabasco
+commands:
+  warpsign:
+    description: Remembers where you stand as the target of your next sign
+    permission: warpsigns.create
+permissions:
+  warpsigns.create:
+    description: Create signs that teleport
+    default: op

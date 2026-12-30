@@ -1,0 +1,13 @@
+name: SellHand
+version: '1.0'
+main: com.leontab.sellhand.SellHandPlugin
+api-version: '1.20'
+description: Sell your loot to the server for diamonds. The team sets all prices.
+author: LeonTabasco
+commands:
+  sell:
+    description: Sells what you hold or everything
+    usage: "/sell <hand|all>"
+  worth:
+    description: Shows what you get for the item in your hand
+    usage: "/worth"

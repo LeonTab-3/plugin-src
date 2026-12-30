@@ -1,0 +1,15 @@
+name: Pregenerator
+version: '1.0'
+main: com.leontab.pregenerator.PregeneratorPlugin
+api-version: '1.20'
+description: Creates the land around the spawn before the first player walks there.
+author: LeonTabasco
+commands:
+  pregen:
+    description: Creates the land up to a distance, or stops it
+    usage: "/pregen <blocks|stop>"
+    permission: pregenerator.use
+permissions:
+  pregenerator.use:
+    description: Create land in advance
+    default: op

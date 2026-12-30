@@ -1,0 +1,15 @@
+name: PowerGloves
+version: '1.0'
+main: com.leontab.powergloves.PowerGlovesPlugin
+api-version: '1.20'
+description: Climb up walls like a spider.
+author: LeonTabasco
+commands:
+  powergloves:
+    description: Gives you or another player climbing gloves
+    usage: "/powergloves [player]"
+    permission: powergloves.give
+permissions:
+  powergloves.give:
+    description: Get climbing gloves by command
+    default: op

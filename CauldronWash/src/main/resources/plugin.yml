@@ -1,0 +1,6 @@
+name: CauldronWash
+version: '1.0'
+main: com.leontab.cauldronwash.CauldronWashPlugin
+api-version: '1.20'
+description: Throw concrete powder or colored wool into a cauldron with water.
+author: LeonTabasco

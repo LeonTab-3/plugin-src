@@ -1,0 +1,14 @@
+name: PiggyBank
+version: '1.0'
+main: com.leontab.piggybank.PiggyBankPlugin
+api-version: '1.20'
+description: A pig for your diamonds. You put them in one by one, but only a hammer gets them out.
+author: LeonTabasco
+commands:
+  piggybank:
+    description: Breaks the piggy bank in your hand, or gives you a new one
+    usage: "/piggybank smash or /piggybank [player]"
+permissions:
+  piggybank.give:
+    description: Get piggy banks without crafting
+    default: op

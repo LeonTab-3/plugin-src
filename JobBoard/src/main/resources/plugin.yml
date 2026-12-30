@@ -1,0 +1,10 @@
+name: JobBoard
+version: '1.0'
+main: com.leontab.jobboard.JobBoardPlugin
+api-version: '1.20'
+description: Players offer small jobs with a prize, and others do them.
+author: LeonTabasco
+commands:
+  jobboard:
+    description: Shows all jobs, offers one, takes one or pays for it
+    usage: "/jobboard, /jobboard offer <diamonds> <text>, /jobboard <take|leave|pay|cancel> <number>"

@@ -1,0 +1,14 @@
+name: Jokes
+version: '1.0'
+main: com.leontab.jokes.JokesPlugin
+api-version: '1.20'
+description: Players tell jokes, and the others vote for the best ones.
+author: LeonTabasco
+commands:
+  joke:
+    description: Tells a random joke, adds your own, likes the last one or shows the best
+    usage: "/joke, /joke add <text>, /joke like, /joke top or /joke remove <number>"
+permissions:
+  jokes.remove:
+    description: Remove the jokes of all players
+    default: op

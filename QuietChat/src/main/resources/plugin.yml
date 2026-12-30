@@ -1,0 +1,13 @@
+name: QuietChat
+version: '1.0'
+main: com.leontab.quietchat.QuietChatPlugin
+api-version: '1.20'
+description: Hide the chat while you build or record, only for yourself.
+author: LeonTabasco
+commands:
+  quietchat:
+    description: Turns the chat on or off for you
+permissions:
+  quietchat.team:
+    description: Reach players who turned the chat off
+    default: op

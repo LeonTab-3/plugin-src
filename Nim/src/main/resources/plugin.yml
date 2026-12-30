@@ -1,0 +1,10 @@
+name: Nim
+version: '1.0'
+main: com.leontab.nim.NimPlugin
+api-version: '1.20'
+description: Two players take sticks away. Who has to take the last one loses.
+author: LeonTabasco
+commands:
+  nim:
+    description: Asks a player for a game
+    usage: "/nim <player> or /nim accept"

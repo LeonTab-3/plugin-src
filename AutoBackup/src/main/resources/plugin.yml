@@ -1,0 +1,15 @@
+name: AutoBackup
+version: '1.0'
+main: com.leontab.autobackup.AutoBackupPlugin
+api-version: '1.20'
+description: Saves a copy of your worlds as a zip file every few hours.
+author: LeonTabasco
+commands:
+  backupnow:
+    description: Makes a backup now
+    usage: "/backupnow"
+    permission: autobackup.use
+permissions:
+  autobackup.use:
+    description: Make a backup by command
+    default: op

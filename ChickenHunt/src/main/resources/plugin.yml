@@ -1,0 +1,14 @@
+name: ChickenHunt
+version: '1.0'
+main: com.leontab.chickenhunt.ChickenHuntPlugin
+api-version: '1.20'
+description: Shoot the chickens that fly over the field. Golden ones count five times.
+author: LeonTabasco
+commands:
+  chickenhunt:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/chickenhunt, or /chickenhunt <start|stop|addspawn|clearspawns>"
+permissions:
+  chickenhunt.manage:
+    description: Start and stop a round and set its places
+    default: op

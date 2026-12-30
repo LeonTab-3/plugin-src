@@ -1,0 +1,10 @@
+name: LightsOut
+version: '1.0'
+main: com.leontab.lightsout.LightsOutPlugin
+api-version: '1.20'
+description: "A puzzle: every click switches five lamps. Turn all of them off."
+author: LeonTabasco
+commands:
+  lightsout:
+    description: Starts a new puzzle
+    usage: "/lightsout"

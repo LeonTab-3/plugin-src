@@ -1,0 +1,10 @@
+name: TowerOfHanoi
+version: '1.0'
+main: com.leontab.towerofhanoi.TowerOfHanoiPlugin
+api-version: '1.20'
+description: Move the whole tower to the right. A big disc never lies on a small one.
+author: LeonTabasco
+commands:
+  towerofhanoi:
+    description: Starts a new game
+    usage: "/towerofhanoi"

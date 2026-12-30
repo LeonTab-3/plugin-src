@@ -1,0 +1,4 @@
+# "HH:mm command" runs every day, "30m command" every 30 minutes.
+commands:
+  - "18:00 say It is evening. Have fun!"
+  - "120m say Do not forget to take a break."

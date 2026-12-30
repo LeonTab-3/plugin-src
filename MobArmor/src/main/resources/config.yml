@@ -1,0 +1,11 @@
+# Percent of the zombies and skeletons
+chance: 25
+# How often every material is used compared to the others
+materials:
+  LEATHER: 40
+  GOLDEN: 20
+  CHAINMAIL: 20
+  IRON: 15
+  DIAMOND: 5
+# Percent chance that a piece falls down when the monster dies
+drop-chance: 5

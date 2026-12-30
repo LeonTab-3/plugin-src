@@ -1,0 +1,6 @@
+name: Combo
+version: '1.0'
+main: com.leontab.combo.ComboPlugin
+api-version: '1.20'
+description: Counts your hits in a row. Every further hit is a bit stronger.
+author: LeonTabasco

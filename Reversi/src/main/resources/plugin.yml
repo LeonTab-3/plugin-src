@@ -1,0 +1,10 @@
+name: Reversi
+version: '1.0'
+main: com.leontab.reversi.ReversiPlugin
+api-version: '1.20'
+description: Two players turn the pieces of each other around. The most pieces win.
+author: LeonTabasco
+commands:
+  reversi:
+    description: Asks a player for a game
+    usage: "/reversi <player> or /reversi accept"

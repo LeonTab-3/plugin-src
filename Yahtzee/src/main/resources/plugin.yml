@@ -1,0 +1,10 @@
+name: Yahtzee
+version: '1.0'
+main: com.leontab.yahtzee.YahtzeePlugin
+api-version: '1.20'
+description: Five dice, three throws and thirteen rows. How many points can you get?
+author: LeonTabasco
+commands:
+  yahtzee:
+    description: Starts a new game
+    usage: "/yahtzee"

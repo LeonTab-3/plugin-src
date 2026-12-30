@@ -1,0 +1,4 @@
+# Percent. Looting adds the same again for every level.
+chance: 0.5
+# These never drop one
+never: [WITHER, ENDER_DRAGON, WARDEN, ELDER_GUARDIAN, VILLAGER]

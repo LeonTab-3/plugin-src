@@ -1,0 +1,3 @@
+# Seconds that you have to stand still
+warmup-seconds: 5
+wait-minutes: 10

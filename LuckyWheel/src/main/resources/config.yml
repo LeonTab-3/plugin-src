@@ -1,0 +1,11 @@
+# All prizes are equally likely. At least one is needed.
+prizes:
+  - "DIAMOND 1"
+  - "IRON_INGOT 8"
+  - "GOLD_INGOT 5"
+  - "COOKED_BEEF 16"
+  - "EXPERIENCE_BOTTLE 8"
+  - "ENDER_PEARL 2"
+  - "GOLDEN_APPLE 1"
+  - "EMERALD 3"
+  - "COOKIE 32"

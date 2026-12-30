@@ -1,0 +1,10 @@
+name: Badges
+version: '1.0'
+main: com.leontab.badges.BadgesPlugin
+api-version: '1.20'
+description: Badges for special things, such as the first diamond or a killed dragon. Wear one in the chat.
+author: LeonTabasco
+commands:
+  badges:
+    description: Shows your badges and lets you choose one
+    usage: "/badges"

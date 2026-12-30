@@ -1,0 +1,15 @@
+name: OreCompass
+version: '1.0'
+main: com.leontab.orecompass.OreCompassPlugin
+api-version: '1.20'
+description: A compass that points to the nearest ore of the kind you want.
+author: LeonTabasco
+commands:
+  orecompass:
+    description: Gives you the compass
+    usage: "/orecompass [player]"
+    permission: orecompass.give
+permissions:
+  orecompass.give:
+    description: Get the compass without crafting
+    default: op

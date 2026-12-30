@@ -1,0 +1,5 @@
+# "EFFECT seconds level"
+effects:
+  - "REGENERATION 10 1"
+  - "SPEED 60 1"
+heal: true

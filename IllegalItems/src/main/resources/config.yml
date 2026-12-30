@@ -1,0 +1,11 @@
+# Removes these items completely, because nobody can get them without cheats
+remove:
+  - BEDROCK
+  - BARRIER
+  - COMMAND_BLOCK
+  - CHAIN_COMMAND_BLOCK
+  - REPEATING_COMMAND_BLOCK
+  - END_PORTAL_FRAME
+  - STRUCTURE_BLOCK
+# Enchantments can be this many levels above the usual best level, in case other plugins give such items
+extra-levels: 0

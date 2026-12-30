@@ -1,0 +1,10 @@
+name: SlotMachine
+version: '1.0'
+main: com.leontab.slotmachine.SlotMachinePlugin
+api-version: '1.20'
+description: A slot machine in a menu. Three equal pictures win diamonds.
+author: LeonTabasco
+commands:
+  slotmachine:
+    description: Opens the slot machine
+    usage: "/slotmachine"

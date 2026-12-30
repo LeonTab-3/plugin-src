@@ -1,0 +1,6 @@
+world: world
+height: 200
+# Blocks between two islands
+distance: 200
+# The first island is this far away from the middle of the world
+start: 20000

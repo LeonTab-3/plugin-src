@@ -1,0 +1,6 @@
+name: LevelRewards
+version: '1.0'
+main: com.leontab.levelrewards.LevelRewardsPlugin
+api-version: '1.20'
+description: Reaching a new experience level for the first time gives a reward.
+author: LeonTabasco

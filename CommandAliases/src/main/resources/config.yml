@@ -1,0 +1,6 @@
+# {1}, {2} and so on are the words behind the command, {all} is everything
+aliases:
+  day: ["time set day"]
+  night: ["time set night"]
+  sun: ["weather clear"]
+  hide: ["effect give @s invisibility 60"]

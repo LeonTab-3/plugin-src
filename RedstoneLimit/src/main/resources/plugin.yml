@@ -1,0 +1,10 @@
+name: RedstoneLimit
+version: '1.0'
+main: com.leontab.redstonelimit.RedstoneLimitPlugin
+api-version: '1.20'
+description: Finds redstone clocks that never stop, and switches them off.
+author: LeonTabasco
+permissions:
+  redstonelimit.alerts:
+    description: Is told about stopped clocks
+    default: op

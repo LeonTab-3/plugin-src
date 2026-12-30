@@ -1,0 +1,9 @@
+name: GrowingBorder
+version: '1.0'
+main: com.leontab.growingborder.GrowingBorderPlugin
+api-version: '1.20'
+description: The world border grows a little every day, so everybody discovers the world together.
+author: LeonTabasco
+commands:
+  growborder:
+    description: Shows the size of the world and when it grows

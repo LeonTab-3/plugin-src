@@ -1,0 +1,10 @@
+# "input = result", seconds are the same for all
+seconds: 10
+recipes:
+  - "ROTTEN_FLESH = LEATHER"
+  - "GRAVEL = FLINT"
+  - "GLASS_BOTTLE = GLASS"
+  - "SUGAR_CANE = PAPER"
+  - "COBBLED_DEEPSLATE = DEEPSLATE"
+  - "WET_SPONGE = SPONGE"
+  - "IRON_BARS = IRON_NUGGET"

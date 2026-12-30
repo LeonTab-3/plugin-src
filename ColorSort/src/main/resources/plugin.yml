@@ -1,0 +1,10 @@
+name: ColorSort
+version: '1.0'
+main: com.leontab.colorsort.ColorSortPlugin
+api-version: '1.20'
+description: Pour the colors from glass to glass until every glass has only one color.
+author: LeonTabasco
+commands:
+  colorsort:
+    description: Starts a new game
+    usage: "/colorsort"

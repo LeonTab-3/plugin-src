@@ -1,0 +1,15 @@
+name: SwapStick
+version: '1.0'
+main: com.leontab.swapstick.SwapStickPlugin
+api-version: '1.20'
+description: A stick that swaps your place with the one you hit.
+author: LeonTabasco
+commands:
+  swapstick:
+    description: Gives you or another player a swap stick
+    usage: "/swapstick [player]"
+    permission: swapstick.give
+permissions:
+  swapstick.give:
+    description: Get a swap stick by command
+    default: op

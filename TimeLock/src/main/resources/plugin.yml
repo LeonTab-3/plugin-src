@@ -1,0 +1,15 @@
+name: TimeLock
+version: '1.0'
+main: com.leontab.timelock.TimeLockPlugin
+api-version: '1.20'
+description: Keeps the day, the night or the good weather for as long as you want.
+author: LeonTabasco
+commands:
+  timelock:
+    description: Stops the time in your world, or lets it run again
+    usage: "/timelock <day|noon|night|sun|off>"
+    permission: timelock.use
+permissions:
+  timelock.use:
+    description: Stop the time
+    default: op

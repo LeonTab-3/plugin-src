@@ -1,0 +1,7 @@
+radius: 10
+# Seconds until the lava rises by one block
+rise: 6
+# The longest time of a round
+seconds: 600
+# For the winner
+reward: "DIAMOND 5"

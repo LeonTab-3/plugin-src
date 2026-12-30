@@ -1,0 +1,15 @@
+name: ChunkLoader
+version: '1.0'
+main: com.leontab.chunkloader.ChunkLoaderPlugin
+api-version: '1.20'
+description: A block that keeps its surroundings running, so that farms work while you are away.
+author: LeonTabasco
+commands:
+  chunkloader:
+    description: Gives you or another player a chunk loader
+    usage: "/chunkloader [player]"
+    permission: chunkloader.give
+permissions:
+  chunkloader.give:
+    description: Get a chunk loader by command
+    default: op

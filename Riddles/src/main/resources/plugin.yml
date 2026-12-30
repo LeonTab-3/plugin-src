@@ -1,0 +1,6 @@
+name: Riddles
+version: '1.0'
+main: com.leontab.riddles.RiddlesPlugin
+api-version: '1.20'
+description: The server asks a riddle, and the first right answer wins a prize.
+author: LeonTabasco

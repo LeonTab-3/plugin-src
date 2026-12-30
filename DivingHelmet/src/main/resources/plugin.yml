@@ -1,0 +1,15 @@
+name: DivingHelmet
+version: '1.0'
+main: com.leontab.divinghelmet.DivingHelmetPlugin
+api-version: '1.20'
+description: Breathe and work faster under water.
+author: LeonTabasco
+commands:
+  divinghelmet:
+    description: Gives you or another player a diving helmet
+    usage: "/divinghelmet [player]"
+    permission: divinghelmet.give
+permissions:
+  divinghelmet.give:
+    description: Get a diving helmet by command
+    default: op

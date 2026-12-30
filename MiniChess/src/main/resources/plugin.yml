@@ -1,0 +1,10 @@
+name: MiniChess
+version: '1.0'
+main: com.leontab.minichess.MiniChessPlugin
+api-version: '1.20'
+description: Quick chess on a board with 36 fields. Catch the king to win.
+author: LeonTabasco
+commands:
+  minichess:
+    description: Asks a player for a game
+    usage: "/minichess <player> or /minichess accept"

@@ -1,0 +1,14 @@
+name: RandomWeapons
+version: '1.0'
+main: com.leontab.randomweapons.RandomWeaponsPlugin
+api-version: '1.20'
+description: A free fight in which everybody gets a new random weapon every few seconds.
+author: LeonTabasco
+commands:
+  randomweapons:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/randomweapons, or /randomweapons <start|stop|addspawn|clearspawns>"
+permissions:
+  randomweapons.manage:
+    description: Start and stop a round and set its places
+    default: op

@@ -1,0 +1,14 @@
+name: MazeRun
+version: '1.0'
+main: com.leontab.mazerun.MazeRunPlugin
+api-version: '1.20'
+description: A new maze every round. Who finds the gold in the middle first?
+author: LeonTabasco
+commands:
+  mazerun:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/mazerun, or /mazerun <start|stop|addspawn|clearspawns>"
+permissions:
+  mazerun.manage:
+    description: Start and stop a round and set its places
+    default: op

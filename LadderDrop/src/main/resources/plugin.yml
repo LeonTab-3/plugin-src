@@ -1,0 +1,6 @@
+name: LadderDrop
+version: '1.0'
+main: com.leontab.ladderdrop.LadderDropPlugin
+api-version: '1.20'
+description: Lets ladders and scaffolding down to the ground with a single click.
+author: LeonTabasco

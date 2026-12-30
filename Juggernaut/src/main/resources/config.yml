@@ -1,0 +1,6 @@
+# Points for every kill as the juggernaut and for beating the juggernaut
+points-to-win: 10
+# The longest time of a round
+seconds: 300
+# For the winner
+reward: "DIAMOND 5"

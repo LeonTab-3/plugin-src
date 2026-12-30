@@ -1,0 +1,10 @@
+name: WordGuess
+version: '1.0'
+main: com.leontab.wordguess.WordGuessPlugin
+api-version: '1.20'
+description: Guess the word with five letters in six tries. Colors show how close you are.
+author: LeonTabasco
+commands:
+  wordguess:
+    description: Starts your own round or guesses a word
+    usage: "/wordguess [word]"

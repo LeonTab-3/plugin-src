@@ -1,0 +1,8 @@
+# Turn it on when you want this challenge
+enabled: false
+damage: 1.0
+# Seconds between two hits
+every-seconds: 3
+# A helmet protects, but gets damaged by the rain
+helmet-protects: true
+worlds: [world]

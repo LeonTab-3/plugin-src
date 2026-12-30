@@ -1,0 +1,10 @@
+name: AcidRain
+version: '1.0'
+main: com.leontab.acidrain.AcidRainPlugin
+api-version: '1.20'
+description: Rain hurts everybody who has no roof and no helmet.
+author: LeonTabasco
+permissions:
+  acidrain.immune:
+    description: Rain never hurts
+    default: false

@@ -1,0 +1,14 @@
+name: Dropper
+version: '1.0'
+main: com.leontab.dropper.DropperPlugin
+api-version: '1.20'
+description: Fall through a tall shaft without touching the bars. Water waits at the bottom.
+author: LeonTabasco
+commands:
+  dropper:
+    description: Joins or leaves the next round, or manages the game
+    usage: "/dropper, or /dropper <start|stop|addspawn|clearspawns>"
+permissions:
+  dropper.manage:
+    description: Start and stop a round and set its places
+    default: op

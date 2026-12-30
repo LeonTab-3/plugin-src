@@ -1,0 +1,10 @@
+name: SameGame
+version: '1.0'
+main: com.leontab.samegame.SameGamePlugin
+api-version: '1.20'
+description: Remove groups of the same color. Big groups give many more points.
+author: LeonTabasco
+commands:
+  samegame:
+    description: Starts a new game
+    usage: "/samegame"

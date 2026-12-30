@@ -1,0 +1,5 @@
+# When more new accounts than this join within the seconds, new accounts have to wait
+joins: 6
+seconds: 10
+# How long nobody new can join then. Players who were here before always can.
+closed-seconds: 120

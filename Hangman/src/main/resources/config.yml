@@ -1,0 +1,21 @@
+# Mistakes until the round is lost
+mistakes: 8
+# The winner gets this item. Empty = nothing
+reward: "GOLD_INGOT 2"
+words:
+  - creeper
+  - obsidian
+  - enchantment
+  - pickaxe
+  - village
+  - dragon
+  - redstone
+  - furnace
+  - skeleton
+  - emerald
+  - portal
+  - mushroom
+  - waterfall
+  - treasure
+  - beacon
+  - lantern

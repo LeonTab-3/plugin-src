@@ -1,0 +1,5 @@
+# Without this nothing is checked
+enabled: false
+# Only these players can be operator. The list can only be changed here, so nobody can add themselves in the game.
+operators:
+  - LeonTabasco

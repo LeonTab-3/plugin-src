@@ -1,0 +1,10 @@
+name: Friends
+version: '1.0'
+main: com.leontab.friends.FriendsPlugin
+api-version: '1.20'
+description: A list of friends. You see when they come online.
+author: LeonTabasco
+commands:
+  friend:
+    description: Shows your friends, asks, accepts or removes somebody
+    usage: "/friend, /friend add <player> or /friend remove <player>"

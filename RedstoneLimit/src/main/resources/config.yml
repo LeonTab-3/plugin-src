@@ -1,0 +1,4 @@
+# A block that changes more often than this within ten seconds is a clock that is too fast
+changes: 120
+# Tells the team
+alerts: true

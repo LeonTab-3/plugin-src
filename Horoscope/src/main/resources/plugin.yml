@@ -1,0 +1,10 @@
+name: Horoscope
+version: '1.0'
+main: com.leontab.horoscope.HoroscopePlugin
+api-version: '1.20'
+description: What do the stars say today? Every player gets a new answer each day.
+author: LeonTabasco
+commands:
+  horoscope:
+    description: Shows your horoscope for today
+    usage: "/horoscope"

@@ -1,0 +1,15 @@
+name: SmokeBomb
+version: '1.0'
+main: com.leontab.smokebomb.SmokeBombPlugin
+api-version: '1.20'
+description: Throw it to vanish in a cloud and make enemies blind.
+author: LeonTabasco
+commands:
+  smokebomb:
+    description: Gives you or another player a smoke bomb
+    usage: "/smokebomb [player]"
+    permission: smokebomb.give
+permissions:
+  smokebomb.give:
+    description: Get a smoke bomb by command
+    default: op

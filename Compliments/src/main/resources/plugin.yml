@@ -1,0 +1,10 @@
+name: Compliments
+version: '1.0'
+main: com.leontab.compliments.ComplimentsPlugin
+api-version: '1.20'
+description: Say something nice to a player, and both of you feel better for a while.
+author: LeonTabasco
+commands:
+  compliment:
+    description: Says something nice about a player
+    usage: "/compliment <player>"

@@ -1,0 +1,15 @@
+name: BuildersWand
+version: '1.0'
+main: com.leontab.builderswand.BuildersWandPlugin
+api-version: '1.20'
+description: Extends a wall or a floor by a whole row with one click.
+author: LeonTabasco
+commands:
+  builderswand:
+    description: Gives you or another player a builder's wand
+    usage: "/builderswand [player]"
+    permission: builderswand.give
+permissions:
+  builderswand.give:
+    description: Get a builder's wand by command
+    default: op

@@ -1,0 +1,10 @@
+name: WordChain
+version: '1.0'
+main: com.leontab.wordchain.WordChainPlugin
+api-version: '1.20'
+description: Every word begins with the last letter of the one before. How long can the chain get?
+author: LeonTabasco
+commands:
+  wordchain:
+    description: Starts or stops a game for everybody
+    usage: "/wordchain <start|stop>"
