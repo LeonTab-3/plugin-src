@@ -50,9 +50,12 @@ class HorseBetsPluginTest {
     @Test
     void everyRaceEnds() {
         bet("1 10");
-        player.nextMessage();
         server.getScheduler().performTicks(30 * 20 + 100 * 20);
-        assertTrue(player.nextMessage().endsWith(" wins the race!"));
+        boolean isOver = false;
+        for (String text = player.nextMessage(); text != null; text = player.nextMessage()) {
+            isOver |= text.endsWith(" wins the race!");
+        }
+        assertTrue(isOver);
         int now = Diamonds.count(player);
         assertTrue(now == 0 || now == 40);
     }
@@ -60,7 +63,7 @@ class HorseBetsPluginTest {
     @Test
     void limitsAreChecked() {
         assertEquals("§cThe highest bet is 32 diamonds.", bet("1 33"));
-        assertEquals("§cYou do not have so many diamonds.", bet("1 11"));
+        assertEquals("§cYou need 11 diamonds.", bet("1 11"));
         assertEquals("§a" + "=".repeat(5) + "§7" + "-".repeat(15), HorseBetsPlugin.track(5));
     }
 }

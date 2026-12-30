@@ -41,6 +41,14 @@ class KillEffectsPluginTest {
     }
 
     @Test
+    void theOtherEffectsWork() {
+        for (int effect : new int[]{2, 3, 5, 6}) {
+            plugin.show(player.getLocation(), effect);
+        }
+        assertFalse(player.getHeardSounds().isEmpty());
+    }
+
+    @Test
     void nothingHappensWithoutAChoice() {
         plugin.show(player.getLocation(), 0);
         assertEquals(0, player.getWorld().getEntitiesByClass(Item.class).size());

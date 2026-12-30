@@ -50,7 +50,8 @@ public class HomingArrowsPlugin extends JavaPlugin implements Listener {
             }
             LivingEntity target = target(arrow);
             if (target != null) {
-                Vector way = target.getLocation().add(0, 1, 0).toVector().subtract(arrow.getLocation().toVector());
+                Vector way = target.getLocation().clone().add(0, 1,
+                        0).toVector().subtract(arrow.getLocation().toVector());
                 double turn = Math.max(0, Math.min(1, getConfig().getDouble("turn", 0.3)));
                 arrow.setVelocity(turned(arrow.getVelocity(), way, turn));
             }

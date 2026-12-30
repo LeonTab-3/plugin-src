@@ -6,7 +6,7 @@ Asks before the server stops or reloads, so nobody does it by accident.
 
 ## How it works
 
-Send the same command again to confirm it. It works for players and also in the console. Panels that stop the server on their own do it in another way on most hosts, but if yours sends "stop", take that word out of the list.
+Send the same command again to confirm it. The console is only asked too if you turn it on in the config.yml.
 
 ## Installation
 
@@ -28,6 +28,8 @@ After the first start the settings are in `plugins/ConfirmStop/config.yml`.
 seconds: 10
 # These commands have to be sent twice
 commands: [stop, restart, reload, rl, op, deop, ban-ip, whitelist]
+# Ask in the console too. Most hosts stop the server by sending "stop" there, so this is off
+console: false
 ```
 
 </details>

@@ -97,11 +97,16 @@ public class KillEffectsPlugin extends JavaPlugin implements Listener {
             }
             case 4 -> goldRain(place);
             case 5 -> world.playSound(place, Sound.ENTITY_GHAST_SCREAM, 1, 0.6f);
-            case 6 -> world.playEffect(place, Effect.STEP_SOUND, Material.GLASS);
+            case 6 -> world.playEffect(place, Effect.STEP_SOUND, data(Material.GLASS));
             default -> {
                 // No effect
             }
         }
+    }
+
+    /** The kind of data depends on the version of the server. */
+    private static Object data(Material material) {
+        return Effect.STEP_SOUND.getData() == Material.class ? material : material.createBlockData();
     }
 
     /** The nuggets fly around, nobody can pick them up. */

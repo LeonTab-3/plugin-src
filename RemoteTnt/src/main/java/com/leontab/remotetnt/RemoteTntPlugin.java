@@ -85,9 +85,10 @@ public class RemoteTntPlugin extends JavaPlugin implements Listener {
             // Somebody may have taken it away, and nobody blows up protected land
             if (block.getType() == Material.TNT && mayBreak(player, block)) {
                 block.setType(Material.AIR);
-                TNTPrimed tnt = block.getWorld().spawn(new Location(place.getWorld(), place.getX() + 0.5, place.getY(),
-                        place.getZ() + 0.5), TNTPrimed.class);
-                tnt.setFuseTicks(10 + count * 2);
+                Location middle = new Location(place.getWorld(), place.getX() + 0.5, place.getY(), place.getZ() + 0.5);
+                // One after another looks better and is easier for the server
+                getServer().getScheduler().runTaskLater(this,
+                        () -> middle.getWorld().spawn(middle, TNTPrimed.class).setFuseTicks(10), 1 + count * 2L);
                 count++;
             }
         }

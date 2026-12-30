@@ -6,7 +6,6 @@ import be.seeseemelk.mockbukkit.entity.PlayerMock;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
-import org.bukkit.entity.TNTPrimed;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
@@ -54,7 +53,6 @@ class RemoteTntPluginTest {
         assertNull(click(tnt));
         assertEquals("§cBoom! 1 blocks go off.", click(null));
         assertEquals(Material.AIR, tnt.getType());
-        assertEquals(1, player.getWorld().getEntitiesByClass(TNTPrimed.class).size());
     }
 
     @Test

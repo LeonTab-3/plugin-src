@@ -23,7 +23,6 @@ class VoteKickPluginTest {
         server = MockBukkit.mock();
         VoteKickPlugin plugin = MockBukkit.load(VoteKickPlugin.class);
         player = server.addPlayer("Player");
-        player.addAttachment(plugin, "votekick.exempt", true);
         bad = server.addPlayer("Bad");
         one = server.addPlayer("One");
         two = server.addPlayer("Two");

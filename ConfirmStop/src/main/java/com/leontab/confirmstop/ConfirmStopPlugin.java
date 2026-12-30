@@ -60,7 +60,7 @@ public class ConfirmStopPlugin extends JavaPlugin implements Listener {
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     public void onConsole(ServerCommandEvent event) {
-        if (event.getSender() instanceof ConsoleCommandSender
+        if (getConfig().getBoolean("console", false) && event.getSender() instanceof ConsoleCommandSender
                 && !mayRun("console", event.getCommand(), System.currentTimeMillis())) {
             event.setCancelled(true);
             event.getSender().sendMessage(text(event.getCommand()));

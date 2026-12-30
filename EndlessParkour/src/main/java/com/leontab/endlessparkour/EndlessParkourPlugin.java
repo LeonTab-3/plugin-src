@@ -84,7 +84,7 @@ public class EndlessParkourPlugin extends JavaPlugin implements Listener {
         put(run, first);
         put(run, next(first, 0, new Random()));
         player.setFallDistance(0);
-        player.teleport(first.getLocation().add(0.5, 1, 0.5));
+        player.teleport(first.getLocation().clone().add(0.5, 1, 0.5));
         player.sendMessage(ChatColor.AQUA + "Jump! Use the command again to stop.");
     }
 

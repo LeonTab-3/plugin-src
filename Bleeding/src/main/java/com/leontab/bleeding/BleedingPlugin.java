@@ -41,6 +41,11 @@ public class BleedingPlugin extends JavaPlugin implements Listener {
         }
     }
 
+    /** The kind of data depends on the version of the server. */
+    private static Object data(Material material) {
+        return Effect.STEP_SOUND.getData() == Material.class ? material : material.createBlockData();
+    }
+
     void wound(LivingEntity victim) {
         Integer before = wounds.put(victim, Math.max(1, Math.min(60, getConfig().getInt("seconds", 5))));
         if (before == null && victim instanceof Player player) {
@@ -67,7 +72,7 @@ public class BleedingPlugin extends JavaPlugin implements Listener {
             } else {
                 wounds.put(victim, left - 1);
                 victim.getWorld().playEffect(victim.getLocation().add(0, 1, 0), Effect.STEP_SOUND,
-                        Material.REDSTONE_BLOCK);
+                        data(Material.REDSTONE_BLOCK));
                 if (victim.getHealth() > damage + 0.5) {
                     victim.damage(damage);
                 }

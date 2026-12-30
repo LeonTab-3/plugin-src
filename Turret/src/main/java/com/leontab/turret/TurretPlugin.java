@@ -69,7 +69,7 @@ public class TurretPlugin extends JavaPlugin implements Listener {
 
     LivingEntity target(Block turret) {
         double range = Math.max(1, Math.min(48, getConfig().getDouble("range", 16)));
-        Location place = turret.getLocation().add(0.5, 0.5, 0.5);
+        Location place = turret.getLocation().clone().add(0.5, 0.5, 0.5);
         LivingEntity closest = null;
         for (Entity entity : turret.getWorld().getNearbyEntities(place, range, range, range)) {
             if (entity instanceof Enemy && entity instanceof LivingEntity living && !living.isDead()
@@ -86,7 +86,7 @@ public class TurretPlugin extends JavaPlugin implements Listener {
         if (target == null) {
             return;
         }
-        Location place = turret.getLocation().add(0.5, 0.5, 0.5);
+        Location place = turret.getLocation().clone().add(0.5, 0.5, 0.5);
         Vector way = target.getEyeLocation().toVector().subtract(place.toVector());
         double distance = way.length();
         // It starts outside of the block. Without a free line it saves the arrow

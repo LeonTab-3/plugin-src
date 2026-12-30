@@ -39,7 +39,7 @@ class TurretPluginTest {
     @Test
     void theClosestMonsterIsTheTarget() {
         assertNull(plugin.target(turret));
-        player.getWorld().spawn(turret.getLocation().add(1, 0, 0), Cow.class);
+        player.getWorld().spawn(turret.getLocation().clone().add(1, 0, 0), Cow.class);
         player.getWorld().spawn(new Location(player.getWorld(), 15, 5, 5), Zombie.class);
         Zombie near = player.getWorld().spawn(new Location(player.getWorld(), 9, 5, 5), Zombie.class);
         assertEquals(near, plugin.target(turret));

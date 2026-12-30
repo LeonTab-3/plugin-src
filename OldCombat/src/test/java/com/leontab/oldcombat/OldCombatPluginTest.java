@@ -27,6 +27,8 @@ class OldCombatPluginTest {
         plugin = MockBukkit.load(OldCombatPlugin.class);
         player = server.addPlayer("Player");
         enemy = server.addPlayer("Enemy");
+        player.registerAttribute(Attribute.GENERIC_ATTACK_SPEED);
+        enemy.registerAttribute(Attribute.GENERIC_ATTACK_SPEED);
     }
 
     @AfterEach

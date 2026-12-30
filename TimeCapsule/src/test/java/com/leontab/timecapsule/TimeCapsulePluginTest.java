@@ -35,7 +35,7 @@ class TimeCapsulePluginTest {
     @Test
     void nobodyOpensItEarlier() {
         player.performCommand("capsule 14d");
-        assertEquals("§aBuried for 14d.", player.nextMessage());
+        assertEquals("§aBuried for 14d 0h.", player.nextMessage());
         assertTrue(player.getInventory().isEmpty());
         plugin.open(player, now + 13 * 86_400_000L);
         assertEquals("§cNo capsule is ready.", player.nextMessage());

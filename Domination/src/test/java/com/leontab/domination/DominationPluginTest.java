@@ -50,19 +50,24 @@ class DominationPluginTest {
     }
 
     private void stand(PlayerMock who, int zone) {
-        who.setLocation(game.zone(zone).getLocation().add(0.5, 1, 0.5));
+        who.setLocation(game.zone(zone).getLocation().clone().add(0.5, 1, 0.5));
         server.getScheduler().performTicks(20);
+    }
+
+    /** Without the points above the hotbar. */
+    private List<String> news() {
+        return heard(friend).stream().filter(text -> text.contains(" took ")).toList();
     }
 
     @Test
     void placesAreTaken() {
         stand(player, 0);
-        assertEquals(List.of("§cRed took place 1."), heard(friend));
+        assertEquals(List.of("§cRed took place 1."), news());
         assertEquals(Material.RED_CONCRETE, game.zone(0).getType());
         stand(friend, 0); // Both are there
-        assertEquals(List.of(), heard(friend));
+        assertEquals(List.of(), news());
         stand(player, 1);
-        assertEquals(List.of("§9Blue took place 1.", "§cRed took place 2."), heard(friend));
+        assertEquals(List.of("§9Blue took place 1.", "§cRed took place 2."), news());
     }
 
     @Test

@@ -72,9 +72,7 @@ public class HorseBetsPlugin extends JavaPlugin implements Listener {
             player.sendMessage(ChatColor.RED + "You already have a bet.");
         } else if (diamonds > most) {
             player.sendMessage(ChatColor.RED + "The highest bet is " + most + " diamonds.");
-        } else if (!Diamonds.take(player, diamonds)) {
-            player.sendMessage(ChatColor.RED + "You do not have so many diamonds.");
-        } else {
+        } else if (Diamonds.take(player, diamonds)) {
             int horse = Integer.parseInt(args[0]) - 1;
             bets.put(player.getUniqueId(), new Bet(player, horse, diamonds));
             player.sendMessage(ChatColor.GREEN + "You bet " + diamonds + " on " + HORSES.get(horse) + ".");

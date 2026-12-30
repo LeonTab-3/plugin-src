@@ -46,7 +46,8 @@ public class OldCombatPlugin extends JavaPlugin implements Listener {
 
     @EventHandler
     public void onJoin(PlayerJoinEvent event) {
-        makeFast(event.getPlayer());
+        // One tick later, so no other plugin or the saved data changes it back
+        getServer().getScheduler().runTask(this, () -> makeFast(event.getPlayer()));
     }
 
     @EventHandler

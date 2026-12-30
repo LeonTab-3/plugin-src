@@ -40,14 +40,14 @@ class EndlessParkourPluginTest {
         Block first = run.blocks.peekFirst();
         for (int i = 0; i < 20; i++) {
             Block target = run.blocks.peekLast();
-            plugin.check(player, run, target.getLocation().add(0.5, 1, 0.5));
+            plugin.check(player, run, target.getLocation().clone().add(0.5, 1, 0.5));
             assertEquals(i + 1, run.jumps);
             assertTrue(run.blocks.size() <= 3);
         }
         assertEquals(Material.AIR, first.getType());
         Block last = run.blocks.peekLast();
         player.nextMessage();
-        plugin.check(player, run, last.getLocation().add(0, -20, 0));
+        plugin.check(player, run, last.getLocation().clone().add(0, -20, 0));
         server.getScheduler().performOneTick();
         assertEquals("§aYou made 20 jumps.", player.nextMessage());
         assertEquals("§6This is your new record!", player.nextMessage());
