@@ -1,0 +1,14 @@
+name: MirrorBuild
+version: '1.0'
+main: com.leontab.mirrorbuild.MirrorBuildPlugin
+api-version: '1.20'
+description: Build one half of a house, and the other half grows by itself.
+author: LeonTabasco
+commands:
+  mirror:
+    description: Puts a mirror where you stand, or takes it away
+    usage: "/mirror <x|z|both|off>"
+permissions:
+  mirrorbuild.use:
+    description: Build with a mirror
+    default: true

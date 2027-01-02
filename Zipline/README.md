@@ -4,6 +4,10 @@ Ropes between two fences that players slide down.
 
 **[Download Zipline.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Zipline-v1.0/Zipline.jar)** · Category: Teleport & Travel
 
+## How it works
+
+`/zipline` shows how to craft the rope. Right-click two fences with it to connect them, and right-click the rope or the fence to slide down. One end has to be higher than the other.
+
 ## Installation
 
 1. Put `Zipline.jar` into the `plugins` folder of your server.

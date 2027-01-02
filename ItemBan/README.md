@@ -4,6 +4,10 @@ Forbids items that nobody should craft or use.
 
 **[Download ItemBan.jar](https://github.com/LeonTab-3/plugin-src/releases/download/ItemBan-v1.0/ItemBan.jar)** · Category: Staff & Server
 
+## How it works
+
+Hold an item and use `/itemban add`, or write its name. Nobody can craft, place or use it any more. `/itemban remove` allows it again, and `/itemban list` shows all forbidden items.
+
 ## Installation
 
 1. Put `ItemBan.jar` into the `plugins` folder of your server.

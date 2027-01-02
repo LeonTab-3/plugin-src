@@ -26,6 +26,7 @@ class Game extends Match {
             Material.CYAN_STAINED_GLASS, Material.ORANGE_STAINED_GLASS, Material.PURPLE_STAINED_GLASS);
 
     private Location start;
+    private int players; // At the start, so the places stay the same when somebody leaves
     private int size;
     private final Map<UUID, Deque<Block>> ways = new HashMap<>();
     private final Map<UUID, Integer> still = new HashMap<>();
@@ -37,6 +38,7 @@ class Game extends Match {
 
     @Override
     void prepare() {
+        players = points.size();
         size = Math.max(21, Math.min(81, plugin.getConfig().getInt("size", 41)));
         start = sky().add(-size / 2, 0, -size / 2);
         floor = start.getY() - 5;
@@ -53,7 +55,7 @@ class Game extends Match {
     @Override
     Location spawnOf(Player player) {
         int number = numberOf(player);
-        double angle = Math.PI * 2 * number / Math.max(1, points.size());
+        double angle = Math.PI * 2 * number / Math.max(1, players);
         double radius = size / 2.0 - 5;
         Location place = start.clone().add(size / 2.0 + Math.cos(angle) * radius, 1, size / 2.0
                 + Math.sin(angle) * radius);

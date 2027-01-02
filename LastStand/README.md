@@ -4,6 +4,10 @@ The less health you have left, the harder you hit.
 
 **[Download LastStand.jar](https://github.com/LeonTab-3/plugin-src/releases/download/LastStand-v1.0/LastStand.jar)** · Category: PvP & Combat
 
+## How it works
+
+With less than four hearts your hits get stronger, up to 40 percent more with your last half heart. It works on its own.
+
 ## Installation
 
 1. Put `LastStand.jar` into the `plugins` folder of your server.

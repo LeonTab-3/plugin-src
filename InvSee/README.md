@@ -4,6 +4,10 @@ Lets the team look into inventories and ender chests.
 
 **[Download InvSee.jar](https://github.com/LeonTab-3/plugin-src/releases/download/InvSee-v1.0/InvSee.jar)** · Category: Staff & Server
 
+## How it works
+
+`/invsee <player>` opens the inventory of a player and `/endersee <player>` the ender chest. It is the real one and not a copy, so you can put items in and take them out.
+
 ## Installation
 
 1. Put `InvSee.jar` into the `plugins` folder of your server.

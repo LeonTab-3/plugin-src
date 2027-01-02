@@ -1,0 +1,3 @@
+# Nobody gets hurt when this is false, only slow
+damage: true
+worlds: [world]

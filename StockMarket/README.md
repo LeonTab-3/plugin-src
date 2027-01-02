@@ -4,6 +4,10 @@ Buy and sell shares. The prices change all the time.
 
 **[Download StockMarket.jar](https://github.com/LeonTab-3/plugin-src/releases/download/StockMarket-v1.0/StockMarket.jar)** · Category: Economy & Rewards
 
+## How it works
+
+`/stocks` shows four companies and their prices. Buy with `/stocks buy CreeperCorp 5` and sell later for more, or for less. The prices change every ten minutes and come back to their usual height in the long run.
+
 ## Installation
 
 1. Put `StockMarket.jar` into the `plugins` folder of your server.

@@ -41,4 +41,13 @@ class BlockPlacerPluginTest {
         assertNull(BlockPlacerPlugin.blockFor(new ItemStack(Material.DIAMOND), block));
         assertNull(BlockPlacerPlugin.blockFor(new ItemStack(Material.OAK_DOOR), block));
     }
+
+    @Test
+    void boxesWithItemsStayInside() {
+        Block block = player.getWorld().getBlockAt(5, 20, 5);
+        assertNull(BlockPlacerPlugin.blockFor(new ItemStack(Material.SHULKER_BOX), block));
+        block.getRelative(BlockFace.DOWN).setType(Material.FARMLAND);
+        assertEquals(Material.CARROTS, BlockPlacerPlugin.blockFor(new ItemStack(Material.CARROT), block));
+        assertEquals(Material.BEETROOTS, BlockPlacerPlugin.blockFor(new ItemStack(Material.BEETROOT_SEEDS), block));
+    }
 }

@@ -4,6 +4,10 @@ You are stronger against the player who killed you the last time.
 
 **[Download Revenge.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Revenge-v1.0/Revenge.jar)** · Category: PvP & Combat
 
+## How it works
+
+After another player has killed you, you hit that player 20 percent harder for ten minutes. It ends as soon as you have your revenge.
+
 ## Installation
 
 1. Put `Revenge.jar` into the `plugins` folder of your server.

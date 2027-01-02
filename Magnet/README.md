@@ -4,6 +4,10 @@ A craftable magnet that pulls dropped items towards you.
 
 **[Download Magnet.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Magnet-v1.0/Magnet.jar)** · Category: Abilities, Gems & Items
 
+## How it works
+
+Hold the magnet in one of your hands, and all items within seven blocks fly to you. You find the recipe in the recipe book.
+
 ## Installation
 
 1. Put `Magnet.jar` into the `plugins` folder of your server.

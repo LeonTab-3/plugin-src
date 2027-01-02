@@ -4,6 +4,10 @@ Players hand in ideas and vote for the ideas of others.
 
 **[Download SuggestionBox.jar](https://github.com/LeonTab-3/plugin-src/releases/download/SuggestionBox-v1.0/SuggestionBox.jar)** · Category: Chat & Social
 
+## How it works
+
+`/suggest <idea>` hands in an idea. `/suggestions` shows the best ones, and `/suggestions vote <number>` gives one your vote, or takes it back. The team marks finished ones with `/suggestions done <number>`.
+
 ## Installation
 
 1. Put `SuggestionBox.jar` into the `plugins` folder of your server.

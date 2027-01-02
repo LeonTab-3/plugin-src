@@ -4,6 +4,10 @@ Players found clans with their own chat and no friendly fire.
 
 **[Download Clans.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Clans-v1.0/Clans.jar)** · Category: Chat & Social
 
+## How it works
+
+Found a clan with `/clan create <name>` and invite players with `/clan invite <player>`. They join with `/clan join <name>`. Members cannot hurt each other, and `/clanchat` writes only to them. The name of the clan stands in front of chat messages.
+
 ## Installation
 
 1. Put `Clans.jar` into the `plugins` folder of your server.

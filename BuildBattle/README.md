@@ -4,6 +4,10 @@ Everyone builds the same theme, then all players vote for the best building.
 
 **[Download BuildBattle.jar](https://github.com/LeonTab-3/plugin-src/releases/download/BuildBattle-v1.0/BuildBattle.jar)** · Category: Minigames & Events
 
+## How it works
+
+Use `/buildbattle set` at a place with a lot of free air. Players put their items away and join with `/buildbattle`, then `/buildbattle start` begins. Everybody builds the same theme for five minutes, and afterwards all players visit every plot and vote.
+
 ## Installation
 
 1. Put `BuildBattle.jar` into the `plugins` folder of your server.

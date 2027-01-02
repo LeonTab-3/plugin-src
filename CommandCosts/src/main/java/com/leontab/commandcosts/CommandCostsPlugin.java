@@ -30,7 +30,7 @@ public class CommandCostsPlugin extends JavaPlugin implements Listener {
     }
 
     int priceOf(String input) {
-        String name = input.substring(1).split(" ")[0].toLowerCase(Locale.ROOT);
+        String name = input.substring(1).split(" ", 2)[0].toLowerCase(Locale.ROOT);
         PluginCommand command = Bukkit.getPluginCommand(name);
         String real = command == null ? name.substring(name.indexOf(':') + 1) : command.getName();
         return real.contains(".") ? 0 : Math.max(0, getConfig().getInt("commands." + real));

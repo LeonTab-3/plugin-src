@@ -1,0 +1,10 @@
+name: HotbarRows
+version: '1.0'
+main: com.leontab.hotbarrows.HotbarRowsPlugin
+api-version: '1.20'
+description: Sneak and press F to bring the next row of your inventory into the hotbar.
+author: LeonTabasco
+commands:
+  hotbarrows:
+    description: Turns it on or off for you
+    usage: "/hotbarrows"

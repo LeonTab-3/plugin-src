@@ -4,6 +4,10 @@ Every ender dragon leaves an egg, not only the first one, and all fighters share
 
 **[Download DragonEggs.jar](https://github.com/LeonTab-3/plugin-src/releases/download/DragonEggs-v1.0/DragonEggs.jar)** · Category: World & Survival
 
+## How it works
+
+Beat the ender dragon as usual. Every dragon leaves an egg, and everybody who hit it gets diamonds and experience, not only the player with the last hit.
+
 ## Installation
 
 1. Put `DragonEggs.jar` into the `plugins` folder of your server.

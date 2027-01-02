@@ -4,6 +4,10 @@ Fight together against waves of monsters.
 
 **[Download MobArena.jar](https://github.com/LeonTab-3/plugin-src/releases/download/MobArena-v1.0/MobArena.jar)** · Category: Minigames & Events
 
+## How it works
+
+Stand on free, flat ground and use `/mobarena set`. Players join with `/mobarena`, and `/mobarena start` begins. Ten waves of monsters come, each bigger than the last. There is a small reward for every wave and a big one for the last.
+
 ## Installation
 
 1. Put `MobArena.jar` into the `plugins` folder of your server.

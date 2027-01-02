@@ -15,7 +15,10 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.SignChangeEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -30,6 +33,7 @@ public class WirelessRedstonePlugin extends JavaPlugin implements Listener {
 
     private final Set<Sender> senders = new HashSet<>();
     private final Set<Sender> receivers = new HashSet<>();
+    private final Map<String, List<String>> missing = new HashMap<>(); // Lines of worlds that are not loaded
     private DataFile data; // "send" and "receive": lists of "world,x,y,z,channel"
 
     @Override
@@ -51,15 +55,20 @@ public class WirelessRedstonePlugin extends JavaPlugin implements Listener {
             if (world != null) {
                 signs.add(new Sender(new Location(world, Integer.parseInt(parts[1]), Integer.parseInt(parts[2]),
                         Integer.parseInt(parts[3])), parts[4]));
+            } else {
+                // The next save must not forget the signs of a world that is missing today
+                missing.computeIfAbsent(name, kind -> new ArrayList<>()).add(line);
             }
         }
     }
 
     private void save() {
         for (Map.Entry<String, Set<Sender>> entry : Map.of("send", senders, "receive", receivers).entrySet()) {
-            data.yaml.set(entry.getKey(), entry.getValue().stream().map(sign -> sign.place().getWorld().getUID() + ","
+            List<String> lines = new ArrayList<>(missing.getOrDefault(entry.getKey(), List.of()));
+            lines.addAll(entry.getValue().stream().map(sign -> sign.place().getWorld().getUID() + ","
                     + sign.place().getBlockX() + "," + sign.place().getBlockY() + "," + sign.place().getBlockZ() + ","
                     + sign.channel()).toList());
+            data.yaml.set(entry.getKey(), lines);
         }
         data.save();
     }

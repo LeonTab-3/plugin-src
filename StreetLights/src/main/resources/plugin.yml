@@ -1,0 +1,6 @@
+name: StreetLights
+version: '1.0'
+main: com.leontab.streetlights.StreetLightsPlugin
+api-version: '1.20'
+description: Redstone lamps on fences and walls turn on by themselves in the evening.
+author: LeonTabasco

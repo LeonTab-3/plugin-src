@@ -4,6 +4,10 @@ Lets the team see which commands the players use.
 
 **[Download CommandSpy.jar](https://github.com/LeonTab-3/plugin-src/releases/download/CommandSpy-v1.0/CommandSpy.jar)** · Category: Staff & Server
 
+## How it works
+
+Use `/commandspy`, and you see every command that other players enter. Commands with passwords or private messages are never shown.
+
 ## Installation
 
 1. Put `CommandSpy.jar` into the `plugins` folder of your server.

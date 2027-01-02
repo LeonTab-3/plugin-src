@@ -4,6 +4,10 @@ A craftable boomerang that hits everything on its way and comes back.
 
 **[Download Boomerang.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Boomerang-v1.0/Boomerang.jar)** · Category: Abilities, Gems & Items
 
+## How it works
+
+Craft it from three sticks and an iron ingot, `/boomerang` shows how. Right-click to throw it. It hurts everybody on its way and flies back into your hand.
+
 ## Installation
 
 1. Put `Boomerang.jar` into the `plugins` folder of your server.

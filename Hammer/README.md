@@ -4,6 +4,10 @@ A craftable hammer that mines 3x3 blocks at once.
 
 **[Download Hammer.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Hammer-v1.0/Hammer.jar)** · Category: Abilities, Gems & Items
 
+## How it works
+
+Craft it like a pickaxe, but with five iron ingots or diamonds around the upper stick. It mines 3 by 3 blocks on the side that you hit. Sneak to mine only one.
+
 ## Installation
 
 1. Put `Hammer.jar` into the `plugins` folder of your server.

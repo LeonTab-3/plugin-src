@@ -4,6 +4,10 @@ Slime blocks with a pressure plate launch players.
 
 **[Download JumpPads.jar](https://github.com/LeonTab-3/plugin-src/releases/download/JumpPads-v1.0/JumpPads.jar)** · Category: World & Survival
 
+## How it works
+
+Put any pressure plate on a slime block. Whoever steps on it flies forward and up, in the direction they look. The landing does not hurt.
+
 ## Installation
 
 1. Put `JumpPads.jar` into the `plugins` folder of your server.

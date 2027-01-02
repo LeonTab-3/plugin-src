@@ -4,6 +4,10 @@ Withers can only be built where you allow it, so nobody destroys the spawn with 
 
 **[Download WitherLock.jar](https://github.com/LeonTab-3/plugin-src/releases/download/WitherLock-v1.0/WitherLock.jar)** · Category: Storage & Protection
 
+## How it works
+
+A wither can only be built in the Nether, in the End or deep below the ground. Everywhere else nothing happens, and the player reads why. Choose the worlds and the height in the config.yml.
+
 ## Installation
 
 1. Put `WitherLock.jar` into the `plugins` folder of your server.

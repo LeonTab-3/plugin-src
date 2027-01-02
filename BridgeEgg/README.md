@@ -4,6 +4,10 @@ Throw an egg that builds a bridge behind it for some seconds.
 
 **[Download BridgeEgg.jar](https://github.com/LeonTab-3/plugin-src/releases/download/BridgeEgg-v1.0/BridgeEgg.jar)** · Category: Abilities, Gems & Items
 
+## How it works
+
+Craft four of them from an egg with white wool around it. Throw one, and a bridge of wool appears below its way. It disappears after ten seconds, so run.
+
 ## Installation
 
 1. Put `BridgeEgg.jar` into the `plugins` folder of your server.

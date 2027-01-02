@@ -19,6 +19,8 @@ public class EggIncubatorPlugin extends JavaPlugin {
     private static final Set<Material> WARM = Set.of(Material.CAMPFIRE, Material.SOUL_CAMPFIRE, Material.MAGMA_BLOCK,
             Material.LAVA);
 
+    // Brown and blue eggs exist since 1.21.5
+    private static final Set<String> EGGS = Set.of("EGG", "BROWN_EGG", "BLUE_EGG");
     private NamespacedKey key;
 
     @Override
@@ -31,7 +33,7 @@ public class EggIncubatorPlugin extends JavaPlugin {
     private void warm(World world) {
         int needed = Math.max(5, getConfig().getInt("seconds", 180));
         for (Item item : world.getEntitiesByClass(Item.class)) {
-            if (item.getItemStack().getType() != Material.EGG) {
+            if (!EGGS.contains(item.getItemStack().getType().name())) {
                 continue;
             }
             Block hay = item.getLocation().subtract(0, 0.3, 0).getBlock();

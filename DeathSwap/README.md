@@ -4,6 +4,10 @@ Players swap places again and again. Set traps and survive.
 
 **[Download DeathSwap.jar](https://github.com/LeonTab-3/plugin-src/releases/download/DeathSwap-v1.0/DeathSwap.jar)** · Category: Minigames & Events
 
+## How it works
+
+Players join with `/deathswap`, and `/deathswap start` begins. Every five minutes the players change places. Build a trap where you stand, and get away before the next swap. The last one alive wins.
+
 ## Installation
 
 1. Put `DeathSwap.jar` into the `plugins` folder of your server.

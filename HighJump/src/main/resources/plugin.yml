@@ -7,12 +7,15 @@ author: LeonTabasco
 commands:
   top:
     description: Teleports you to the highest place above you
+    usage: "/top"
     permission: highjump.use
   ascend:
     description: Teleports you to the next floor above you
+    usage: "/ascend"
     permission: highjump.use
   descend:
     description: Teleports you to the next floor below you
+    usage: "/descend"
     permission: highjump.use
 permissions:
   highjump.use:

@@ -48,4 +48,13 @@ class DailyReportPluginTest {
         assertTrue(lines.get(1).endsWith(",2,0,0,1,0"), lines.get(1));
         assertEquals(LocalDate.now().plusDays(1) + ",2,0,2,0,0,0,0", lines.get(2));
     }
+
+    @Test
+    void theCommandShowsToday() {
+        player.performCommand("dailyreport");
+        assertEquals("§6Today until now:", player.nextMessage());
+        assertEquals("§eplayers: 1", player.nextMessage());
+        player.nextMessage();
+        assertEquals("§emost online: 1", player.nextMessage());
+    }
 }

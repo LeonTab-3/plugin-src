@@ -31,7 +31,11 @@ public class JailPlugin extends JavaPlugin implements Listener {
         radius = Math.max(1, getConfig().getDouble("radius", 5));
         data = new DataFile(this, "jail.yml");
         // The worlds of other plugins are only loaded after all plugins have started
-        getServer().getScheduler().runTask(this, () -> jail = data.yaml.getLocation("jail"));
+        // and a place in a world that is not there yet is lost when the file is read
+        getServer().getScheduler().runTask(this, () -> {
+            data = new DataFile(this, "jail.yml");
+            jail = data.yaml.getLocation("jail");
+        });
         getServer().getScheduler().runTaskTimer(this, this::countDown, 20, 20);
         getServer().getPluginManager().registerEvents(this, this);
     }

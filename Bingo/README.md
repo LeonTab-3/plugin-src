@@ -4,6 +4,10 @@ Everyone looks for the same items. Three in a row wins.
 
 **[Download Bingo.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Bingo-v1.0/Bingo.jar)** · Category: Minigames & Events
 
+## How it works
+
+`/bingo start` picks nine items, and `/bingo` shows them on a card. Whoever first has three in a row, a column or a diagonal in the inventory wins. Nobody has to give the items away.
+
 ## Installation
 
 1. Put `Bingo.jar` into the `plugins` folder of your server.

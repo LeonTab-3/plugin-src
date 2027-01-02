@@ -4,6 +4,10 @@ Minecarts drive faster on some blocks. Build slow and fast parts.
 
 **[Download FastRails.jar](https://github.com/LeonTab-3/plugin-src/releases/download/FastRails-v1.0/FastRails.jar)** · Category: Teleport & Travel
 
+## How it works
+
+The block below the rail decides. On gold, minecarts drive twice as fast as usual, on diamond three times, and on soul sand they are slow. You can choose the blocks and speeds in the config.yml.
+
 ## Installation
 
 1. Put `FastRails.jar` into the `plugins` folder of your server.

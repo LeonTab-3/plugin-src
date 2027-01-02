@@ -6,5 +6,5 @@ description: Calculates in the chat and tells you how many stacks and chests tha
 author: LeonTabasco
 commands:
   calc:
-    description: 0 Calculates something like "/calc 3 * (4 + 5)"
-    usage: "/calc"
+    description: Calculates something
+    usage: "/calc 3 * (4 + 5)"

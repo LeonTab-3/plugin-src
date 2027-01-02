@@ -60,12 +60,11 @@ public class JetpackPlugin extends JavaPlugin implements Listener {
     private boolean burn(Player player) {
         int left = fuel.getOrDefault(player.getUniqueId(), 0);
         if (left <= 0) {
-            Material coal = Stream.of(Material.COAL, Material.CHARCOAL).filter(player.getInventory()::contains)
-                    .findFirst().orElse(null);
-            if (coal == null) {
+            // Coal with a name stays, so it has to be seen whether something was taken
+            if (Stream.of(Material.COAL, Material.CHARCOAL).noneMatch(coal ->
+                    player.getInventory().removeItem(new ItemStack(coal)).isEmpty())) {
                 return false;
             }
-            player.getInventory().removeItem(new ItemStack(coal));
             left = coalTicks;
         }
         fuel.put(player.getUniqueId(), left - STEP_TICKS);

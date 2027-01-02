@@ -4,6 +4,10 @@ The smaller gem plugin: pick one of five gems with `/gem`.
 
 **[Download GemPlugin.jar](https://github.com/LeonTab-3/plugin-src/releases/download/GemPlugin-v1.0/GemPlugin.jar)** · Category: Abilities, Gems & Items
 
+## How it works
+
+Choose one gem with `/gem <name>` after joining for the first time: blade, archer, wind, freeze or lava. You cannot change it later. `/gems` shows your gem and its level. `1.20.4gem` is the bigger version with more abilities, so do not install both.
+
 ## Installation
 
 1. Put `GemPlugin.jar` into the `plugins` folder of your server.

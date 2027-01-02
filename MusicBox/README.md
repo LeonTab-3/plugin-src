@@ -22,7 +22,7 @@ Only you hear the song. With no name you see the list of all songs.
 
 | Command | What it does | Usage |
 |---|---|---|
-| `/music` | 1 Plays a song, or stops it with "stop" | `/music` |
+| `/music` | Shows all songs, plays one or stops it | `/music, /music <song> or /music stop` |
 
 ## Configuration
 

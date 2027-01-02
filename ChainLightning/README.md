@@ -6,7 +6,7 @@ A sword whose hits jump over to more enemies nearby, weaker every time.
 
 ## How it works
 
-Craft it from two lightning rods above a stick with a prismarine crystal. The lightning only jumps to monsters, never to players or animals.
+Craft it from two lightning rods above a stick. The lightning only jumps to monsters, never to players or animals.
 
 ## Installation
 

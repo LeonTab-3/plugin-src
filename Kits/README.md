@@ -4,6 +4,10 @@ Sets of items that players can get again and again.
 
 **[Download Kits.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Kits-v1.0/Kits.jar)** · Category: Economy & Rewards
 
+## How it works
+
+`/kit` shows all kits and `/kit <name>` gives you one. After that you have to wait for some time until you get the same kit again. Create your own kits in the config.yml, also some that only certain players get.
+
 ## Installation
 
 1. Put `Kits.jar` into the `plugins` folder of your server.

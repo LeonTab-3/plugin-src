@@ -89,7 +89,8 @@ public class TeleportPadsPlugin extends JavaPlugin implements Listener {
         Player player = event.getPlayer();
         String other = data.yaml.getString(textOf(event.getClickedBlock().getLocation()));
         // Otherwise the plate at the other end would send the player back at once
-        long now = player.getWorld().getFullTime();
+        // Not the time of the world, because that one can stand still
+        long now = getServer().getCurrentTick();
         Long last = lastJumps.get(player.getUniqueId());
         if (other == null || last != null && Math.abs(now - last) < 40) {
             if (last != null) {
@@ -101,7 +102,7 @@ public class TeleportPadsPlugin extends JavaPlugin implements Listener {
         if (target != null) {
             target.setYaw(player.getLocation().getYaw());
             target.setPitch(player.getLocation().getPitch());
-            lastJumps.put(player.getUniqueId(), target.getWorld().getFullTime());
+            lastJumps.put(player.getUniqueId(), now);
             player.teleport(target);
             player.playSound(target, Sound.ENTITY_ENDERMAN_TELEPORT, 0.5f, 1.5f);
         }

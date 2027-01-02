@@ -4,6 +4,10 @@ Rain hurts everybody who has no roof and no helmet.
 
 **[Download AcidRain.jar](https://github.com/LeonTab-3/plugin-src/releases/download/AcidRain-v1.0/AcidRain.jar)** · Category: World & Survival
 
+## How it works
+
+The challenge is off at first. Turn it on with `enabled: true` in the config.yml and name the worlds. During rain, everybody without a roof gets hurt again and again. A helmet protects you, but the rain wears it down until it breaks.
+
 ## Installation
 
 1. Put `AcidRain.jar` into the `plugins` folder of your server.

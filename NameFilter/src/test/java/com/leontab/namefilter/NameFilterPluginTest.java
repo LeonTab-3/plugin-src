@@ -7,6 +7,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class NameFilterPluginTest {
@@ -34,5 +36,15 @@ class NameFilterPluginTest {
         assertTrue(plugin.isForbidden("0wn3r"));
         assertFalse(plugin.isForbidden("Steve"));
         assertFalse(plugin.isForbidden("Adam1"));
+    }
+
+    @Test
+    void exceptionsAreAllowed() {
+        plugin.getConfig().set("allowed", List.of("RealAdmin"));
+        plugin.getConfig().set("words", List.of("admin", "_"));
+        plugin.onEnable();
+        assertFalse(plugin.isForbidden("realadmin"));
+        assertTrue(plugin.isForbidden("RealAdmin2"));
+        assertFalse(plugin.isForbidden("Steve"));
     }
 }

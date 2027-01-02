@@ -50,4 +50,13 @@ class JokesPluginTest {
         assertEquals("§e1x §fA better one", player.nextMessage());
         assertEquals("§e0x §fAnother good one", player.nextMessage());
     }
+
+    @Test
+    void onlySomeMayRemoveJokes() {
+        PlayerMock other = server.addPlayer("Other");
+        assertFalse(other.performCommand("joke remove 1"));
+        player.performCommand("joke remove 99");
+        assertEquals("§cThere is no joke with this number.", player.nextMessage());
+        assertFalse(player.performCommand("joke add short"));
+    }
 }

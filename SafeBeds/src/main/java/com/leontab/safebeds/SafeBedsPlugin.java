@@ -74,7 +74,9 @@ public class SafeBedsPlugin extends JavaPlugin implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onRespawn(PlayerRespawnEvent event) {
-        Location place = placeFor(event.getPlayer(), event.getPlayer().getWorld());
+        // Leaving the End is a respawn too, and nobody wants to stay there forever
+        Location place = event.getRespawnReason() != PlayerRespawnEvent.RespawnReason.DEATH ? null
+                : placeFor(event.getPlayer(), event.getPlayer().getWorld());
         if (place != null) {
             event.setRespawnLocation(place);
         }

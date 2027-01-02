@@ -66,4 +66,14 @@ class GiftsPluginTest {
         player.performCommand("gift Friend");
         assertEquals("§cThis is already a present.", player.nextMessage());
     }
+
+    @Test
+    void aDyedPresentIsStillOne() {
+        ItemStack gift = player.getInventory().getItemInMainHand();
+        gift.setType(Material.BLUE_SHULKER_BOX);
+        player.getInventory().setItemInMainHand(gift);
+        player.nextMessage();
+        open(player);
+        assertEquals("§cThis present is not for you.", player.nextMessage());
+    }
 }

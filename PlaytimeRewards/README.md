@@ -4,6 +4,10 @@ The longer you play on a day, the better the presents get.
 
 **[Download PlaytimeRewards.jar](https://github.com/LeonTab-3/plugin-src/releases/download/PlaytimeRewards-v1.0/PlaytimeRewards.jar)** · Category: Economy & Rewards
 
+## How it works
+
+After 15 minutes on a day you get the first present, and better ones follow after 30, 60, 120 and 240 minutes. Tomorrow it begins again. `/rewards` shows what you already have.
+
 ## Installation
 
 1. Put `PlaytimeRewards.jar` into the `plugins` folder of your server.

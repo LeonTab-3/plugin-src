@@ -6,5 +6,5 @@ description: Bury items for some days. Nobody can open the capsule earlier, not 
 author: LeonTabasco
 commands:
   capsule:
-    description: 1 Buries what you hold, for example "/capsule 7d", or opens what is ready with "open"
-    usage: "/capsule"
+    description: Buries what you hold, or opens what is ready
+    usage: "/capsule, /capsule <time, for example 7d> or /capsule open"

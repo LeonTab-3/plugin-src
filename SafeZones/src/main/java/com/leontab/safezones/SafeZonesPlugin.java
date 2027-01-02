@@ -2,6 +2,7 @@ package com.leontab.safezones;
 
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Monster;
@@ -11,13 +12,17 @@ import org.bukkit.event.Cancellable;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockExplodeEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
+import org.bukkit.event.hanging.HangingBreakByEntityEvent;
 import org.bukkit.event.player.PlayerBucketEmptyEvent;
 import org.bukkit.event.player.PlayerBucketFillEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.List;
@@ -171,6 +176,29 @@ public class SafeZonesPlugin extends JavaPlugin implements Listener {
     @EventHandler(ignoreCancelled = true)
     public void onExplosion(EntityExplodeEvent event) {
         event.blockList().removeIf(block -> isForbidden(block.getLocation(), "build"));
+    }
+
+    /** Beds in the Nether. */
+    @EventHandler(ignoreCancelled = true)
+    public void onBlockExplosion(BlockExplodeEvent event) {
+        event.blockList().removeIf(block -> isForbidden(block.getLocation(), "build"));
+    }
+
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onPicture(HangingBreakByEntityEvent event) {
+        if (event.getRemover() instanceof Player player) {
+            checkBuilding(player, event.getEntity().getLocation(), event);
+        } else if (isForbidden(event.getEntity().getLocation(), "build")) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onStep(PlayerInteractEvent event) {
+        if (event.getAction() == Action.PHYSICAL && event.getClickedBlock() != null
+                && event.getClickedBlock().getType() == Material.FARMLAND) {
+            checkBuilding(event.getPlayer(), event.getClickedBlock().getLocation(), event);
+        }
     }
 
     @EventHandler(ignoreCancelled = true)

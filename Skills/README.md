@@ -4,6 +4,10 @@ Mining, fighting and farming get better with practice.
 
 **[Download Skills.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Skills-v1.0/Skills.jar)** · Category: Abilities, Gems & Items
 
+## How it works
+
+Mining, fighting and farming give points for three skills. Every level gives you a better chance of double ore, more damage or a double harvest. `/skills` shows how far you are.
+
 ## Installation
 
 1. Put `Skills.jar` into the `plugins` folder of your server.

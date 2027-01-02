@@ -6,6 +6,8 @@ import be.seeseemelk.mockbukkit.entity.PlayerMock;
 import org.bukkit.entity.Snowball;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.util.BoundingBox;
+import org.bukkit.util.Vector;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -46,5 +48,13 @@ class HeadShotsPluginTest {
         assertNull(player.nextMessage());
         assertEquals(9, hit(1.6));
         assertEquals("§6Headshot!", player.nextMessage());
+    }
+
+    @Test
+    void fastArrowsAreStillOnTheirWay() {
+        BoundingBox body = new BoundingBox(3, 0, -0.3, 3.6, 1.8, 0.3);
+        assertEquals(1.65, HeadShotsPlugin.heightOf(new Vector(0, 3, 0), new Vector(3, -1.5, 0), body), 0.01);
+        // It flies over the head
+        assertEquals(3, HeadShotsPlugin.heightOf(new Vector(0, 3, 0), new Vector(3, 0, 0), body));
     }
 }

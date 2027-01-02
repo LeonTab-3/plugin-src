@@ -1,0 +1,15 @@
+name: Flare
+version: '1.0'
+main: com.leontab.flare.FlarePlugin
+api-version: '1.20'
+description: A red signal in the sky that shows everybody where you need help.
+author: LeonTabasco
+commands:
+  flare:
+    description: Gives you or another player a flare
+    usage: "/flare [player]"
+    permission: flare.give
+permissions:
+  flare.give:
+    description: Get a flare by command
+    default: op

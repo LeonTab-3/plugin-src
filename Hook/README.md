@@ -4,6 +4,10 @@ Turns the fishing rod into a grappling hook.
 
 **[Download Hook.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Hook-v1.0/Hook.jar)** · Category: Abilities, Gems & Items
 
+## How it works
+
+Throw a fishing rod at a block or into the distance and pull it in. Instead of a fish it pulls you to the hook.
+
 ## Installation
 
 1. Put `Hook.jar` into the `plugins` folder of your server.

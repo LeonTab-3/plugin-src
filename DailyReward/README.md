@@ -4,6 +4,10 @@ A reward for every day a player comes back.
 
 **[Download DailyReward.jar](https://github.com/LeonTab-3/plugin-src/releases/download/DailyReward-v1.0/DailyReward.jar)** · Category: Economy & Rewards
 
+## How it works
+
+Open `/daily` once a day and click your reward. They get better for seven days in a row and then begin again. Whoever misses a day starts at day 1.
+
 ## Installation
 
 1. Put `DailyReward.jar` into the `plugins` folder of your server.

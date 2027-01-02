@@ -4,6 +4,7 @@ import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Boat;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.vehicle.VehicleMoveEvent;
@@ -78,10 +79,16 @@ class Game extends Match {
         player.sendMessage(ChatColor.AQUA + "Go! The finish line is gold.");
     }
 
+    /** Since 1.21.3 every wood has a type of its own. */
+    private static EntityType boatType() {
+        EntityType oak = EntityType.fromName("oak_boat");
+        return oak != null ? oak : EntityType.valueOf("BOAT");
+    }
+
     private void mount(Player player, Location place) {
         Boat boat = boats.get(player.getUniqueId());
         if (boat == null || !boat.isValid()) {
-            boat = keep(place.getWorld().spawn(place, Boat.class));
+            boat = keep((Boat) place.getWorld().spawnEntity(place, boatType()));
             boat.setInvulnerable(true);
             boats.put(player.getUniqueId(), boat);
         }

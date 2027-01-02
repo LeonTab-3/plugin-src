@@ -4,6 +4,10 @@ Smelt rotten flesh to leather and a few more useful things that a furnace should
 
 **[Download RottenLeather.jar](https://github.com/LeonTab-3/plugin-src/releases/download/RottenLeather-v1.0/RottenLeather.jar)** · Category: World & Survival
 
+## How it works
+
+Put rotten flesh into a furnace, and you get leather. Gravel becomes flint, sugar cane becomes paper, and there is more. All recipes are in the config.yml, and you can add your own.
+
 ## Installation
 
 1. Put `RottenLeather.jar` into the `plugins` folder of your server.

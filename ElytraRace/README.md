@@ -4,6 +4,10 @@ Fly through rings with your elytra and beat the best times.
 
 **[Download ElytraRace.jar](https://github.com/LeonTab-3/plugin-src/releases/download/ElytraRace-v1.0/ElytraRace.jar)** · Category: Minigames & Events
 
+## How it works
+
+Fly to each place and use `/elytrarace addring` to build the way, ring by ring. Players fly through the first ring to begin and then through all others in order. Landing ends the race. `/elytrarace` shows the best times.
+
 ## Installation
 
 1. Put `ElytraRace.jar` into the `plugins` folder of your server.

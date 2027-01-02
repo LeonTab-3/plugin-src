@@ -1,0 +1,15 @@
+name: Ruler
+version: '1.0'
+main: com.leontab.ruler.RulerPlugin
+api-version: '1.20'
+description: Measure how far it is from one block to another.
+author: LeonTabasco
+commands:
+  ruler:
+    description: Gives you or another player a ruler
+    usage: "/ruler [player]"
+    permission: ruler.give
+permissions:
+  ruler.give:
+    description: Get a ruler by command
+    default: op

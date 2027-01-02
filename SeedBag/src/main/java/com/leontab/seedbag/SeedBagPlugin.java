@@ -64,7 +64,9 @@ public class SeedBagPlugin extends JavaPlugin implements Listener {
                 Block field = event.getClickedBlock().getRelative(x, 0, z);
                 Block place = field.getRelative(BlockFace.UP);
                 boolean isFree = field.getType() == ground && place.getType().isAir();
-                if (isFree && player.getInventory().contains(seed) && mayPlant(player, field, place, seed)) {
+                // The other hand comes last, so it is only empty when all seeds are gone
+                if (isFree && player.getInventory().getItemInOffHand().getType() == seed
+                        && mayPlant(player, field, place, seed)) {
                     place.setType(plant);
                     planted++;
                     if (player.getGameMode() != GameMode.CREATIVE) {

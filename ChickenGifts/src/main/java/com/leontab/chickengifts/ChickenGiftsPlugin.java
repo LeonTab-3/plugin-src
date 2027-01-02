@@ -1,7 +1,6 @@
 package com.leontab.chickengifts;
 
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.Chicken;
 import org.bukkit.event.EventHandler;
@@ -33,7 +32,7 @@ public class ChickenGiftsPlugin extends JavaPlugin implements Listener {
     @EventHandler(ignoreCancelled = true)
     public void onLay(EntityDropItemEvent event) {
         ThreadLocalRandom random = ThreadLocalRandom.current();
-        if (event.getEntity() instanceof Chicken && event.getItemDrop().getItemStack().getType() == Material.EGG
+        if (event.getEntity() instanceof Chicken && event.getItemDrop().getItemStack().getType().name().endsWith("EGG")
                 && !gifts.isEmpty() && random.nextDouble(100) < getConfig().getDouble("chance", 5)) {
             event.getItemDrop().setItemStack(gifts.get(random.nextInt(gifts.size())).clone());
             Location place = event.getEntity().getLocation();

@@ -4,6 +4,10 @@ Save places as homes and teleport back to them.
 
 **[Download Homes.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Homes-v1.0/Homes.jar)** · Category: Teleport & Travel
 
+## How it works
+
+`/sethome` saves where you stand, and `/home` takes you back. With a name, such as `/sethome farm`, you can have up to three. Stand still for three seconds before the teleport.
+
 ## Installation
 
 1. Put `Homes.jar` into the `plugins` folder of your server.

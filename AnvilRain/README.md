@@ -4,6 +4,10 @@ Anvils fall from the sky. The last player who is not hit wins.
 
 **[Download AnvilRain.jar](https://github.com/LeonTab-3/plugin-src/releases/download/AnvilRain-v1.0/AnvilRain.jar)** · Category: Minigames & Events
 
+## How it works
+
+Fly to a free place high in the air and use `/anvilrain arena` to build the round floor. Players join with `/anvilrain`, and `/anvilrain start` begins. Anvils fall twice a second, and there are more of them the longer it takes.
+
 ## Installation
 
 1. Put `AnvilRain.jar` into the `plugins` folder of your server.

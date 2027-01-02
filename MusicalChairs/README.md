@@ -4,6 +4,10 @@ When the music stops, everybody needs a chair. But there is always one too few.
 
 **[Download MusicalChairs.jar](https://github.com/LeonTab-3/plugin-src/releases/download/MusicalChairs-v1.0/MusicalChairs.jar)** · Category: Minigames & Events
 
+## How it works
+
+Players join with `/musicalchairs`. Stand on flat, free ground and use `/musicalchairs start`. Run while the music plays. When it stops, right-click a stair to sit down. There is always one too few, and who has none is out.
+
 ## Installation
 
 1. Put `MusicalChairs.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ Two players, one big board. Five in a row wins.
 
 **[Download Gomoku.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Gomoku-v1.0/Gomoku.jar)** · Category: Minigames & Events
 
+## How it works
+
+Ask somebody with `/gomoku <player>`, and they answer with `/gomoku accept`. Click a free field to place a stone. Five in a row win, also diagonally.
+
 ## Installation
 
 1. Put `Gomoku.jar` into the `plugins` folder of your server.

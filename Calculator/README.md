@@ -22,7 +22,7 @@ It knows + - * / % ^ and brackets. Words help with blocks: "/calc 5 stacks + 12"
 
 | Command | What it does | Usage |
 |---|---|---|
-| `/calc` | 0 Calculates something like "/calc 3 * (4 + 5)" | `/calc` |
+| `/calc` | Calculates something | `/calc 3 * (4 + 5)` |
 
 ---
 

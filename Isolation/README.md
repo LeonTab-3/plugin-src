@@ -4,6 +4,10 @@ Every field that a player leaves breaks. Who cannot move any more loses.
 
 **[Download Isolation.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Isolation-v1.0/Isolation.jar)** · Category: Minigames & Events
 
+## How it works
+
+Ask somebody with `/isolation <player>`, and they answer with `/isolation accept`. Click a field next to you to go there. The field that you leave breaks. Whoever cannot move any more loses.
+
 ## Installation
 
 1. Put `Isolation.jar` into the `plugins` folder of your server.

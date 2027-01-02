@@ -67,7 +67,7 @@ public class DogWhistlePlugin extends JavaPlugin implements Listener {
         } else {
             int count = call(player);
             player.sendMessage(count == 0 ? ChatColor.YELLOW + "No pet hears you."
-                    : ChatColor.GREEN + "" + count + " pets came.");
+                    : ChatColor.GREEN + "" + count + (count == 1 ? " pet came." : " pets came."));
         }
     }
 

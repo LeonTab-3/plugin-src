@@ -4,6 +4,10 @@ Closes the server for everybody but the team.
 
 **[Download Maintenance.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Maintenance-v1.0/Maintenance.jar)** · Category: Staff & Server
 
+## How it works
+
+`/maintenance on` closes the server, and everybody who is not in the team has to leave. They read your message when they try to join. `/maintenance off` opens it again. It stays closed after a restart.
+
 ## Installation
 
 1. Put `Maintenance.jar` into the `plugins` folder of your server.

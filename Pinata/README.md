@@ -4,6 +4,10 @@ A colorful pinata that everybody can hit until presents fall out.
 
 **[Download Pinata.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Pinata-v1.0/Pinata.jar)** · Category: Minigames & Events
 
+## How it works
+
+Stand in a free place and use `/pinata start`. A colorful sheep appears there, and everybody hits it. Sweets fall out from time to time, and when it breaks there are presents for all. The more players are online, the more hits it takes.
+
 ## Installation
 
 1. Put `Pinata.jar` into the `plugins` folder of your server.

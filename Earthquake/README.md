@@ -4,6 +4,10 @@ The ground shakes, loose blocks fall and everybody stumbles.
 
 **[Download Earthquake.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Earthquake-v1.0/Earthquake.jar)** · Category: World & Survival
 
+## How it works
+
+`/earthquake` shakes the ground around you for ten seconds. Sand, gravel and similar blocks fall down, but buildings stay whole. It can also happen on its own, with a chance of 10 percent every hour.
+
 ## Installation
 
 1. Put `Earthquake.jar` into the `plugins` folder of your server.

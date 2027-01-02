@@ -4,6 +4,10 @@ Stops farms with too many animals, monsters or armor stands in one chunk.
 
 **[Download EntityLimit.jar](https://github.com/LeonTab-3/plugin-src/releases/download/EntityLimit-v1.0/EntityLimit.jar)** · Category: Staff & Server
 
+## How it works
+
+When a chunk has 40 living things of one kind, no more of them appear there, and animals do not get babies. Villagers and some others have their own limits. Animals that are already there stay.
+
 ## Installation
 
 1. Put `EntityLimit.jar` into the `plugins` folder of your server.

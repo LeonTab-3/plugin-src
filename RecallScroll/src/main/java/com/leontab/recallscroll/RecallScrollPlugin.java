@@ -15,12 +15,14 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.stream.IntStream;
 
 public class RecallScrollPlugin extends JavaPlugin implements Listener {
 
@@ -62,11 +64,15 @@ public class RecallScrollPlugin extends JavaPlugin implements Listener {
     private void finish(Player player) {
         reading.remove(player.getUniqueId());
         // The scroll may be somewhere else by now
-        if (!player.getInventory().containsAtLeast(scroll.create(1), 1)) {
+        int slot = IntStream.range(0, player.getInventory().getSize())
+                .filter(i -> scroll.is(player.getInventory().getItem(i))).findFirst().orElse(-1);
+        if (slot < 0) {
             player.sendMessage(ChatColor.RED + "Where is your scroll?");
             return;
         }
-        player.getInventory().removeItem(scroll.create(1));
+        ItemStack rest = player.getInventory().getItem(slot).clone();
+        rest.setAmount(rest.getAmount() - 1);
+        player.getInventory().setItem(slot, rest.getAmount() > 0 ? rest : null);
         Location bed = player.getBedSpawnLocation();
         player.setFallDistance(0);
         player.teleport(bed != null ? bed : getServer().getWorlds().get(0).getSpawnLocation());

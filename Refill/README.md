@@ -4,6 +4,10 @@ Puts new items in your hand when a stack is used up.
 
 **[Download Refill.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Refill-v1.0/Refill.jar)** · Category: World & Survival
 
+## How it works
+
+Place the last block of a stack or eat the last piece of food, and the next stack from your inventory comes into your hand. `/refill` turns it on or off for you.
+
 ## Installation
 
 1. Put `Refill.jar` into the `plugins` folder of your server.

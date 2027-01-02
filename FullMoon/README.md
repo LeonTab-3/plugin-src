@@ -4,6 +4,10 @@ Nights with a full moon are special: wolves howl, plants grow faster and undead 
 
 **[Download FullMoon.jar](https://github.com/LeonTab-3/plugin-src/releases/download/FullMoon-v1.0/FullMoon.jar)** · Category: World & Survival
 
+## How it works
+
+Every eighth night has a full moon. Plants grow faster then, and zombies, skeletons and other undead hit harder. `/moon` tells you when the next one comes.
+
 ## Installation
 
 1. Put `FullMoon.jar` into the `plugins` folder of your server.

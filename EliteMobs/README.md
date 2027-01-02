@@ -4,6 +4,10 @@ Rare monsters with a name, special powers and better loot.
 
 **[Download EliteMobs.jar](https://github.com/LeonTab-3/plugin-src/releases/download/EliteMobs-v1.0/EliteMobs.jar)** · Category: World & Survival
 
+## How it works
+
+About three of a hundred monsters are special. You notice them by their name, and each has its own power. They are harder to beat, but always drop something good from the config.yml.
+
 ## Installation
 
 1. Put `EliteMobs.jar` into the `plugins` folder of your server.

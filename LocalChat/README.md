@@ -4,6 +4,10 @@ Only players nearby hear what you say. Shout to reach everybody.
 
 **[Download LocalChat.jar](https://github.com/LeonTab-3/plugin-src/releases/download/LocalChat-v1.0/LocalChat.jar)** · Category: Chat & Social
 
+## How it works
+
+Messages reach players within 100 blocks. `/shout <message>` reaches everybody, but makes you a bit hungry.
+
 ## Installation
 
 1. Put `LocalChat.jar` into the `plugins` folder of your server.

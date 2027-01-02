@@ -4,6 +4,10 @@ Roll one or more dice so that everybody near you sees the result.
 
 **[Download Dice.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Dice-v1.0/Dice.jar)** · Category: Chat & Social
 
+## How it works
+
+`/dice` rolls one die, `/dice 3` rolls three and `/dice 2d20` rolls two with 20 sides. Everybody within 50 blocks sees the result.
+
 ## Installation
 
 1. Put `Dice.jar` into the `plugins` folder of your server.

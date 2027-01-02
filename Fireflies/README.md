@@ -4,6 +4,10 @@ Little lights dance above the grass at night and make the world look nicer.
 
 **[Download Fireflies.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Fireflies-v1.0/Fireflies.jar)** · Category: World & Survival
 
+## How it works
+
+There is nothing to do. Small lights appear around every player above the grass at night, and in cold places you see northern lights in the sky.
+
 ## Installation
 
 1. Put `Fireflies.jar` into the `plugins` folder of your server.

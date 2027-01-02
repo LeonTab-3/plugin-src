@@ -22,6 +22,7 @@ class Game extends Match {
             PotionType.INSTANT_HEAL, PotionType.SPEED, PotionType.JUMP);
 
     private Location start;
+    private int players; // At the start, so the places stay the same when somebody leaves
 
     Game(JavaPlugin plugin) {
         super(plugin, "Potion Wars", "potionwars", 2);
@@ -29,6 +30,7 @@ class Game extends Match {
 
     @Override
     void prepare() {
+        players = points.size();
         start = sky();
         floor = start.getY() - 5;
         for (int x = -RADIUS; x <= RADIUS; x++) {
@@ -51,7 +53,7 @@ class Game extends Match {
 
     @Override
     Location spawnOf(Player player) {
-        int count = Math.max(1, points.size());
+        int count = Math.max(1, players);
         double angle = Math.PI * 2 * numberOf(player) / count + 0.4;
         return start.clone().add(Math.cos(angle) * 8 + 0.5, 1, Math.sin(angle) * 8 + 0.5);
     }

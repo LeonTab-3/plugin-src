@@ -54,4 +54,15 @@ class ChequesPluginTest {
         assertEquals("§cSomebody already cashed this cheque in.", player.nextMessage());
         assertEquals(20, Diamonds.count(player));
     }
+
+    @Test
+    void onlyRealDiamondsCount() {
+        player.nextMessage();
+        player.performCommand("cheque 6");
+        assertEquals(5, Diamonds.count(player));
+        player.getInventory().setItemInMainHand(new ItemStack(Material.PAPER));
+        click();
+        assertEquals(5, Diamonds.count(player));
+        assertEquals(Material.PAPER, player.getInventory().getItemInMainHand().getType());
+    }
 }

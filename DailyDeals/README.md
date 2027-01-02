@@ -4,6 +4,10 @@ A small shop with new offers every day.
 
 **[Download DailyDeals.jar](https://github.com/LeonTab-3/plugin-src/releases/download/DailyDeals-v1.0/DailyDeals.jar)** · Category: Economy & Rewards
 
+## How it works
+
+`/deals` shows five offers that change every day and are the same for everybody. Click one to pay with diamonds. Every offer can only be bought a few times a day.
+
 ## Installation
 
 1. Put `DailyDeals.jar` into the `plugins` folder of your server.

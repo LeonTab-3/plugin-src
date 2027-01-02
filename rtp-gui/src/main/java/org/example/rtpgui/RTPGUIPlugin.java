@@ -59,7 +59,8 @@ public class RTPGUIPlugin extends JavaPlugin implements Listener {
     public void onDisable() {
         // Without the plugin nothing would stop players from taking the items out of the menu
         for (Player player : Bukkit.getOnlinePlayers()) {
-            if (player.getOpenInventory().getTopInventory().getHolder() instanceof RTPHolder) {
+            Inventory open = player.getOpenInventory().getTopInventory();
+            if (open != null && open.getHolder() instanceof RTPHolder) {
                 player.closeInventory();
             }
         }

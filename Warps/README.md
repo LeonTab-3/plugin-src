@@ -4,6 +4,10 @@ Public places that everyone can teleport to.
 
 **[Download Warps.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Warps-v1.0/Warps.jar)** · Category: Teleport & Travel
 
+## How it works
+
+Stand at the place and use `/setwarp <name>`. Everybody sees all places with `/warp` and gets there with `/warp <name>` after standing still for three seconds.
+
 ## Installation
 
 1. Put `Warps.jar` into the `plugins` folder of your server.

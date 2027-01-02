@@ -4,6 +4,10 @@ Show the others how you feel or what you are doing with a word behind your name.
 
 **[Download Moods.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Moods-v1.0/Moods.jar)** · Category: Chat & Social
 
+## How it works
+
+`/mood happy` or `/mood building` shows a small word behind your name in the player list. `/mood` shows all of them, and `/mood off` takes it away.
+
 ## Installation
 
 1. Put `Moods.jar` into the `plugins` folder of your server.

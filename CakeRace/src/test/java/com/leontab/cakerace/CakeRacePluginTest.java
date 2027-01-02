@@ -64,4 +64,16 @@ class CakeRacePluginTest {
         assertTrue(heard(friend).contains("§6Player won Cake Race!"));
         assertEquals(Material.AIR, cake.getType());
     }
+
+    @Test
+    void everybodyHasAnOwnCake() {
+        assertNotEquals(game.cake(player), game.cake(friend));
+        game.eat(player, game.cake(player));
+        game.eat(friend, game.cake(friend));
+        game.eat(friend, game.cake(friend));
+        assertEquals(1, game.points.get(player));
+        assertEquals(2, game.points.get(friend));
+        game.end();
+        assertEquals(Material.AIR, game.cake(player).getType());
+    }
 }

@@ -4,6 +4,10 @@ At clear nights shooting stars fall down. Who finds one gets a wish.
 
 **[Download StarFall.jar](https://github.com/LeonTab-3/plugin-src/releases/download/StarFall-v1.0/StarFall.jar)** · Category: World & Survival
 
+## How it works
+
+Look at the sky in a clear night. Sometimes a shooting star falls and lies on the ground. Pick it up, and it turns into a small present, such as diamonds or a golden apple.
+
 ## Installation
 
 1. Put `StarFall.jar` into the `plugins` folder of your server.

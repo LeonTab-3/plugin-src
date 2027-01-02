@@ -45,4 +45,15 @@ class SecretChatPluginTest {
         assertEquals("§3[Secret] Player: §8" + SecretChatPlugin.encode("Meet me at 5", "apple"), strange);
         assertFalse(strange.contains("Meet"));
     }
+
+    @Test
+    void theWordCanBeForgotten() {
+        assertEquals("Ifmmp 5!", SecretChatPlugin.encode("Hello 5!", "d"));
+        player.performCommand("secretword apple");
+        player.nextMessage();
+        player.performCommand("secretword");
+        assertEquals("§eYou have no code word any more.", player.nextMessage());
+        player.performCommand("secret Hello");
+        assertEquals("§cFirst set a code word with /secretword <word>.", player.nextMessage());
+    }
 }

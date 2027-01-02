@@ -4,6 +4,10 @@ A snowball fight for the whole server. Every hit is a point.
 
 **[Download SnowFight.jar](https://github.com/LeonTab-3/plugin-src/releases/download/SnowFight-v1.0/SnowFight.jar)** · Category: Minigames & Events
 
+## How it works
+
+`/snowfight start` gives everybody on the server 16 snowballs. Every hit is a point and gives two new snowballs. After three minutes the player with the most points wins. Nobody gets hurt.
+
 ## Installation
 
 1. Put `SnowFight.jar` into the `plugins` folder of your server.

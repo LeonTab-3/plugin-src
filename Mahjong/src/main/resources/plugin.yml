@@ -1,0 +1,10 @@
+name: Mahjong
+version: '1.0'
+main: com.leontab.mahjong.MahjongPlugin
+api-version: '1.20'
+description: Take away equal tiles in pairs until the table is empty.
+author: LeonTabasco
+commands:
+  mahjong:
+    description: Starts a new game
+    usage: "/mahjong"

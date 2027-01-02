@@ -4,6 +4,10 @@ Crates that players open with keys to win random prizes.
 
 **[Download Crates.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Crates-v1.0/Crates.jar)** · Category: Economy & Rewards
 
+## How it works
+
+Use `/crate set <crate>` and click a chest to turn it into a crate. Give keys with `/crate key <player> <crate>`. Players click the crate with a key and win something by chance. Prizes with a bigger weight come more often.
+
 ## Installation
 
 1. Put `Crates.jar` into the `plugins` folder of your server.

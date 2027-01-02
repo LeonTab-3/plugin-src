@@ -5,6 +5,8 @@ import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.entity.Item;
+import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -44,5 +46,20 @@ class DeathCompassPluginTest {
         player.setLocation(place.clone().add(2, 0, 0));
         server.getScheduler().performTicks(20);
         assertFalse(player.getInventory().contains(Material.COMPASS));
+    }
+
+    @Test
+    void nobodyCanGiveItAway() {
+        player.setLocation(new Location(player.getWorld(), 200, 30, -50));
+        player.setHealth(0);
+        player.respawn();
+        server.getScheduler().performOneTick();
+        ItemStack compass = player.getInventory().getItem(player.getInventory().first(Material.COMPASS));
+        Item dropped = player.getWorld().dropItem(player.getLocation(), compass);
+        server.getPluginManager().callEvent(new PlayerDropItemEvent(player, dropped));
+        assertTrue(dropped.isDead());
+        Item usual = player.getWorld().dropItem(player.getLocation(), new ItemStack(Material.COMPASS));
+        server.getPluginManager().callEvent(new PlayerDropItemEvent(player, usual));
+        assertFalse(usual.isDead());
     }
 }

@@ -4,6 +4,10 @@ Play rock, paper, scissors against other players.
 
 **[Download RockPaperScissors.jar](https://github.com/LeonTab-3/plugin-src/releases/download/RockPaperScissors-v1.0/RockPaperScissors.jar)** · Category: Minigames & Events
 
+## How it works
+
+`/rps <player> rock` challenges somebody, and nobody sees what you chose. The other one answers with `/rps <your name> paper` or something else, and then both see who won.
+
 ## Installation
 
 1. Put `RockPaperScissors.jar` into the `plugins` folder of your server.

@@ -46,7 +46,8 @@ public class KillEffectsPlugin extends JavaPlugin implements Listener {
             if (slot < NAMES.size()) {
                 player.getPersistentDataContainer().set(key, PersistentDataType.INTEGER, slot);
                 player.sendMessage(ChatColor.GREEN + "Your effect: " + NAMES.get(slot));
-                close(player);
+                // Menus must not be closed inside a click
+                getServer().getScheduler().runTask(KillEffectsPlugin.this, () -> player.closeInventory());
             }
         }
     }

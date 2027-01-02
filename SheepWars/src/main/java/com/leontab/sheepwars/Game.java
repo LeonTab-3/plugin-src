@@ -27,6 +27,7 @@ class Game extends Match {
     private static final int DISTANCE = 28;
 
     private Location start;
+    private int players; // At the start, so the places stay the same when somebody leaves
     private final Map<Sheep, Integer> flying = new HashMap<>(); // Ticks in the air
     private BukkitTask task;
 
@@ -36,6 +37,7 @@ class Game extends Match {
 
     @Override
     void prepare() {
+        players = points.size();
         start = sky();
         floor = start.getY() - 8;
         flying.clear();
@@ -58,7 +60,7 @@ class Game extends Match {
 
     /** The islands stand in a circle, so everybody can reach everybody. */
     private Location middle(int island) {
-        int count = Math.max(2, points.size());
+        int count = Math.max(2, players);
         double angle = Math.PI * 2 * island / count;
         double radius = count == 2 ? DISTANCE / 2.0 : DISTANCE / 2.0 / Math.sin(Math.PI / count);
         return start.clone().add(Math.round(Math.cos(angle) * radius), 0, Math.round(Math.sin(angle) * radius));

@@ -4,6 +4,8 @@ import be.seeseemelk.mockbukkit.MockBukkit;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
 import org.bukkit.DyeColor;
+import org.bukkit.Material;
+import org.bukkit.event.entity.EntityChangeBlockEvent;
 import org.bukkit.event.player.PlayerShearEntityEvent;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -62,5 +64,13 @@ class WoolGatherPluginTest {
         assertEquals(List.of("§a+1 (1)", "§a+5 (6)"), heard(player));
         server.getScheduler().performTicks(121 * 20);
         assertTrue(heard(friend).contains("§6Player won Wool Gather!"));
+    }
+
+    @Test
+    void sheepDoNotEatTheWorld() {
+        EntityChangeBlockEvent event = new EntityChangeBlockEvent(game.spawn(player.getLocation(), DyeColor.WHITE),
+                player.getWorld().getBlockAt(0, 4, 0), Material.DIRT.createBlockData());
+        server.getPluginManager().callEvent(event);
+        assertTrue(event.isCancelled());
     }
 }

@@ -4,6 +4,10 @@ One sleeping player is enough to skip the night.
 
 **[Download OneSleep.jar](https://github.com/LeonTab-3/plugin-src/releases/download/OneSleep-v1.0/OneSleep.jar)** · Category: World & Survival
 
+## How it works
+
+One player goes to bed, and the night is over for everybody. If more should have to sleep, set the percentage in the config.yml.
+
 ## Installation
 
 1. Put `OneSleep.jar` into the `plugins` folder of your server.

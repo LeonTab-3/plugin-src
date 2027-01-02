@@ -4,6 +4,10 @@ Push the others off a round arena that gets smaller and smaller.
 
 **[Download Sumo.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Sumo-v1.0/Sumo.jar)** · Category: Minigames & Events
 
+## How it works
+
+Fly to a free place in the air and use `/sumo arena` to build the floor. Players join with `/sumo`, and `/sumo start` begins. Hits do not hurt, they only push. Every 20 seconds the floor gets smaller. Who falls is out.
+
 ## Installation
 
 1. Put `Sumo.jar` into the `plugins` folder of your server.

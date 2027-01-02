@@ -4,6 +4,10 @@ Own goals next to the ones of the game, with levels, titles in a menu and diamon
 
 **[Download Achievements.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Achievements-v1.0/Achievements.jar)** · Category: Economy & Rewards
 
+## How it works
+
+Every goal counts on its own while you play: mining, building, hunting, eating, fishing, crafting and finding diamonds. Each goal has three levels, and every level pays diamonds. `/achievements` shows how far you are.
+
 ## Installation
 
 1. Put `Achievements.jar` into the `plugins` folder of your server.

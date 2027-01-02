@@ -45,4 +45,15 @@ class VampireSwordPluginTest {
                 EntityDamageEvent.DamageCause.ENTITY_ATTACK, 1000));
         assertEquals(13, player.getHealth(), 0.001);
     }
+
+    @Test
+    void armorStandsHaveNoBlood() {
+        LivingEntity stand = (LivingEntity) player.getWorld().spawnEntity(player.getLocation(), EntityType.ARMOR_STAND);
+        player.performCommand("vampiresword");
+        player.getInventory().setHeldItemSlot(0);
+        player.setHealth(10);
+        server.getPluginManager().callEvent(new EntityDamageByEntityEvent(player, stand,
+                EntityDamageEvent.DamageCause.ENTITY_ATTACK, 10));
+        assertEquals(10, player.getHealth());
+    }
 }

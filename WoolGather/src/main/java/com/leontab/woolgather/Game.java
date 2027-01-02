@@ -8,6 +8,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.entity.Sheep;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
+import org.bukkit.event.entity.EntityChangeBlockEvent;
 import org.bukkit.event.player.PlayerShearEntityEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -76,6 +77,14 @@ class Game extends Match {
         sheep.setColor(color);
         flock.add(sheep);
         return sheep;
+    }
+
+    /** Hungry sheep would turn the grass of the world into dirt. */
+    @EventHandler(ignoreCancelled = true)
+    public void onEat(EntityChangeBlockEvent event) {
+        if (event.getEntity() instanceof Sheep sheep && flock.contains(sheep)) {
+            event.setCancelled(true);
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)

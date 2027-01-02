@@ -53,4 +53,19 @@ class RepairScrollPluginTest {
         assertEquals("§aIt is as good as new.", use());
         assertEquals(0, ((Damageable) player.getInventory().getItemInOffHand().getItemMeta()).getDamage());
     }
+
+    @Test
+    void theScrollIsUsedUp() {
+        ItemStack pickaxe = new ItemStack(Material.IRON_PICKAXE);
+        Damageable meta = (Damageable) pickaxe.getItemMeta();
+        meta.setDamage(1);
+        pickaxe.setItemMeta(meta);
+        player.performCommand("repairscroll");
+        player.nextMessage();
+        player.getInventory().setItemInOffHand(pickaxe);
+        use();
+        assertEquals(1, player.getInventory().getItem(0).getAmount());
+        assertEquals("§cHold a broken item in your other hand.", use());
+        assertEquals(1, player.getInventory().getItem(0).getAmount());
+    }
 }

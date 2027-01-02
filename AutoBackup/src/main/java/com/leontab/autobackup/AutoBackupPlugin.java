@@ -26,6 +26,8 @@ public class AutoBackupPlugin extends JavaPlugin {
 
     private static final DateTimeFormatter NAME = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss");
 
+    private static final String DIMENSIONS = "dimensions";
+
     private boolean running;
 
     @Override
@@ -62,7 +64,7 @@ public class AutoBackupPlugin extends JavaPlugin {
         for (World world : Bukkit.getWorlds()) {
             if (chosen.isEmpty() || chosen.contains(world.getName())) {
                 world.save();
-                folders.put(world.getName(), world.getWorldFolder().toPath());
+                addFolders(folders, world.getName(), world.getWorldFolder().toPath());
                 if (world.isAutoSave()) {
                     // The files must not change while they are read
                     world.setAutoSave(false);
@@ -96,15 +98,36 @@ public class AutoBackupPlugin extends JavaPlugin {
         });
     }
 
+    /**
+     * Since Minecraft 26.1 a world is in a folder like world/dimensions/minecraft/overworld. The level.dat and the
+     * things of the players are still in the folder "world", so that one is saved as well.
+     */
+    static void addFolders(Map<String, Path> folders, String world, Path folder) {
+        Path dimensions = folder.toAbsolutePath().normalize();
+        while (dimensions != null && !dimensions.endsWith(DIMENSIONS)) {
+            dimensions = dimensions.getParent();
+        }
+        if (dimensions == null || dimensions.getParent().getFileName() == null) {
+            folders.put(world, folder);
+            return;
+        }
+        Path all = dimensions.getParent();
+        folders.put(all.getFileName().toString(), all);
+        Path full = folder.toAbsolutePath().normalize();
+        folders.put(all.getParent().relativize(full).toString().replace('\\', '/'), full);
+    }
+
     /** Writes the folders into a zip file. It only gets its real name when it is complete. */
     static void pack(Map<String, Path> folders, Path file) throws IOException {
         Path unfinished = file.resolveSibling(file.getFileName() + ".part");
         try (ZipOutputStream zip = new ZipOutputStream(Files.newOutputStream(unfinished))) {
             for (Map.Entry<String, Path> folder : folders.entrySet()) {
                 List<Path> files;
+                Path dimensions = folder.getValue().resolve(DIMENSIONS);
+                boolean isSplit = folders.values().stream().anyMatch(other -> other.startsWith(dimensions));
                 try (Stream<Path> all = Files.walk(folder.getValue())) {
-                    // The server locks this file
-                    files = all.filter(Files::isRegularFile)
+                    // The server locks the session.lock
+                    files = all.filter(path -> Files.isRegularFile(path) && !(isSplit && path.startsWith(dimensions)))
                             .filter(path -> !path.getFileName().toString().equals("session.lock")).toList();
                 }
                 for (Path path : files) {
@@ -114,6 +137,9 @@ public class AutoBackupPlugin extends JavaPlugin {
                     zip.closeEntry();
                 }
             }
+        } catch (IOException | UncheckedIOException e) {
+            Files.deleteIfExists(unfinished); // Half a backup only needs space
+            throw e;
         }
         Files.move(unfinished, file, StandardCopyOption.REPLACE_EXISTING);
     }

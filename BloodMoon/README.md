@@ -4,6 +4,10 @@ Some nights are far more dangerous, but also more rewarding.
 
 **[Download BloodMoon.jar](https://github.com/LeonTab-3/plugin-src/releases/download/BloodMoon-v1.0/BloodMoon.jar)** · Category: World & Survival
 
+## How it works
+
+About every seventh night the moon turns red. Monsters have more health and hit harder, but they drop twice as much. Nobody can sleep in such a night. `/bloodmoon start` begins one at once.
+
 ## Installation
 
 1. Put `BloodMoon.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ Buy tickets with diamonds and win the whole pot.
 
 **[Download Lottery.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Lottery-v1.0/Lottery.jar)** · Category: Economy & Rewards
 
+## How it works
+
+`/lottery buy 3` buys three tickets for a diamond each. Every hour one ticket is drawn, and its owner gets everything in the pot, also when they are offline. `/lottery` shows how much that is.
+
 ## Installation
 
 1. Put `Lottery.jar` into the `plugins` folder of your server.

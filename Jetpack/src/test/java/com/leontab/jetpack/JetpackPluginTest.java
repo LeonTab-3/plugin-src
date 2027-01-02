@@ -5,6 +5,7 @@ import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -53,6 +54,18 @@ class JetpackPluginTest {
 
     @Test
     void nothingHappensWithoutCoal() {
+        pilot.setSneaking(true);
+        server.getScheduler().performTicks(20);
+        assertEquals(0, pilot.getVelocity().getY());
+    }
+
+    @Test
+    void coalWithANameIsNoFuel() {
+        ItemStack coal = new ItemStack(Material.COAL);
+        ItemMeta meta = coal.getItemMeta();
+        meta.setDisplayName("Diamond of the poor");
+        coal.setItemMeta(meta);
+        pilot.getInventory().setItem(1, coal);
         pilot.setSneaking(true);
         server.getScheduler().performTicks(20);
         assertEquals(0, pilot.getVelocity().getY());

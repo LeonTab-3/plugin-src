@@ -4,6 +4,10 @@ Advancements give experience and diamonds, hard ones more than easy ones.
 
 **[Download AdvancementRewards.jar](https://github.com/LeonTab-3/plugin-src/releases/download/AdvancementRewards-v1.0/AdvancementRewards.jar)** · Category: Economy & Rewards
 
+## How it works
+
+Players do not have to do anything. Each advancement of the game pays once, and the config.yml says how many diamonds the easy, the harder and the hardest ones are worth.
+
 ## Installation
 
 1. Put `AdvancementRewards.jar` into the `plugins` folder of your server.

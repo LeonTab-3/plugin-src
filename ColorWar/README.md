@@ -4,6 +4,10 @@ Two teams paint the floor by walking over it. Who has more of it at the end wins
 
 **[Download ColorWar.jar](https://github.com/LeonTab-3/plugin-src/releases/download/ColorWar-v1.0/ColorWar.jar)** · Category: Minigames & Events
 
+## How it works
+
+Fly to a free place in the air and use `/colorwar arena` to build the floor. Players join with `/colorwar`, and `/colorwar start` splits them into two teams. Everybody paints the blocks they walk over, also those of the other team. After 90 seconds the team with more blocks wins.
+
 ## Installation
 
 1. Put `ColorWar.jar` into the `plugins` folder of your server.

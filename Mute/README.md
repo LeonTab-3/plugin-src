@@ -4,6 +4,10 @@ Silences single players for some time, or the whole chat.
 
 **[Download Mute.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Mute-v1.0/Mute.jar)** · Category: Staff & Server
 
+## How it works
+
+`/mute <player> 10m` takes the chat away from a player for ten minutes, also the private messages. `/unmute` ends it early. `/mutechat` closes the chat for everybody but the team until you use it again.
+
 ## Installation
 
 1. Put `Mute.jar` into the `plugins` folder of your server.

@@ -22,7 +22,7 @@ Write down what you did today. Only you can read your diary.
 
 | Command | What it does | Usage |
 |---|---|---|
-| `/diary` | 0 Shows your last days, or saves the text behind it | `/diary` |
+| `/diary` | Shows your last days, or saves what you write behind it | `/diary or /diary <text>` |
 
 ## Configuration
 

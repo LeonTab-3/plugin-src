@@ -47,4 +47,17 @@ class RedstoneLimitPluginTest {
         server.getScheduler().performTicks(200);
         assertEquals(15, change(1, 0, 15));
     }
+
+    @Test
+    void slowClocksGoOn() {
+        for (int second = 0; second < 30; second++) {
+            for (int i = 0; i < 5; i++) {
+                assertEquals(15, change(1, 0, 15));
+                change(1, 15, 0);
+            }
+            assertEquals(7, change(1, 7, 7));
+            server.getScheduler().performTicks(20);
+        }
+        assertNull(player.nextMessage());
+    }
 }

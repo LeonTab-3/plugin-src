@@ -4,6 +4,10 @@ Players run faster on paths and roads.
 
 **[Download FastRoads.jar](https://github.com/LeonTab-3/plugin-src/releases/download/FastRoads-v1.0/FastRoads.jar)** · Category: World & Survival
 
+## How it works
+
+Make a path with a shovel and run on it. You are faster until you leave it. The config.yml can have more blocks, each with its own speed.
+
 ## Installation
 
 1. Put `FastRoads.jar` into the `plugins` folder of your server.

@@ -64,6 +64,7 @@ public class RedLightPlugin extends JavaPlugin implements Listener {
         reward = parseReward(getConfig().getString("reward", "DIAMOND 3"));
         // The worlds of other plugins are only loaded after all plugins have started
         getServer().getScheduler().runTask(this, () -> {
+            reloadConfig(); // A place in a world that was not there yet is missing
             start = getConfig().getLocation("start");
             finish = getConfig().getLocation("finish");
         });

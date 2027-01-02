@@ -4,6 +4,10 @@ Meteors full of ore fall from the sky.
 
 **[Download Meteor.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Meteor-v1.0/Meteor.jar)** · Category: World & Survival
 
+## How it works
+
+Every hour a meteor lands not too far from a player, and the chat says where. It is made of magma with ore inside, so go and dig. It never destroys buildings. `/meteor` lets one fall at once.
+
 ## Installation
 
 1. Put `Meteor.jar` into the `plugins` folder of your server.

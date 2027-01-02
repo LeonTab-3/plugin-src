@@ -72,4 +72,17 @@ class SheepWarsPluginTest {
         assertTrue(heard(friend).contains("§6Player won Sheep Wars!"));
         assertTrue(sheep.isDead());
     }
+
+    @Test
+    void theIslandsStayWhereTheyAre() {
+        game.end();
+        PlayerMock third = server.addPlayer("Third");
+        for (PlayerMock who : List.of(player, friend, third)) {
+            who.performCommand("sheepwars");
+        }
+        player.performCommand("sheepwars start");
+        Location island = game.spawnOf(third);
+        game.fell(player);
+        assertEquals(island, game.spawnOf(third));
+    }
 }

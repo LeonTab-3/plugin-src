@@ -1,6 +1,8 @@
 """Starts a Paper server with all plugins twice and fails when one of them causes an error.
-A third server only has the plugins from PLAYED, and a player really uses them there.
-On a fourth server, two players play the minigames from GAMES against each other.
+More servers only have the plugins from PLAYED, ITEMS, WORLD, SURVIVAL, NATURE, EVENTS or
+PUZZLES, and a player really uses them there.
+On other servers, two players play the games from GAMES, MATCHES and BOARDS against each other or use TOGETHER
+and COMMUNITY.
 
 On the first start two players join, and one of them tries every command.
 The second start checks that the plugins can read the files they saved.
@@ -19,7 +21,8 @@ import zipfile
 
 import yaml
 
-PROTOCOL_LIB = "https://github.com/dmulloy2/ProtocolLib/releases/download/5.3.0/ProtocolLib.jar"
+import links
+
 START_SECONDS = 240
 # Every one has a test in play.js
 PLAYED = ["AutoReplant", "Boomerang", "BridgeEgg", "Carry", "Compactor", "DeathChest", "DoubleDoors", "DoubleJump",
@@ -31,6 +34,90 @@ PLAYED = ["AutoReplant", "Boomerang", "BridgeEgg", "Carry", "Compactor", "DeathC
 GAMES = ["AnvilRain", "BlockParty", "CaptureTheFlag", "Duel", "GunGame", "HideAndSeek", "HotPotato", "KingOfTheHill",
          "LaserTag", "MobArena", "OneArrow", "RedLight", "SnowFight", "Spleef", "Sumo", "TicTacToe", "TntRun", "Tpa",
          "Trade"]
+# Every one has a test in items.js
+ITEMS = ["AutoPlant", "Bandage", "BearTrap", "BlackHole", "Blowpipe", "CauldronWash", "ConveyorBelt", "DeathCompass",
+         "DoorCloser", "EndlessBucket", "ExplosiveBow", "FireworkWand", "FishingNet", "Flamethrower", "Flare",
+         "FrostSword", "GravityGun", "HealingTotem", "HighJump", "HomingArrows", "Jetpack", "LadderDrop", "LandMine",
+         "LightOrb", "MagicCarpet", "PaintBrush", "PhoenixFeather", "PoisonDagger", "PortableHole", "QuickStack",
+         "RecallScroll", "RemoteTnt", "RocketLauncher", "SecretDoors", "ShieldBash", "Sickle", "SlimeBoots",
+         "Slingshot", "SmokeBomb", "SneakGrow", "SplashMilk", "SpongeDry", "StickyBomb", "StormHammer", "StreetLights",
+         "SwapStick", "TeleportBow", "TeleportPads", "ThrowingKnife", "TimeStone", "Umbrella", "VampireSword",
+         "WaterGun", "Wrench"]
+# The games with a Match.java. Murder Mystery needs three players.
+MATCHES = ["Assassins", "Balloons", "Basketball", "BedRush", "BoatRace", "CakeRace", "ChickenHunt", "CoinRush",
+           "Dodgeball", "Domination", "Dropper", "FreezeTag", "GuessTheBuild", "Juggernaut", "LavaRising",
+           "LightCycles", "MazeRun", "MicroGames", "MineRace", "MiniGolf", "PigRace", "PillarsOfFortune", "PotionWars",
+           "Quake", "QuizShow", "RandomWeapons", "SheepWars", "SkyWars", "SlimeSoccer", "SpeedBuilders", "Splegg",
+           "TheBridge", "TowerRace", "TugOfWar", "WoolGather"]
+# Every one has a test in survival.js
+SURVIVAL = ["AnvilRepair", "ArmorStands", "AutoTool", "BlockText", "CampfireRest", "ChainLightning", "ChestLock",
+            "ChestSort", "Disenchanter", "Doorbells", "EnderBag", "EnergyDrink", "FoodPlus", "Holograms",
+            "HomeStone", "HotbarRows", "ItemFilter", "ItemNames", "JumpTo", "LunchBox", "NetherCoords",
+            "OreCompass", "PinLock", "PortableWorkbench", "QuickHelp", "Recycler", "RepairScroll", "SellHand",
+            "Shapes", "SignColors", "SummonStaff", "SupplyDrop", "TargetPractice", "Thirst", "TrashCan", "XpBank"]
+# Every one has a test in together.js
+TOGETHER = ["Autographs", "Bounty", "ChestLock", "ChestShop", "Cheques", "CoinFlip", "Clans", "Doorbells",
+            "Friends", "Gifts", "InvisibilityCloak", "InvSee", "Jail", "Karma", "LifeSteal", "LocalChat", "Marry",
+            "Mute", "Nicknames", "Parry", "Party", "PrivateMessages", "PvpToggle", "Revenge", "SafeZones",
+            "ShowItem", "TipJar", "Vanish", "Warns"]
+# Every one has a test in world.js
+WORLD = ["AnimalFeeder", "AutoCrafter", "AutoTorch", "BlockBreaker", "BlockPlacer", "BoneMealPlus", "BuildersWand",
+         "ChunkHopper", "CookingPot", "CreeperFireworks", "Decoy", "DivingHelmet", "DogWhistle", "Dreams",
+         "ElementArrows", "ExplosionHeal", "FlashBang", "FlowerCopy", "Gravestones", "HeadShots", "HotFurnaces",
+         "HotSprings", "IceSkates", "InvisArrow", "KeepLevels", "LeashAll", "LightningGlass", "MinersHelmet",
+         "MirrorBuild", "MobStack", "NightGoggles", "NoteTuner", "PaintingSwitch", "PearlRider", "PetRevive", "Pets",
+         "Portals", "PowerGloves", "QuickEdit", "QuickSoup", "RopeBridge", "RottenLeather", "Ruler", "SafeItems",
+         "SeedBag", "ShopKeepers", "ShulkerOpen", "Sprinkler", "Tornado", "TrainStops", "Turret", "VillagerTalk",
+         "VillagerTools", "VoidSaver", "WarpSigns", "WirelessRedstone"]
+# Every one has a test in nature.js
+NATURE = ["AntiGrief", "Back", "Backpack", "Bleeding", "BoatHome", "BodyHeat", "CaveIns", "CheapAnvil", "ChunkLoader",
+          "CustomEnchants", "DamageNumbers", "EggIncubator", "EntityLimit", "ExtraRecipes", "FastRails",
+          "FishTrap", "GoodSleep", "HealthBar", "Homes", "HorseWhistle", "LavaFishing", "LostAndFound",
+          "MobLevels", "MobRadar", "Muffler", "OreGenerator", "PathMaker", "RainbowSheep", "RedstoneLimit",
+          "SafeBeds", "SmartSpyglass", "SonarPulse", "SuperEnchants", "WeatherBottles", "WitherLock"]
+# Every one has a test in events.js
+EVENTS = ["AdvancementRewards", "BlockLog", "BloodMoon", "BossFight", "Calculator", "ChatBubbles", "ChatGuard",
+          "ChestLog", "Counting", "DropParty", "Earthquake", "EliteMobs", "Emoji", "EndlessParkour", "EntityCounter",
+          "FastModes", "Hangman", "InventoryRestore", "Jobs", "Loans", "Meteor", "MobArmor", "MobBook", "Parkour",
+          "PiggyBank", "Pinata", "Polls", "RandomDrops", "ShrinkingBorder", "SkyIsland", "StaffMode", "TimeLock",
+          "TreasureMaps", "Waypoints"]
+# Every one has a test in puzzles.js
+PUZZLES = ["BinaryPuzzle", "Blackjack", "Breakout", "CardGolf", "ColorSort", "CookieClicker", "FlappyBat", "FloodIt",
+           "Frogger", "Game2048", "GameOfLife", "GoldDigger", "HigherLower", "IceSlide", "KnightsTour", "LightsOut",
+           "Mastermind", "MatchThree", "MazeMunch", "MemoryGame", "Minesweeper", "Nonogram", "PegSolitaire",
+           "ReactionTest", "SameGame", "SimonSays", "SlidePuzzle", "SlotMachine", "Snake", "Sokoban", "SpaceInvaders",
+           "Sudoku", "TowerOfHanoi", "VideoPoker", "WhackAMole", "Yahtzee"]
+# Two players play them in boards.js
+BOARDS = ["Battleship", "Checkers", "ConnectFour", "Domineering", "DotsAndBoxes", "Gomoku", "Isolation", "Ludo",
+          "Mancala", "MiniChess", "Nim", "PigDice", "Pong", "Reversi", "RockPaperScissors", "SnakesAndLadders",
+          "ThreeMorris"]
+# Two players use them in community.js
+COMMUNITY = ["Bank", "BuyOrders", "ChatColors", "ChatRooms", "Claims", "CommunityChest", "Countdown", "Coupons",
+             "Crates", "DailyReward", "Diary", "ItemFinder", "JobBoard", "LevelRewards", "Lottery", "Mailbox", "News",
+             "PlayerWarps", "Prestige", "Ranks", "Spawn", "StockMarket", "TimeCapsule", "TodoList", "Warps"]
+TALK = ["Achievements", "Afk", "BeeInfo", "Bingo", "BlockInfo", "BlockStack", "Collections", "CommandAliases",
+        "CommandBlocker", "CommandCooldowns", "CommandCosts", "CommandSpy", "DailyDeals", "DailyQuests", "Dice",
+        "DimensionLock", "EightBall", "Emotes", "FirstWords", "FlyTime", "Giveaway", "HappyHour", "HelpOp",
+        "Horoscope", "InviteOnly", "ItemBan", "Jokes", "KillMessagePlugin", "KillStreak", "Kits", "LastStand", "LightCheck",
+        "LoginStreak", "LoveMeter", "LuckyWheel", "Mentions", "MobEggs", "Moods", "NextPlayer", "NumberGuess", "PlayerHeads",
+        "PlayerInfo", "PlayerNotes", "PvpRating", "QuietChat", "Quotes", "RareDrops", "Referral",
+        "RespawnShield", "Riddles", "RolePlay", "Roulette", "ScratchCards", "SecretChat", "Seen", "ServerGoals",
+        "ServerRules", "SpinBottle", "StaffList", "Story", "SuggestionBox", "TypingRace", "VoteKick",
+        "VoteTime", "WordChain", "WordGuess", "WouldYouRather"]
+# Nobody wants to wait three minutes for an egg in a test
+SETTINGS = {
+    "Bleeding": "chance: 100", "CaveIns": "chance: 100", "EggIncubator": "seconds: 5\nchance: 100",
+    "EliteMobs": "chance: 100", "MobArmor": "chance: 100\nmaterials: {IRON: 1}",
+    "EntityLimit": "limit: 3", "FishTrap": "percent: 100",
+    "LavaFishing": "min-seconds: 1\nmax-seconds: 1\ncatches: [QUARTZ 3]", "PathMaker": "steps: 3",
+    "RedstoneLimit": "changes: 20",
+    "Achievements": "goals: {mined: [2]}\ndiamonds: [1]", "Collections": "steps: [1]\nrewards: [3]",
+    "CommandCooldowns": "commands: {lovemeter: 30}", "CommandCosts": "commands: {horoscope: 2}",
+    "DailyQuests": "quests: [MINE GRASS_BLOCK 2 EMERALD 4]", "Giveaway": "seconds: 5", "HappyHour": "times: []",
+    "MobEggs": "chance: 100", "PlayerHeads": "chance: 100", "RareDrops": "drops: {PIG: 100 EMERALD 2}",
+    "Riddles": "minutes: 1\nriddles: [\"What has cities but no houses? = map|a map\"]",
+    "ServerGoals": "goals: [KILL 1]", "WouldYouRather": "seconds: 6",
+}
 RUN_SECONDS = 25  # Long enough for the repeating tasks of the plugins
 
 
@@ -72,7 +159,6 @@ def install_plugins(version, jars, target, only=None, part=0, parts=1):
             continue
         for command, details in (config.get("commands") or {}).items():
             commands += examples_of(command, (details or {}).get("usage", ""))
-    (target / "ProtocolLib.jar").write_bytes(fetch(PROTOCOL_LIB))
     return names, commands
 
 
@@ -93,7 +179,7 @@ def run_players(script, version, commands):
     players = subprocess.Popen(["node", ".github/scripts/" + script, version], text=True,
                                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     try:
-        output = players.communicate("\n".join(commands) + "\n", timeout=720 + len(commands))[0]
+        output = players.communicate("\n".join(commands) + "\n", timeout=1200 + len(commands))[0]
     except subprocess.TimeoutExpired:
         players.kill()
         output = players.communicate()[0]
@@ -146,6 +232,8 @@ def find_problems(lines, names):
     for name in names:
         if not any(f"[{name}] Enabling {name} " in line for line in lines):
             problems.append(f"{name} was not enabled")
+        # For example when a word in the usual config.yml does not exist in this version
+        problems += [line for line in lines if f"WARN]: [{name}] " in line and name != "Maintenance"]
     return problems
 
 
@@ -173,11 +261,26 @@ def main():
         lines = run_server(folder, version, "players.js", commands) if start == "first" else run_server(folder, version)
         problems += [f"{start} start: {problem}" for problem in find_problems(lines, names)]
 
-    for number, (script, chosen) in enumerate((("play.js", PLAYED), ("games.js", GAMES))):
+    if part == 0:
+        # The server unpacks its own classes when it starts
+        api = links.read_api(folder)
+        for jar in sorted((folder / "plugins").glob("*.jar")):
+            problems += [f"{jar.stem} uses {name}, but this version has no such thing"
+                         for name in links.missing(api, jar)]
+
+    for number, (script, chosen) in enumerate((("play.js", PLAYED), ("games.js", GAMES), ("items.js", ITEMS),
+                                                ("matches.js", MATCHES), ("world.js", WORLD),
+                                                ("survival.js", SURVIVAL), ("together.js", TOGETHER),
+                                                ("nature.js", NATURE), ("events.js", EVENTS),
+                                                ("puzzles.js", PUZZLES), ("boards.js", BOARDS),
+                                                ("community.js", COMMUNITY), ("talk.js", TALK))):
         if number % parts != part:
             continue
         folder = pathlib.Path(f"{script}-{version}")
         played = prepare(folder, version, jars, chosen)[0]
+        for name in set(played) & set(SETTINGS) if script in ("nature.js", "events.js", "talk.js") else ():
+            (folder / "plugins" / name).mkdir()
+            (folder / "plugins" / name / "config.yml").write_text(SETTINGS[name])
         problems += [f"{script}: {problem}" for problem in find_problems(run_server(folder, version, script), played)]
 
     for problem in problems[:40]:

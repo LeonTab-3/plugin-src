@@ -4,6 +4,10 @@ A dungeon event with a countdown. 🚧 Work in progress, the dungeon itself is s
 
 **[Download untitled2.jar](https://github.com/LeonTab-3/plugin-src/releases/download/untitled2-v1.0.0/untitled2.jar)** · Category: Minigames & Events
 
+## How it works
+
+This plugin is not finished. `/dungeon start` begins a countdown and `/dungeon forcestart` skips it, but the dungeon itself is still missing. Wait for a later version before you use it on a real server.
+
 ## Installation
 
 1. Put `untitled2.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ Tells the staff when somebody finds suspiciously many ores.
 
 **[Download OreAlert.jar](https://github.com/LeonTab-3/plugin-src/releases/download/OreAlert-v1.0/OreAlert.jar)** · Category: Staff & Server
 
+## How it works
+
+When a player finds many diamonds or emeralds within a few minutes, the team gets a message with the place. Nobody is punished, because it can also be luck. Have a look and decide yourself.
+
 ## Installation
 
 1. Put `OreAlert.jar` into the `plugins` folder of your server.

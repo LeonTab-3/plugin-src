@@ -4,6 +4,10 @@ Players protect their land chunk by chunk.
 
 **[Download Claims.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Claims-v1.0/Claims.jar)** · Category: Storage & Protection
 
+## How it works
+
+Stand on your land and use `/claim`. The whole chunk, 16 by 16 blocks from the bottom to the top, is yours, and nobody else can build or open anything there. Let friends build with `/claim trust <player>`. Everybody can protect nine chunks.
+
 ## Installation
 
 1. Put `Claims.jar` into the `plugins` folder of your server.

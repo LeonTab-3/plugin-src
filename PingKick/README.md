@@ -4,6 +4,10 @@ Warns players with a very slow connection and kicks them if it stays slow.
 
 **[Download PingKick.jar](https://github.com/LeonTab-3/plugin-src/releases/download/PingKick-v1.0/PingKick.jar)** · Category: Staff & Server
 
+## How it works
+
+The plugin looks at the connections every 15 seconds. Who is over 500 milliseconds gets a warning, and after four slow checks in a row the player is kicked. Both numbers are in the config.yml.
+
 ## Installation
 
 1. Put `PingKick.jar` into the `plugins` folder of your server.

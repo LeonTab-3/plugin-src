@@ -4,6 +4,10 @@ Shows when a player was here the last time.
 
 **[Download Seen.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Seen-v1.0/Seen.jar)** · Category: Staff & Server
 
+## How it works
+
+`/seen <player>` tells you when somebody was here the last time and when they came for the first time. It also knows players who are offline.
+
 ## Installation
 
 1. Put `Seen.jar` into the `plugins` folder of your server.

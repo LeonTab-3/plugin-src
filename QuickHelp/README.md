@@ -4,6 +4,10 @@ Heal, feed, repair and see in the dark.
 
 **[Download QuickHelp.jar](https://github.com/LeonTab-3/plugin-src/releases/download/QuickHelp-v1.0/QuickHelp.jar)** · Category: Staff & Server
 
+## How it works
+
+`/heal`, `/feed`, `/repair` and `/nightvision` do what they say. `/heal` and `/feed` also work with the name of another player.
+
 ## Installation
 
 1. Put `QuickHelp.jar` into the `plugins` folder of your server.

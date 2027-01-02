@@ -22,7 +22,7 @@ With no text you see your capsules. Whoever waits longer gets a small bonus: one
 
 | Command | What it does | Usage |
 |---|---|---|
-| `/capsule` | 1 Buries what you hold, for example "/capsule 7d", or opens what is ready with "open" | `/capsule` |
+| `/capsule` | Buries what you hold, or opens what is ready | `/capsule, /capsule <time, for example 7d> or /capsule open` |
 
 ## Configuration
 

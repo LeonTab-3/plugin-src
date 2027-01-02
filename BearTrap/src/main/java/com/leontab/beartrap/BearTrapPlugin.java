@@ -82,22 +82,24 @@ public class BearTrapPlugin extends JavaPlugin implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onStep(PlayerInteractEvent event) {
-        if (event.getAction() == Action.PHYSICAL && event.getClickedBlock() != null) {
-            snap(event.getClickedBlock(), event.getPlayer());
+        if (event.getAction() == Action.PHYSICAL && event.getClickedBlock() != null
+                && snap(event.getClickedBlock(), event.getPlayer())) {
+            event.setCancelled(true);
         }
     }
 
     @EventHandler(ignoreCancelled = true)
     public void onMobStep(EntityInteractEvent event) {
-        if (event.getEntity() instanceof LivingEntity mob) {
-            snap(event.getBlock(), mob);
+        if (event.getEntity() instanceof LivingEntity mob && snap(event.getBlock(), mob)) {
+            event.setCancelled(true);
         }
     }
 
-    void snap(Block block, LivingEntity victim) {
+    /** Returns true if the trap closed. The step has to be cancelled then, or the server puts the plate back. */
+    boolean snap(Block block, LivingEntity victim) {
         String owner = ownerOf(block);
         if (owner == null || owner.equals(victim.getUniqueId().toString())) {
-            return;
+            return false;
         }
         remember(block, null);
         block.setType(Material.AIR);
@@ -110,6 +112,7 @@ public class BearTrapPlugin extends JavaPlugin implements Listener {
             stuck.put(victim.getUniqueId(), System.currentTimeMillis() + seconds * 1000L);
             victim.sendMessage(ChatColor.RED + "You stepped into a bear trap!");
         }
+        return true;
     }
 
     @EventHandler(ignoreCancelled = true)

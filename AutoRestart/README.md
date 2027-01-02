@@ -4,6 +4,10 @@ Restarts the server every day and warns the players before.
 
 **[Download AutoRestart.jar](https://github.com/LeonTab-3/plugin-src/releases/download/AutoRestart-v1.0/AutoRestart.jar)** · Category: Staff & Server
 
+## How it works
+
+The server restarts every day at the times from the config.yml, and players are warned 30, 10, 5 and 1 minutes before. `/autorestart 10` restarts in ten minutes, and `/autorestart cancel` leaves the next restart out.
+
 ## Installation
 
 1. Put `AutoRestart.jar` into the `plugins` folder of your server.

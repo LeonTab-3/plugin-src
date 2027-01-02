@@ -7,6 +7,8 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Entity;
@@ -81,11 +83,22 @@ public class RocketLauncherPlugin extends JavaPlugin implements Listener {
     public void onLand(ProjectileHitEvent event) {
         if (event.getEntity().getPersistentDataContainer().has(key, PersistentDataType.BYTE)) {
             Entity shooter = event.getEntity().getShooter() instanceof Entity entity ? entity : null;
-            Location place = event.getEntity().getLocation();
+            Location place = placeOf(event);
             place.getWorld().spawnParticle(Particle.EXPLOSION_LARGE, place, 3);
             place.getWorld().playSound(place, Sound.ENTITY_GENERIC_EXPLODE, 1, 1.2f);
             explode(place, shooter);
         }
+    }
+
+    /** The rocket itself is still some blocks away when this event comes, because it is so fast. */
+    private static Location placeOf(ProjectileHitEvent event) {
+        if (event.getHitEntity() != null) {
+            return event.getHitEntity().getLocation();
+        }
+        Block block = event.getHitBlock();
+        BlockFace side = event.getHitBlockFace();
+        return block == null || side == null ? event.getEntity().getLocation()
+                : block.getRelative(side).getLocation().add(0.5, 0.5, 0.5);
     }
 
     /** Full damage in the middle and less further away. */

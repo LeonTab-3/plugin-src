@@ -46,4 +46,18 @@ class AutoTorchPluginTest {
         player.performCommand("autotorch");
         assertEquals("§eThe automatic torch is off.", player.nextMessage());
     }
+
+    @Test
+    void itPlacesTorchesAtNight() {
+        player.getWorld().setTime(18_000);
+        player.performCommand("autotorch");
+        player.setSneaking(true);
+        server.getScheduler().performTicks(40);
+        assertEquals(Material.AIR, block.getType());
+        player.setSneaking(false);
+        server.getScheduler().performTicks(40);
+        assertEquals(Material.TORCH, block.getType());
+        assertTrue(player.getInventory().contains(Material.TORCH, 2));
+        assertFalse(player.getInventory().contains(Material.TORCH, 3));
+    }
 }

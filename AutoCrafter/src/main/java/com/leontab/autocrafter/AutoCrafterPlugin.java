@@ -69,7 +69,8 @@ public class AutoCrafterPlugin extends JavaPlugin implements Listener {
             return;
         }
         Recipe recipe = Bukkit.getCraftingRecipe(pattern, block.getWorld());
-        if (recipe == null) {
+        // Fireworks and dyed armor have no fixed result
+        if (recipe == null || recipe.getResult().getType().isAir()) {
             return;
         }
         List<ItemStack> results = new ArrayList<>(List.of(recipe.getResult()));

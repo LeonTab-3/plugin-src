@@ -4,6 +4,10 @@ The more days in a row you come back, the better the reward.
 
 **[Download LoginStreak.jar](https://github.com/LeonTab-3/plugin-src/releases/download/LoginStreak-v1.0/LoginStreak.jar)** · Category: Economy & Rewards
 
+## How it works
+
+Join every day. On some days of the row you get a reward, and it gets better and better. Whoever misses a day begins again. `/streak` shows your row.
+
 ## Installation
 
 1. Put `LoginStreak.jar` into the `plugins` folder of your server.

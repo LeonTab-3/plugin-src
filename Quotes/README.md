@@ -4,6 +4,10 @@ Save the funniest sentences of your players and read them again later.
 
 **[Download Quotes.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Quotes-v1.0/Quotes.jar)** · Category: Chat & Social
 
+## How it works
+
+Somebody wrote something funny? `/quote save <player>` keeps their last message. `/quote` shows a random one, and `/quote <player>` one of that player.
+
 ## Installation
 
 1. Put `Quotes.jar` into the `plugins` folder of your server.

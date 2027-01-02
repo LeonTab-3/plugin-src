@@ -4,6 +4,10 @@ Runs commands at fixed times or again and again.
 
 **[Download CommandPlanner.jar](https://github.com/LeonTab-3/plugin-src/releases/download/CommandPlanner-v1.0/CommandPlanner.jar)** · Category: Staff & Server
 
+## How it works
+
+Write lines into the config.yml. `18:00 say Good evening` runs every day at that time, and `30m save-all` runs every 30 minutes. The console runs them, so they may do everything.
+
 ## Installation
 
 1. Put `CommandPlanner.jar` into the `plugins` folder of your server.

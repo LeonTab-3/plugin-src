@@ -8,6 +8,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class GoodSleepPluginTest {
@@ -37,5 +39,16 @@ class GoodSleepPluginTest {
         assertEquals(20, player.getHealth());
         assertTrue(player.hasPotionEffect(PotionEffectType.SPEED));
         assertEquals("§eGood morning! You slept well.", player.nextMessage());
+    }
+
+    @Test
+    void wrongEffectsAreLeftOut() {
+        plugin.getConfig().set("effects", List.of("BANANA 10 1", "SPEED 60", "SPEED 0 1", "REGENERATION 10 2"));
+        plugin.getConfig().set("heal", false);
+        player.setHealth(5);
+        plugin.wakeUp(player, 23_500);
+        assertEquals(5, player.getHealth());
+        assertFalse(player.hasPotionEffect(PotionEffectType.SPEED));
+        assertEquals(1, player.getPotionEffect(PotionEffectType.REGENERATION).getAmplifier());
     }
 }

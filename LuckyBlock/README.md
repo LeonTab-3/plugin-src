@@ -4,6 +4,10 @@ Blocks that contain luck or trouble.
 
 **[Download LuckyBlock.jar](https://github.com/LeonTab-3/plugin-src/releases/download/LuckyBlock-v1.0/LuckyBlock.jar)** · Category: Abilities, Gems & Items
 
+## How it works
+
+Craft one from eight gold ingots around a dropper, place it and break it. You get loot, good effects or a small disaster. The config.yml says what can happen and how often.
+
 ## Installation
 
 1. Put `LuckyBlock.jar` into the `plugins` folder of your server.

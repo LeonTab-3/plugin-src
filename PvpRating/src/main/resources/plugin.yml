@@ -6,5 +6,5 @@ description: Every player has a rating like in chess. Beating strong players cou
 author: LeonTabasco
 commands:
   rating:
-    description: 1 Shows your rating, the one of somebody else or the best ones with "top"
-    usage: "/rating"
+    description: Shows your rating, the one of somebody else or the best ones
+    usage: "/rating, /rating <player> or /rating top"

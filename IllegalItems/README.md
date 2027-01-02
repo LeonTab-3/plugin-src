@@ -4,6 +4,10 @@ Finds items with impossible enchantments or stacks and repairs them.
 
 **[Download IllegalItems.jar](https://github.com/LeonTab-3/plugin-src/releases/download/IllegalItems-v1.0/IllegalItems.jar)** · Category: Staff & Server
 
+## How it works
+
+The plugin looks at the items of the players again and again. Impossible enchantments and too big stacks are made normal, and items such as bedrock are taken away. The config.yml says what is allowed.
+
 ## Installation
 
 1. Put `IllegalItems.jar` into the `plugins` folder of your server.

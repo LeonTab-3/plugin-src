@@ -1,0 +1,37 @@
+# The time for one word
+build-seconds: 90
+words:
+  - house
+  - tree
+  - car
+  - ship
+  - castle
+  - bridge
+  - flower
+  - snake
+  - robot
+  - rocket
+  - apple
+  - sword
+  - fish
+  - bed
+  - chair
+  - train
+  - heart
+  - cake
+  - tower
+  - snowman
+  - mushroom
+  - airplane
+  - spider
+  - dragon
+  - pizza
+  - umbrella
+  - table
+  - lamp
+  - crown
+  - key
+# The longest time of a round
+seconds: 3600
+# For the winner
+reward: "DIAMOND 5"

@@ -32,7 +32,10 @@ public class HealingTotemPlugin extends JavaPlugin implements Listener {
                 .craftedFrom(1, "GTG", " G ", " F ", Map.of('G', Material.GOLD_INGOT, 'T', Material.GHAST_TEAR, 'F',
                         Material.OAK_FENCE));
         new RightClick(this, totem, 1, player -> {
-            player.getInventory().removeItem(totem.create(1));
+            // The one in the hand, also if somebody gave it another name
+            ItemStack hand = player.getInventory().getItemInMainHand();
+            hand.setAmount(hand.getAmount() - 1);
+            player.getInventory().setItemInMainHand(hand.getAmount() > 0 ? hand : null);
             place(player.getLocation());
         });
         getServer().getPluginManager().registerEvents(this, this);

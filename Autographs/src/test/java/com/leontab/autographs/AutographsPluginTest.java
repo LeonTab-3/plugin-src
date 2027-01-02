@@ -48,4 +48,16 @@ class AutographsPluginTest {
         star.performCommand("autograph accept");
         assertEquals("§cNobody has asked you.", star.nextMessage());
     }
+
+    @Test
+    void badRequestsAreRefused() {
+        player.performCommand("autograph Player");
+        assertEquals("§cAsk another player who is online.", player.nextMessage());
+        player.getInventory().setItemInMainHand(null);
+        player.performCommand("autograph Star");
+        assertEquals("§cHold the item for the autograph.", player.nextMessage());
+        star.performCommand("autograph accept");
+        assertEquals("§cPlayer holds nothing.", star.nextMessage());
+        assertNull(player.nextMessage());
+    }
 }

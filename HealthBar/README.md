@@ -4,6 +4,10 @@ Shows how much health is left when you hit somebody.
 
 **[Download HealthBar.jar](https://github.com/LeonTab-3/plugin-src/releases/download/HealthBar-v1.0/HealthBar.jar)** · Category: PvP & Combat
 
+## How it works
+
+Hit a monster, an animal or a player, and you see above your hotbar how many hearts it has left.
+
 ## Installation
 
 1. Put `HealthBar.jar` into the `plugins` folder of your server.

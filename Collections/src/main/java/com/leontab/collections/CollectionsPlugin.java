@@ -3,6 +3,8 @@ package com.leontab.collections;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.block.data.Ageable;
+import org.bukkit.block.data.BlockData;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -83,17 +85,26 @@ public class CollectionsPlugin extends JavaPlugin implements Listener {
         }
     }
 
+    /** A young plant gives back what was planted, so it would count again and again. */
+    static boolean isYoung(BlockData data) {
+        return data instanceof Ageable plant && plant.getMaximumAge() < 15 && plant.getAge() < plant.getMaximumAge();
+    }
+
     // Only things that come fresh out of the world count, so throwing items around does not help
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onDrop(BlockDropItemEvent event) {
-        if (!placed.remove(event.getBlock())) {
+        if (!placed.remove(event.getBlock()) && !isYoung(event.getBlockState().getBlockData())) {
             event.getItems().forEach(item -> add(event.getPlayer(), item.getItemStack()));
         }
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onPlace(BlockPlaceEvent event) {
-        if (event.getBlock().getType().isOccluding() || KINDS.contains(event.getBlock().getType())) {
+        Material type = event.getBlock().getType();
+        if (type == Material.WHEAT || type == Material.NETHER_WART) {
+            return; // They grow before they are harvested
+        }
+        if (type.isOccluding() || KINDS.contains(type)) {
             placed.add(event.getBlock());
         }
     }

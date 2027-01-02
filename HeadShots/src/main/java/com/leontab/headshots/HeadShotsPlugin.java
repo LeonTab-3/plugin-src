@@ -10,6 +10,9 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.util.BoundingBox;
+import org.bukkit.util.RayTraceResult;
+import org.bukkit.util.Vector;
 
 public class HeadShotsPlugin extends JavaPlugin implements Listener {
 
@@ -24,6 +27,12 @@ public class HeadShotsPlugin extends JavaPlugin implements Listener {
         return arrowY >= feetY + eyeHeight - 0.25;
     }
 
+    /** Where the arrow goes into the body. At the hit it is still up to three blocks in front of it. */
+    static double heightOf(Vector arrow, Vector speed, BoundingBox body) {
+        RayTraceResult hit = body.clone().expand(0.3).rayTrace(arrow, speed, speed.length() + 1);
+        return hit == null ? arrow.getY() : hit.getHitPosition().getY();
+    }
+
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onHit(EntityDamageByEntityEvent event) {
         if (!(event.getDamager() instanceof Projectile arrow) || !(arrow.getShooter() instanceof Player shooter)
@@ -31,7 +40,10 @@ public class HeadShotsPlugin extends JavaPlugin implements Listener {
                 || !(victim instanceof Player) && !getConfig().getBoolean("monsters", true)) {
             return;
         }
-        if (isHead(arrow.getLocation().getY(), victim.getLocation().getY(), victim.getEyeHeight())) {
+        boolean isFlying = arrow.getVelocity().lengthSquared() > 0.01;
+        double height = !isFlying ? arrow.getLocation().getY()
+                : heightOf(arrow.getLocation().toVector(), arrow.getVelocity(), victim.getBoundingBox());
+        if (isHead(height, victim.getLocation().getY(), victim.getEyeHeight())) {
             event.setDamage(event.getDamage() * Math.max(1, getConfig().getDouble("multiplier", 1.5)));
             shooter.sendMessage(ChatColor.GOLD + "Headshot!");
             shooter.playSound(shooter.getLocation(), Sound.ENTITY_ARROW_HIT_PLAYER, 1, 0.5f);

@@ -4,6 +4,10 @@ Zones without fights, monsters or building, for example around the spawn.
 
 **[Download SafeZones.jar](https://github.com/LeonTab-3/plugin-src/releases/download/SafeZones-v1.0/SafeZones.jar)** · Category: Storage & Protection
 
+## How it works
+
+Stand in the middle and use `/safezone create spawn 50`. Nobody can fight, build or be attacked by monsters within 50 blocks. Allow single things again with `/safezone toggle spawn pvp`, or `build` and `monsters`.
+
 ## Installation
 
 1. Put `SafeZones.jar` into the `plugins` folder of your server.

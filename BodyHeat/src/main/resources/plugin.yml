@@ -1,0 +1,10 @@
+name: BodyHeat
+version: '1.0'
+main: com.leontab.bodyheat.BodyHeatPlugin
+api-version: '1.20'
+description: It gets cold in the snow and hot in the desert. Dress warmly, or find a fire.
+author: LeonTabasco
+commands:
+  bodyheat:
+    description: Shows how warm you are
+    usage: "/bodyheat"

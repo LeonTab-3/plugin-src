@@ -1,7 +1,10 @@
 package com.leontab.explosivebow;
 
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Entity;
@@ -59,8 +62,19 @@ public class ExplosiveBowPlugin extends JavaPlugin implements Listener {
         arrow.getPersistentDataContainer().remove(arrowKey);
         float power = (float) Math.max(0, Math.min(10, getConfig().getDouble("power", 2)));
         Entity shooter = arrow.getShooter() instanceof Entity entity ? entity : arrow;
-        arrow.getWorld().createExplosion(arrow.getLocation(), power, false,
+        arrow.getWorld().createExplosion(placeOf(event), power, false,
                 getConfig().getBoolean("break-blocks", false), shooter);
         arrow.remove();
+    }
+
+    /** The arrow itself is still up to three blocks away when this event comes, because it is so fast. */
+    private static Location placeOf(ProjectileHitEvent event) {
+        if (event.getHitEntity() != null) {
+            return event.getHitEntity().getLocation();
+        }
+        Block block = event.getHitBlock();
+        BlockFace side = event.getHitBlockFace();
+        return block == null || side == null ? event.getEntity().getLocation()
+                : block.getRelative(side).getLocation().add(0.5, 0.5, 0.5);
     }
 }

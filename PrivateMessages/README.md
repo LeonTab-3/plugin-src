@@ -4,6 +4,10 @@ Write private messages, answer quickly and ignore players.
 
 **[Download PrivateMessages.jar](https://github.com/LeonTab-3/plugin-src/releases/download/PrivateMessages-v1.0/PrivateMessages.jar)** · Category: Chat & Social
 
+## How it works
+
+`/msg <player> <text>` writes to one player, and `/r <text>` answers the last message. `/ignore <player>` hides the messages of somebody, and the same command shows them again.
+
 ## Installation
 
 1. Put `PrivateMessages.jar` into the `plugins` folder of your server.

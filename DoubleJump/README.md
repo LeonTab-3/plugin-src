@@ -4,6 +4,10 @@ Jump a second time in the air.
 
 **[Download DoubleJump.jar](https://github.com/LeonTab-3/plugin-src/releases/download/DoubleJump-v1.0/DoubleJump.jar)** · Category: Abilities, Gems & Items
 
+## How it works
+
+Use `/doublejump`, jump and press the jump key again in the air. You fly a bit forward, and the landing does not hurt. After three seconds you can do it again.
+
 ## Installation
 
 1. Put `DoubleJump.jar` into the `plugins` folder of your server.

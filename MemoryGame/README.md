@@ -4,6 +4,10 @@ Find all pairs. The menu only shows two items at a time.
 
 **[Download MemoryGame.jar](https://github.com/LeonTab-3/plugin-src/releases/download/MemoryGame-v1.0/MemoryGame.jar)** · Category: Minigames & Events
 
+## How it works
+
+`/memory` shows hidden items. Click two of them. If they are the same, they stay open, otherwise remember where they were. Find all pairs with as few tries as possible.
+
 ## Installation
 
 1. Put `MemoryGame.jar` into the `plugins` folder of your server.

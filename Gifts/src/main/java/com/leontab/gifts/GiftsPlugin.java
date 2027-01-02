@@ -72,7 +72,8 @@ public class GiftsPlugin extends JavaPlugin implements Listener {
     @EventHandler
     public void onClick(PlayerInteractEvent event) {
         ItemStack item = event.getItem();
-        if (item == null || item.getType() != Material.RED_SHULKER_BOX || !item.hasItemMeta()) {
+        // Somebody could have dyed the box, so the color says nothing
+        if (item == null || !item.hasItemMeta()) {
             return;
         }
         PersistentDataContainer saved = item.getItemMeta().getPersistentDataContainer();

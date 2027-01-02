@@ -4,6 +4,10 @@ Two teams, two flags. Steal the other flag and bring it home.
 
 **[Download CaptureTheFlag.jar](https://github.com/LeonTab-3/plugin-src/releases/download/CaptureTheFlag-v1.0/CaptureTheFlag.jar)** · Category: Minigames & Events
 
+## How it works
+
+Stand at two places and use `/ctf setflag red` and `/ctf setflag blue`. Players join with `/ctf`, and `/ctf start` splits them into two teams. Touch the other flag to take it and bring it to your own one. Three times win.
+
 ## Installation
 
 1. Put `CaptureTheFlag.jar` into the `plugins` folder of your server.

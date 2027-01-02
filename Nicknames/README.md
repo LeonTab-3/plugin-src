@@ -4,6 +4,10 @@ Choose a colored name for the chat.
 
 **[Download Nicknames.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Nicknames-v1.0/Nicknames.jar)** · Category: Chat & Social
 
+## How it works
+
+`/nick &6Leo` gives you a colored name in the chat, and `/nick off` takes it away. Nobody can take the name of somebody else. `/realname` shows who is behind a nickname.
+
 ## Installation
 
 1. Put `Nicknames.jar` into the `plugins` folder of your server.

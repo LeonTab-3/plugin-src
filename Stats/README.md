@@ -4,6 +4,10 @@ Shows how well you play: kills, deaths, blocks and more.
 
 **[Download Stats.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Stats-v1.0/Stats.jar)** · Category: Staff & Server
 
+## How it works
+
+`/stats` opens a menu with your kills, deaths, blocks, distance and more. `/stats <player>` shows somebody else. Most numbers come from the game itself, so they also count the time before this plugin.
+
 ## Installation
 
 1. Put `Stats.jar` into the `plugins` folder of your server.

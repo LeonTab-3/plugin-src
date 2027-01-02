@@ -6,9 +6,11 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.event.server.PluginDisableEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
@@ -27,7 +29,7 @@ abstract class Menu implements InventoryHolder {
     }
 
     static void register(JavaPlugin plugin) {
-        plugin.getServer().getPluginManager().registerEvents(new Clicks(), plugin);
+        plugin.getServer().getPluginManager().registerEvents(new Clicks(plugin), plugin);
     }
 
     /** Only slots of the menu itself get here. */
@@ -56,12 +58,20 @@ abstract class Menu implements InventoryHolder {
 
     private static class Clicks implements Listener {
 
+        private final JavaPlugin plugin;
+
+        private Clicks(JavaPlugin plugin) {
+            this.plugin = plugin;
+        }
+
         @EventHandler
         public void onClick(InventoryClickEvent event) {
             if (event.getInventory().getHolder() instanceof Menu menu) {
                 event.setCancelled(true);
                 int slot = event.getRawSlot();
-                if (slot >= 0 && slot < menu.inventory.getSize() && event.getWhoClicked() instanceof Player player) {
+                // Two fast clicks are reported as two clicks and a double click. Without this they would be three.
+                if (event.getClick() != ClickType.DOUBLE_CLICK && slot >= 0 && slot < menu.inventory.getSize()
+                        && event.getWhoClicked() instanceof Player player) {
                     menu.click(player, slot, event.isRightClick());
                 }
             }
@@ -78,6 +88,20 @@ abstract class Menu implements InventoryHolder {
         public void onClose(InventoryCloseEvent event) {
             if (event.getInventory().getHolder() instanceof Menu menu && event.getPlayer() instanceof Player player) {
                 menu.close(player);
+            }
+        }
+
+        /** An open menu would stay without a game, and nobody would get back what is in it. */
+        @EventHandler
+        public void onDisable(PluginDisableEvent event) {
+            if (!event.getPlugin().equals(plugin)) {
+                return;
+            }
+            for (Player player : List.copyOf(Bukkit.getOnlinePlayers())) {
+                Inventory open = player.getOpenInventory().getTopInventory();
+                if (open != null && open.getHolder() instanceof Menu) {
+                    player.closeInventory();
+                }
             }
         }
     }

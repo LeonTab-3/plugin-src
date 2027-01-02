@@ -4,6 +4,10 @@ Save places and let an arrow show you the way.
 
 **[Download Waypoints.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Waypoints-v1.0/Waypoints.jar)** · Category: Teleport & Travel
 
+## How it works
+
+`/waypoint add home` saves where you are. Later `/waypoint go home` shows an arrow and the distance above your hotbar, and you walk there yourself. `/waypoint stop` hides it.
+
 ## Installation
 
 1. Put `Waypoints.jar` into the `plugins` folder of your server.

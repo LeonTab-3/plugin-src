@@ -4,6 +4,10 @@ Swap two gems so that three of the same kind stand in a row. You have 20 moves.
 
 **[Download MatchThree.jar](https://github.com/LeonTab-3/plugin-src/releases/download/MatchThree-v1.0/MatchThree.jar)** · Category: Minigames & Events
 
+## How it works
+
+Click two gems next to each other to swap them. Three or more of the same kind in a row disappear and give points, and the gems above fall down. You have 20 moves.
+
 ## Installation
 
 1. Put `MatchThree.jar` into the `plugins` folder of your server.

@@ -11,6 +11,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class FortuneCookiesPluginTest {
@@ -44,6 +46,14 @@ class FortuneCookiesPluginTest {
         eat(Material.COOKIE);
         assertTrue(player.nextMessage().startsWith("§6There is a message in the cookie: §o"));
         plugin.getConfig().set("chance", 0);
+        eat(Material.COOKIE);
+        assertNull(player.nextMessage());
+    }
+
+    @Test
+    void noMessagesAreNoProblem() {
+        plugin.getConfig().set("chance", 100);
+        plugin.getConfig().set("messages", List.of());
         eat(Material.COOKIE);
         assertNull(player.nextMessage());
     }

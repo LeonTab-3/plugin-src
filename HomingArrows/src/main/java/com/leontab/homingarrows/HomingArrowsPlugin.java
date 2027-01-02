@@ -37,7 +37,7 @@ public class HomingArrowsPlugin extends JavaPlugin implements Listener {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onShoot(EntityShootBowEvent event) {
         if (event.getEntity() instanceof Player && bow.is(event.getBow())) {
-            follow(event.getProjectile(), 60);
+            follow(event.getProjectile(), 120);
         }
     }
 
@@ -53,12 +53,14 @@ public class HomingArrowsPlugin extends JavaPlugin implements Listener {
                 Vector way = target.getLocation().clone().add(0, 1,
                         0).toVector().subtract(arrow.getLocation().toVector());
                 double turn = Math.max(0, Math.min(1, getConfig().getDouble("turn", 0.3)));
-                arrow.setVelocity(turned(arrow.getVelocity(), way, turn));
+                // A fast arrow would fly past the target in the last moment
+                boolean isClose = way.length() < arrow.getVelocity().length() * 2;
+                arrow.setVelocity(turned(arrow.getVelocity(), way, turn > 0 && isClose ? 1 : turn));
             }
             if (stepsLeft > 0) {
                 follow(arrow, stepsLeft - 1);
             }
-        }, 2);
+        }, 1);
     }
 
     LivingEntity target(Entity arrow) {

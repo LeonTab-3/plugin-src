@@ -7,8 +7,10 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.BlockFace;
 import org.bukkit.event.block.Action;
+import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
+import org.bukkit.event.player.PlayerToggleSneakEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -58,5 +60,18 @@ class MagicCarpetPluginTest {
         click();
         assertEquals(Material.AIR, at(5, 39));
         assertEquals(Material.STONE, at(6, 39));
+    }
+
+    @Test
+    void nobodyMinesTheGlass() {
+        player.performCommand("magiccarpet");
+        player.setLocation(new Location(player.getWorld(), 0.5, 40, 0.5));
+        click();
+        BlockBreakEvent event = new BlockBreakEvent(player.getWorld().getBlockAt(0, 39, 0), player);
+        server.getPluginManager().callEvent(event);
+        assertTrue(event.isCancelled());
+        server.getPluginManager().callEvent(new PlayerToggleSneakEvent(player, true));
+        assertEquals(Material.AIR, at(0, 39));
+        assertEquals(Material.PURPLE_STAINED_GLASS, at(0, 38));
     }
 }

@@ -4,6 +4,10 @@ Become invisible for other players.
 
 **[Download Vanish.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Vanish-v1.0/Vanish.jar)** · Category: Staff & Server
 
+## How it works
+
+`/vanish` makes you invisible for all players, also in the player list. Use it again to come back. It stays on when you join again.
+
 ## Installation
 
 1. Put `Vanish.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ A craftable glider that carries falling players through the air.
 
 **[Download Glider.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Glider-v1.0/Glider.jar)** · Category: Teleport & Travel
 
+## How it works
+
+Craft it from three leather above a stick, a feather and another stick. Jump from somewhere high with the glider in your hand, and you fly forward and sink slowly. `/glider` shows the recipe.
+
 ## Installation
 
 1. Put `Glider.jar` into the `plugins` folder of your server.

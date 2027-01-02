@@ -1,5 +1,6 @@
 package com.leontab.flashbang;
 
+import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -46,7 +47,7 @@ public class FlashBangPlugin extends JavaPlugin implements Listener {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onThrow(ProjectileLaunchEvent event) {
         if (event.getEntity() instanceof Snowball ball && ball.getShooter() instanceof Player player
-                && bomb.is(player.getInventory().getItemInMainHand())) {
+                && (bomb.is(ball.getItem()) || bomb.is(player.getInventory().getItemInMainHand()))) {
             ball.getPersistentDataContainer().set(key, PersistentDataType.BYTE, (byte) 1);
         }
     }
@@ -55,7 +56,9 @@ public class FlashBangPlugin extends JavaPlugin implements Listener {
     public void onLand(ProjectileHitEvent event) {
         if (event.getEntity().getPersistentDataContainer().has(key, PersistentDataType.BYTE)) {
             Location place = event.getEntity().getLocation();
-            place.getWorld().spawnParticle(Particle.FLASH, place, 3);
+            // Since 1.21.9 the flash needs a color
+            Color color = Particle.FLASH.getDataType() == Color.class ? Color.WHITE : null;
+            place.getWorld().spawnParticle(Particle.FLASH, place, 3, color);
             place.getWorld().playSound(place, Sound.ENTITY_FIREWORK_ROCKET_LARGE_BLAST, 2, 1.5f);
             blind(place);
         }

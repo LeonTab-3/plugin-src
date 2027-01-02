@@ -5,8 +5,11 @@ import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
 import org.bukkit.Material;
 import org.bukkit.block.BlockFace;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.EntityType;
 import org.bukkit.event.Event;
 import org.bukkit.event.block.Action;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
@@ -56,5 +59,19 @@ class PiggyBankPluginTest {
         assertFalse(player.getInventory().contains(Material.PIG_SPAWN_EGG));
         player.performCommand("piggybank smash");
         assertEquals("§cHold a piggy bank.", player.nextMessage());
+    }
+
+    @Test
+    void stacksAreNotFilled() {
+        ItemStack two = player.getInventory().getItemInMainHand();
+        two.setAmount(2);
+        player.getInventory().setItemInMainHand(two);
+        click();
+        assertEquals("§cHold only one piggy bank.", player.nextMessage());
+        assertEquals(3, Diamonds.count(player));
+        Entity pig = player.getWorld().spawnEntity(player.getLocation(), EntityType.PIG);
+        PlayerInteractEntityEvent event = new PlayerInteractEntityEvent(player, pig, EquipmentSlot.HAND);
+        server.getPluginManager().callEvent(event);
+        assertTrue(event.isCancelled());
     }
 }

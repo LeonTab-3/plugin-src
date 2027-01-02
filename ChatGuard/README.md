@@ -4,6 +4,10 @@ Stops shouting, repeated messages and advertising in the chat.
 
 **[Download ChatGuard.jar](https://github.com/LeonTab-3/plugin-src/releases/download/ChatGuard-v1.0/ChatGuard.jar)** · Category: Chat & Social
 
+## How it works
+
+Messages that are mostly capital letters become small, the same message cannot be sent twice in a row, and links are blocked. Every part has its own setting.
+
 ## Installation
 
 1. Put `ChatGuard.jar` into the `plugins` folder of your server.

@@ -54,4 +54,14 @@ class PathMakerPluginTest {
         walk(50);
         assertEquals(Material.DIRT_PATH, grass.getType());
     }
+
+    @Test
+    void flyingLeavesNoTraces() {
+        Block grass = player.getWorld().getBlockAt(0, 20, 0);
+        grass.setType(Material.GRASS_BLOCK);
+        player.setAllowFlight(true);
+        player.setFlying(true);
+        walk(40);
+        assertEquals(Material.GRASS_BLOCK, grass.getType());
+    }
 }

@@ -4,6 +4,10 @@ Shoot others with a laser. Nobody gets hurt, but every hit is a point.
 
 **[Download LaserTag.jar](https://github.com/LeonTab-3/plugin-src/releases/download/LaserTag-v1.0/LaserTag.jar)** · Category: Minigames & Events
 
+## How it works
+
+Players join with `/lasertag`, and `/lasertag start` gives everybody a laser. Right-click to shoot. Who was hit has to wait three seconds. Nobody gets hurt, and the most hits win.
+
 ## Installation
 
 1. Put `LaserTag.jar` into the `plugins` folder of your server.

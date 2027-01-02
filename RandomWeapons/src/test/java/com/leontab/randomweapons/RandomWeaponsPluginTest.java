@@ -62,4 +62,14 @@ class RandomWeaponsPluginTest {
         game.died(friend, player);
         assertEquals(List.of("§cPlayer killed Friend.", "§a1 of 10 points."), heard(player));
     }
+
+    @Test
+    void tenKillsWin() {
+        for (int i = 0; i < 10; i++) {
+            assertTrue(game.isRunning());
+            game.died(friend, player);
+        }
+        assertFalse(game.isRunning());
+        assertTrue(heard(friend).contains("§6Player won Random Weapons!"));
+    }
 }

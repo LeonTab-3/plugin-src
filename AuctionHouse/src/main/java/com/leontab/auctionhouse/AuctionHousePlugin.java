@@ -11,6 +11,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
@@ -125,7 +126,8 @@ public class AuctionHousePlugin extends JavaPlugin implements Listener {
             return;
         }
         event.setCancelled(true);
-        if (!(event.getWhoClicked() instanceof Player player)) {
+        // Two fast clicks are reported as two clicks and a double click, which would buy the next offer as well
+        if (!(event.getWhoClicked() instanceof Player player) || event.getClick() == ClickType.DOUBLE_CLICK) {
             return;
         }
         // Slots of the player's own inventory have higher numbers than those of the menu

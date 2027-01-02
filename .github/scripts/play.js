@@ -1,85 +1,9 @@
 // A player tries the plugins that the unit tests cannot cover, because those need real physics and real mobs.
-const mineflayer = require('mineflayer')
-const { Vec3 } = require('vec3')
-
-const version = process.argv[2]
-const GROUND = -59 // Where somebody stands in the flat world
-const wait = millis => new Promise(resolve => setTimeout(resolve, millis))
-let bot
-
-async function run (command) {
-  bot.chat('/' + command)
-  await wait(300)
-}
-
-/** Asks the server, for example: block 1 2 3 stone */
-async function isTrue (condition) {
-  const answer = bot.awaitMessage(/Test (passed|failed)/i)
-  bot.chat(`/execute if ${condition}`)
-  const text = await Promise.race([answer, wait(5000)])
-  if (text === undefined) throw new Error('The server did not answer: ' + condition)
-  return /passed/i.test(text)
-}
-
-/** Whether the server finds an entity like this. */
-async function exists (selector) {
-  return isTrue('entity ' + selector)
-}
-
-async function expect (selector, message) {
-  for (let i = 0; i < 10; i++) {
-    if (await exists(selector)) return
-    await wait(300)
-  }
-  throw new Error(message)
-}
-
-async function goTo (x, y, z) {
-  await run(`tp Tester ${x} ${y} ${z} 0 0`)
-  await wait(700) // The blocks have to arrive
-}
-
-/** Gives an item and holds it. The old and the new versions write its data differently. */
-async function give (item, oldData = '', newData = '') {
-  await run('clear Tester')
-  await run(`give Tester ${item}${version.startsWith('1.20') ? oldData : newData}`)
-  bot.setQuickBarSlot(0)
-  await wait(300)
-  if (!bot.heldItem) throw new Error('The item did not arrive')
-}
-
-/** Gives an item that the plugin recognizes by this mark. */
-async function giveMarked (item, mark, value = '1b') {
-  const values = `PublicBukkitValues:{"${mark}":${value}}`
-  await give(item, `{${values}}`, `[custom_data={${values}}]`)
-}
-
-async function dig (x, y, z) {
-  // Mineflayer can't read the enchantments of 1.21 and fails to compute the dig time
-  bot.heldItem?.componentMap?.delete('enchantments')
-  await bot.dig(bot.blockAt(new Vec3(x, y, z)), true, new Vec3(0, 0, -1))
-  await wait(500)
-}
-
-/** Places the item in the hand on top of this block. */
-async function placeOn (x, y, z) {
-  await bot.placeBlock(bot.blockAt(new Vec3(x, y, z)), new Vec3(0, 1, 0))
-  await wait(500)
-}
-
-async function clickBlock (x, y, z) {
-  await bot.activateBlock(bot.blockAt(new Vec3(x, y, z)), new Vec3(0, 1, 0))
-  await wait(500)
-}
-
-async function clickEntity (name, sneaking) {
-  const target = bot.nearestEntity(entity => entity.name === name)
-  if (!target) throw new Error('There is no ' + name)
-  await bot.lookAt(target.position.offset(0, 0.7, 0), true)
-  // The function of mineflayer always says that the player is not sneaking
-  bot._client.write('use_entity', { target: target.id, mouse: 0, hand: 0, sneaking })
-  await wait(500)
-}
+/* global bot */
+const {
+  GROUND, Vec3, clickBlock, clickEntity, dig, exists, expect, give, giveMarked, goTo, isTrue, placeOn, play, run, text,
+  version, wait
+} = require('./helpers')
 
 const tests = {
   async Zipline () {
@@ -102,7 +26,7 @@ const tests = {
 
   async MobCatcher () {
     await goTo(60.5, GROUND, 10.5)
-    await run(`summon cow 60.5 ${GROUND} 12.5 {NoAI:1b,CustomName:'"Berta"'}`)
+    await run(`summon cow 60.5 ${GROUND} 12.5 {NoAI:1b,CustomName:${text('Berta')}}`)
     await giveMarked('firework_star', 'mobcatcher:ball')
     await clickEntity('cow', false)
     if (await exists('@e[type=cow,distance=..10]')) throw new Error('The cow was not caught')
@@ -238,7 +162,7 @@ const tests = {
     await run(`tp Tester 460.5 ${GROUND} 10.5 0 0`)
     // The delay keeps it from working already, because a pig could stand in the way of the next block
     await run(`setblock 460 ${GROUND} 12 ${pigs.replace('{', '{Delay:30000s,')}`)
-    await give('iron_pickaxe', '{Enchantments:[{id:"minecraft:silk_touch",lvl:1s}]}', '[enchantments={levels:{"minecraft:silk_touch":1}}]')
+    await give('iron_pickaxe', '{Enchantments:[{id:"minecraft:silk_touch",lvl:1s}]}', '[enchantments={"minecraft:silk_touch":1}]')
     await wait(700)
     await dig(460, GROUND, 12)
     await goTo(460.5, GROUND, 12.5) // Picks up the spawner
@@ -374,7 +298,7 @@ const tests = {
   async ToolSaver () {
     await goTo(830.5, GROUND, 10.5)
     await run(`setblock 830 ${GROUND} 12 stone`)
-    await give('iron_pickaxe', '{Damage:248,Enchantments:[{id:"minecraft:unbreaking",lvl:1s}]}', '[damage=248,enchantments={levels:{"minecraft:unbreaking":1}}]')
+    await give('iron_pickaxe', '{Damage:248,Enchantments:[{id:"minecraft:unbreaking",lvl:1s}]}', '[damage=248,enchantments={"minecraft:unbreaking":1}]')
     await wait(700)
     await dig(830, GROUND, 12)
     if (!await isTrue(`block 830 ${GROUND} 12 stone`)) throw new Error('The worn pickaxe still works')
@@ -387,7 +311,7 @@ const tests = {
   async InvisFrames () {
     await goTo(860.5, GROUND, 10.5)
     await run(`setblock 860 ${GROUND + 1} 13 stone`)
-    await run(`summon item_frame 860 ${GROUND + 1} 12 {Facing:2b,Item:{id:"minecraft:diamond",Count:1b,count:1}}`)
+    await run(`summon item_frame 860 ${GROUND + 1} 12 {Pos:[860.5d,${GROUND + 1.5}d,12.5d],block_pos:[I;860,${GROUND + 1},12],Facing:2b,Item:{id:"minecraft:diamond",Count:1b,count:1}}`)
     await give('shears')
     bot.setControlState('sneak', true)
     await wait(300)
@@ -566,35 +490,4 @@ const tests = {
   }
 }
 
-async function main () {
-  bot = mineflayer.createBot({ host: '127.0.0.1', username: 'Tester', version, auth: 'offline' })
-  bot.on('messagestr', text => console.log('  ' + text))
-  bot.on('kicked', reason => fail('The player was kicked: ' + JSON.stringify(reason)))
-  bot.on('error', error => fail('The player lost the connection: ' + error))
-  await new Promise(resolve => bot.once('spawn', resolve))
-  await wait(3000)
-  await run('gamerule doMobLoot false')
-  await run('gamerule doMobSpawning false')
-  for (const [name, test] of Object.entries(tests)) {
-    console.log('TEST ' + name)
-    try {
-      await test()
-      console.log('PASSED ' + name)
-    } catch (error) {
-      console.log(`[ERROR]: ${name}: ${error.message}`)
-    }
-    bot.clearControlStates()
-    await run('kill @e[type=!player]')
-  }
-  bot.quit()
-  console.log('FINISHED')
-  await wait(1000)
-  process.exit(0)
-}
-
-function fail (message) {
-  console.log('[ERROR]: ' + message)
-  process.exit(1)
-}
-
-main()
+play(tests)

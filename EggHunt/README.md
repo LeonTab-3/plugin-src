@@ -4,6 +4,10 @@ Hides eggs all around. Who finds the most of them wins.
 
 **[Download EggHunt.jar](https://github.com/LeonTab-3/plugin-src/releases/download/EggHunt-v1.0/EggHunt.jar)** · Category: Minigames & Events
 
+## How it works
+
+`/egghunt start` hides ten eggs within 40 blocks around you. Players click the eggs to collect them. Whoever has the most after five minutes wins. `/egghunt stop` ends it early.
+
 ## Installation
 
 1. Put `EggHunt.jar` into the `plugins` folder of your server.

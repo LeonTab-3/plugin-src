@@ -4,6 +4,10 @@ Everyone has to find and stand on a certain block in time.
 
 **[Download BlockShuffle.jar](https://github.com/LeonTab-3/plugin-src/releases/download/BlockShuffle-v1.0/BlockShuffle.jar)** · Category: Minigames & Events
 
+## How it works
+
+Players join with `/blockshuffle`, and `/blockshuffle start` begins. Everybody gets another block and has five minutes to stand on one. Who is too slow is out. If nobody makes it, all of them stay in the game.
+
 ## Installation
 
 1. Put `BlockShuffle.jar` into the `plugins` folder of your server.

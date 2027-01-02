@@ -10,6 +10,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import org.bukkit.Material;
+import org.bukkit.entity.Item;
+import org.bukkit.event.entity.EntityPickupItemEvent;
+import org.bukkit.inventory.ItemStack;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -58,5 +62,15 @@ class MobStackPluginTest {
         plugin.merge(world);
         assertFalse(named.isDead());
         assertEquals("Bob", named.getCustomName());
+    }
+
+    @Test
+    void whoCarriesSomethingStaysAlone() {
+        Zombie thief = world.getEntitiesByClass(Zombie.class).iterator().next();
+        Item item = world.dropItem(player.getLocation(), new ItemStack(Material.DIAMOND_SWORD));
+        server.getPluginManager().callEvent(new EntityPickupItemEvent(thief, item, 0));
+        plugin.merge(world);
+        assertFalse(thief.isDead());
+        assertEquals(1, plugin.count(thief));
     }
 }

@@ -4,6 +4,10 @@ Only names on a list can be operator. Everybody else loses it at once.
 
 **[Download OpGuard.jar](https://github.com/LeonTab-3/plugin-src/releases/download/OpGuard-v1.0/OpGuard.jar)** · Category: Staff & Server
 
+## How it works
+
+Write the names of your operators into the config.yml and set `enabled: true`. Everybody else who gets operator rights loses them at once. Nobody can add a name in the game, only in the file.
+
 ## Installation
 
 1. Put `OpGuard.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ Sometimes a chicken lays something better than an egg.
 
 **[Download ChickenGifts.jar](https://github.com/LeonTab-3/plugin-src/releases/download/ChickenGifts-v1.0/ChickenGifts.jar)** · Category: World & Survival
 
+## How it works
+
+Keep some chickens and look at their eggs. About every twentieth time there is something better, such as an emerald or a name tag. The gifts are in the config.yml.
+
 ## Installation
 
 1. Put `ChickenGifts.jar` into the `plugins` folder of your server.

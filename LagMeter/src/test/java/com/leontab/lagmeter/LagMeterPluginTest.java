@@ -42,4 +42,14 @@ class LagMeterPluginTest {
         player.performCommand("lag");
         assertTrue(player.nextMessage().contains("10.0 now"));
     }
+
+    @Test
+    void everybodyHasAnOwnBar() {
+        player.performCommand("lag bar");
+        assertEquals("§aThe bar shows the speed of the server.", player.nextMessage());
+        plugin.measure(1);
+        player.performCommand("lag bar");
+        assertEquals("§eThe bar is gone.", player.nextMessage());
+        assertFalse(player.performCommand("lag everything"));
+    }
 }

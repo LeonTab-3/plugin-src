@@ -28,7 +28,7 @@ After the first start the settings are in `plugins/MobStack/config.yml`.
 radius: 6.0
 # The most monsters in one stack
 most: 50
-types: [ZOMBIE, SKELETON, SPIDER, CAVE_SPIDER, CREEPER, BLAZE, MAGMA_CUBE, SLIME, ZOMBIFIED_PIGLIN, ENDERMAN, GUARDIAN]
+types: [ZOMBIE, HUSK, SKELETON, STRAY, SPIDER, CAVE_SPIDER, CREEPER, BLAZE, MAGMA_CUBE, SLIME, ZOMBIFIED_PIGLIN, ENDERMAN, GUARDIAN]
 ```
 
 </details>

@@ -4,6 +4,10 @@ Monsters and animals rarely drop their own spawn egg.
 
 **[Download MobEggs.jar](https://github.com/LeonTab-3/plugin-src/releases/download/MobEggs-v1.0/MobEggs.jar)** · Category: World & Survival
 
+## How it works
+
+Kill a monster or an animal, and with some luck it drops its own spawn egg. The chance is half a percent, and the Looting enchantment helps.
+
 ## Installation
 
 1. Put `MobEggs.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ The team can write notes about players that only the team sees.
 
 **[Download PlayerNotes.jar](https://github.com/LeonTab-3/plugin-src/releases/download/PlayerNotes-v1.0/PlayerNotes.jar)** · Category: Staff & Server
 
+## How it works
+
+`/note <player> <text>` writes a note and `/note <player>` shows all of them. The team also reads how many there are when the player joins. Players never see them.
+
 ## Installation
 
 1. Put `PlayerNotes.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ Blocks chat messages with blacklisted words and reports them to Discord.
 
 **[Download blacklist.jar](https://github.com/LeonTab-3/plugin-src/releases/download/blacklist-v${version}/blacklist.jar)** · Category: Chat & Social
 
+## How it works
+
+Write the forbidden words into the config.yml. Messages with them are not sent. If you put the address of your own Discord webhook there, your Discord gets a message about it too.
+
 ## Installation
 
 1. Put `blacklist.jar` into the `plugins` folder of your server.

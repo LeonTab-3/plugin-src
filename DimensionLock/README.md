@@ -4,6 +4,10 @@ Keeps the Nether or the End closed until you open it.
 
 **[Download DimensionLock.jar](https://github.com/LeonTab-3/plugin-src/releases/download/DimensionLock-v1.0/DimensionLock.jar)** · Category: Staff & Server
 
+## How it works
+
+`/dimension close end` closes the End, and `/dimension open end` opens it again. The same works with the Nether. Nobody can go there as long as it is closed, which is good for a common start.
+
 ## Installation
 
 1. Put `DimensionLock.jar` into the `plugins` folder of your server.

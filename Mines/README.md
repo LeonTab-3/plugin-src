@@ -4,6 +4,10 @@ Mines that fill themselves with new ore again and again.
 
 **[Download Mines.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Mines-v1.0/Mines.jar)** · Category: World & Survival
 
+## How it works
+
+Stand in the middle and use `/mine create <name> <radius> <depth>`. The hole below you fills with stone and ore, and it fills again every 15 minutes or when it is nearly empty. Nobody gets stuck inside. `/mine list` shows all mines.
+
 ## Installation
 
 1. Put `Mines.jar` into the `plugins` folder of your server.

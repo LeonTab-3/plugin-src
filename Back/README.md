@@ -4,6 +4,10 @@ Go back to the place where you died or teleported away.
 
 **[Download Back.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Back-v1.0/Back.jar)** · Category: Teleport & Travel
 
+## How it works
+
+After a death or a teleport, `/back` takes you to where you were before. Stand still for three seconds, because moving or getting hurt stops it. Places where you fell into the void are left out.
+
 ## Installation
 
 1. Put `Back.jar` into the `plugins` folder of your server.

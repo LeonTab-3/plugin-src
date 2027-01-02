@@ -14,6 +14,7 @@ class Game extends Match {
     private static final int HEIGHT = 24;
 
     private Location corner;
+    private int players; // At the start, so the places stay the same when somebody leaves
     private int width;
     private int level;
 
@@ -23,6 +24,7 @@ class Game extends Match {
 
     @Override
     void prepare() {
+        players = points.size();
         int radius = Math.max(4, Math.min(20, plugin.getConfig().getInt("radius", 10)));
         width = radius * 2 + 1;
         corner = sky().add(-radius, 0, -radius);
@@ -39,7 +41,7 @@ class Game extends Match {
 
     @Override
     Location spawnOf(Player player) {
-        double angle = Math.PI * 2 * numberOf(player) / Math.max(1, points.size());
+        double angle = Math.PI * 2 * numberOf(player) / Math.max(1, players);
         return corner.clone().add(width / 2.0 + Math.cos(angle) * 3, 1, width / 2.0 + Math.sin(angle) * 3);
     }
 

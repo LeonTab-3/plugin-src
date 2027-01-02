@@ -4,6 +4,10 @@ New players say who invited them, and both get a present.
 
 **[Download Referral.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Referral-v1.0/Referral.jar)** · Category: Economy & Rewards
 
+## How it works
+
+New players use `/referral <player>` once to say who invited them. Both get a present. It only works during the first five hours of playing.
+
 ## Installation
 
 1. Put `Referral.jar` into the `plugins` folder of your server.

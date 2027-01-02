@@ -25,34 +25,23 @@ public class LongDaysPlugin extends JavaPlugin {
         getServer().getScheduler().runTaskTimer(this, this::tick, 1, 1);
     }
 
-    @Override
-    public void onDisable() {
-        for (World world : parts.keySet()) {
-            world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, true);
-        }
-    }
-
     /** How many ticks of the sun belong to one real tick. */
     static double speedOf(double minutes) {
         return NORMAL_MINUTES / Math.max(0.5, Math.min(1000, minutes));
     }
 
-    private void tick() {
+    /** The server still moves the sun by one tick itself. Without that nobody could sleep through the night. */
+    void tick() {
         for (String name : getConfig().getStringList("worlds")) {
             World world = Bukkit.getWorld(name);
-            if (world == null) {
+            // Someone may have stopped the time on purpose
+            if (world == null || Boolean.FALSE.equals(world.getGameRuleValue(GameRule.DO_DAYLIGHT_CYCLE))) {
                 continue;
             }
-            if (!parts.containsKey(world)) {
-                if (Boolean.FALSE.equals(world.getGameRuleValue(GameRule.DO_DAYLIGHT_CYCLE))) {
-                    continue; // Someone stopped the time on purpose
-                }
-                world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
-            }
-            double sum = parts.getOrDefault(world, 0.0) + (world.getTime() < NIGHT_START ? daySpeed : nightSpeed);
-            long whole = (long) sum;
-            if (whole > 0) {
-                world.setFullTime(world.getFullTime() + whole);
+            double sum = parts.getOrDefault(world, 0.0) + (world.getTime() < NIGHT_START ? daySpeed : nightSpeed) - 1;
+            long whole = (long) Math.floor(sum);
+            if (whole != 0) {
+                world.setFullTime(Math.max(0, world.getFullTime() + whole));
             }
             parts.put(world, sum - whole);
         }

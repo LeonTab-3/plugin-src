@@ -48,4 +48,10 @@ class ChatHistoryPluginTest {
         }
         assertNull(other.nextMessage());
     }
+
+    @Test
+    void colorsAreTakenAway() {
+        chat("§cHello", new HashSet<>(server.getOnlinePlayers()));
+        assertEquals("§7Player: Hello", server.addPlayer().nextMessage());
+    }
 }

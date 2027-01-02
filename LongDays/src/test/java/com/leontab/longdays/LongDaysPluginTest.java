@@ -46,4 +46,18 @@ class LongDaysPluginTest {
         }
         assertEquals(50, sum, 0.001);
     }
+
+    @Test
+    void onlyTheDifferenceIsAdded() {
+        LongDaysPlugin plugin = (LongDaysPlugin) server.getPluginManager().getPlugin("LongDays");
+        World world = player.getWorld();
+        world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, true);
+        world.setFullTime(1000);
+        for (int i = 0; i < 100; i++) {
+            plugin.tick();
+            world.setFullTime(world.getFullTime() + 1); // What the server does itself
+        }
+        assertEquals(1050, world.getFullTime(), 1);
+        assertEquals(true, world.getGameRuleValue(GameRule.DO_DAYLIGHT_CYCLE));
+    }
 }

@@ -1,0 +1,6 @@
+name: VillagerTalk
+version: '1.0'
+main: com.leontab.villagertalk.VillagerTalkPlugin
+api-version: '1.20'
+description: Villagers talk to you when you walk past them, and they do not like to be hit.
+author: LeonTabasco

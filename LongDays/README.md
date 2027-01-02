@@ -4,6 +4,10 @@ Choose how many minutes the day and the night take.
 
 **[Download LongDays.jar](https://github.com/LeonTab-3/plugin-src/releases/download/LongDays-v1.0/LongDays.jar)** · Category: World & Survival
 
+## How it works
+
+The day takes 20 minutes and the night 7, instead of 10 each. Change both numbers in the config.yml. Players can still sleep through the night.
+
 ## Installation
 
 1. Put `LongDays.jar` into the `plugins` folder of your server.

@@ -3,6 +3,7 @@ package com.leontab.fishingnet;
 import be.seeseemelk.mockbukkit.MockBukkit;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import com.destroystokyo.paper.event.player.PlayerJumpEvent;
 import org.bukkit.Material;
 import org.bukkit.event.player.PlayerAnimationEvent;
 import org.bukkit.event.player.PlayerAnimationType;
@@ -59,5 +60,19 @@ class FishingNetPluginTest {
         swing(1);
         assertEquals("§aYou are free.", victim.nextMessage());
         assertFalse(victim.hasPotionEffect(PotionEffectType.SLOW));
+    }
+
+    private boolean canJump(PlayerMock who) {
+        PlayerJumpEvent event = new PlayerJumpEvent(who, who.getLocation(), who.getLocation());
+        server.getPluginManager().callEvent(event);
+        return !event.isCancelled();
+    }
+
+    @Test
+    void nobodyJumpsInTheNet() {
+        assertTrue(canJump(player));
+        assertFalse(canJump(victim));
+        victim.removePotionEffect(PotionEffectType.SLOW);
+        assertTrue(canJump(victim));
     }
 }

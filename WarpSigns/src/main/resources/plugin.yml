@@ -7,6 +7,7 @@ author: LeonTabasco
 commands:
   warpsign:
     description: Remembers where you stand as the target of your next sign
+    usage: "/warpsign"
     permission: warpsigns.create
 permissions:
   warpsigns.create:

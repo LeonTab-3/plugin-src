@@ -4,6 +4,10 @@ Give your items a colored name and a description.
 
 **[Download ItemNames.jar](https://github.com/LeonTab-3/plugin-src/releases/download/ItemNames-v1.0/ItemNames.jar)** · Category: Abilities, Gems & Items
 
+## How it works
+
+Hold an item and use `/rename &bMy sword`. `/lore` writes a description below it, and `|` begins a new line. Each change costs one experience level.
+
 ## Installation
 
 1. Put `ItemNames.jar` into the `plugins` folder of your server.

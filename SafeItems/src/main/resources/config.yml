@@ -1,0 +1,6 @@
+# A star at the end stands for everything that begins like this
+items: [DIAMOND*, NETHERITE*, ELYTRA, TOTEM_OF_UNDYING, NETHER_STAR, BEACON, ENCHANTED*, "*SHULKER_BOX", TRIDENT]
+# Enchanted items are safe, no matter what they are
+enchanted: true
+# They wait for you for ever instead of five minutes
+stay-forever: false

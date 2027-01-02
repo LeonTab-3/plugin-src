@@ -22,7 +22,7 @@ Messages of players with quietchat.team still reach you. When you write somethin
 
 | Command | What it does | Usage |
 |---|---|---|
-| `/quietchat` | Turns the chat on or off for you |  |
+| `/quietchat` | Turns the chat on or off for you | `/quietchat` |
 
 ## Permissions
 

@@ -4,6 +4,10 @@ Shows your coordinates, the direction and the time above the hotbar.
 
 **[Download CoordsHud.jar](https://github.com/LeonTab-3/plugin-src/releases/download/CoordsHud-v1.0/CoordsHud.jar)** · Category: World & Survival
 
+## How it works
+
+`/coords` shows your place, the direction, the biome and the time of the game above the hotbar. Use it again to hide the line. You can change the text in the config.yml.
+
 ## Installation
 
 1. Put `CoordsHud.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ Lock your chests, barrels and shulker boxes.
 
 **[Download ChestLock.jar](https://github.com/LeonTab-3/plugin-src/releases/download/ChestLock-v1.0/ChestLock.jar)** · Category: Storage & Protection
 
+## How it works
+
+Use `/lock` and click a chest, a barrel or a shulker box. Nobody else can open or break it, and hoppers cannot empty it. `/chesttrust <player>` lets a friend in, and the same command takes that back.
+
 ## Installation
 
 1. Put `ChestLock.jar` into the `plugins` folder of your server.

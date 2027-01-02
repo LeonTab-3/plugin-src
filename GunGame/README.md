@@ -4,6 +4,10 @@ Every kill gives you the next weapon. Who gets a kill with the last one wins.
 
 **[Download GunGame.jar](https://github.com/LeonTab-3/plugin-src/releases/download/GunGame-v1.0/GunGame.jar)** · Category: Minigames & Events
 
+## How it works
+
+Use `/gungame addspawn` at some places. Players put their items away, join with `/gungame`, and `/gungame start` begins. Everybody has the same first weapon, and every kill gives the next one. Whoever gets a kill with the last weapon, a stick, wins.
+
 ## Installation
 
 1. Put `GunGame.jar` into the `plugins` folder of your server.

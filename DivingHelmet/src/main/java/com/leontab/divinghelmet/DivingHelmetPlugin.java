@@ -18,8 +18,13 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 import java.util.Map;
+import java.util.Set;
 
 public class DivingHelmetPlugin extends JavaPlugin implements Listener {
+
+    // Plants that only grow under water are water too
+    private static final Set<Material> WATER = Set.of(Material.WATER, Material.BUBBLE_COLUMN, Material.SEAGRASS,
+            Material.TALL_SEAGRASS, Material.KELP, Material.KELP_PLANT);
 
     private SpecialItem helmet;
 
@@ -40,7 +45,7 @@ public class DivingHelmetPlugin extends JavaPlugin implements Listener {
 
     private void help(Player player) {
         if (helmet.is(player.getInventory().getHelmet())
-                && player.getEyeLocation().getBlock().getType() == Material.WATER) {
+                && WATER.contains(player.getEyeLocation().getBlock().getType())) {
             player.setRemainingAir(player.getMaximumAir());
             player.addPotionEffect(new PotionEffect(PotionEffectType.CONDUIT_POWER, 60, 0, true, false, false));
         }

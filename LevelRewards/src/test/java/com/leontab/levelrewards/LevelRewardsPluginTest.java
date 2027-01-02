@@ -3,6 +3,7 @@ package com.leontab.levelrewards;
 import be.seeseemelk.mockbukkit.MockBukkit;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import org.bukkit.Material;
 import org.bukkit.event.player.PlayerLevelChangeEvent;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -41,5 +42,15 @@ class LevelRewardsPluginTest {
         assertNull(player.nextMessage());
         level(19, 20);
         assertEquals("§6Level 20! You get 2 diamond.", player.nextMessage());
+    }
+
+    @Test
+    void otherPlayersGetTheirOwnRewards() {
+        level(0, 5);
+        player.nextMessage();
+        PlayerMock friend = server.addPlayer("Friend");
+        server.getPluginManager().callEvent(new PlayerLevelChangeEvent(friend, 4, 5));
+        assertEquals("§6Level 5! You get 5 iron ingot.", friend.nextMessage());
+        assertTrue(friend.getInventory().contains(Material.IRON_INGOT, 5));
     }
 }

@@ -4,6 +4,10 @@ Shows a message in a bar at the top of the screen. The bar gets shorter until it
 
 **[Download BarMessage.jar](https://github.com/LeonTab-3/plugin-src/releases/download/BarMessage-v1.0/BarMessage.jar)** · Category: Chat & Social
 
+## How it works
+
+`/bar 60 The event begins soon!` shows a message to everybody for 60 seconds. The bar gets shorter all the time, so players see how long it stays. `/bar stop` removes it early.
+
 ## Installation
 
 1. Put `BarMessage.jar` into the `plugins` folder of your server.

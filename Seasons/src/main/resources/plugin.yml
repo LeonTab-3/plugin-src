@@ -7,3 +7,4 @@ author: LeonTabasco
 commands:
   season:
     description: Shows the season and how long it lasts
+    usage: "/season"

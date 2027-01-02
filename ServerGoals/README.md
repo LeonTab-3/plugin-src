@@ -4,6 +4,10 @@ Goals that the whole server reaches together, with a reward for everybody who he
 
 **[Download ServerGoals.jar](https://github.com/LeonTab-3/plugin-src/releases/download/ServerGoals-v1.0/ServerGoals.jar)** · Category: Minigames & Events
 
+## How it works
+
+All players work on the same goal, such as mining 5000 stones. `/goal` shows how much is done. At the end everybody who helped gets a reward, and the next goal begins.
+
 ## Installation
 
 1. Put `ServerGoals.jar` into the `plugins` folder of your server.

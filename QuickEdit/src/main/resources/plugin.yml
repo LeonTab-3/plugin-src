@@ -1,0 +1,16 @@
+name: QuickEdit
+version: '1.0'
+main: com.leontab.quickedit.QuickEditPlugin
+api-version: '1.20'
+description: Fill, replace and undo big areas with two corners and one command.
+author: LeonTabasco
+commands:
+  quickedit:
+    description: Chooses two corners, then fills or changes what is between them
+    usage: "/quickedit 1, /quickedit 2, /quickedit set <block>, /quickedit replace <block> <block> or /quickedit undo"
+    aliases: [qe]
+    permission: quickedit.use
+permissions:
+  quickedit.use:
+    description: Change big areas
+    default: op

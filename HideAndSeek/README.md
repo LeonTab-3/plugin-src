@@ -4,6 +4,10 @@ Hide before the seeker finds you.
 
 **[Download HideAndSeek.jar](https://github.com/LeonTab-3/plugin-src/releases/download/HideAndSeek-v1.0/HideAndSeek.jar)** · Category: Minigames & Events
 
+## How it works
+
+Players join with `/hideandseek`, and `/hideandseek start` chooses a seeker. The others have 30 seconds to hide. The seeker finds somebody by hitting them. Who is not found after five minutes wins.
+
 ## Installation
 
 1. Put `HideAndSeek.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ How well do two players fit together? The meter always gives the same answer.
 
 **[Download LoveMeter.jar](https://github.com/LeonTab-3/plugin-src/releases/download/LoveMeter-v1.0/LoveMeter.jar)** · Category: Chat & Social
 
+## How it works
+
+`/lovemeter <player>` tests how well you fit together, and with two names you test two others. The same two players always get the same answer.
+
 ## Installation
 
 1. Put `LoveMeter.jar` into the `plugins` folder of your server.

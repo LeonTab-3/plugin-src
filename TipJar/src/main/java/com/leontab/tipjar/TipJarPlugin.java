@@ -73,8 +73,8 @@ public class TipJarPlugin extends JavaPlugin implements Listener {
             return;
         }
         String owner = data.yaml.getString(path(event.getClickedBlock()));
-        if (owner == null) {
-            return;
+        if (owner == null || event.getClickedBlock().getType() != Material.FLOWER_POT) {
+            return; // An explosion may have taken the jar away
         }
         event.setCancelled(true);
         Player player = event.getPlayer();

@@ -4,6 +4,10 @@ Open a door every day in December and find a present behind it.
 
 **[Download AdventCalendar.jar](https://github.com/LeonTab-3/plugin-src/releases/download/AdventCalendar-v1.0/AdventCalendar.jar)** · Category: Economy & Rewards
 
+## How it works
+
+Players open `/advent` in December and click the door of the day. Every door opens once, and doors of later days stay closed. Choose the present for each day in the config.yml.
+
 ## Installation
 
 1. Put `AdventCalendar.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ Notices flying, speeding, too long arms and auto clickers, and tells the team.
 
 **[Download AntiCheat.jar](https://github.com/LeonTab-3/plugin-src/releases/download/AntiCheat-v1.0/AntiCheat.jar)** · Category: Staff & Server
 
+## How it works
+
+The team gets a message in the chat when a player flies, runs too fast, hits from too far away or clicks too often. `/anticheat <player>` shows everything from the last five minutes. Nobody is banned automatically, because lag can look like cheating.
+
 ## Installation
 
 1. Put `AntiCheat.jar` into the `plugins` folder of your server.

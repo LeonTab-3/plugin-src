@@ -4,6 +4,10 @@ Doors, gates and trapdoors close themselves after some seconds.
 
 **[Download DoorCloser.jar](https://github.com/LeonTab-3/plugin-src/releases/download/DoorCloser-v1.0/DoorCloser.jar)** · Category: World & Survival
 
+## How it works
+
+Open a door, and it closes itself after five seconds. Gates do the same. Trapdoors are left out unless you turn them on in the config.yml.
+
 ## Installation
 
 1. Put `DoorCloser.jar` into the `plugins` folder of your server.

@@ -45,4 +45,17 @@ class LoginAlertPluginTest {
         assertNotNull(join(2));
         assertNull(join(1));
     }
+
+    @Test
+    void onlyTheLastVisitsAreShown() throws UnknownHostException {
+        for (int i = 0; i < 15; i++) {
+            join(1);
+        }
+        player.performCommand("logins");
+        assertEquals("§6Your last visits:", player.nextMessage());
+        for (int i = 0; i < 10; i++) {
+            assertTrue(player.nextMessage().startsWith("§f20"));
+        }
+        assertNull(player.nextMessage());
+    }
 }

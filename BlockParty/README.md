@@ -4,6 +4,10 @@ Run to the right color before the rest of the floor disappears.
 
 **[Download BlockParty.jar](https://github.com/LeonTab-3/plugin-src/releases/download/BlockParty-v1.0/BlockParty.jar)** · Category: Minigames & Events
 
+## How it works
+
+Fly to a free place in the air and use `/blockparty arena` to build the colorful floor. Players join with `/blockparty`, and `/blockparty start` begins. Everybody has to run to the color that is named, and the time gets shorter every round.
+
 ## Installation
 
 1. Put `BlockParty.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ New players have to accept the rules before they can play.
 
 **[Download ServerRules.jar](https://github.com/LeonTab-3/plugin-src/releases/download/ServerRules-v1.0/ServerRules.jar)** · Category: Staff & Server
 
+## How it works
+
+Write your rules into the config.yml. New players cannot move or build until they used `/rules accept`. Raise the version number in the file after a change, and everybody has to accept them again.
+
 ## Installation
 
 1. Put `ServerRules.jar` into the `plugins` folder of your server.

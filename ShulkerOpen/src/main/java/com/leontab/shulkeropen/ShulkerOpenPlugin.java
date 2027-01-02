@@ -14,12 +14,15 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.server.PluginDisableEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.BlockStateMeta;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.List;
 
 public class ShulkerOpenPlugin extends JavaPlugin implements Listener {
 
@@ -46,9 +49,13 @@ public class ShulkerOpenPlugin extends JavaPlugin implements Listener {
         getServer().getPluginManager().registerEvents(this, this);
     }
 
-    @Override
-    public void onDisable() {
-        for (Player player : Bukkit.getOnlinePlayers()) {
+    /** In onDisable it would be too late, because a stopped plugin does not hear that a menu is closed. */
+    @EventHandler
+    public void onDisable(PluginDisableEvent event) {
+        if (!event.getPlugin().equals(this)) {
+            return;
+        }
+        for (Player player : List.copyOf(Bukkit.getOnlinePlayers())) {
             if (hasOpenBox(player)) {
                 player.closeInventory();
             }

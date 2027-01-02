@@ -4,6 +4,10 @@ Ranks in the chat that players earn by playing.
 
 **[Download Ranks.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Ranks-v1.0/Ranks.jar)** · Category: Chat & Social
 
+## How it works
+
+Players get a rank in front of their name by playing: Member after 5 hours, Veteran after 50 and Legend after 200. `/rank set <player> <rank>` gives a special rank, and `/rank reset <player>` takes it away.
+
 ## Installation
 
 1. Put `Ranks.jar` into the `plugins` folder of your server.

@@ -47,4 +47,17 @@ class EntityLimitPluginTest {
         assertTrue(canSpawn(EntityType.COW, CreatureSpawnEvent.SpawnReason.CUSTOM));
         assertTrue(canSpawn(EntityType.ZOMBIE, CreatureSpawnEvent.SpawnReason.NATURAL));
     }
+
+    @Test
+    void otherChunksAreNotCounted() {
+        for (int i = 0; i < 41; i++) {
+            canSpawn(EntityType.COW, CreatureSpawnEvent.SpawnReason.NATURAL);
+        }
+        Location far = new Location(player.getWorld(), 500, 5, 500);
+        CreatureSpawnEvent event = new CreatureSpawnEvent(
+                (LivingEntity) player.getWorld().spawnEntity(far, EntityType.COW),
+                CreatureSpawnEvent.SpawnReason.NATURAL);
+        server.getPluginManager().callEvent(event);
+        assertFalse(event.isCancelled());
+    }
 }

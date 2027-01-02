@@ -23,7 +23,7 @@ Everybody can thank once a day. You cannot thank the same player twice in a row.
 | Command | What it does | Usage |
 |---|---|---|
 | `/thank` | Gives a point to a player who helped you | `/thank <player>` |
-| `/karma` | Shows your points and the most helpful players |  |
+| `/karma` | Shows your points and the most helpful players | `/karma` |
 
 ---
 

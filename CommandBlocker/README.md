@@ -4,6 +4,10 @@ Hides and blocks commands that players should not know, such as /plugins.
 
 **[Download CommandBlocker.jar](https://github.com/LeonTab-3/plugin-src/releases/download/CommandBlocker-v1.0/CommandBlocker.jar)** · Category: Staff & Server
 
+## How it works
+
+The commands from the config.yml answer as if they did not exist, and they are missing in the list that appears after the slash. Forms such as `/bukkit:plugins` are blocked too.
+
 ## Installation
 
 1. Put `CommandBlocker.jar` into the `plugins` folder of your server.

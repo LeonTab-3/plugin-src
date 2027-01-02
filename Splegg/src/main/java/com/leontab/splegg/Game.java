@@ -19,6 +19,7 @@ class Game extends Match {
     private static final Material FLOOR = Material.TERRACOTTA;
 
     private Location arena;
+    private int players; // At the start, so the places stay the same when somebody leaves
 
     Game(JavaPlugin plugin) {
         super(plugin, "Splegg", "splegg", 2);
@@ -26,6 +27,7 @@ class Game extends Match {
 
     @Override
     void prepare() {
+        players = points.size();
         arena = sky();
         int radius = Math.max(4, Math.min(30, plugin.getConfig().getInt("radius", 12)));
         change(arena.clone().add(-radius, 0, -radius), radius * 2 + 1, 1, radius * 2 + 1, FLOOR);
@@ -34,7 +36,7 @@ class Game extends Match {
 
     @Override
     Location spawnOf(Player player) {
-        double angle = Math.PI * 2 * numberOf(player) / Math.max(1, points.size());
+        double angle = Math.PI * 2 * numberOf(player) / Math.max(1, players);
         return arena.clone().add(0.5 + Math.cos(angle) * 3, 1, 0.5 + Math.sin(angle) * 3);
     }
 

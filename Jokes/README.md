@@ -4,6 +4,10 @@ Players tell jokes, and the others vote for the best ones.
 
 **[Download Jokes.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Jokes-v1.0/Jokes.jar)** · Category: Chat & Social
 
+## How it works
+
+`/joke` tells a random joke. Liked it? Then use `/joke like`. Add your own with `/joke add <text>`, and see the best ones with `/joke top`.
+
 ## Installation
 
 1. Put `Jokes.jar` into the `plugins` folder of your server.

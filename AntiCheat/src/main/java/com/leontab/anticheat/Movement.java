@@ -37,7 +37,9 @@ class Movement {
             airSteps = 0;
             safePlace = from.clone();
             bouncing = ground == Material.SLIME_BLOCK || ground.name().endsWith("_BED");
-            iceSteps = ground.name().endsWith("ICE") ? 60 : Math.max(0, iceSteps - 1);
+            // Ice is slippery, and Soul Speed makes players fast
+            boolean isFast = ground.name().endsWith("ICE") || ground.name().startsWith("SOUL_");
+            iceSteps = isFast ? 60 : Math.max(0, iceSteps - 1);
         } else {
             airSteps++;
             if (!bouncing && safePlace != null && airSteps > MAX_AIR_STEPS && to.getY() > safePlace.getY() - 1) {

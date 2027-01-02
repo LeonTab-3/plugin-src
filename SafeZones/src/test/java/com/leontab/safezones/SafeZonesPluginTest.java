@@ -3,8 +3,12 @@ package com.leontab.safezones;
 import be.seeseemelk.mockbukkit.MockBukkit;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import java.util.ArrayList;
+import java.util.List;
 import org.bukkit.Location;
+import org.bukkit.block.Block;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockExplodeEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.junit.jupiter.api.AfterEach;
@@ -68,5 +72,14 @@ class SafeZonesPluginTest {
         player.performCommand("safezone delete spawn");
         assertTrue(canHit());
         assertTrue(canBreak(guest, 0));
+    }
+
+    @Test
+    void explodingBedsBreakNothing() {
+        Block inside = player.getWorld().getBlockAt(0, 4, 0);
+        Block outside = player.getWorld().getBlockAt(40, 4, 0);
+        BlockExplodeEvent event = new BlockExplodeEvent(outside, new ArrayList<>(List.of(inside, outside)), 1);
+        server.getPluginManager().callEvent(event);
+        assertEquals(List.of(outside), event.blockList());
     }
 }

@@ -3,6 +3,7 @@ package com.leontab.revenge;
 import be.seeseemelk.mockbukkit.MockBukkit;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import org.bukkit.entity.Snowball;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.junit.jupiter.api.AfterEach;
@@ -48,5 +49,16 @@ class RevengePluginTest {
         plugin.died(enemy, player);
         assertEquals("§4Player took revenge on Enemy!", player.nextMessage());
         assertEquals(10, hit(player, enemy));
+    }
+
+    @Test
+    void thrownThingsAreStrongerToo() {
+        plugin.died(player, enemy);
+        Snowball arrow = player.getWorld().spawn(player.getLocation(), Snowball.class);
+        arrow.setShooter(player);
+        EntityDamageByEntityEvent event = new EntityDamageByEntityEvent(arrow, enemy,
+                EntityDamageEvent.DamageCause.PROJECTILE, 10);
+        server.getPluginManager().callEvent(event);
+        assertEquals(12, event.getDamage());
     }
 }

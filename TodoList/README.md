@@ -22,7 +22,7 @@ A list of things that have to be done on the server. Everybody can take one of t
 
 | Command | What it does | Usage |
 |---|---|---|
-| `/todo` | 0 Shows the list. Use add, take, done or remove | `/todo` |
+| `/todo` | Shows the list or changes it | `/todo, /todo add <text>, /todo take <number>, /todo done <number> or /todo remove <number>` |
 
 ## Configuration
 

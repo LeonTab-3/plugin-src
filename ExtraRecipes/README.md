@@ -4,6 +4,10 @@ Craft things that have no recipe, such as saddles and name tags.
 
 **[Download ExtraRecipes.jar](https://github.com/LeonTab-3/plugin-src/releases/download/ExtraRecipes-v1.0/ExtraRecipes.jar)** · Category: World & Survival
 
+## How it works
+
+`/recipes` shows everything that you can craft in addition, such as saddles and name tags. The items can lie anywhere on the crafting table. Add your own recipes to the config.yml.
+
 ## Installation
 
 1. Put `ExtraRecipes.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ Hold the hill long enough to win.
 
 **[Download KingOfTheHill.jar](https://github.com/LeonTab-3/plugin-src/releases/download/KingOfTheHill-v1.0/KingOfTheHill.jar)** · Category: Minigames & Events
 
+## How it works
+
+Stand on the hill and use `/koth sethill`, then start with `/koth start`. Whoever stands on the hill alone collects time, and nobody does while two players are there. The first with 60 seconds wins. It can also start on its own, see the config.yml.
+
 ## Installation
 
 1. Put `KingOfTheHill.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ Tells you when a wandering trader has come and where to find it.
 
 **[Download TraderAlert.jar](https://github.com/LeonTab-3/plugin-src/releases/download/TraderAlert-v1.0/TraderAlert.jar)** · Category: World & Survival
 
+## How it works
+
+When a wandering trader comes, everybody near it reads where it is, and it glows for 30 seconds. `/trader` shows the closest one later.
+
 ## Installation
 
 1. Put `TraderAlert.jar` into the `plugins` folder of your server.

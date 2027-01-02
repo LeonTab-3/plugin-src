@@ -4,6 +4,10 @@ It rains items for everybody.
 
 **[Download DropParty.jar](https://github.com/LeonTab-3/plugin-src/releases/download/DropParty-v1.0/DropParty.jar)** · Category: Minigames & Events
 
+## How it works
+
+Stand in the middle and use `/dropparty start`. Everybody reads where it is, and for 30 seconds items fall from above. What falls and how much is in the config.yml.
+
 ## Installation
 
 1. Put `DropParty.jar` into the `plugins` folder of your server.

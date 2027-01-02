@@ -46,4 +46,12 @@ class EnderBagPluginTest {
         use(player.getInventory().getItem(0));
         assertEquals(player.getEnderChest(), player.getOpenInventory().getTopInventory());
     }
+
+    @Test
+    void blocksAreNotUsedBehindIt() {
+        PlayerInteractEvent event = new PlayerInteractEvent(player, Action.LEFT_CLICK_AIR,
+                player.getInventory().getItem(0), null, BlockFace.SELF, EquipmentSlot.HAND);
+        server.getPluginManager().callEvent(event);
+        assertNotEquals(player.getEnderChest(), player.getOpenInventory().getTopInventory());
+    }
 }

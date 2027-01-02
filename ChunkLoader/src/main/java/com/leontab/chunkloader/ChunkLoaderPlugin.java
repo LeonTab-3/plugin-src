@@ -12,11 +12,14 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockExplodeEvent;
 import org.bukkit.event.block.BlockPistonExtendEvent;
+import org.bukkit.event.block.BlockPistonRetractEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -101,13 +104,26 @@ public class ChunkLoaderPlugin extends JavaPlugin implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onPush(BlockPistonExtendEvent event) {
-        if (event.getBlocks().stream().anyMatch(block -> data.yaml.contains(nameOf(block)))) {
-            event.setCancelled(true);
-        }
+        event.setCancelled(hasLoader(event.getBlocks()));
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onPull(BlockPistonRetractEvent event) {
+        event.setCancelled(hasLoader(event.getBlocks()));
+    }
+
+    private boolean hasLoader(List<Block> blocks) {
+        return blocks.stream().anyMatch(block -> data.yaml.contains(nameOf(block)));
     }
 
     @EventHandler(ignoreCancelled = true)
     public void onExplode(EntityExplodeEvent event) {
+        event.blockList().removeIf(block -> data.yaml.contains(nameOf(block)));
+    }
+
+    /** Beds in the Nether. */
+    @EventHandler(ignoreCancelled = true)
+    public void onBlockExplode(BlockExplodeEvent event) {
         event.blockList().removeIf(block -> data.yaml.contains(nameOf(block)));
     }
 }
