@@ -3,6 +3,7 @@ package com.leontab.moods;
 import be.seeseemelk.mockbukkit.MockBukkit;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -36,5 +37,13 @@ class MoodsPluginTest {
         player.nextMessage();
         player.performCommand("mood angry");
         assertTrue(player.nextMessage().startsWith("§eChoose one: /mood <happy|sad|"));
+    }
+
+    @Test
+    void theMoodIsRemembered() {
+        player.performCommand("mood MINING");
+        player.setPlayerListName(null);
+        server.getPluginManager().callEvent(new PlayerJoinEvent(player, ""));
+        assertEquals("Player §7[mining]", player.getPlayerListName());
     }
 }

@@ -1,0 +1,10 @@
+name: Domineering
+version: '1.0'
+main: com.leontab.domineering.DomineeringPlugin
+api-version: '1.20'
+description: Two players fill a board with long tiles. Who has no room for the next one loses.
+author: LeonTabasco
+commands:
+  domineering:
+    description: Asks a player for a game
+    usage: "/domineering <player> or /domineering accept"

@@ -45,4 +45,17 @@ class EntityCounterPluginTest {
         player.nextMessage();
         assertEquals("§ecow: §f4", player.nextMessage());
     }
+
+    @Test
+    void theFullestPlaceIsFirst() {
+        for (int i = 0; i < 6; i++) {
+            player.getWorld().spawnEntity(new Location(player.getWorld(), -100, 5, 20), EntityType.COW);
+        }
+        player.performCommand("entities COW");
+        player.nextMessage();
+        player.nextMessage();
+        assertEquals("§ex -104, z 24: §f6", player.nextMessage());
+        assertEquals("§ex 104, z 104: §f4", player.nextMessage());
+        assertNull(player.nextMessage());
+    }
 }

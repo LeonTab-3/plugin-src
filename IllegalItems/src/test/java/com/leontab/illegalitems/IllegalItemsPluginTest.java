@@ -3,6 +3,7 @@ package com.leontab.illegalitems;
 import be.seeseemelk.mockbukkit.MockBukkit;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
@@ -45,5 +46,17 @@ class IllegalItemsPluginTest {
         assertNull(player.getInventory().getItem(1));
         assertEquals(64, player.getInventory().getItem(2).getAmount());
         assertTrue(player.nextMessage().contains("sharpness 100"));
+    }
+
+    @Test
+    void someMayHaveEverything() {
+        player.getInventory().setItem(1, new ItemStack(Material.BEDROCK, 5));
+        player.setGameMode(GameMode.CREATIVE);
+        server.getScheduler().performTicks(100);
+        assertNotNull(player.getInventory().getItem(1));
+        player.setGameMode(GameMode.SURVIVAL);
+        player.addAttachment(server.getPluginManager().getPlugin("IllegalItems"), "illegalitems.bypass", true);
+        server.getScheduler().performTicks(100);
+        assertNotNull(player.getInventory().getItem(1));
     }
 }

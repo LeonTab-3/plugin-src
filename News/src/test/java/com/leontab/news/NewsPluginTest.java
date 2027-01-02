@@ -42,4 +42,20 @@ class NewsPluginTest {
         other.performCommand("news add I am the boss");
         assertEquals("§cOnly the team writes news.", other.nextMessage());
     }
+
+    @Test
+    void onlyTheLastNewsAreShown() {
+        player.performCommand("news");
+        assertEquals("§6There are no news.", player.nextMessage());
+        for (int i = 1; i <= 7; i++) {
+            player.performCommand("news add Number " + i);
+            player.nextMessage();
+        }
+        player.performCommand("news");
+        assertEquals("§6News:", player.nextMessage());
+        for (int i = 3; i <= 7; i++) {
+            assertEquals("§e- §fNumber " + i, player.nextMessage());
+        }
+        assertNull(player.nextMessage());
+    }
 }

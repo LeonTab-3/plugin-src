@@ -1,0 +1,15 @@
+name: RopeBridge
+version: '1.0'
+main: com.leontab.ropebridge.RopeBridgePlugin
+api-version: '1.20'
+description: Two clicks build a bridge over a valley, a little lower in the middle like a real one.
+author: LeonTabasco
+commands:
+  ropebridge:
+    description: Gives you or another player a bridge rope
+    usage: "/ropebridge [player]"
+    permission: ropebridge.give
+permissions:
+  ropebridge.give:
+    description: Get a bridge rope by command
+    default: op

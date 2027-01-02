@@ -1,7 +1,7 @@
 // A player uses machines, signs, animals and more special items. Like in play.js, this needs a real server.
 /* global bot */
 const {
-  GROUND, Vec3, clickBlock, clickEntity, exists, expect, give, giveSpecial, goTo, hit, isTrue, lookAhead,
+  GROUND, Vec3, clickBlock, clickEntity, exists, expect, give, giveSpecial, goTo, hit, hurt, isTrue, lookAhead,
   placeOn, play, run, shoot, version, wait
 } = require('./helpers')
 
@@ -52,6 +52,20 @@ async function writeSign (x, y, z, ...lines) {
 async function summon (type, x, z, data = '') {
   await run(`summon ${type} ${x} ${GROUND} ${z} {NoAI:1b,Silent:1b${data}}`)
   await expect(`@e[type=${type}]`, 'There is no ' + type)
+}
+
+/** Does something and waits for a message with this text. */
+async function hears (text, action) {
+  const heard = []
+  const listen = message => heard.push(message)
+  bot.on('messagestr', listen)
+  try {
+    await action()
+    await wait(700)
+  } finally {
+    bot.removeListener('messagestr', listen)
+  }
+  if (!heard.some(message => message.includes(text))) throw new Error('This message is missing: ' + text)
 }
 
 const tests = {
@@ -511,6 +525,172 @@ const tests = {
     await until(`block 1283 ${GROUND + 1} 13 redstone_torch`, 'The signal did not arrive')
     await run(`setblock 1279 ${GROUND} 13 air`)
     await until(`block 1283 ${GROUND + 1} 13 air`, 'The signal did not end')
+  },
+
+  async Dreams () {
+    await goTo(1310.5, GROUND, 10.5)
+    await run(`setblock 1310 ${GROUND} 13 red_bed[part=head,facing=south]`)
+    await run(`setblock 1310 ${GROUND} 12 red_bed[part=foot,facing=south]`)
+    await run('gamerule doDaylightCycle true')
+    await run('clear Tester')
+    await run('time set 14000')
+    await wait(1000)
+    await hears('You had a', async () => {
+      await clickBlock(1310, GROUND, 12)
+      await wait(8000)
+    })
+    await run('effect clear Tester')
+  },
+
+  async InvisArrow () {
+    await goTo(1670.5, GROUND, 10.5)
+    await give('bow')
+    await run('give Tester arrow 2')
+    await lookAhead(0.3)
+    await shoot()
+    await expect('@e[type=arrow]', 'There is no arrow')
+    await wait(500)
+    if (bot.nearestEntity(entity => entity.name === 'arrow')) throw new Error('The player sees the arrow')
+  },
+
+  async MirrorBuild () {
+    await goTo(1340.5, GROUND, 10.5)
+    await run('mirror x')
+    await give('oak_stairs', ' 2', ' 2')
+    await placeOn(1342, GROUND - 1, 12)
+    await until(`block 1338 ${GROUND} 12 oak_stairs`, 'There is no block on the other side')
+    if (await exists(has('oak_stairs'))) throw new Error('The second block was free')
+    await run('mirror off')
+  },
+
+  async NoteTuner () {
+    await goTo(1370.5, GROUND, 10.5)
+    await run(`setblock 1370 ${GROUND} 13 note_block[note=5]`)
+    await run('clear Tester')
+    await wait(300)
+    bot.setControlState('sneak', true)
+    await wait(300)
+    await clickBlock(1370, GROUND, 13)
+    bot.setControlState('sneak', false)
+    await until(`block 1370 ${GROUND} 13 note_block[note=4]`, 'The note did not go down')
+    await wait(300)
+    await clickBlock(1370, GROUND, 13)
+    await until(`block 1370 ${GROUND} 13 note_block[note=5]`, 'The note did not go up')
+  },
+
+  async PaintingSwitch () {
+    await goTo(1400.5, GROUND, 10.5)
+    await run(`fill 1397 ${GROUND} 13 1403 ${GROUND + 5} 13 stone`)
+    await give('painting')
+    await bot.activateBlock(bot.blockAt(new Vec3(1400, GROUND + 1, 13)), new Vec3(0, 0, -1))
+    await expect('@e[type=painting]', 'There is no painting')
+    await run('clear Tester')
+    const look = async () => {
+      const answer = bot.awaitMessage(/entity data/)
+      bot.chat('/data get entity @e[type=painting,limit=1] variant')
+      return Promise.race([answer, wait(3000)])
+    }
+    const before = await look()
+    await clickEntity('painting', false)
+    const after = await look()
+    if (!before || before === after) throw new Error(`The picture is the same: ${before}`)
+  },
+
+  async QuickEdit () {
+    await goTo(1430.5, GROUND, 13.5)
+    await run('quickedit 1')
+    await goTo(1434.5, GROUND, 16.5)
+    await run('quickedit 2')
+    await goTo(1430.5, GROUND, 8.5)
+    await run('quickedit set oak_planks')
+    await until(`blocks 1430 ${GROUND} 13 1434 ${GROUND} 14 1430 ${GROUND} 15 all`, 'The blocks are not the same')
+    await until(`block 1434 ${GROUND} 16 oak_planks`, 'The corner is empty')
+    await run('quickedit replace oak_planks glass')
+    await until(`block 1434 ${GROUND} 16 glass`, 'The corner did not change')
+    await run('quickedit undo')
+    await until(`block 1434 ${GROUND} 16 oak_planks`, 'The first undo does not work')
+    await run('quickedit undo')
+    await until(`block 1434 ${GROUND} 16 air`, 'The second undo does not work')
+  },
+
+  async QuickSoup () {
+    await goTo(1460.5, GROUND, 10.5)
+    await hurt(10)
+    await give('mushroom_stew')
+    await lookAhead(0.5)
+    bot.activateItem()
+    await wait(700)
+    await expect(has('bowl'), 'There is no bowl')
+    if (bot.health < 16 || bot.health > 18) throw new Error('The health is wrong: ' + bot.health)
+  },
+
+  async RopeBridge () {
+    await goTo(1490.5, GROUND, 10.5)
+    await run(`setblock 1487 ${GROUND + 1} 12 stone`)
+    await run(`setblock 1493 ${GROUND + 1} 12 stone`)
+    await giveSpecial('ropebridge')
+    await run('give Tester oak_slab 6')
+    await clickBlock(1487, GROUND + 1, 12)
+    await clickBlock(1493, GROUND + 1, 12)
+    await until(`block 1488 ${GROUND + 1} 12 oak_slab`, 'The bridge does not begin')
+    await until(`block 1490 ${GROUND} 12 oak_slab`, 'The middle does not hang down')
+    await until(`entity @a[name=Tester,nbt={Inventory:[${stack('oak_slab', 1)}]}]`, 'The wrong number of slabs is left')
+  },
+
+  async Ruler () {
+    await goTo(1520.5, GROUND, 10.5)
+    await giveSpecial('ruler')
+    await clickBlock(1518, GROUND - 1, 12)
+    await hears('5 x 1 x 2 blocks, 10 in all', () => clickBlock(1522, GROUND - 1, 13))
+  },
+
+  async SafeItems () {
+    await goTo(1550.5, GROUND, 10.5)
+    await run(`setblock 1550 ${GROUND - 1} 15 lava`)
+    for (const item of ['diamond', 'iron_ingot']) {
+      await run(`summon item 1550.5 ${GROUND} 15.5 {PickupDelay:200,Item:${stack(item, 1)}}`)
+    }
+    await wait(2500)
+    await expect('@e[type=item,nbt={Item:{id:"minecraft:diamond"}}]', 'The diamond burned')
+    if (await exists('@e[type=item,nbt={Item:{id:"minecraft:iron_ingot"}}]')) throw new Error('The iron did not burn')
+  },
+
+  async ShopKeepers () {
+    await goTo(1580.5, GROUND, 13.5)
+    await run('shopkeeper create Bob')
+    await goTo(1580.5, GROUND, 10.5)
+    await give('bread', ' 3', ' 3')
+    await run('shopkeeper add 2')
+    const offer = 'Offers.Recipes[0]'
+    await until(`data entity @e[type=villager,limit=1] ${offer}{sell:${stack('bread', 3)},buy:${stack('diamond', 2)}}`, 'The offer is wrong')
+    await run('clear Tester')
+    await clickEntity('villager', false)
+    await wait(500)
+    if (!bot.currentWindow) throw new Error('The shop did not open')
+    bot.closeWindow(bot.currentWindow)
+    await run(`summon lightning_bolt 1580.5 ${GROUND} 13.5`)
+    await wait(1000)
+    await expect('@e[type=villager,name=Bob]', 'The lightning changed the shopkeeper')
+    await run('shopkeeper remove')
+    if (await exists('@e[type=villager]')) throw new Error('The shopkeeper is still there')
+  },
+
+  async TrainStops () {
+    await goTo(1610.5, GROUND, 10.5)
+    await run(`setblock 1610 ${GROUND - 1} 16 gold_block`)
+    await run(`fill 1610 ${GROUND} 12 1610 ${GROUND} 26 rail[shape=north_south]`)
+    await run(`summon minecart 1610.5 ${GROUND} 13.5 {Motion:[0.0d,0.0d,0.4d]}`)
+    await wait(2500)
+    await expect(`@e[type=minecart,x=1610.5,y=${GROUND},z=16.5,distance=..1.2]`, 'The train did not stop')
+    await wait(4500)
+    await expect(`@e[type=minecart,x=1610.5,y=${GROUND},z=22.5,distance=..4.5]`, 'The train did not leave')
+  },
+
+  async VillagerTalk () {
+    await goTo(1640.5, GROUND, 10.5)
+    await summon('villager', 1640.5, 13)
+    await run('clear Tester')
+    await hears('Villager: ', () => hit('villager'))
   }
 }
 

@@ -4,8 +4,10 @@ import be.seeseemelk.mockbukkit.MockBukkit;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -46,5 +48,17 @@ class SwapStickPluginTest {
             assertEquals(two, player.getLocation());
             assertEquals(one, other.getLocation());
         }
+    }
+
+    @Test
+    void usualSticksHurt() {
+        PlayerMock other = server.addPlayer();
+        other.teleport(new Location(player.getWorld(), 4, 5, 0));
+        player.getInventory().setItemInMainHand(new ItemStack(Material.STICK));
+        EntityDamageByEntityEvent event = new EntityDamageByEntityEvent(player, other,
+                EntityDamageEvent.DamageCause.ENTITY_ATTACK, 1);
+        server.getPluginManager().callEvent(event);
+        assertFalse(event.isCancelled());
+        assertEquals(4, other.getLocation().getX());
     }
 }

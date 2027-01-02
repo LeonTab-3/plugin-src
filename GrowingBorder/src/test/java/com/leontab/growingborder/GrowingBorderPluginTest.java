@@ -39,4 +39,14 @@ class GrowingBorderPluginTest {
         player.performCommand("growborder");
         assertEquals("§bThe world is 1000 blocks wide. Tomorrow it is 1100.", player.nextMessage());
     }
+
+    @Test
+    void oddSettingsStaySafe() {
+        plugin.getConfig().set("start-size", 500);
+        plugin.getConfig().set("max-size", 100);
+        assertEquals(500, plugin.sizeAfter(10));
+        plugin.getConfig().set("blocks-per-day", -1000);
+        assertEquals(1, plugin.sizeAfter(10));
+        assertEquals(500, plugin.sizeAfter(-10));
+    }
 }

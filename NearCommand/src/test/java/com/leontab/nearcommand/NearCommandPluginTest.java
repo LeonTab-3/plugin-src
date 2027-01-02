@@ -3,6 +3,7 @@ package com.leontab.nearcommand;
 import be.seeseemelk.mockbukkit.MockBukkit;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import org.bukkit.Location;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -40,5 +41,15 @@ class NearCommandPluginTest {
         two.setSneaking(true);
         player.performCommand("near 40");
         assertEquals("§6Nobody is near.", player.nextMessage());
+    }
+
+    @Test
+    void allDirectionsHaveNames() {
+        Location here = player.getLocation();
+        assertEquals("south", NearCommandPlugin.direction(here, here.clone().add(0, 0, 9)));
+        assertEquals("southwest", NearCommandPlugin.direction(here, here.clone().add(-9, 0, 9)));
+        assertEquals("west", NearCommandPlugin.direction(here, here.clone().add(-9, 0, 1)));
+        assertEquals("northeast", NearCommandPlugin.direction(here, here.clone().add(9, 0, -9)));
+        assertEquals("southeast", NearCommandPlugin.direction(here, here.clone().add(9, 0, 9)));
     }
 }

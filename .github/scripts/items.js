@@ -622,8 +622,8 @@ const tests = {
     await run(`tp Tester 3368.5 ${GROUND} 10.5 0 0`)
     await run(`setblock 3370 ${GROUND} 10 water_cauldron[level=3]`)
     await give('red_wool 5')
-    await goTo(3370.5, GROUND + 0.3, 10.5)
-    await lookAhead(-1.57)
+    await run(`tp Tester 3370.5 ${GROUND + 0.3} 10.5 0 90`) // Looks into the cauldron
+    await wait(700)
     await bot.tossStack(bot.heldItem)
     await wait(1500)
     if (!await isTrue(`block 3370 ${GROUND} 10 water_cauldron[level=2]`)) {

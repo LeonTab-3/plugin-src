@@ -55,4 +55,17 @@ class TimeStonePluginTest {
         use();
         assertTrue(player.nextMessage().startsWith("§cWait "));
     }
+
+    @Test
+    void deathIsNotTakenBack() {
+        Location start = player.getLocation();
+        server.getScheduler().performTicks(100);
+        player.setHealth(0);
+        player.respawn();
+        player.teleport(start.clone().add(30, 0, 0));
+        player.performCommand("timestone");
+        player.nextMessage();
+        use();
+        assertEquals(start.getX() + 30, player.getLocation().getX());
+    }
 }

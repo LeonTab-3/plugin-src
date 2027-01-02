@@ -43,4 +43,14 @@ class HorseWhistlePluginTest {
         assertEquals("§aHere it is!", player.nextMessage());
         assertEquals(player.getLocation(), horse.getLocation());
     }
+
+    @Test
+    void nobodyIsThrownOff() {
+        horse.setOwner(player);
+        plugin.remember(player, horse);
+        PlayerMock friend = server.addPlayer("Friend");
+        horse.addPassenger(friend);
+        player.performCommand("whistle");
+        assertEquals("§cSomebody is riding it.", player.nextMessage());
+    }
 }

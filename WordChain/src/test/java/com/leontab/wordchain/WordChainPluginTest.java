@@ -48,4 +48,16 @@ class WordChainPluginTest {
         player.performCommand("wordchain stop");
         assertEquals("§6The chain is over. It had 3 words.", player.nextMessage());
     }
+
+    @Test
+    void onlyOneGameRuns() {
+        player.performCommand("wordchain start");
+        assertEquals("§cA game is already running.", player.nextMessage());
+        player.performCommand("wordchain stop");
+        player.nextMessage();
+        player.performCommand("wordchain stop");
+        assertEquals("§cNo game is running.", player.nextMessage());
+        plugin.play(player, "tiger");
+        assertNull(player.nextMessage());
+    }
 }

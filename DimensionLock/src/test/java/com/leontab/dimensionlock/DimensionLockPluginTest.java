@@ -52,4 +52,16 @@ class DimensionLockPluginTest {
         player.performCommand("dimension open nether");
         assertTrue(canEnter());
     }
+
+    @Test
+    void someMayAlwaysGo() {
+        player.performCommand("dimension close nether");
+        player.nextMessage();
+        player.performCommand("dimension close nether");
+        assertEquals("§cIt already is closed.", player.nextMessage());
+        assertFalse(player.performCommand("dimension close moon"));
+        player.addAttachment(MockBukkit.getMock().getPluginManager().getPlugin("DimensionLock"), "dimensionlock.bypass",
+                true);
+        assertTrue(canEnter());
+    }
 }

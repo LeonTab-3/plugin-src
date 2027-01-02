@@ -1,0 +1,10 @@
+name: MazeMunch
+version: '1.0'
+main: com.leontab.mazemunch.MazeMunchPlugin
+api-version: '1.20'
+description: Eat all dots in the maze and do not let the ghosts catch you.
+author: LeonTabasco
+commands:
+  mazemunch:
+    description: Starts a new game
+    usage: "/mazemunch"

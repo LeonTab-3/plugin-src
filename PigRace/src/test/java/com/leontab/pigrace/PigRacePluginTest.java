@@ -61,4 +61,12 @@ class PigRacePluginTest {
         assertEquals(0, player.getWorld().getEntitiesByClass(Pig.class).stream().filter(pig -> !pig.isDead())
                 .count());
     }
+
+    @Test
+    void whoFallsGetsANewPig() {
+        game.fell(player);
+        assertEquals(2, player.getWorld().getEntitiesByClass(Pig.class).stream().filter(pig -> !pig.isDead())
+                .count());
+        assertInstanceOf(Pig.class, player.getVehicle());
+    }
 }

@@ -43,4 +43,12 @@ class FlashBangPluginTest {
         assertFalse(isBlind(180));
         assertTrue(isBlind(45));
     }
+
+    @Test
+    void farAwayPlayersSeeEverything() {
+        PlayerMock victim = server.addPlayer();
+        victim.setLocation(new Location(player.getWorld(), 0, 5, -40, 0, 0));
+        plugin.blind(new Location(player.getWorld(), 0, 6, 5));
+        assertFalse(victim.hasPotionEffect(PotionEffectType.BLINDNESS));
+    }
 }

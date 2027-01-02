@@ -1,58 +1,36 @@
 package org.example.invisarrow;
 
-import com.comphenix.protocol.PacketType;
-import com.comphenix.protocol.ProtocolLibrary;
-import com.comphenix.protocol.ProtocolManager;
-import com.comphenix.protocol.events.PacketAdapter;
-import com.comphenix.protocol.events.PacketEvent;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Arrow;
+import org.bukkit.entity.AbstractArrow;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Trident;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class InvisibleArrowsPlugin extends JavaPlugin implements Listener {
 
-    private ProtocolManager protocolManager;
+    private static final int LIFE_TICKS = 200;
 
     @Override
     public void onEnable() {
-        getLogger().info("InvisibleArrowsPlugin has been enabled!");
-        Bukkit.getPluginManager().registerEvents(this, this);
-
-        protocolManager = ProtocolLibrary.getProtocolManager();
-        protocolManager.addPacketListener(new PacketAdapter(this, PacketType.Play.Server.SPAWN_ENTITY) {
-            @Override
-            public void onPacketSending(PacketEvent event) {
-                if (event.getPacket().getEntityModifier(event).read(0) instanceof Arrow) {
-                    event.setCancelled(true);
-                }
-            }
-        });
+        getServer().getPluginManager().registerEvents(this, this);
     }
 
-    @Override
-    public void onDisable() {
-        if (protocolManager != null) {
-            protocolManager.removePacketListeners(this);
-        }
-        getLogger().info("InvisibleArrowsPlugin has been disabled!");
+    /** A thrown trident has to stay visible, because its owner wants it back. */
+    static boolean isHidden(Entity projectile) {
+        return projectile instanceof AbstractArrow && !(projectile instanceof Trident);
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onProjectileLaunch(ProjectileLaunchEvent event) {
-        if (event.getEntity() instanceof Arrow) {
-            Arrow arrow = (Arrow) event.getEntity();
-
-            // Hide the critical (trail) effect
-            arrow.setCritical(false);
-
-            // Hide fire effect if any
-            arrow.setVisualFire(false);
-
-            // Remove the arrow after 10 seconds (200 ticks), because nobody can see it on the ground
-            Bukkit.getScheduler().runTaskLater(this, arrow::remove, 200L);
+        if (isHidden(event.getEntity())) {
+            AbstractArrow arrow = (AbstractArrow) event.getEntity();
+            // Nobody is told about it, so there is no trail and no fire either
+            arrow.setVisibleByDefault(false);
+            // Nobody can see it on the ground, so it does not lie around there
+            getServer().getScheduler().runTaskLater(this, arrow::remove, LIFE_TICKS);
         }
     }
 }

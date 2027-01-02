@@ -47,4 +47,15 @@ class HealingTotemPluginTest {
         assertEquals(20, player.getHealth());
         assertTrue(player.getWorld().getEntitiesByClass(ArmorStand.class).stream().allMatch(Entity::isDead));
     }
+
+    @Test
+    void onlyPlayersNearbyAreHealed() {
+        PlayerMock far = server.addPlayer("Far");
+        far.setLocation(player.getLocation().add(50, 0, 0));
+        far.setHealth(10);
+        server.getPluginManager().callEvent(new PlayerInteractEvent(player, Action.RIGHT_CLICK_AIR,
+                player.getInventory().getItemInMainHand(), null, BlockFace.SELF, EquipmentSlot.HAND));
+        server.getScheduler().performTicks(65);
+        assertEquals(10, far.getHealth());
+    }
 }

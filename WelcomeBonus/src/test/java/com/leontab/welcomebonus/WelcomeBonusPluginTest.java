@@ -49,4 +49,13 @@ class WelcomeBonusPluginTest {
         assertTrue(player.getInventory().contains(Material.EMERALD, 1));
         assertFalse(player.getInventory().contains(Material.EMERALD, 2));
     }
+
+    @Test
+    void otherWordsDoNotCount() {
+        chat(player, "hithere");
+        chat(player, "This is a hint");
+        assertNull(player.nextMessage());
+        chat(player, "§aHELLO");
+        assertEquals("§aThank you for being nice!", player.nextMessage());
+    }
 }

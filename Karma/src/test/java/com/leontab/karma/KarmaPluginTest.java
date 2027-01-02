@@ -46,4 +46,12 @@ class KarmaPluginTest {
         assertEquals("§aYou have 0 points.", player.nextMessage());
         assertEquals("§eHelper: §f2", player.nextMessage());
     }
+
+    @Test
+    void nobodyThanksThemselves() {
+        player.performCommand("thank Player");
+        assertEquals("§cThis player is not online.", player.nextMessage());
+        player.performCommand("thank Nobody");
+        assertEquals("§cThis player is not online.", player.nextMessage());
+    }
 }

@@ -3,10 +3,12 @@ package com.leontab.frostsword;
 import be.seeseemelk.mockbukkit.MockBukkit;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import org.bukkit.Material;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffectType;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -44,5 +46,14 @@ class FrostSwordPluginTest {
                     EntityDamageEvent.DamageCause.ENTITY_ATTACK, 5));
             assertEquals(level, zombie.getPotionEffect(PotionEffectType.SLOW).getAmplifier());
         }
+    }
+
+    @Test
+    void usualSwordsDoNotFreeze() {
+        LivingEntity zombie = (LivingEntity) player.getWorld().spawnEntity(player.getLocation(), EntityType.ZOMBIE);
+        player.getInventory().setItemInMainHand(new ItemStack(Material.DIAMOND_SWORD));
+        server.getPluginManager().callEvent(new EntityDamageByEntityEvent(player, zombie,
+                EntityDamageEvent.DamageCause.ENTITY_ATTACK, 5));
+        assertFalse(zombie.hasPotionEffect(PotionEffectType.SLOW));
     }
 }

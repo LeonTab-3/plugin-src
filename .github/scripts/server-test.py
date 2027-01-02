@@ -19,7 +19,8 @@ import zipfile
 
 import yaml
 
-PROTOCOL_LIB = "https://github.com/dmulloy2/ProtocolLib/releases/download/5.3.0/ProtocolLib.jar"
+import links
+
 START_SECONDS = 240
 SCRIPT_VERSIONS = ("1.20.4", "1.21.1")  # Newer versions write items and rules in another way
 # Every one has a test in play.js
@@ -49,11 +50,13 @@ MATCHES = ["Assassins", "Balloons", "Basketball", "BedRush", "BoatRace", "CakeRa
            "TheBridge", "TowerRace", "TugOfWar", "WoolGather"]
 # Every one has a test in world.js
 WORLD = ["AnimalFeeder", "AutoCrafter", "AutoTorch", "BlockBreaker", "BlockPlacer", "BoneMealPlus", "BuildersWand",
-         "ChunkHopper", "CookingPot", "CreeperFireworks", "Decoy", "DivingHelmet", "DogWhistle", "ElementArrows",
-         "ExplosionHeal", "FlashBang", "FlowerCopy", "Gravestones", "HeadShots", "HotFurnaces", "HotSprings",
-         "IceSkates", "KeepLevels", "LeashAll", "LightningGlass", "MinersHelmet", "MobStack", "NightGoggles",
-         "PearlRider", "PetRevive", "Pets", "Portals", "PowerGloves", "RottenLeather", "SeedBag", "ShulkerOpen",
-         "Sprinkler", "Tornado", "Turret", "VillagerTools", "VoidSaver", "WarpSigns", "WirelessRedstone"]
+         "ChunkHopper", "CookingPot", "CreeperFireworks", "Decoy", "DivingHelmet", "DogWhistle", "Dreams",
+         "ElementArrows", "ExplosionHeal", "FlashBang", "FlowerCopy", "Gravestones", "HeadShots", "HotFurnaces",
+         "HotSprings", "IceSkates", "InvisArrow", "KeepLevels", "LeashAll", "LightningGlass", "MinersHelmet",
+         "MirrorBuild", "MobStack", "NightGoggles", "NoteTuner", "PaintingSwitch", "PearlRider", "PetRevive", "Pets",
+         "Portals", "PowerGloves", "QuickEdit", "QuickSoup", "RopeBridge", "RottenLeather", "Ruler", "SafeItems",
+         "SeedBag", "ShopKeepers", "ShulkerOpen", "Sprinkler", "Tornado", "TrainStops", "Turret", "VillagerTalk",
+         "VillagerTools", "VoidSaver", "WarpSigns", "WirelessRedstone"]
 RUN_SECONDS = 25  # Long enough for the repeating tasks of the plugins
 
 
@@ -95,7 +98,6 @@ def install_plugins(version, jars, target, only=None, part=0, parts=1):
             continue
         for command, details in (config.get("commands") or {}).items():
             commands += examples_of(command, (details or {}).get("usage", ""))
-    (target / "ProtocolLib.jar").write_bytes(fetch(PROTOCOL_LIB))
     return names, commands
 
 
@@ -169,6 +171,8 @@ def find_problems(lines, names):
     for name in names:
         if not any(f"[{name}] Enabling {name} " in line for line in lines):
             problems.append(f"{name} was not enabled")
+        # For example when a word in the usual config.yml does not exist in this version
+        problems += [line for line in lines if f"WARN]: [{name}] " in line and name != "Maintenance"]
     return problems
 
 
@@ -195,6 +199,13 @@ def main():
     for start in ("first", "second"):
         lines = run_server(folder, version, "players.js", commands) if start == "first" else run_server(folder, version)
         problems += [f"{start} start: {problem}" for problem in find_problems(lines, names)]
+
+    if part == 0:
+        # The server unpacks its own classes when it starts
+        api = links.read_api(next(folder.glob("libraries/io/papermc/paper/paper-api/**/*.jar")))
+        for jar in sorted((folder / "plugins").glob("*.jar")):
+            problems += [f"{jar.stem} uses {name}, but this version has no such thing"
+                         for name in links.missing(api, jar)]
 
     for number, (script, chosen) in enumerate((("play.js", PLAYED), ("games.js", GAMES), ("items.js", ITEMS),
                                                 ("matches.js", MATCHES), ("world.js", WORLD))):

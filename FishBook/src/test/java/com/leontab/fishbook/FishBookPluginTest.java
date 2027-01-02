@@ -44,4 +44,15 @@ class FishBookPluginTest {
         player.nextMessage();
         assertEquals("§ecod: §f70 cm by Player", player.nextMessage());
     }
+
+    @Test
+    void emptyAlbumsSayIt() {
+        player.performCommand("fishbook");
+        assertEquals("§6Your longest fish:", player.nextMessage());
+        for (int i = 0; i < 4; i++) {
+            assertTrue(player.nextMessage().endsWith("§fnot caught yet"));
+        }
+        assertNull(player.nextMessage());
+        assertFalse(player.performCommand("fishbook everything"));
+    }
 }

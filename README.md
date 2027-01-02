@@ -2,13 +2,13 @@
 
 # ⛏️ Minecraft Plugins
 
-**584 ready-to-use plugins for Paper servers**<br>
+**600 ready-to-use plugins for Paper servers**<br>
 Minigames, PvP, economy, teleports, staff tools and more. Install only the ones you want.
 
 [![Build](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/LeonTab-3/plugin-src/actions/workflows/build.yml?query=branch%3Amain)
 [![Downloads](https://img.shields.io/github/downloads/LeonTab-3/plugin-src/total)](https://github.com/LeonTab-3/plugin-src/releases)
 [![License](https://img.shields.io/github/license/LeonTab-3/plugin-src)](LICENSE)
-![Paper](https://img.shields.io/badge/Paper-1.20.4%20%7C%201.21.1-blue)
+![Paper](https://img.shields.io/badge/Paper-1.20.4%20%7C%201.21.1%20%7C%201.21.11-blue)
 ![Java](https://img.shields.io/badge/Java-17%20%7C%2021-orange)
 
 ### [⬇️ Download all plugins](https://github.com/LeonTab-3/plugin-src/releases/latest/download/all-plugins.zip)
@@ -27,10 +27,9 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 
 | | |
 |---|---|
-| **Server** | [Paper](https://papermc.io/downloads/paper) 1.20.4 or newer. Tested on 1.20.4 and 1.21.1. |
+| **Server** | [Paper](https://papermc.io/downloads/paper) 1.20.4 or newer. Tested on 1.20.4, 1.21.1 and 1.21.11. |
 | **Java** | 17 or newer, and 21 for Minecraft 1.20.5 and newer |
 | **Only on 1.21 or newer** | `blacklist`, `Killtoken` |
-| **Needs [ProtocolLib](https://github.com/dmulloy2/ProtocolLib)** | `InvisArrow` |
 
 ### Do not combine
 
@@ -41,15 +40,15 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 
 | Category | Plugins |
 |---|---:|
-| [Minigames & Events](#minigames--events) | 131 |
-| [PvP & Combat](#pvp--combat) | 29 |
-| [Abilities, Gems & Items](#abilities-gems--items) | 85 |
-| [Economy & Rewards](#economy--rewards) | 46 |
-| [World & Survival](#world--survival) | 125 |
+| [Minigames & Events](#minigames--events) | 134 |
+| [PvP & Combat](#pvp--combat) | 30 |
+| [Abilities, Gems & Items](#abilities-gems--items) | 86 |
+| [Economy & Rewards](#economy--rewards) | 47 |
+| [World & Survival](#world--survival) | 132 |
 | [Teleport & Travel](#teleport--travel) | 24 |
-| [Chat & Social](#chat--social) | 62 |
-| [Storage & Protection](#storage--protection) | 15 |
-| [Staff & Server](#staff--server) | 67 |
+| [Chat & Social](#chat--social) | 63 |
+| [Storage & Protection](#storage--protection) | 16 |
+| [Staff & Server](#staff--server) | 68 |
 
 ### Minigames & Events
 
@@ -84,6 +83,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [DeathSwap](DeathSwap) | Players swap places again and again. Set traps and survive. | `/deathswap` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DeathSwap-v1.0) |
 | [Dodgeball](Dodgeball) | Three lives, many snowballs. Who is hit too often is out. | `/dodgeball` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Dodgeball-v1.0) |
 | [Domination](Domination) | Two teams fight for three places. Every place that you hold gives points. | `/domination` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Domination-v1.0) |
+| [Domineering](Domineering) | Two players fill a board with long tiles. Who has no room for the next one loses. | `/domineering` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Domineering-v1.0) |
 | [DotsAndBoxes](DotsAndBoxes) | Draw lines between dots. Who closes a box gets it and goes on. | `/dotsandboxes` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DotsAndBoxes-v1.0) |
 | [DropParty](DropParty) | It rains items for everybody. | `/dropparty` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DropParty-v1.0) |
 | [Dropper](Dropper) | Fall through a tall shaft without touching the bars. Water waits at the bottom. | `/dropper` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Dropper-v1.0) |
@@ -117,10 +117,12 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [LightCycles](LightCycles) | Everybody leaves a wall of light behind. Do not run into a wall, and never stand still. | `/lightcycles` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LightCycles-v1.0) |
 | [LightsOut](LightsOut) | A puzzle: every click switches five lamps. Turn all of them off. | `/lightsout` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LightsOut-v1.0) |
 | [Ludo](Ludo) | Roll the die and bring your three tokens around the board. Hit the others on your way. | `/ludo` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Ludo-v1.0) |
+| [Mahjong](Mahjong) | Take away equal tiles in pairs until the table is empty. | `/mahjong` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Mahjong-v1.0) |
 | [Mancala](Mancala) | The old game with seeds in small holes. Collect more of them than the other player. | `/mancala` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Mancala-v1.0) |
 | [ManHunt](ManHunt) | One player tries to beat the game while everyone else hunts them. | `/manhunt` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ManHunt-v1.0) |
 | [Mastermind](Mastermind) | Crack the secret code of four colors in ten tries. | `/mastermind` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Mastermind-v1.0) |
 | [MatchThree](MatchThree) | Swap two gems so that three of the same kind stand in a row. You have 20 moves. | `/matchthree` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MatchThree-v1.0) |
+| [MazeMunch](MazeMunch) | Eat all dots in the maze and do not let the ghosts catch you. | `/mazemunch` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MazeMunch-v1.0) |
 | [MazeRun](MazeRun) | A new maze every round. Who finds the gold in the middle first? | `/mazerun` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MazeRun-v1.0) |
 | [MemoryGame](MemoryGame) | Find all pairs. The menu only shows two items at a time. | `/memory` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MemoryGame-v1.0) |
 | [MicroGames](MicroGames) | Small tasks, one after another: jump, sneak, look up. Do them quickly. | `/microgames` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MicroGames-v1.0) |
@@ -202,7 +204,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [HeadShots](HeadShots) | Arrows that hit the head do more damage. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/HeadShots-v1.0) |
 | [HealthBar](HealthBar) | Shows how much health is left when you hit somebody. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/HealthBar-v1.0) |
 | [HitSounds](HitSounds) | Pick a sound that you hear whenever you hit another player. | `/hitsound` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/HitSounds-v1.0) |
-| [InvisArrow](InvisArrow) | Makes arrows invisible for all players. Needs ProtocolLib. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/InvisArrow-v1.0) |
+| [InvisArrow](InvisArrow) | Makes arrows invisible for all players. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/InvisArrow-v1.0) |
 | [KillAssist](KillAssist) | Players who helped with a kill get a reward too. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/KillAssist-v1.0) |
 | [KillEffects](KillEffects) | Pick an effect that shows up where you defeat somebody. | `/killeffect` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/KillEffects-v1.0) |
 | [Killmessage](Killmessage) | Colored kill messages with the weapon. Hides vanished killers. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Killmessage-v1.0) |
@@ -216,6 +218,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [PlayerHeads](PlayerHeads) | Killed players can drop their head as a trophy. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PlayerHeads-v1.0) |
 | [PvpRating](PvpRating) | Every player has a rating like in chess. Beating strong players counts more. | `/rating` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PvpRating-v1.0) |
 | [PvpToggle](PvpToggle) | Every player decides whether to take part in fights. | `/pvp` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PvpToggle-v1.0) |
+| [QuickSoup](QuickSoup) | Right-click a mushroom stew to heal at once, like in the old soup fights. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/QuickSoup-v1.0) |
 | [RespawnShield](RespawnShield) | After a death nobody can hurt you for some seconds, so there is no spawn killing. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/RespawnShield-v1.0) |
 | [Revenge](Revenge) | You are stronger against the player who killed you the last time. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Revenge-v1.0) |
 | [ShieldBash](ShieldBash) | Hit somebody with your shield to push them away. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ShieldBash-v1.0) |
@@ -284,6 +287,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [RemoteTnt](RemoteTnt) | Mark TNT blocks with a detonator and let all of them explode with one click. | `/detonator` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/RemoteTnt-v1.0) |
 | [RepairScroll](RepairScroll) | A scroll that repairs the item in your other hand completely. | `/repairscroll` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/RepairScroll-v1.0) |
 | [RocketLauncher](RocketLauncher) | Shoots firework rockets that hurt whoever is near. | `/rocketlauncher` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/RocketLauncher-v1.0) |
+| [Ruler](Ruler) | Measure how far it is from one block to another. | `/ruler` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Ruler-v1.0) |
 | [SeedBag](SeedBag) | Plants a whole field at once. It uses the seeds from your inventory. | `/seedbag` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SeedBag-v1.0) |
 | [Sickle](Sickle) | Harvests ripe crops in a big square and plants them again. | `/sickle` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Sickle-v1.0) |
 | [Skills](Skills) | Mining, fighting and farming get better with practice. | `/skills` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Skills-v1.0) |
@@ -352,6 +356,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [Salary](Salary) | Active players get paid every hour. Different groups can earn different amounts. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Salary-v1.0) |
 | [ScratchCards](ScratchCards) | Buy a scratch card and find three equal pictures. | `/scratchcard` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ScratchCards-v1.0) |
 | [SellHand](SellHand) | Sell your loot to the server for diamonds. The team sets all prices. | `/sell` `/worth` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SellHand-v1.0) |
+| [ShopKeepers](ShopKeepers) | Villagers that sell what you want, for diamonds. They never move and never die. | `/shopkeeper` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/ShopKeepers-v1.0) |
 | [SlotMachine](SlotMachine) | A slot machine in a menu. Three equal pictures win diamonds. | `/slotmachine` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SlotMachine-v1.0) |
 | [StarterKit](StarterKit) | New players get a set of items that the team chooses in the game. | `/starterkit` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/StarterKit-v1.0) |
 | [StockMarket](StockMarket) | Buy and sell shares. The prices change all the time. | `/stocks` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/StockMarket-v1.0) |
@@ -385,6 +390,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [BlockText](BlockText) | Writes words with real blocks, for signs that everybody can read from far away. | `/blocktext` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/BlockText-v1.0) |
 | [BloodMoon](BloodMoon) | Some nights are far more dangerous, but also more rewarding. | `/bloodmoon` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/BloodMoon-v1.0) |
 | [BoatHome](BoatHome) | Boats and minecarts go back into your inventory when you get out. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/BoatHome-v1.0) |
+| [BodyHeat](BodyHeat) | It gets cold in the snow and hot in the desert. Dress warmly, or find a fire. | `/bodyheat` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/BodyHeat-v1.0) |
 | [BoneMealPlus](BoneMealPlus) | Bone meal also works on sugar cane, cactus, nether wart, vines and small flowers. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/BoneMealPlus-v1.0) |
 | [BossFight](BossFight) | Spawns a boss that players have to beat together. | `/boss` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/BossFight-v1.0) |
 | [CampfireRest](CampfireRest) | Sitting around a burning campfire heals you slowly. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/CampfireRest-v1.0) |
@@ -407,6 +413,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [DoorCloser](DoorCloser) | Doors, gates and trapdoors close themselves after some seconds. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DoorCloser-v1.0) |
 | [DoubleDoors](DoubleDoors) | Opening one half of a double door also opens the other one. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DoubleDoors-v1.0) |
 | [DragonEggs](DragonEggs) | Every ender dragon leaves an egg, not only the first one, and all fighters share the reward. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/DragonEggs-v1.0) |
+| [Dreams](Dreams) | Whoever sleeps through the night has a dream, and sometimes it comes true. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Dreams-v1.0) |
 | [Earthquake](Earthquake) | The ground shakes, loose blocks fall and everybody stumbles. | `/earthquake` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Earthquake-v1.0) |
 | [EggIncubator](EggIncubator) | Eggs that lie on warm hay become chicks after a while. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/EggIncubator-v1.0) |
 | [Elevator](Elevator) | Jump or sneak on special blocks to change floors. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Elevator-v1.0) |
@@ -444,15 +451,18 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [LongDays](LongDays) | Choose how many minutes the day and the night take. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LongDays-v1.0) |
 | [Meteor](Meteor) | Meteors full of ore fall from the sky. | `/meteor` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Meteor-v1.0) |
 | [Mines](Mines) | Mines that fill themselves with new ore again and again. | `/mine` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Mines-v1.0) |
+| [MirrorBuild](MirrorBuild) | Build one half of a house, and the other half grows by itself. | `/mirror` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MirrorBuild-v1.0) |
 | [MobArmor](MobArmor) | Some monsters wear armor and carry weapons. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MobArmor-v1.0) |
 | [MobBook](MobBook) | An album for all mobs that you have defeated, with a number for every kind. | `/mobbook` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MobBook-v1.0) |
 | [MobEggs](MobEggs) | Monsters and animals rarely drop their own spawn egg. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MobEggs-v1.0) |
 | [MobLevels](MobLevels) | Monsters get stronger the further away they are from the spawn. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MobLevels-v1.0) |
 | [MobStack](MobStack) | Many monsters of the same kind become one with a number. Farms need far less power. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/MobStack-v1.0) |
 | [Muffler](Muffler) | Wool makes loud animals and monsters silent. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Muffler-v1.0) |
+| [NoteTuner](NoteTuner) | Shows the name of every note and lets you tune note blocks in both directions. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/NoteTuner-v1.0) |
 | [OneSleep](OneSleep) | One sleeping player is enough to skip the night. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/OneSleep-v1.0) |
 | [OreCompass](OreCompass) | A compass that points to the nearest ore of the kind you want. | `/orecompass` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/OreCompass-v1.0) |
 | [OreGenerator](OreGenerator) | Cobblestone generators also make ores. Perfect for islands in the sky. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/OreGenerator-v1.0) |
+| [PaintingSwitch](PaintingSwitch) | Right-click a painting to choose another picture instead of hanging it up again and again. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PaintingSwitch-v1.0) |
 | [PathMaker](PathMaker) | Grass turns into a path where players walk again and again. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PathMaker-v1.0) |
 | [PetRevive](PetRevive) | A pet that dies leaves its collar. With it you can bring your friend back. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PetRevive-v1.0) |
 | [PhantomOff](PhantomOff) | Every player decides whether phantoms attack them at night. | `/phantoms` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PhantomOff-v1.0) |
@@ -460,6 +470,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [RareDrops](RareDrops) | Every monster has a rare thing that it only drops once in a long time. | `/raredrops` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/RareDrops-v1.0) |
 | [RealTime](RealTime) | The time in the game is the same as the real time. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/RealTime-v1.0) |
 | [Refill](Refill) | Puts new items in your hand when a stack is used up. | `/refill` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Refill-v1.0) |
+| [RopeBridge](RopeBridge) | Two clicks build a bridge over a valley, a little lower in the middle like a real one. | `/ropebridge` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/RopeBridge-v1.0) |
 | [RottenLeather](RottenLeather) | Smelt rotten flesh to leather and a few more useful things that a furnace should do. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/RottenLeather-v1.0) |
 | [SafeBeds](SafeBeds) | Beds in the Nether and the End do not explode. They become a place to come back to. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SafeBeds-v1.0) |
 | [Sandstorm](Sandstorm) | When it rains elsewhere, sand flies through the desert and blinds everybody without protection. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Sandstorm-v1.0) |
@@ -485,6 +496,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [TorchArrows](TorchArrows) | Shoot arrows that place a torch where they land. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TorchArrows-v1.0) |
 | [Tornado](Tornado) | A tornado wanders over the land and throws everything into the air. Blocks stay whole. | `/tornado` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Tornado-v1.0) |
 | [TraderAlert](TraderAlert) | Tells you when a wandering trader has come and where to find it. | `/trader` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TraderAlert-v1.0) |
+| [TrainStops](TrainStops) | Minecarts wait at every station for a moment, so that everybody can get in. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TrainStops-v1.0) |
 | [TreasureMaps](TreasureMaps) | Fish or find old maps and dig for the treasure that they show. | `/treasuremap` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TreasureMaps-v1.0) |
 | [VeinMiner](VeinMiner) | Mine a whole ore vein or tree at once while sneaking. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/VeinMiner-v1.0) |
 | [VillagerTools](VillagerTools) | See when a villager restocks, move it with a lead and keep it from walking away. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/VillagerTools-v1.0) |
@@ -583,6 +595,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [TodoList](TodoList) | A list of things that have to be done on the server. Everybody can take one of them. | `/todo` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TodoList-v1.0) |
 | [TruthOrDare](TruthOrDare) | The classic party game. The server picks a player, who chooses truth or dare. | `/truthordare` `/truth` `/dare` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TruthOrDare-v1.0) |
 | [TypingRace](TypingRace) | The server writes a sentence, and everybody types it as fast as possible. | `/typingrace` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TypingRace-v1.0) |
+| [VillagerTalk](VillagerTalk) | Villagers talk to you when you walk past them, and they do not like to be hit. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/VillagerTalk-v1.0) |
 | [WelcomeBonus](WelcomeBonus) | Whoever greets a new player in the chat gets a small reward. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/WelcomeBonus-v1.0) |
 | [welcomePl](welcomePl) | Greets players when they join the server. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/welcomePl-v1.0) |
 | [WordChain](WordChain) | Every word begins with the last letter of the one before. How long can the chain get? | `/wordchain` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/WordChain-v1.0) |
@@ -604,6 +617,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [LostAndFound](LostAndFound) | Items that would disappear on the ground wait in a menu for everybody. | `/lostandfound` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/LostAndFound-v1.0) |
 | [PinLock](PinLock) | Protect your account with a PIN that you type in a menu. | `/pin` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PinLock-v1.0) |
 | [QuickStack](QuickStack) | Puts your things into the chests around you that already hold the same kind. | `/quickstack` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/QuickStack-v1.0) |
+| [SafeItems](SafeItems) | Dropped treasures do not burn in lava and survive explosions. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SafeItems-v1.0) |
 | [SafeZones](SafeZones) | Zones without fights, monsters or building, for example around the spawn. | `/safezone` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/SafeZones-v1.0) |
 | [TrashCan](TrashCan) | A menu for everything you do not need anymore. | `/trash` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/TrashCan-v1.0) |
 | [WitherLock](WitherLock) | Withers can only be built where you allow it, so nobody destroys the spawn with one. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/WitherLock-v1.0) |
@@ -660,6 +674,7 @@ Minigames, PvP, economy, teleports, staff tools and more. Install only the ones 
 | [PlayerNotes](PlayerNotes) | The team can write notes about players that only the team sees. | `/note` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/PlayerNotes-v1.0) |
 | [Playtime](Playtime) | Counts how long everyone plays and rewards it. | `/playtime` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Playtime-v1.0) |
 | [Pregenerator](Pregenerator) | Creates the land around the spawn before the first player walks there. | `/pregen` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Pregenerator-v1.0) |
+| [QuickEdit](QuickEdit) | Fill, replace and undo big areas with two corners and one command. | `/quickedit` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/QuickEdit-v1.0) |
 | [QuickHelp](QuickHelp) | Heal, feed, repair and see in the dark. | `/heal` `/feed` `/repair` `/nightvision` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/QuickHelp-v1.0) |
 | [RedstoneLimit](RedstoneLimit) | Finds redstone clocks that never stop, and switches them off. | – | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/RedstoneLimit-v1.0) |
 | [Seen](Seen) | Shows when a player was here the last time. | `/seen` | [Download](https://github.com/LeonTab-3/plugin-src/releases/tag/Seen-v1.0) |
@@ -720,7 +735,9 @@ bash Killtoken/gradlew -p Killtoken build
 
 ### Automatic tests
 
-Every change on `main` and every pull request [builds all plugins](.github/workflows/build.yml) and runs their tests. Then real Paper servers with all plugins that fit the version start on 1.20.4 and 1.21.1, and two test players try the commands. On another server, a player really [uses some of the plugins](.github/scripts/play.js), for example rides a zipline, or [tries the special items](.github/scripts/items.js), and two players [play many of the minigames](.github/scripts/games.js) against each other.
+Every change on `main` and every pull request [builds all plugins](.github/workflows/build.yml) and runs their tests. Then real Paper servers with all plugins that fit the version start on 1.20.4, 1.21.1 and 1.21.11, and two test players try all commands. The tests also [look for everything that a newer version has taken away](.github/scripts/links.py).
+
+On other servers, a player really [uses many of the plugins](.github/scripts/play.js), for example rides a zipline, [tries the special items](.github/scripts/items.js) and [works with machines, signs and animals](.github/scripts/world.js). Two players [play most of the minigames](.github/scripts/games.js) against each other, and [afterwards everything has to be as it was](.github/scripts/matches.js).
 
 ## Bugs and ideas
 

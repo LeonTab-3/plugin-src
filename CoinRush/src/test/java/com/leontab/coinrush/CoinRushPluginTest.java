@@ -66,4 +66,14 @@ class CoinRushPluginTest {
         assertEquals(0, player.getWorld().getEntitiesByClass(Item.class).stream().filter(item -> !item.isDead())
                 .count());
     }
+
+    @Test
+    void viewersGetNothing() {
+        PlayerMock viewer = server.addPlayer("Viewer");
+        collect(viewer, Material.DIAMOND);
+        assertTrue(viewer.getInventory().isEmpty());
+        assertFalse(game.points.containsKey(viewer));
+        collect(friend, Material.DIAMOND);
+        assertEquals(10, game.points.get(friend));
+    }
 }

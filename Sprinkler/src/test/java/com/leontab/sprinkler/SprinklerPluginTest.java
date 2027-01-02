@@ -8,6 +8,7 @@ import org.bukkit.block.Block;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -46,5 +47,17 @@ class SprinklerPluginTest {
         server.getPluginManager().callEvent(event);
         assertFalse(event.isDropItems());
         assertFalse(plugin.isSprinkler(block));
+    }
+
+    @Test
+    void usualRodsAreNoSprinklers() {
+        Block block = player.getWorld().getBlockAt(5, 10, 5);
+        block.setType(Material.LIGHTNING_ROD);
+        server.getPluginManager().callEvent(new BlockPlaceEvent(block, block.getState(), block,
+                new ItemStack(Material.LIGHTNING_ROD), player, true, EquipmentSlot.HAND));
+        assertFalse(plugin.isSprinkler(block));
+        BlockBreakEvent event = new BlockBreakEvent(block, player);
+        server.getPluginManager().callEvent(event);
+        assertTrue(event.isDropItems());
     }
 }

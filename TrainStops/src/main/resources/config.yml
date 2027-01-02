@@ -1,0 +1,3 @@
+# The block under the rails that makes a station
+block: GOLD_BLOCK
+seconds: 5

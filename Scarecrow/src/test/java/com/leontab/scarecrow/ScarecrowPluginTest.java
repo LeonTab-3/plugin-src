@@ -5,6 +5,9 @@ import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
 import org.bukkit.Material;
 import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.EntityType;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -39,5 +42,21 @@ class ScarecrowPluginTest {
         stand.getEquipment().setHelmet(new ItemStack(Material.CARVED_PUMPKIN));
         assertTrue(ScarecrowPlugin.isScarecrow(stand));
         assertFalse(ScarecrowPlugin.isScarecrow(player));
+    }
+
+    @Test
+    void monstersStayAway() {
+        stand.getEquipment().setHelmet(new ItemStack(Material.JACK_O_LANTERN));
+        assertTrue(isCancelled(EntityType.ZOMBIE, 10, CreatureSpawnEvent.SpawnReason.NATURAL));
+        assertFalse(isCancelled(EntityType.ZOMBIE, 40, CreatureSpawnEvent.SpawnReason.NATURAL));
+        assertFalse(isCancelled(EntityType.ZOMBIE, 10, CreatureSpawnEvent.SpawnReason.SPAWNER));
+        assertFalse(isCancelled(EntityType.COW, 10, CreatureSpawnEvent.SpawnReason.NATURAL));
+    }
+
+    private boolean isCancelled(EntityType type, int distance, CreatureSpawnEvent.SpawnReason reason) {
+        LivingEntity mob = (LivingEntity) player.getWorld().spawnEntity(stand.getLocation().add(distance, 0, 0), type);
+        CreatureSpawnEvent event = new CreatureSpawnEvent(mob, reason);
+        server.getPluginManager().callEvent(event);
+        return event.isCancelled();
     }
 }

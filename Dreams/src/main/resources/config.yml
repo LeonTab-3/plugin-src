@@ -1,0 +1,16 @@
+# The text, and if you like an effect with its seconds
+dreams:
+  - "You could fly over the mountains. | jump_boost 60"
+  - "You found a cave full of diamonds. | haste 120"
+  - "You ran faster than a horse. | speed 120"
+  - "You lived under the sea with the dolphins. | water_breathing 300"
+  - "You ate a whole cake on your own. | saturation 5"
+  - "You were late for school again."
+  - "A creeper wanted to be your friend."
+  - "You forgot your pickaxe, but only the pickaxe."
+nightmares:
+  - "A warden looked for you the whole night. | darkness 10"
+  - "You fell and fell and never landed. | slowness 15"
+  - "All your chests were empty."
+# How many percent of all dreams are bad
+nightmare-percent: 20

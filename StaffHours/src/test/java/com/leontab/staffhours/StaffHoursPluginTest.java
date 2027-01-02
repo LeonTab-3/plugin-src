@@ -48,4 +48,16 @@ class StaffHoursPluginTest {
         plugin.show(player, "Old", monday);
         assertEquals("§6Old: nobody", player.nextMessage());
     }
+
+    @Test
+    void onlyTheTeamIsCounted() {
+        PlayerMock guest = server.addPlayer("Guest");
+        LocalDate sunday = LocalDate.of(2027, 3, 7);
+        assertEquals(LocalDate.of(2027, 3, 1), StaffHoursPlugin.week(sunday));
+        plugin.count(sunday);
+        plugin.show(guest, "This week", LocalDate.of(2027, 3, 1));
+        assertEquals("§6This week:", guest.nextMessage());
+        assertEquals("§ePlayer: 1m", guest.nextMessage());
+        assertNull(guest.nextMessage());
+    }
 }

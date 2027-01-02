@@ -1,0 +1,6 @@
+name: TrainStops
+version: '1.0'
+main: com.leontab.trainstops.TrainStopsPlugin
+api-version: '1.20'
+description: Minecarts wait at every station for a moment, so that everybody can get in.
+author: LeonTabasco

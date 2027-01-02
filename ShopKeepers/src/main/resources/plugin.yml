@@ -1,0 +1,15 @@
+name: ShopKeepers
+version: '1.0'
+main: com.leontab.shopkeepers.ShopKeepersPlugin
+api-version: '1.20'
+description: Villagers that sell what you want, for diamonds. They never move and never die.
+author: LeonTabasco
+commands:
+  shopkeeper:
+    description: Makes a shopkeeper or changes what the closest one sells
+    usage: "/shopkeeper create <name>, /shopkeeper add <price>, /shopkeeper clear or /shopkeeper remove"
+    permission: shopkeepers.manage
+permissions:
+  shopkeepers.manage:
+    description: Make shopkeepers and change what they sell
+    default: op

@@ -35,4 +35,12 @@ class ClearChatPluginTest {
         assertEquals("[ClearChat] The chat was cleared by " + server.getConsoleSender().getName(),
                 player.nextMessage());
     }
+
+    @Test
+    void everybodyIsCleared() {
+        PlayerMock friend = server.addPlayer("Friend");
+        server.dispatchCommand(server.getConsoleSender(), "clearchat");
+        assertEquals("", player.nextMessage());
+        assertEquals("", friend.nextMessage());
+    }
 }

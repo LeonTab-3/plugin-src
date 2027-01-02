@@ -70,4 +70,19 @@ class ChickenHuntPluginTest {
         server.getScheduler().performTicks(121 * 20);
         assertTrue(heard(player).contains("§6Player won Chicken Hunt!"));
     }
+
+    @Test
+    void onlyPlayersInTheGameScore() {
+        PlayerMock viewer = server.addPlayer("Viewer");
+        Chicken chicken = game.spawn(player.getLocation().add(0, 10, 0), false);
+        Snowball ball = player.getWorld().spawn(player.getLocation(), Snowball.class);
+        ball.setShooter(viewer);
+        EntityDamageByEntityEvent event = new EntityDamageByEntityEvent(ball, chicken,
+                EntityDamageEvent.DamageCause.PROJECTILE, 5);
+        server.getPluginManager().callEvent(event);
+        assertTrue(event.isCancelled());
+        assertFalse(chicken.isDead());
+        game.end();
+        assertTrue(chicken.isDead());
+    }
 }

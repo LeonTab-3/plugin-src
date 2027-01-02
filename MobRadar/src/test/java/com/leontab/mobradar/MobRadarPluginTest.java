@@ -39,4 +39,13 @@ class MobRadarPluginTest {
         player.getWorld().spawnEntity(new Location(player.getWorld(), 0, 20, 0), EntityType.ZOMBIE);
         assertEquals("§c2 monsters, closest: zombie, 10 blocks below you", plugin.scan(player));
     }
+
+    @Test
+    void farMonstersAreNotShown() {
+        player.setLocation(new Location(player.getWorld(), 0, 30, 0));
+        player.getWorld().spawnEntity(new Location(player.getWorld(), 60, 30, 0), EntityType.ZOMBIE);
+        assertTrue(plugin.scan(player).contains("No monsters within 40 blocks"));
+        player.getWorld().spawnEntity(new Location(player.getWorld(), 0, 39, 0), EntityType.ZOMBIE);
+        assertEquals("§c1 monsters, closest: zombie, 9 blocks above you", plugin.scan(player));
+    }
 }

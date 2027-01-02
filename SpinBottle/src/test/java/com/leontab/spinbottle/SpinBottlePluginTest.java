@@ -39,4 +39,13 @@ class SpinBottlePluginTest {
         assertTrue(friend.nextMessage().startsWith("§6The bottle points at "));
         assertNull(friend.nextMessage());
     }
+
+    @Test
+    void farPlayersDoNotPlay() {
+        PlayerMock third = server.addPlayer("Third");
+        third.teleport(player.getLocation().add(50, 0, 0));
+        player.performCommand("spinbottle");
+        assertEquals("§cAt least two others have to be near you.", player.nextMessage());
+        assertNull(third.nextMessage());
+    }
 }

@@ -38,4 +38,14 @@ class TimeLockPluginTest {
         player.performCommand("timelock off");
         assertEquals(true, world.getGameRuleValue(GameRule.DO_DAYLIGHT_CYCLE));
     }
+
+    @Test
+    void theSunStays() {
+        World world = player.getWorld();
+        world.setStorm(true);
+        player.performCommand("timelock SUN");
+        assertFalse(world.hasStorm());
+        assertEquals(false, world.getGameRuleValue(GameRule.DO_WEATHER_CYCLE));
+        assertFalse(player.performCommand("timelock tomorrow"));
+    }
 }

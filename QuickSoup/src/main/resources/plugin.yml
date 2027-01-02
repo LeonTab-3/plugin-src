@@ -1,0 +1,6 @@
+name: QuickSoup
+version: '1.0'
+main: com.leontab.quicksoup.QuickSoupPlugin
+api-version: '1.20'
+description: Right-click a mushroom stew to heal at once, like in the old soup fights.
+author: LeonTabasco

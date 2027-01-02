@@ -46,4 +46,15 @@ class ChunkHopperPluginTest {
         assertEquals(16, more.getItemStack().getAmount());
         assertFalse(more.isDead());
     }
+
+    @Test
+    void equalItemsFillTheStacks() {
+        Inventory inventory = Bukkit.createInventory(null, 9);
+        inventory.setItem(0, new ItemStack(Material.DIRT, 60));
+        Item dirt = player.getWorld().dropItem(player.getLocation(), new ItemStack(Material.DIRT, 10));
+        ChunkHopperPlugin.collect(dirt, inventory);
+        assertTrue(dirt.isDead());
+        assertEquals(64, inventory.getItem(0).getAmount());
+        assertEquals(6, inventory.getItem(1).getAmount());
+    }
 }

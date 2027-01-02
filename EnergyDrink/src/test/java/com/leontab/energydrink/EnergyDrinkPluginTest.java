@@ -7,6 +7,7 @@ import org.bukkit.Material;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -48,5 +49,15 @@ class EnergyDrinkPluginTest {
         server.getScheduler().performTicks(610);
         assertEquals("§7You are tired now.", player.nextMessage());
         assertTrue(player.hasPotionEffect(PotionEffectType.SLOW));
+    }
+
+    @Test
+    void anotherDrinkKeepsAwake() {
+        drink(player.getInventory().getItem(0));
+        server.getScheduler().performTicks(300);
+        player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 10_000, 1));
+        server.getScheduler().performTicks(310);
+        assertNull(player.nextMessage());
+        assertFalse(player.hasPotionEffect(PotionEffectType.SLOW));
     }
 }

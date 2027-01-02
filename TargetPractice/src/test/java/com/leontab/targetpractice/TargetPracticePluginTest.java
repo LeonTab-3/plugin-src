@@ -3,6 +3,7 @@ package com.leontab.targetpractice;
 import be.seeseemelk.mockbukkit.MockBukkit;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -41,5 +42,17 @@ class TargetPracticePluginTest {
         assertEquals("§6Your record: 105 of 150", player.nextMessage());
         plugin.add(player, 3);
         assertEquals("§e3 points! §7(1 of 10)", player.nextMessage());
+    }
+
+    @Test
+    void everybodyHasAnOwnSeries() {
+        PlayerMock friend = server.addPlayer("Friend");
+        plugin.add(player, 10);
+        plugin.add(friend, 4);
+        assertEquals("§e4 points! §7(1 of 10)", friend.nextMessage());
+        server.getPluginManager().callEvent(new PlayerQuitEvent(player, ""));
+        player.nextMessage();
+        plugin.add(player, 2);
+        assertEquals("§e2 points! §7(1 of 10)", player.nextMessage());
     }
 }

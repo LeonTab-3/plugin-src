@@ -48,7 +48,7 @@ public class FullMoonPlugin extends JavaPlugin implements Listener {
         if (isFull && !wasFull) {
             for (Player player : world.getPlayers()) {
                 player.sendMessage(ChatColor.GRAY + "The full moon rises. Somewhere a wolf howls.");
-                player.playSound(player.getLocation(), Sound.ENTITY_WOLF_HOWL, 1, 0.8f);
+                player.playSound(player.getLocation(), Sound.ENTITY_WOLF_AMBIENT, 1, 0.5f);
             }
         }
         wasFull = isFull;

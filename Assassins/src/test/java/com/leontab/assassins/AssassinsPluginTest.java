@@ -62,4 +62,16 @@ class AssassinsPluginTest {
         game.died(friend, player);
         assertEquals(List.of(), heard(player));
     }
+
+    @Test
+    void whoLeavesIsNoTargetAnymore() {
+        PlayerMock third = server.addPlayer("Third");
+        game.points.put(third, 0);
+        game.targets.put(third.getUniqueId(), player);
+        game.targets.put(player.getUniqueId(), friend);
+        game.targets.put(friend.getUniqueId(), third);
+        game.out(friend, "left");
+        assertEquals(third, game.targets.get(player.getUniqueId()));
+        assertEquals(player, game.targets.get(third.getUniqueId()));
+    }
 }

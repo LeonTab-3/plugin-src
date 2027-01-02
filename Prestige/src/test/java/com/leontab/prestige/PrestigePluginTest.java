@@ -43,4 +43,20 @@ class PrestigePluginTest {
         player.performCommand("prestige");
         assertEquals("§cYou need level 60 for the next star.", player.nextMessage());
     }
+
+    @Test
+    void fiveStarsAreTheEnd() {
+        for (int i = 0; i < 5; i++) {
+            player.setLevel(200);
+            player.performCommand("prestige confirm");
+            assertTrue(player.nextMessage().endsWith(" now!"));
+        }
+        player.setLevel(200);
+        player.performCommand("prestige confirm");
+        assertEquals("§6You already have all stars.", player.nextMessage());
+        assertEquals(200, player.getLevel());
+        assertEquals(1, player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getModifiers().size());
+        assertEquals(10,
+                player.getAttribute(Attribute.GENERIC_MAX_HEALTH).getModifiers().iterator().next().getAmount());
+    }
 }

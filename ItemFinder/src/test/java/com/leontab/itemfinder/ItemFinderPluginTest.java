@@ -44,4 +44,12 @@ class ItemFinderPluginTest {
         player.performCommand("finditem nonsense");
         assertEquals("§cThere is no item called nonsense.", player.nextMessage());
     }
+
+    @Test
+    void stacksAreCountedTogether() {
+        ItemStack[] items = {new ItemStack(Material.DIRT, 64), null, new ItemStack(Material.STONE, 3),
+                new ItemStack(Material.DIRT, 2)};
+        assertEquals(66, ItemFinderPlugin.count(items, Material.DIRT));
+        assertEquals(0, ItemFinderPlugin.count(items, Material.DIAMOND));
+    }
 }
