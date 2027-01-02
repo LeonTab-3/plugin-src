@@ -15,7 +15,6 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
-import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
@@ -64,8 +63,7 @@ class Game extends Match {
 
     @Override
     Location spawnOf(Player player) {
-        int cube = Math.max(0, List.copyOf(points.keySet()).indexOf(player));
-        return corner(cube).add(size / 2.0, size, size / 2.0);
+        return corner(numberOf(player)).add(size / 2.0, size, size / 2.0);
     }
 
     @Override

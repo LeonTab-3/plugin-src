@@ -41,7 +41,7 @@ class Game extends Match {
 
     @Override
     Location spawnOf(Player player) {
-        return start.clone().add(List.copyOf(points.keySet()).indexOf(player) * 4 + 1.5, 1, -1);
+        return start.clone().add(numberOf(player) * 4 + 1.5, 1, -1);
     }
 
     @Override
@@ -52,6 +52,17 @@ class Game extends Match {
         rod.setItemMeta(meta);
         player.getInventory().setItem(0, rod);
         player.getInventory().setHeldItemSlot(0);
+        mount(player);
+    }
+
+    @Override
+    void fell(Player player) {
+        // A new pig waits at the start, because the old one is still falling
+        Pig pig = pigs.remove(player.getUniqueId());
+        if (pig != null) {
+            pig.remove();
+        }
+        super.fell(player);
         mount(player);
     }
 

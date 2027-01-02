@@ -36,6 +36,9 @@ def publish(name, category, text, meta, existing, sha):
              check=False).returncode == 1:
         run('gh', 'release', 'upload', name_tag, jar, '--clobber')
         run('gh', 'release', 'edit', name_tag, '--notes-file', 'plugin-notes.md')
+        # Otherwise the next run would find the same difference and upload it again
+        run('gh', 'api', '-X', 'PATCH', 'repos/{owner}/{repo}/git/refs/tags/' + name_tag, '-f', 'sha=' + sha,
+            '-F', 'force=true')
     else:
         return False
     return True

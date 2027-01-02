@@ -103,7 +103,7 @@ class Game extends Match {
     @Override
     Location spawnOf(Player player) {
         Ball ball = balls.get(player.getUniqueId());
-        return corner(ball == null ? 0 : ball.hole).add(WIDTH / 2.0, 1, 1);
+        return corner(ball == null ? 0 : Math.min(ball.hole, holes() - 1)).add(WIDTH / 2.0, 1, 1);
     }
 
     @Override
@@ -237,10 +237,23 @@ class Game extends Match {
         ball.z = 2.5;
         if (ball.hole < holes()) {
             player.teleport(spawnOf(player));
-        } else if (points.keySet().stream().allMatch(other -> balls.get(other.getUniqueId()).hole >= holes())) {
-            timeUp();
-        } else {
+        } else if (!areAllDone()) {
             player.sendMessage(ChatColor.GREEN + "You are done. Wait for the others.");
+        } else {
+            timeUp();
+        }
+    }
+
+    private boolean areAllDone() {
+        return points.keySet().stream().allMatch(player -> balls.get(player.getUniqueId()).hole >= holes());
+    }
+
+    @Override
+    void checkLast() {
+        super.checkLast();
+        // Maybe the others only waited for the one who left
+        if (isRunning() && areAllDone()) {
+            timeUp();
         }
     }
 }

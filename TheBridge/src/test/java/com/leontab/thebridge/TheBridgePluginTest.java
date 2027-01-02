@@ -74,4 +74,23 @@ class TheBridgePluginTest {
         assertFalse(game.allowsBlock(player, game.sky().add(-1, 0, 0).getBlock()));
         assertTrue(game.allowsBlock(player, game.sky().add(15, 1, 2).getBlock()));
     }
+
+    @Test
+    void teamsStayTheSameWhenSomebodyLeaves() {
+        game.end();
+        PlayerMock third = server.addPlayer("Third");
+        PlayerMock fourth = server.addPlayer("Fourth");
+        for (PlayerMock somebody : new PlayerMock[]{player, friend, third, fourth}) {
+            somebody.getInventory().clear();
+            somebody.performCommand("thebridge");
+        }
+        player.performCommand("thebridge start");
+        assertEquals(1, game.teamOf(fourth));
+        friend.disconnect();
+        assertEquals(0, game.teamOf(third));
+        assertEquals(1, game.teamOf(fourth));
+        assertTrue(game.isRunning());
+        fourth.disconnect();
+        assertFalse(game.isRunning());
+    }
 }

@@ -59,7 +59,7 @@ class Game extends Match {
     @Override
     Location spawnOf(Player player) {
         int side = teamOf(player) == 0 ? -1 : 1;
-        int row = List.copyOf(points.keySet()).indexOf(player) / 2 % 5;
+        int row = numberOf(player) / 2 % 5;
         Location place = start.clone().add(side * (distance + 2 + row) + 0.5, 1, 0.5);
         place.setYaw(side < 0 ? -90 : 90);
         return place;

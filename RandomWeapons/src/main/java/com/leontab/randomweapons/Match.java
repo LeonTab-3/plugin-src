@@ -12,27 +12,43 @@ import org.bukkit.block.Block;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.FallingBlock;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
+import org.bukkit.entity.TNTPrimed;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockExplodeEvent;
+import org.bukkit.event.block.BlockFromToEvent;
+import org.bukkit.event.block.BlockMultiPlaceEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.entity.EntityChangeBlockEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.entity.EntityPickupItemEvent;
+import org.bukkit.event.entity.EntityPlaceEvent;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
+import org.bukkit.event.entity.ItemSpawnEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.entity.ProjectileLaunchEvent;
+import org.bukkit.event.hanging.HangingPlaceEvent;
 import org.bukkit.event.inventory.InventoryOpenEvent;
+import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
+import org.bukkit.event.player.PlayerBucketEmptyEvent;
+import org.bukkit.event.player.PlayerBucketFillEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
+import org.bukkit.event.player.PlayerPickupArrowEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
+import org.bukkit.event.world.StructureGrowEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
@@ -64,6 +80,7 @@ abstract class Match implements Listener {
     private final int minimum;
     private final DataFile data; // "spawns"
     private final Set<Player> joined = new LinkedHashSet<>();
+    private final Map<UUID, Integer> numbers = new HashMap<>();
     private final Map<UUID, Before> back = new HashMap<>();
     private final Map<Block, BlockData> changed = new LinkedHashMap<>();
     private final List<Entity> entities = new ArrayList<>();
@@ -124,9 +141,13 @@ abstract class Match implements Listener {
         return clock != null;
     }
 
+    /** Counts from 0. It stays the same when others leave, so teams and places do not change. */
+    int numberOf(Player player) {
+        return numbers.getOrDefault(player.getUniqueId(), 0);
+    }
+
     Location spawnOf(Player player) {
-        int number = Math.max(0, List.copyOf(points.keySet()).indexOf(player));
-        return spawns.get(number % spawns.size()).clone();
+        return spawns.get(numberOf(player) % spawns.size()).clone();
     }
 
     void say(String text) {
@@ -219,7 +240,11 @@ abstract class Match implements Listener {
         middle = places.get(0).clone();
         floor = Double.NEGATIVE_INFINITY;
         seconds = Math.max(10, Math.min(3600, plugin.getConfig().getInt("seconds", 300)));
-        joined.forEach(player -> points.put(player, 0));
+        numbers.clear();
+        for (Player player : joined) {
+            numbers.put(player.getUniqueId(), numbers.size());
+            points.put(player, 0);
+        }
         joined.clear();
         clock = plugin.getServer().getScheduler().runTaskTimer(plugin, this::second, 20, 20);
         prepare();
@@ -235,6 +260,7 @@ abstract class Match implements Listener {
 
     private void second() {
         seconds--;
+        entities.removeIf(Entity::isDead);
         tick();
         if (isRunning() && seconds <= 0) {
             timeUp();
@@ -302,14 +328,18 @@ abstract class Match implements Listener {
         clock.cancel();
         clock = null;
         List.copyOf(points.keySet()).forEach(this::sendBack);
+        // What breaks because of this is noticed too, so the blocks are only forgotten afterwards
+        new LinkedHashMap<>(changed).forEach((block, before) -> block.setBlockData(before));
+        changed.clear();
         entities.forEach(Entity::remove);
         entities.clear();
-        changed.forEach((block, before) -> block.setBlockData(before));
-        changed.clear();
     }
 
     private void sendBack(Player player) {
         points.remove(player);
+        // An ender pearl in the air would bring the player back
+        entities.stream().filter(entity -> entity instanceof Projectile shot && player.equals(shot.getShooter()))
+                .toList().forEach(Entity::remove);
         player.closeInventory();
         player.getInventory().clear();
         heal(player);
@@ -384,7 +414,7 @@ abstract class Match implements Listener {
             // The server still works on this death
             plugin.getServer().getScheduler().runTask(plugin, () -> {
                 if (plays(victim)) {
-                    died(victim, killer);
+                    died(victim, plays(killer) ? killer : null);
                 }
             });
         }
@@ -439,17 +469,31 @@ abstract class Match implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onDrop(PlayerDropItemEvent event) {
-        event.setCancelled(plays(event.getPlayer()) && !allowsItems());
+        if (plays(event.getPlayer())) {
+            event.setCancelled(!allowsItems());
+            entities.add(event.getItemDrop());
+        }
     }
 
     @EventHandler(ignoreCancelled = true)
     public void onPickup(EntityPickupItemEvent event) {
-        event.setCancelled(plays(event.getEntity()) && !allowsItems());
+        // Nobody else may keep the things of the game
+        event.setCancelled(plays(event.getEntity()) ? !allowsItems() : entities.contains(event.getItem()));
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onPickupArrow(PlayerPickupArrowEvent event) {
+        event.setCancelled(!plays(event.getPlayer()) && entities.contains(event.getArrow()));
     }
 
     @EventHandler(ignoreCancelled = true)
     public void onOpen(InventoryOpenEvent event) {
-        event.setCancelled(plays(event.getPlayer()) && !allowsItems());
+        if (plays(event.getPlayer())) {
+            // Only chests of the arena, or players could keep the things of the game in their own
+            Location place = event.getInventory().getLocation();
+            event.setCancelled(!allowsItems() || event.getInventory().getType() == InventoryType.ENDER_CHEST
+                    || place == null || !changed.containsKey(place.getBlock()));
+        }
     }
 
     @EventHandler(ignoreCancelled = true)
@@ -469,16 +513,128 @@ abstract class Match implements Listener {
         if (plays(event.getPlayer())) {
             boolean allowed = allowsBlock(event.getPlayer(), event.getBlock());
             event.setCancelled(!allowed);
-            if (allowed) {
+            if (allowed && event instanceof BlockMultiPlaceEvent both) {
+                both.getReplacedBlockStates().forEach(state -> changed.putIfAbsent(state.getBlock(),
+                        state.getBlockData()));
+            } else if (allowed) {
                 changed.putIfAbsent(event.getBlock(), event.getBlockReplacedState().getBlockData());
             }
         }
     }
 
-    /** Item frames, armor stands and pots could take the items of the game. */
+    @EventHandler(ignoreCancelled = true)
+    public void onEmptyBucket(PlayerBucketEmptyEvent event) {
+        event.setCancelled(plays(event.getPlayer()) && !changeByHand(event.getPlayer(), event.getBlock()));
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onFillBucket(PlayerBucketFillEvent event) {
+        event.setCancelled(plays(event.getPlayer()) && !changeByHand(event.getPlayer(), event.getBlock()));
+    }
+
+    private boolean changeByHand(Player player, Block block) {
+        if (!allowsItems() || !allowsBlock(player, block)) {
+            return false;
+        }
+        changed.putIfAbsent(block, block.getBlockData());
+        return true;
+    }
+
+    /** Water and lava of the arena do not run down into the world. */
+    @EventHandler(ignoreCancelled = true)
+    public void onFlow(BlockFromToEvent event) {
+        if (changed.containsKey(event.getBlock())) {
+            if (event.getToBlock().getY() < floor) {
+                event.setCancelled(true);
+            } else {
+                changed.putIfAbsent(event.getToBlock(), event.getToBlock().getBlockData());
+            }
+        }
+    }
+
+    /** Sand that falls out of the arena must not stay in the world. */
+    @EventHandler(ignoreCancelled = true)
+    public void onFallingBlock(EntityChangeBlockEvent event) {
+        if (!(event.getEntity() instanceof FallingBlock)) {
+            return;
+        }
+        if (entities.contains(event.getEntity())) {
+            if (event.getBlock().getY() < floor) {
+                event.setCancelled(true);
+            } else {
+                changed.putIfAbsent(event.getBlock(), event.getBlock().getBlockData());
+            }
+        } else if (changed.containsKey(event.getBlock())) {
+            entities.add(event.getEntity());
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onExplode(EntityExplodeEvent event) {
+        if (limitExplosion(event.blockList(), event.getEntity() instanceof TNTPrimed tnt ? tnt.getSource() : null)) {
+            event.setYield(0);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onBlockExplode(BlockExplodeEvent event) {
+        if (limitExplosion(event.blockList(), null)) {
+            event.setYield(0);
+        }
+    }
+
+    /** An explosion of the game only breaks the arena. Returns false if it has nothing to do with the game. */
+    private boolean limitExplosion(List<Block> blocks, Entity source) {
+        if (!plays(source) && blocks.stream().noneMatch(changed::containsKey)) {
+            return false;
+        }
+        blocks.removeIf(block -> !changed.containsKey(block));
+        return true;
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onGrow(StructureGrowEvent event) {
+        event.setCancelled(changed.containsKey(event.getLocation().getBlock()));
+    }
+
+    // Everything that has to disappear at the end
+
+    /** What falls out of a broken block of the arena. */
+    @EventHandler(ignoreCancelled = true)
+    public void onItemSpawn(ItemSpawnEvent event) {
+        if (changed.containsKey(event.getLocation().getBlock())) {
+            entities.add(event.getEntity());
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onShot(ProjectileLaunchEvent event) {
+        if (plays(event.getEntity().getShooter())) {
+            entities.add(event.getEntity());
+        }
+    }
+
+    /** Boats, armor stands and crystals. */
+    @EventHandler(ignoreCancelled = true)
+    public void onPlaceEntity(EntityPlaceEvent event) {
+        if (plays(event.getPlayer())) {
+            event.setCancelled(!allowsItems());
+            entities.add(event.getEntity());
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onHang(HangingPlaceEvent event) {
+        if (plays(event.getPlayer())) {
+            event.setCancelled(!allowsItems());
+            entities.add(event.getEntity());
+        }
+    }
+
+    /** Item frames, armor stands and animals of the world could take the items of the game. */
     @EventHandler(ignoreCancelled = true)
     public void onClickEntity(PlayerInteractEntityEvent event) {
-        event.setCancelled(plays(event.getPlayer()) && !allowsItems());
+        event.setCancelled(plays(event.getPlayer()) && !(allowsItems() && entities.contains(event.getRightClicked())));
     }
 
     @EventHandler(ignoreCancelled = true)

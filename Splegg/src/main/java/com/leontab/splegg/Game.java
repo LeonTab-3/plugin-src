@@ -13,7 +13,6 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.List;
 
 class Game extends Match {
 
@@ -35,7 +34,7 @@ class Game extends Match {
 
     @Override
     Location spawnOf(Player player) {
-        double angle = Math.PI * 2 * List.copyOf(points.keySet()).indexOf(player) / Math.max(1, points.size());
+        double angle = Math.PI * 2 * numberOf(player) / Math.max(1, points.size());
         return arena.clone().add(0.5 + Math.cos(angle) * 3, 1, 0.5 + Math.sin(angle) * 3);
     }
 

@@ -40,10 +40,6 @@ class Game extends Match {
         return start.getBlock().getRelative(number * 4, 2, 2);
     }
 
-    private int numberOf(Player player) {
-        return List.copyOf(points.keySet()).indexOf(player);
-    }
-
     @Override
     Location spawnOf(Player player) {
         return start.clone().add(numberOf(player) * 4 + 0.5, 1, 0.5);

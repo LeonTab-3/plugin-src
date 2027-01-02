@@ -28,6 +28,7 @@ class Game extends Match {
         corner = sky().add(-radius, 0, -radius);
         corner.setY(Math.min(corner.getY(), corner.getWorld().getMaxHeight() - HEIGHT - 2));
         level = 0;
+        floor = corner.getY() - 3;
         change(corner, width, 1, width, Material.OBSIDIAN);
         // Walls of glass keep the lava inside
         for (int side = 0; side < 2; side++) {
@@ -38,7 +39,7 @@ class Game extends Match {
 
     @Override
     Location spawnOf(Player player) {
-        double angle = Math.PI * 2 * List.copyOf(points.keySet()).indexOf(player) / Math.max(1, points.size());
+        double angle = Math.PI * 2 * numberOf(player) / Math.max(1, points.size());
         return corner.clone().add(width / 2.0 + Math.cos(angle) * 3, 1, width / 2.0 + Math.sin(angle) * 3);
     }
 
@@ -54,6 +55,12 @@ class Game extends Match {
         int y = block.getY() - corner.getBlockY();
         int z = block.getZ() - corner.getBlockZ();
         return x >= 0 && z >= 0 && x < width && z < width && y > 0 && y < HEIGHT;
+    }
+
+    /** Who climbs over the walls is out too. */
+    @Override
+    void fell(Player player) {
+        out(player, player.getName() + " fell down.");
     }
 
     @Override

@@ -20,7 +20,6 @@ import org.bukkit.util.Vector;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
 class Game extends Match {
@@ -65,12 +64,10 @@ class Game extends Match {
         return start.clone().add(Math.round(Math.cos(angle) * radius), 0, Math.round(Math.sin(angle) * radius));
     }
 
-    private final Map<UUID, Integer> islands = new HashMap<>();
-
     @Override
     Location spawnOf(Player player) {
-        int island = islands.computeIfAbsent(player.getUniqueId(), id -> List.copyOf(points.keySet()).indexOf(player));
-        Location place = middle(Math.max(0, island)).add(0.5, 0, 0.5);
+        int island = numberOf(player);
+        Location place = middle(island).add(0.5, 0, 0.5);
         place.setDirection(start.clone().add(0.5, 0, 0.5).toVector().subtract(place.toVector()));
         return place;
     }
@@ -165,9 +162,4 @@ class Game extends Match {
         out(player, player.getName() + " fell down.");
     }
 
-    @Override
-    void end() {
-        super.end();
-        islands.clear();
-    }
 }

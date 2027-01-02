@@ -83,7 +83,7 @@ class Game extends Match {
 
     @Override
     Location spawnOf(Player player) {
-        int number = List.copyOf(points.keySet()).indexOf(player) % 4;
+        int number = numberOf(player) % 4;
         int far = walls.length - 2;
         return corner.clone().add((number % 2 == 0 ? 1 : far) + 0.5, 1, (number / 2 == 0 ? 1 : far) + 0.5);
     }

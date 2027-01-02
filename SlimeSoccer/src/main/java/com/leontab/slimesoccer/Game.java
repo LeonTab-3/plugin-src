@@ -59,7 +59,7 @@ class Game extends Match {
 
     /** 0 is red and 1 is blue. */
     int teamOf(Player player) {
-        return List.copyOf(points.keySet()).indexOf(player) % 2;
+        return numberOf(player) % 2;
     }
 
     @Override
@@ -134,6 +134,14 @@ class Game extends Match {
 
     private void win(int team) {
         finish(points.keySet().stream().filter(player -> teamOf(player) == team).toList());
+    }
+
+    @Override
+    void checkLast() {
+        // Without an enemy the game is over
+        if (isRunning() && points.keySet().stream().mapToInt(this::teamOf).distinct().count() <= 1) {
+            finish(List.copyOf(points.keySet()));
+        }
     }
 
     @Override
