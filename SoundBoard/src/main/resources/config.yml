@@ -1,0 +1,4 @@
+# How many blocks away the sounds can be heard
+radius: 32
+# The time between two sounds in seconds
+cooldown: 1

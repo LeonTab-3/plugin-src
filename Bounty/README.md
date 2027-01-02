@@ -4,6 +4,10 @@ Put a price in diamonds on another player's head.
 
 **[Download Bounty.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Bounty-v1.0/Bounty.jar)** · Category: PvP & Combat
 
+## How it works
+
+`/bounty <player> <amount>` puts diamonds from your inventory on the head of a player. Whoever kills that player gets all of them. `/bounty list` shows the highest ones.
+
 ## Installation
 
 1. Put `Bounty.jar` into the `plugins` folder of your server.

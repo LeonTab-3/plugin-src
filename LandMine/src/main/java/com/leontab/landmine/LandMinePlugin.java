@@ -85,6 +85,7 @@ public class LandMinePlugin extends JavaPlugin implements Listener {
     public void onStep(PlayerInteractEvent event) {
         Block block = event.getClickedBlock();
         if (event.getAction() == Action.PHYSICAL && block != null && isDangerous(block, event.getPlayer())) {
+            event.setCancelled(true); // Otherwise the server puts the plate back
             explode(block, ownerOf(block));
         }
     }
@@ -92,6 +93,7 @@ public class LandMinePlugin extends JavaPlugin implements Listener {
     @EventHandler(ignoreCancelled = true)
     public void onMobStep(EntityInteractEvent event) {
         if (event.getEntity() instanceof LivingEntity && isDangerous(event.getBlock(), event.getEntity())) {
+            event.setCancelled(true);
             explode(event.getBlock(), ownerOf(event.getBlock()));
         }
     }

@@ -30,6 +30,73 @@ async function useOtherHand () {
 }
 
 const tests = {
+  async ConveyorBelt () {
+    await goTo(3600.5, GROUND, 10.5)
+    await giveSpecial('conveyorbelt')
+    await run('give Tester dirt') // Another kind, so the belts stay in the hand
+    for (const z of [12, 13, 14]) {
+      if (z > 12) await run('conveyorbelt')
+      await placeOn(3600, GROUND - 1, z)
+    }
+    await run(`summon item 3600.5 ${GROUND + 1.2} 12.5 {Item:{id:"minecraft:stone",Count:1b,count:1},Motion:[0.0,0.0,0.0]}`)
+    await wait(4000)
+    await expect(`@e[type=item,x=3600.5,y=${GROUND},z=15.5,distance=..1]`, 'The belt does not carry the item to its end')
+  },
+
+  async Flare () {
+    await goTo(3630.5, GROUND, 10.5)
+    await giveSpecial('flare')
+    await lookAhead()
+    bot.activateItem()
+    await expect('@e[type=firework_rocket]', 'There is no flare')
+    if (bot.heldItem) throw new Error('The flare was not used up')
+  },
+
+  async QuickStack () {
+    await goTo(3660.5, GROUND, 10.5)
+    await run('clear Tester')
+    await run(`setblock 3660 ${GROUND} 13 chest`)
+    await run(`item replace block 3660 ${GROUND} 13 container.4 with stone 10`)
+    await run('item replace entity Tester inventory.3 with stone 20')
+    await run('item replace entity Tester inventory.4 with dirt 20')
+    await run('quickstack')
+    const answer = version.startsWith('1.20') ? 'Count:30b' : 'count:30'
+    if (!await isTrue(`data block 3660 ${GROUND} 13 Items[{Slot:4b,${answer}}]`)) throw new Error('The stone is not in the chest')
+    if (!await exists(has('dirt'))) throw new Error('The dirt is gone')
+  },
+
+  async SecretDoors () {
+    await goTo(3690.5, GROUND, 10.5)
+    await run(`fill 3688 ${GROUND} 13 3692 ${GROUND + 2} 13 stone`)
+    await giveSpecial('secretkey')
+    for (const y of [GROUND, GROUND + 1]) {
+      await bot.activateBlock(bot.blockAt(new Vec3(3690, y, 13)), new Vec3(0, 0, -1))
+      await wait(500)
+    }
+    await run('clear Tester')
+    await bot.activateBlock(bot.blockAt(new Vec3(3690, GROUND + 1, 13)), new Vec3(0, 0, -1))
+    await wait(700)
+    if (!await isTrue(`blocks 3690 ${GROUND} 13 3690 ${GROUND + 1} 13 3690 ${GROUND + 5} 13 all`)) throw new Error('The door is closed')
+    await wait(3500)
+    if (!await isTrue(`block 3690 ${GROUND} 13 stone`)) throw new Error('The door is still open')
+  },
+
+  async StreetLights () {
+    await goTo(3720.5, GROUND, 10.5)
+    await run(`setblock 3720 ${GROUND} 13 oak_fence`)
+    await give('redstone_lamp')
+    await run('time set 15000')
+    await placeOn(3720, GROUND, 13)
+    await wait(1000)
+    if (!await isTrue(`block 3720 ${GROUND + 1} 13 redstone_lamp[lit=true]`)) throw new Error('The lamp is off')
+    await run(`setblock 3721 ${GROUND + 1} 13 stone`)
+    await wait(1000)
+    if (!await isTrue(`block 3720 ${GROUND + 1} 13 redstone_lamp[lit=true]`)) throw new Error('The lamp went off')
+    await run('time set 1000')
+    await wait(6000)
+    if (!await isTrue(`block 3720 ${GROUND + 1} 13 redstone_lamp[lit=false]`)) throw new Error('The lamp is on during the day')
+  },
+
   async Bandage () {
     await goTo(2000.5, GROUND, 10.5)
     await giveSpecial('bandage')
@@ -219,8 +286,9 @@ const tests = {
     await giveSpecial('landmine')
     await placeOn(2480, GROUND - 1, 13)
     await goTo(2480.5, GROUND, 0.5)
-    await summonCow(2480.5, 13.5, true)
-    await expectHurtCow('The mine did not explode')
+    await run(`summon cow 2480.5 ${GROUND + 1} 13.5`)
+    await wait(1500)
+    if (await exists(FULL_COW)) throw new Error('The mine did not explode')
     if (!await isTrue(`block 2480 ${GROUND} 13 air`)) throw new Error('The mine is still there')
     if (!await isTrue(`block 2480 ${GROUND - 1} 13 grass_block`)) throw new Error('The explosion broke the ground')
   },
@@ -267,7 +335,9 @@ const tests = {
   async PoisonDagger () {
     await goTo(2600.5, GROUND, 10.5)
     await giveSpecial('poisondagger')
-    await summonCow(2600.5, 13)
+    // It looks at the player, because a hit from behind would kill it
+    await run(`summon cow 2600.5 ${GROUND} 13 {NoAI:1b,Silent:1b,Rotation:[180f,0f]}`)
+    await wait(500)
     await hit('cow')
     await expect(withEffect('@e[type=cow]', 'poison'), 'The cow is not poisoned')
   },
@@ -348,6 +418,7 @@ const tests = {
     await run(`setblock 2780 ${GROUND} 10 piston[facing=up]`)
     await run(`setblock 2780 ${GROUND + 1} 10 slime_block`)
     await goTo(2780.5, GROUND + 2, 10.5)
+    await hurt(0) // Healthy again
     await lookAhead(0.3)
     bot.setControlState('sneak', true)
     await wait(3000)
@@ -555,7 +626,10 @@ const tests = {
     await lookAhead(-1.57)
     await bot.tossStack(bot.heldItem)
     await wait(1500)
-    if (!await isTrue(`block 3370 ${GROUND} 10 water_cauldron[level=2]`)) throw new Error('The water was not used')
+    if (!await isTrue(`block 3370 ${GROUND} 10 water_cauldron[level=2]`)) {
+      await run('data get entity @e[type=item,limit=1] Pos')
+      throw new Error('The water was not used')
+    }
     await wait(2000) // The player picks it up again
     await expect(has('white_wool'), 'The wool is not white')
   },

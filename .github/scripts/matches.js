@@ -10,7 +10,7 @@ const RADIUS = 32 // How far around the start the blocks are checked
 const wait = millis => new Promise(resolve => setTimeout(resolve, millis))
 // Every game has a command with the same words
 const games = ['assassins', 'balloons', 'basketball', 'bedrush', 'boatrace', 'cakerace', 'chickenhunt', 'coinrush',
-  'dodgeball', 'domination', 'dropper', 'freezetag', 'juggernaut', 'lavarising', 'lightcycles', 'mazerun', 'microgames',
+  'dodgeball', 'domination', 'dropper', 'freezetag', 'guessthebuild', 'juggernaut', 'lavarising', 'lightcycles', 'mazerun', 'microgames',
   'minerace', 'minigolf', 'pigrace', 'pillars', 'potionwars', 'quake', 'quizshow', 'randomweapons', 'sheepwars',
   'skywars', 'soccer', 'speedbuilders', 'splegg', 'thebridge', 'towerrace', 'tugofwar', 'woolgather']
 let heard = [] // What the server said since the current game began

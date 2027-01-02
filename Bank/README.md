@@ -4,6 +4,10 @@ Keep your diamonds safe in a bank and get interest every day.
 
 **[Download Bank.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Bank-v1.0/Bank.jar)** · Category: Economy & Rewards
 
+## How it works
+
+Pay diamonds in with `/bank deposit` and take them out with `/bank withdraw`, also with `all` instead of a number. Every day you get 2 percent interest, at least one diamond. Diamonds in the bank are safe when you die.
+
 ## Installation
 
 1. Put `Bank.jar` into the `plugins` folder of your server.

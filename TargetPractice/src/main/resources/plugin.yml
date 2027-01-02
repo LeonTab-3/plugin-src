@@ -1,0 +1,10 @@
+name: TargetPractice
+version: '1.0'
+main: com.leontab.targetpractice.TargetPracticePlugin
+api-version: '1.20'
+description: Shoot ten arrows at a target block. How many points can you get?
+author: LeonTabasco
+commands:
+  targets:
+    description: Shows your record
+    usage: "/targets"

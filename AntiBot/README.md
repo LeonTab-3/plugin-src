@@ -4,6 +4,10 @@ Stops attacks where many new accounts join at the same time.
 
 **[Download AntiBot.jar](https://github.com/LeonTab-3/plugin-src/releases/download/AntiBot-v1.0/AntiBot.jar)** · Category: Staff & Server
 
+## How it works
+
+When many new accounts join within a few seconds, the server closes for new players for two minutes. Everybody who was there before can still join. `/antibot open` ends the lock early.
+
 ## Installation
 
 1. Put `AntiBot.jar` into the `plugins` folder of your server.

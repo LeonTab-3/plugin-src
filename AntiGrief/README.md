@@ -4,6 +4,10 @@ Creepers, endermen and jumping players no longer destroy the world.
 
 **[Download AntiGrief.jar](https://github.com/LeonTab-3/plugin-src/releases/download/AntiGrief-v1.0/AntiGrief.jar)** · Category: Storage & Protection
 
+## How it works
+
+Everything works as soon as the plugin is installed. Explosions of creepers still hurt, but the blocks stay. Turn each protection on or off in the config.yml.
+
 ## Installation
 
 1. Put `AntiGrief.jar` into the `plugins` folder of your server.

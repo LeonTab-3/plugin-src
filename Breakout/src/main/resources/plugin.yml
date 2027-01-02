@@ -1,0 +1,10 @@
+name: Breakout
+version: '1.0'
+main: com.leontab.breakout.BreakoutPlugin
+api-version: '1.20'
+description: Break all bricks with a ball and a paddle in a menu.
+author: LeonTabasco
+commands:
+  breakout:
+    description: Starts a new game
+    usage: "/breakout"

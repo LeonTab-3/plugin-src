@@ -4,6 +4,10 @@ Sell items to all players in one big menu.
 
 **[Download AuctionHouse.jar](https://github.com/LeonTab-3/plugin-src/releases/download/AuctionHouse-v1.0/AuctionHouse.jar)** · Category: Economy & Rewards
 
+## How it works
+
+Hold an item and use `/ah sell <price>` to offer it. Everybody sees the offers in `/ah` and buys with one click. You get the diamonds even if you were offline when somebody bought it, and a click on your own offer takes it back.
+
 ## Installation
 
 1. Put `AuctionHouse.jar` into the `plugins` folder of your server.

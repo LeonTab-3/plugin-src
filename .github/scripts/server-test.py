@@ -32,19 +32,20 @@ GAMES = ["AnvilRain", "BlockParty", "CaptureTheFlag", "Duel", "GunGame", "HideAn
          "LaserTag", "MobArena", "OneArrow", "RedLight", "SnowFight", "Spleef", "Sumo", "TicTacToe", "TntRun", "Tpa",
          "Trade"]
 # Every one has a test in items.js
-ITEMS = ["AutoPlant", "Bandage", "BearTrap", "BlackHole", "Blowpipe", "CauldronWash", "DeathCompass", "DoorCloser",
-         "EndlessBucket", "ExplosiveBow", "FireworkWand", "FishingNet", "Flamethrower", "FrostSword", "GravityGun",
-         "HealingTotem", "HighJump", "HomingArrows", "Jetpack", "LadderDrop", "LandMine", "LightOrb", "MagicCarpet",
-         "PaintBrush", "PhoenixFeather", "PoisonDagger", "PortableHole", "RecallScroll", "RemoteTnt", "RocketLauncher",
-         "ShieldBash", "Sickle", "SlimeBoots", "Slingshot", "SmokeBomb", "SneakGrow", "SplashMilk", "SpongeDry",
-         "StickyBomb", "StormHammer", "SwapStick", "TeleportBow", "TeleportPads", "ThrowingKnife", "TimeStone",
-         "Umbrella", "VampireSword", "WaterGun", "Wrench"]
+ITEMS = ["AutoPlant", "Bandage", "BearTrap", "BlackHole", "Blowpipe", "CauldronWash", "ConveyorBelt", "DeathCompass",
+         "DoorCloser", "EndlessBucket", "ExplosiveBow", "FireworkWand", "FishingNet", "Flamethrower", "Flare",
+         "FrostSword", "GravityGun", "HealingTotem", "HighJump", "HomingArrows", "Jetpack", "LadderDrop", "LandMine",
+         "LightOrb", "MagicCarpet", "PaintBrush", "PhoenixFeather", "PoisonDagger", "PortableHole", "QuickStack",
+         "RecallScroll", "RemoteTnt", "RocketLauncher", "SecretDoors", "ShieldBash", "Sickle", "SlimeBoots",
+         "Slingshot", "SmokeBomb", "SneakGrow", "SplashMilk", "SpongeDry", "StickyBomb", "StormHammer", "StreetLights",
+         "SwapStick", "TeleportBow", "TeleportPads", "ThrowingKnife", "TimeStone", "Umbrella", "VampireSword",
+         "WaterGun", "Wrench"]
 # The games with a Match.java. Murder Mystery needs three players.
 MATCHES = ["Assassins", "Balloons", "Basketball", "BedRush", "BoatRace", "CakeRace", "ChickenHunt", "CoinRush",
-           "Dodgeball", "Domination", "Dropper", "FreezeTag", "Juggernaut", "LavaRising", "LightCycles", "MazeRun",
-           "MicroGames", "MineRace", "MiniGolf", "PigRace", "PillarsOfFortune", "PotionWars", "Quake", "QuizShow",
-           "RandomWeapons", "SheepWars", "SkyWars", "SlimeSoccer", "SpeedBuilders", "Splegg", "TheBridge", "TowerRace",
-           "TugOfWar", "WoolGather"]
+           "Dodgeball", "Domination", "Dropper", "FreezeTag", "GuessTheBuild", "Juggernaut", "LavaRising",
+           "LightCycles", "MazeRun", "MicroGames", "MineRace", "MiniGolf", "PigRace", "PillarsOfFortune", "PotionWars",
+           "Quake", "QuizShow", "RandomWeapons", "SheepWars", "SkyWars", "SlimeSoccer", "SpeedBuilders", "Splegg",
+           "TheBridge", "TowerRace", "TugOfWar", "WoolGather"]
 RUN_SECONDS = 25  # Long enough for the repeating tasks of the plugins
 
 

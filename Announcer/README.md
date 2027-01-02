@@ -4,6 +4,10 @@ Shows your messages in the chat again and again.
 
 **[Download Announcer.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Announcer-v1.0/Announcer.jar)** · Category: Chat & Social
 
+## How it works
+
+Write your messages into the config.yml, and they appear one after the other every ten minutes. `/announce reload` loads changed messages without a restart, and `/announce <message>` shows one at once.
+
 ## Installation
 
 1. Put `Announcer.jar` into the `plugins` folder of your server.

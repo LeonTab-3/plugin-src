@@ -4,6 +4,10 @@ Pick one of five gems. Each has special abilities, used with `/usegem`.
 
 **[Download 1.20.4gem.jar](https://github.com/LeonTab-3/plugin-src/releases/download/1.20.4gem-v1.0/1.20.4gem.jar)** · Category: Abilities, Gems & Items
 
+## How it works
+
+Everybody picks one gem with `/gem` after joining for the first time: archer, blade, wind, freeze or lava. `/gems` shows your gem and its level, and `/usegem` uses the ability of that level. Higher levels have stronger abilities.
+
 ## Installation
 
 1. Put `1.20.4gem.jar` into the `plugins` folder of your server.

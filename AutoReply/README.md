@@ -4,6 +4,10 @@ Answers questions that players ask in the chat again and again.
 
 **[Download AutoReply.jar](https://github.com/LeonTab-3/plugin-src/releases/download/AutoReply-v1.0/AutoReply.jar)** · Category: Chat & Social
 
+## How it works
+
+The config.yml has pairs of words and answers. When a message contains all the words, in any order, the server writes the answer. Write words together with a plus sign, such as `how+home`.
+
 ## Installation
 
 1. Put `AutoReply.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ Spawns a boss that players have to beat together.
 
 **[Download BossFight.jar](https://github.com/LeonTab-3/plugin-src/releases/download/BossFight-v1.0/BossFight.jar)** · Category: World & Survival
 
+## How it works
+
+Stand where the boss should appear and use `/boss spawn`. It calls servants when it has lost a third of its health, and again later. Everybody who helped enough gets a reward, and it leaves after 15 minutes if nobody beats it.
+
 ## Installation
 
 1. Put `BossFight.jar` into the `plugins` folder of your server.

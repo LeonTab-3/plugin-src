@@ -4,6 +4,10 @@ Remembers who placed and broke blocks. Click one to see its story.
 
 **[Download BlockLog.jar](https://github.com/LeonTab-3/plugin-src/releases/download/BlockLog-v1.0/BlockLog.jar)** · Category: Storage & Protection
 
+## How it works
+
+Turn the lookup on with `/blocklog`. A left-click shows who changed a block, and a right-click shows the place next to it, for example where a block is missing. The changes are saved inside the world, so you need no database.
+
 ## Installation
 
 1. Put `BlockLog.jar` into the `plugins` folder of your server.

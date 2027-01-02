@@ -1,0 +1,10 @@
+name: Forecast
+version: '1.0'
+main: com.leontab.forecast.ForecastPlugin
+api-version: '1.20'
+description: Tells you when it will rain, when the night comes and which moon you will see.
+author: LeonTabasco
+commands:
+  forecast:
+    description: Shows the weather of the next minutes
+    usage: "/forecast"

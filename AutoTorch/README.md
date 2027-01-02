@@ -4,6 +4,10 @@ Places torches from your inventory where it gets too dark.
 
 **[Download AutoTorch.jar](https://github.com/LeonTab-3/plugin-src/releases/download/AutoTorch-v1.0/AutoTorch.jar)** · Category: World & Survival
 
+## How it works
+
+Use `/autotorch` and walk through a cave. Where it is too dark, a torch from your inventory is placed on the floor. Use the command again to stop it.
+
 ## Installation
 
 1. Put `AutoTorch.jar` into the `plugins` folder of your server.

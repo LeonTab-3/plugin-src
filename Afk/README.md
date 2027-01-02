@@ -4,6 +4,10 @@ Shows who is away from the keyboard.
 
 **[Download Afk.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Afk-v1.0/Afk.jar)** · Category: Chat & Social
 
+## How it works
+
+Players who do nothing for five minutes count as away, and everybody can read it in the chat. `/afk` does the same at once. Moving, clicking or writing ends it.
+
 ## Installation
 
 1. Put `Afk.jar` into the `plugins` folder of your server.

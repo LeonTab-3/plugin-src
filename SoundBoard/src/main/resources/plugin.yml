@@ -1,0 +1,14 @@
+name: SoundBoard
+version: '1.0'
+main: com.leontab.soundboard.SoundBoardPlugin
+api-version: '1.20'
+description: A menu full of funny sounds that everybody around you can hear.
+author: LeonTabasco
+commands:
+  soundboard:
+    description: Opens the sounds
+    permission: soundboard.use
+permissions:
+  soundboard.use:
+    description: Play sounds for others
+    default: op

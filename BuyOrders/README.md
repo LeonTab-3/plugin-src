@@ -4,6 +4,10 @@ Tell everybody what you need and pay for it. Others deliver when they have time.
 
 **[Download BuyOrders.jar](https://github.com/LeonTab-3/plugin-src/releases/download/BuyOrders-v1.0/BuyOrders.jar)** · Category: Economy & Rewards
 
+## How it works
+
+`/order create <item> <amount> <diamonds>` tells everybody what you need. Your diamonds are kept until somebody delivers it with `/order deliver <number>`. Get your things with `/order collect`, or cancel the order to get the diamonds back.
+
 ## Installation
 
 1. Put `BuyOrders.jar` into the `plugins` folder of your server.

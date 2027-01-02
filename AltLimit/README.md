@@ -4,6 +4,10 @@ Limits how many accounts can join from the same internet connection.
 
 **[Download AltLimit.jar](https://github.com/LeonTab-3/plugin-src/releases/download/AltLimit-v1.0/AltLimit.jar)** · Category: Staff & Server
 
+## How it works
+
+The plugin remembers which accounts came from the same connection and refuses further ones. It only saves a fingerprint of the address, never the address itself. Brothers and sisters often share a connection, so do not set the limit too low.
+
 ## Installation
 
 1. Put `AltLimit.jar` into the `plugins` folder of your server.
