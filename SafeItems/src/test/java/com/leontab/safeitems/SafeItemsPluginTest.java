@@ -44,7 +44,7 @@ class SafeItemsPluginTest {
         assertFalse(isProtected(new ItemStack(Material.DIRT)));
         ItemStack sword = new ItemStack(Material.IRON_SWORD);
         assertFalse(isProtected(sword));
-        sword.addEnchantment(Enchantment.DAMAGE_ALL, 1);
+        sword.addUnsafeEnchantment(Enchantment.DAMAGE_ALL, 1);
         assertTrue(isProtected(sword));
     }
 

@@ -34,7 +34,8 @@ public class HotSpringsPlugin extends JavaPlugin {
     }
 
     static boolean isWarm(Block feet) {
-        if (feet.getType() != Material.WATER) {
+        // Magma turns the water above it into bubbles
+        if (feet.getType() != Material.WATER && feet.getType() != Material.BUBBLE_COLUMN) {
             return false;
         }
         Block block = feet;

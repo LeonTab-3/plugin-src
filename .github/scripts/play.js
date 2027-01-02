@@ -1,6 +1,9 @@
 // A player tries the plugins that the unit tests cannot cover, because those need real physics and real mobs.
 /* global bot */
-const { GROUND, Vec3, clickBlock, clickEntity, dig, exists, expect, give, giveMarked, goTo, isTrue, placeOn, run, version, wait, play } = require('./helpers')
+const {
+  GROUND, Vec3, clickBlock, clickEntity, dig, exists, expect, give, giveMarked, goTo, isTrue, placeOn, play, run, text,
+  version, wait
+} = require('./helpers')
 
 const tests = {
   async Zipline () {
@@ -23,7 +26,7 @@ const tests = {
 
   async MobCatcher () {
     await goTo(60.5, GROUND, 10.5)
-    await run(`summon cow 60.5 ${GROUND} 12.5 {NoAI:1b,CustomName:'"Berta"'}`)
+    await run(`summon cow 60.5 ${GROUND} 12.5 {NoAI:1b,CustomName:${text('Berta')}}`)
     await giveMarked('firework_star', 'mobcatcher:ball')
     await clickEntity('cow', false)
     if (await exists('@e[type=cow,distance=..10]')) throw new Error('The cow was not caught')

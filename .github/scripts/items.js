@@ -1,13 +1,11 @@
 // A player uses the special items and some smaller plugins. Like in play.js, this needs real physics and real mobs.
 /* global bot */
 const {
-  GROUND, Vec3, clickBlock, clickEntity, dig, exists, expect, give, giveSpecial, goTo, hit, hurt, isTrue, lookAhead,
-  placeOn, play, run, shoot, version, wait
+  GROUND, Vec3, clickBlock, clickEntity, dig, exists, expect, give, giveSpecial, goTo, has, hit, hurt, isTrue,
+  lookAhead, placeOn, play, run, shoot, version, wait, withEffect
 } = require('./helpers')
 
 const FULL_COW = '@e[type=cow,distance=..30,nbt={Health:10.0f}]'
-const has = item => `@a[name=Tester,nbt={Inventory:[{id:"minecraft:${item}"}]}]`
-const withEffect = (who, effect) => `${who.replace(']', '')},nbt={active_effects:[{id:"minecraft:${effect}"}]}]`
 
 /** A cow in front of the player. It only moves on its own when that matters. */
 async function summonCow (x, z, canMove = false) {

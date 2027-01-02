@@ -1,23 +1,10 @@
 // A player uses machines, signs, animals and more special items. Like in play.js, this needs a real server.
 /* global bot */
 const {
-  GROUND, Vec3, clickBlock, clickEntity, exists, expect, give, giveSpecial, goTo, hit, hurt, isTrue, lookAhead,
-  placeOn, play, run, shoot, version, wait
+  GROUND, Vec3, clickBlock, clickEntity, exists, expect, give, giveNamed, giveSpecial, goTo, has, hears, hit, hurt,
+  isTrue, lookAhead, placeOn, play, rule, run, shoot, stack, summon, text, until, useOtherHand, wait, withEffect,
+  writeSign
 } = require('./helpers')
-
-const isOld = version.startsWith('1.20')
-const has = item => `@a[name=Tester,nbt={Inventory:[{id:"minecraft:${item}"}]}]`
-const withEffect = (who, effect) => `${who.replace(']', '')},nbt={active_effects:[{id:"minecraft:${effect}"}]}]`
-const stack = (item, amount) => `{id:"minecraft:${item}",${isOld ? `Count:${amount}b` : `count:${amount}`}}`
-
-/** Waits until the server agrees. The condition is like in the command /execute. */
-async function until (condition, message, seconds = 3) {
-  for (let i = 0; i < seconds * 2; i++) {
-    if (await isTrue(condition)) return
-    await wait(500)
-  }
-  throw new Error(message)
-}
 
 /** A block of stone under it gives the redstone power from the side. */
 async function power (x, y, z) {
@@ -25,47 +12,11 @@ async function power (x, y, z) {
   await wait(700)
 }
 
-async function useOtherHand (item, amount = 1) {
-  await run(`item replace entity Tester weapon.offhand with ${item} ${amount}`)
-}
-
-/** Gives a block that already has this name, like from an anvil. */
-async function giveNamed (item, name) {
-  await give(item, `{display:{Name:'"${name}"'}}`, `[custom_name='"${name}"']`)
-}
-
 /** Wears the item that the command gives. */
 async function wear (command, slot) {
   await giveSpecial(command)
   await run(`item replace entity Tester armor.${slot} from entity Tester container.0`)
   await run('item replace entity Tester container.0 with air')
-}
-
-async function writeSign (x, y, z, ...lines) {
-  await give('oak_sign')
-  await placeOn(x, y - 1, z)
-  bot.updateSign(bot.blockAt(new Vec3(x, y, z)), lines.join('\n'))
-  await wait(700)
-}
-
-/** A cow or something else that does not move. */
-async function summon (type, x, z, data = '') {
-  await run(`summon ${type} ${x} ${GROUND} ${z} {NoAI:1b,Silent:1b${data}}`)
-  await expect(`@e[type=${type}]`, 'There is no ' + type)
-}
-
-/** Does something and waits for a message with this text. */
-async function hears (text, action) {
-  const heard = []
-  const listen = message => heard.push(message)
-  bot.on('messagestr', listen)
-  try {
-    await action()
-    await wait(700)
-  } finally {
-    bot.removeListener('messagestr', listen)
-  }
-  if (!heard.some(message => message.includes(text))) throw new Error('This message is missing: ' + text)
 }
 
 const tests = {
@@ -81,7 +32,7 @@ const tests = {
 
   async AutoCrafter () {
     await goTo(30.5, GROUND, 10.5)
-    await run(`setblock 30 ${GROUND} 13 dispenser[facing=south]{CustomName:'"Crafter"'}`)
+    await run(`setblock 30 ${GROUND} 13 dispenser[facing=south]{CustomName:${text('Crafter')}}`)
     await run(`item replace block 30 ${GROUND} 13 container.0 with oak_log 2`)
     await power(31, GROUND, 13)
     await expect(`@e[type=item,nbt={Item:${stack('oak_planks', 4)}}]`, 'There are no planks')
@@ -90,17 +41,17 @@ const tests = {
 
   async AutoTorch () {
     await goTo(60.5, GROUND, 10.5)
-    await run(`fill 57 ${GROUND} 7 63 ${GROUND + 4} 13 stone hollow`)
+    await run(`fill 57 ${GROUND - 1} 7 63 ${GROUND + 4} 13 stone hollow`)
     await run('clear Tester')
     await run('give Tester torch 5')
     await run('autotorch')
-    await until(`block 60 ${GROUND + 1} 10 torch`, 'There is no torch')
+    await until(`block 60 ${GROUND} 10 torch`, 'There is no torch')
     await run('autotorch')
   },
 
   async BlockBreaker () {
     await goTo(90.5, GROUND, 10.5)
-    await run(`setblock 90 ${GROUND} 13 dispenser[facing=south]{CustomName:'"Breaker"'}`)
+    await run(`setblock 90 ${GROUND} 13 dispenser[facing=south]{CustomName:${text('Breaker')}}`)
     await run(`item replace block 90 ${GROUND} 13 container.0 with iron_pickaxe`)
     await run(`setblock 90 ${GROUND} 14 stone`)
     await power(91, GROUND, 13)
@@ -110,7 +61,7 @@ const tests = {
 
   async BlockPlacer () {
     await goTo(120.5, GROUND, 10.5)
-    await run(`setblock 120 ${GROUND} 13 dispenser[facing=south]{CustomName:'"Placer"'}`)
+    await run(`setblock 120 ${GROUND} 13 dispenser[facing=south]{CustomName:${text('Placer')}}`)
     await run(`item replace block 120 ${GROUND} 13 container.0 with stone 3`)
     await power(121, GROUND, 13)
     await until(`block 120 ${GROUND} 14 stone`, 'The stone was not placed')
@@ -202,10 +153,10 @@ const tests = {
     await goTo(390.5, GROUND, 10.5)
     await give('bow')
     await run('elementarrow ice')
-    await summon('cow', 390.5, 16.5)
+    await summon('iron_golem', 390.5, 16.5) // An arrow does not kill it
     await lookAhead(-0.05)
     await shoot()
-    await expect(withEffect('@e[type=cow]', 'slowness'), 'The cow is not frozen')
+    await expect(withEffect('@e[type=iron_golem]', 'slowness'), 'The golem is not frozen')
   },
 
   async ExplosionHeal () {
@@ -239,6 +190,7 @@ const tests = {
 
   async Gravestones () {
     await goTo(510.5, GROUND, 10.5)
+    await run('forceload add 510 10') // The player comes back far away from here
     await run('clear Tester')
     await run('kill Tester')
     await until(`block 510 ${GROUND} 10 oak_sign`, 'There is no gravestone', 5)
@@ -406,10 +358,14 @@ const tests = {
     await run('item replace entity Tester weapon.offhand from entity Tester container.0')
     await lookAhead()
     bot.setControlState('forward', true)
-    await wait(3500)
+    let highest = GROUND // The player falls down on the other side
+    for (let i = 0; i < 35; i++) {
+      highest = Math.max(highest, bot.entity.position.y)
+      await wait(100)
+    }
     bot.setControlState('forward', false)
     await run('clear Tester')
-    if (bot.entity.position.y < GROUND + 3) throw new Error('The player did not climb: ' + bot.entity.position)
+    if (highest < GROUND + 3) throw new Error('The player did not climb higher than ' + highest)
   },
 
   async RottenLeather () {
@@ -476,7 +432,7 @@ const tests = {
 
   async Turret () {
     await goTo(1160.5, GROUND, 10.5)
-    await run(`setblock 1160 ${GROUND + 1} 13 dispenser[facing=south]{CustomName:'"Turret"'}`)
+    await run(`setblock 1160 ${GROUND + 1} 13 dispenser[facing=south]{CustomName:${text('Turret')}}`)
     await run(`item replace block 1160 ${GROUND + 1} 13 container.0 with arrow 10`)
     await summon('husk', 1160.5, 21.5)
     await wait(2500)
@@ -502,7 +458,8 @@ const tests = {
   },
 
   async VoidSaver () {
-    await run('gamerule fallDamage true')
+    await run(`gamerule ${rule('fallDamage')} true`)
+    await run('effect give Tester instant_health 1 10')
     await run('tp Tester 1220.5 -140 10.5')
     await wait(3000)
     if (bot.health < 20 || bot.entity.position.y < -70) throw new Error(`The player is at ${bot.entity.position} with ${bot.health} health`)
@@ -531,7 +488,7 @@ const tests = {
     await goTo(1310.5, GROUND, 10.5)
     await run(`setblock 1310 ${GROUND} 13 red_bed[part=head,facing=south]`)
     await run(`setblock 1310 ${GROUND} 12 red_bed[part=foot,facing=south]`)
-    await run('gamerule doDaylightCycle true')
+    await run(`gamerule ${rule('doDaylightCycle')} true`)
     await run('clear Tester')
     await run('time set 14000')
     await wait(1000)

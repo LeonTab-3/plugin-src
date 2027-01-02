@@ -6,7 +6,7 @@ A full set of one kind of armor gives a small bonus while you wear it.
 
 ## How it works
 
-Leather makes you faster, chainmail lets you jump higher, gold digs faster, iron saves you from knockback, diamond helps you breathe under water and netherite keeps fire away. All four parts have to be from the same material.
+Leather makes you faster, chainmail lets you jump higher, gold digs faster, iron takes some of the damage, diamond helps you breathe under water and netherite keeps fire away. All four parts have to be from the same material.
 
 ## Installation
 

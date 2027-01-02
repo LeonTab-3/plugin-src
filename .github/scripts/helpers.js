@@ -6,6 +6,16 @@ const version = process.argv[2]
 const GROUND = -59 // Where somebody stands in the flat world
 const wait = millis => new Promise(resolve => setTimeout(resolve, millis))
 
+// 1.21.11 gave all rules new names
+const RULES = {
+  doMobSpawning: 'spawn_mobs',
+  doMobLoot: 'mob_drops',
+  naturalRegeneration: 'natural_health_regeneration',
+  fallDamage: 'fall_damage',
+  doDaylightCycle: 'advance_time'
+}
+const rule = name => version === '1.21.11' ? RULES[name] : name
+
 async function run (command) {
   bot.chat('/' + command)
   await wait(300)
@@ -97,7 +107,7 @@ async function lookAhead (up = 0) {
 
 /** Takes this much health, and nothing heals the player until the next test. */
 async function hurt (damage) {
-  await run('gamerule naturalRegeneration false')
+  await run(`gamerule ${rule('naturalRegeneration')} false`)
   await run('effect give Tester instant_health 1 10')
   await wait(700)
   await run(`damage Tester ${damage}`)
@@ -121,6 +131,58 @@ async function shoot () {
   bot.deactivateItem()
 }
 
+const isOld = version.startsWith('1.20')
+const isNew = Number(version.split('.')[2]) >= 5 && !isOld // 1.21.5 changed how names are written
+const text = name => isNew ? `"${name}"` : `'"${name}"'`
+const has = item => `@a[name=Tester,nbt={Inventory:[{id:"minecraft:${item}"}]}]`
+const withEffect = (who, effect) => `${who.replace(']', '')},nbt={active_effects:[{id:"minecraft:${effect}"}]}]`
+const stack = (item, amount) => `{id:"minecraft:${item}",${isOld ? `Count:${amount}b` : `count:${amount}`}}`
+
+/** Waits until the server agrees. The condition is like in the command /execute. */
+async function until (condition, message, seconds = 3) {
+  for (let i = 0; i < seconds * 2; i++) {
+    if (await isTrue(condition)) return
+    await wait(500)
+  }
+  throw new Error(message)
+}
+
+async function useOtherHand (item, amount = 1) {
+  await run(`item replace entity Tester weapon.offhand with ${item} ${amount}`)
+}
+
+/** Gives a block that already has this name, like from an anvil. */
+async function giveNamed (item, name) {
+  await give(item, `{display:{Name:${text(name)}}}`, `[custom_name=${text(name)}]`)
+}
+
+async function writeSign (x, y, z, ...lines) {
+  await give('oak_sign')
+  await placeOn(x, y - 1, z)
+  bot.updateSign(bot.blockAt(new Vec3(x, y, z)), lines.join('\n'))
+  await wait(700)
+}
+
+/** A cow or something else that does not move. */
+async function summon (type, x, z, data = '') {
+  await run(`summon ${type} ${x} ${GROUND} ${z} {NoAI:1b,Silent:1b${data}}`)
+  await expect(`@e[type=${type}]`, 'There is no ' + type)
+}
+
+/** Does something and waits for a message with this text. */
+async function hears (text, action) {
+  const heard = []
+  const listen = message => heard.push(message)
+  bot.on('messagestr', listen)
+  try {
+    await action()
+    await wait(700)
+  } finally {
+    bot.removeListener('messagestr', listen)
+  }
+  if (!heard.some(message => message.includes(text))) throw new Error('This message is missing: ' + text)
+}
+
 async function play (tests) {
   const bot = global.bot = mineflayer.createBot({ host: '127.0.0.1', username: 'Tester', version, auth: 'offline' })
   bot.on('messagestr', text => console.log('  ' + text))
@@ -128,8 +190,8 @@ async function play (tests) {
   bot.on('error', error => fail('The player lost the connection: ' + error))
   await new Promise(resolve => bot.once('spawn', resolve))
   await wait(3000)
-  await run('gamerule doMobLoot false')
-  await run('gamerule doMobSpawning false')
+  await run(`gamerule ${rule('doMobLoot')} false`)
+  await run(`gamerule ${rule('doMobSpawning')} false`)
   for (const [name, test] of Object.entries(tests)) {
     console.log('TEST ' + name)
     try {
@@ -140,7 +202,7 @@ async function play (tests) {
     }
     bot.clearControlStates()
     await run('kill @e[type=!player]')
-    await run('gamerule naturalRegeneration true')
+    await run(`gamerule ${rule('naturalRegeneration')} true`)
   }
   bot.quit()
   console.log('FINISHED')
@@ -154,6 +216,7 @@ function fail (message) {
 }
 
 module.exports = {
-  GROUND, Vec3, clickBlock, clickEntity, dig, exists, expect, give, giveMarked,
-  giveSpecial, goTo, hit, hurt, isTrue, lookAhead, placeOn, play, run, shoot, version, wait
+  GROUND, Vec3, clickBlock, clickEntity, dig, exists, expect, give, giveMarked, giveNamed, giveSpecial, goTo, has,
+  hears, hit, hurt, isOld, isTrue, lookAhead, placeOn, play, rule, run, shoot, stack, summon, text, until,
+  useOtherHand, version, wait, withEffect, writeSign
 }

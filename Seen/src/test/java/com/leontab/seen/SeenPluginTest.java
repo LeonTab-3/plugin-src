@@ -45,6 +45,8 @@ class SeenPluginTest {
     void wrongNamesShowTheHelp() {
         assertFalse(player.performCommand("seen ../config"));
         assertFalse(player.performCommand("seen"));
+        player.nextMessage();
+        player.nextMessage();
         player.performCommand("seen Player");
         assertEquals("§ePlayer is online.", player.nextMessage());
         assertTrue(player.nextMessage().startsWith("§7First visit: "));

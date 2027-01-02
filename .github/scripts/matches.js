@@ -130,7 +130,7 @@ async function main () {
   tester = await join('Tester')
   friend = await join('Friend')
   await wait(3000)
-  await run(tester, 'gamerule doMobSpawning false')
+  await run(tester, `gamerule ${version === '1.21.11' ? 'spawn_mobs' : 'doMobSpawning'} false`)
   for (const [number, command] of games.entries()) {
     console.log('TEST ' + command)
     heard = []

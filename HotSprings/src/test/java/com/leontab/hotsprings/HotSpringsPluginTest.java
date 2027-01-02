@@ -48,6 +48,14 @@ class HotSpringsPluginTest {
     }
 
     @Test
+    void bubblesAreWaterToo() {
+        feet.setType(Material.BUBBLE_COLUMN);
+        assertFalse(HotSpringsPlugin.isWarm(feet));
+        feet.getRelative(0, -2, 0).setType(Material.MAGMA_BLOCK);
+        assertTrue(HotSpringsPlugin.isWarm(feet));
+    }
+
+    @Test
     void coldWaterDoesNothing() {
         assertFalse(HotSpringsPlugin.isWarm(feet));
         server.getScheduler().performTicks(200);

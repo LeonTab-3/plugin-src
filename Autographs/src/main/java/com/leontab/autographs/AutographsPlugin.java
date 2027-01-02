@@ -69,7 +69,7 @@ public class AutographsPlugin extends JavaPlugin implements Listener {
 
     private void sign(Player star, Player fan) {
         ItemStack item = fan.getInventory().getItemInMainHand();
-        ItemMeta meta = item.getItemMeta();
+        ItemMeta meta = item.getType().isAir() ? null : item.getItemMeta();
         String signed = meta == null ? "" : meta.getPersistentDataContainer().getOrDefault(key,
                 PersistentDataType.STRING, "");
         if (meta == null) {

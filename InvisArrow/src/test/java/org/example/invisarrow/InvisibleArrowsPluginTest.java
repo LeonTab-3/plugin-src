@@ -19,7 +19,7 @@ class InvisibleArrowsPluginTest {
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        MockBukkit.load(InvisibleArrowsPlugin.class);
+        // The plugin itself is not loaded, because MockBukkit cannot hide entities
         player = server.addPlayer("Player");
     }
 

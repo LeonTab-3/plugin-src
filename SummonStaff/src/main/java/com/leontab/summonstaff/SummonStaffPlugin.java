@@ -64,7 +64,7 @@ public class SummonStaffPlugin extends JavaPlugin implements Listener {
             pack.add(wolf);
         }
         ghosts.addAll(pack);
-        player.playSound(player.getLocation(), Sound.ENTITY_WOLF_HOWL, 1, 1.2f);
+        player.playSound(player.getLocation(), Sound.ENTITY_WOLF_AMBIENT, 1, 0.7f);
         getServer().getScheduler().runTaskLater(this, () -> pack.forEach(wolf -> {
             wolf.getWorld().playEffect(wolf.getLocation(), Effect.SMOKE, BlockFace.UP);
             wolf.remove();

@@ -11,6 +11,8 @@ TRANSLATED = {"org/bukkit/Particle", "org/bukkit/attribute/Attribute", "org/bukk
               "org/bukkit/enchantments/Enchantment", "org/bukkit/entity/EntityType", "org/bukkit/inventory/ItemFlag",
               "org/bukkit/potion/PotionEffectType", "org/bukkit/potion/PotionType"}
 
+WIDE = object()  # A constant that takes the next place too
+
 
 class ClassFile:
     def __init__(self, data):
@@ -18,7 +20,7 @@ class ClassFile:
         self.position = 8
         self.pool = [None]
         for _ in range(self.number(2) - 1):
-            if len(self.pool) > 1 and self.pool[-1] == "wide":
+            if self.pool[-1] is WIDE:
                 self.pool.append(None)
                 continue
             self.pool.append(self.constant())
@@ -41,7 +43,7 @@ class ClassFile:
             return self.data[self.position - size:self.position].decode("utf-8", "replace")
         if tag in (5, 6):  # Long and double take two places
             self.position += 8
-            return "wide"
+            return WIDE
         if tag in (7, 8, 16, 19, 20):
             return tag, self.number(2)
         if tag in (9, 10, 11, 12, 17, 18):

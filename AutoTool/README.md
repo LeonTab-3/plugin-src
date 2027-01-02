@@ -6,7 +6,7 @@ Puts the best tool from your hotbar into your hand when you hit a block.
 
 ## How it works
 
-Hit a block, and the best tool from your hotbar jumps into your hand. It only looks at the hotbar, so nothing else is moved. Everybody can turn it off with `/autotool`.
+Turn it on with `/autotool`. Hit a block, and the best tool from your hotbar jumps into your hand. It only looks at the hotbar, so nothing else is moved. Sneak to keep the tool that you hold. Use the command again to turn it off.
 
 ## Installation
 

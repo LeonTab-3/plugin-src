@@ -1,5 +1,5 @@
 """Starts a Paper server with all plugins twice and fails when one of them causes an error.
-More servers only have the plugins from PLAYED, ITEMS or WORLD, and a player really uses them there.
+More servers only have the plugins from PLAYED, ITEMS, WORLD or SURVIVAL, and a player really uses them there.
 On another server, two players play the minigames from GAMES against each other, and on one more they try MATCHES.
 
 On the first start two players join, and one of them tries every command.
@@ -22,7 +22,6 @@ import yaml
 import links
 
 START_SECONDS = 240
-SCRIPT_VERSIONS = ("1.20.4", "1.21.1")  # Newer versions write items and rules in another way
 # Every one has a test in play.js
 PLAYED = ["AutoReplant", "Boomerang", "BridgeEgg", "Carry", "Compactor", "DeathChest", "DoubleDoors", "DoubleJump",
           "EggHunt", "Elevator", "FastLeaves", "FastRoads", "ForeverYoung", "Glider", "HalfSlabs", "Hammer", "Hook",
@@ -48,6 +47,12 @@ MATCHES = ["Assassins", "Balloons", "Basketball", "BedRush", "BoatRace", "CakeRa
            "LightCycles", "MazeRun", "MicroGames", "MineRace", "MiniGolf", "PigRace", "PillarsOfFortune", "PotionWars",
            "Quake", "QuizShow", "RandomWeapons", "SheepWars", "SkyWars", "SlimeSoccer", "SpeedBuilders", "Splegg",
            "TheBridge", "TowerRace", "TugOfWar", "WoolGather"]
+# Every one has a test in survival.js
+SURVIVAL = ["AnvilRepair", "ArmorStands", "AutoTool", "BlockText", "CampfireRest", "ChainLightning", "ChestLock",
+            "ChestSort", "Disenchanter", "Doorbells", "EnderBag", "EnergyDrink", "FoodPlus", "Holograms",
+            "HomeStone", "HotbarRows", "ItemFilter", "ItemNames", "JumpTo", "LunchBox", "NetherCoords",
+            "OreCompass", "PinLock", "PortableWorkbench", "QuickHelp", "Recycler", "RepairScroll", "SellHand",
+            "Shapes", "SignColors", "SummonStaff", "SupplyDrop", "TargetPractice", "Thirst", "TrashCan", "XpBank"]
 # Every one has a test in world.js
 WORLD = ["AnimalFeeder", "AutoCrafter", "AutoTorch", "BlockBreaker", "BlockPlacer", "BoneMealPlus", "BuildersWand",
          "ChunkHopper", "CookingPot", "CreeperFireworks", "Decoy", "DivingHelmet", "DogWhistle", "Dreams",
@@ -208,8 +213,9 @@ def main():
                          for name in links.missing(api, jar)]
 
     for number, (script, chosen) in enumerate((("play.js", PLAYED), ("games.js", GAMES), ("items.js", ITEMS),
-                                                ("matches.js", MATCHES), ("world.js", WORLD))):
-        if number % parts != part or version not in SCRIPT_VERSIONS:
+                                                ("matches.js", MATCHES), ("world.js", WORLD),
+                                                ("survival.js", SURVIVAL))):
+        if number % parts != part:
             continue
         folder = pathlib.Path(f"{script}-{version}")
         played = prepare(folder, version, jars, chosen)[0]
