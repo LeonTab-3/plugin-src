@@ -60,7 +60,7 @@ class TeleportPadsPluginTest {
         assertEquals(5, player.getLocation().getBlockX());
         step(one);
         assertEquals(5, player.getLocation().getBlockX());
-        player.getWorld().setFullTime(player.getWorld().getFullTime() + 100);
+        server.getScheduler().performTicks(100);
         step(one);
         assertEquals(50, player.getLocation().getBlockX());
     }

@@ -67,4 +67,12 @@ class TipJarPluginTest {
         plugin.place(guest, pot);
         assertTrue(guest.nextMessage().startsWith("§aThis is your tip jar now."));
     }
+
+    @Test
+    void explodedJarsTakeNothing() {
+        pot.setType(Material.AIR);
+        guest.getInventory().setItem(0, new ItemStack(Material.DIAMOND, 3));
+        click(guest);
+        assertEquals(3, Diamonds.count(guest));
+    }
 }

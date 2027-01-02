@@ -45,9 +45,13 @@ public class PhoenixFeatherPlugin extends JavaPlugin implements Listener {
                 || event.getCause() == EntityDamageEvent.DamageCause.VOID || event.getDamage() > 100_000) {
             return;
         }
-        for (ItemStack item : player.getInventory().getContents()) {
+        for (int slot = 0; slot < player.getInventory().getSize(); slot++) {
+            ItemStack item = player.getInventory().getItem(slot);
             if (feather.is(item)) {
-                player.getInventory().removeItem(feather.create(1));
+                // By its slot, because removeItem does not look into the other hand
+                ItemStack rest = item.clone();
+                rest.setAmount(item.getAmount() - 1);
+                player.getInventory().setItem(slot, rest.getAmount() > 0 ? rest : null);
                 event.setCancelled(true);
                 rise(player);
                 return;

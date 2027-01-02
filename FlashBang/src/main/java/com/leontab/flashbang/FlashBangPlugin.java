@@ -46,7 +46,7 @@ public class FlashBangPlugin extends JavaPlugin implements Listener {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onThrow(ProjectileLaunchEvent event) {
         if (event.getEntity() instanceof Snowball ball && ball.getShooter() instanceof Player player
-                && bomb.is(player.getInventory().getItemInMainHand())) {
+                && (bomb.is(ball.getItem()) || bomb.is(player.getInventory().getItemInMainHand()))) {
             ball.getPersistentDataContainer().set(key, PersistentDataType.BYTE, (byte) 1);
         }
     }

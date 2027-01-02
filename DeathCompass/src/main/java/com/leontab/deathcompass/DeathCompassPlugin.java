@@ -76,16 +76,17 @@ public class DeathCompassPlugin extends JavaPlugin implements Listener {
     }
 
     private void removeFrom(Player player) {
-        for (ItemStack item : player.getInventory().getContents()) {
-            if (placeOf(item) != null) {
-                player.getInventory().remove(item);
+        for (int slot = 0; slot < player.getInventory().getSize(); slot++) {
+            if (placeOf(player.getInventory().getItem(slot)) != null) {
+                player.getInventory().setItem(slot, null);
             }
         }
     }
 
     private void check(Player player) {
-        for (ItemStack item : player.getInventory().getContents()) {
-            String text = placeOf(item);
+        // By the slots, because remove does not look into the other hand
+        for (int slot = 0; slot < player.getInventory().getSize(); slot++) {
+            String text = placeOf(player.getInventory().getItem(slot));
             if (text != null && !player.isDead()) {
                 String[] parts = text.split(",");
                 Location place = player.getLocation();
@@ -94,7 +95,7 @@ public class DeathCompassPlugin extends JavaPlugin implements Listener {
                 double z = place.getZ() - Integer.parseInt(parts[3]);
                 if (place.getWorld().getUID().toString().equals(parts[0])
                         && x * x + y * y + z * z <= arrive * arrive) {
-                    player.getInventory().remove(item);
+                    player.getInventory().setItem(slot, null);
                     player.sendMessage(ChatColor.YELLOW + "You are at the place where you died.");
                 }
             }

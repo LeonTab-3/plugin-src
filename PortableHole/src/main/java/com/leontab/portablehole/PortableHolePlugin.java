@@ -100,7 +100,8 @@ public class PortableHolePlugin extends JavaPlugin implements Listener {
     private void close(List<Block> blocks) {
         for (Block block : blocks) {
             BlockData before = open.remove(block);
-            if (before != null && block.getType().isAir()) {
+            // Water that came in does not count, else the wall would be gone
+            if (before != null && (block.getType().isAir() || block.isLiquid())) {
                 block.setBlockData(before);
             }
         }

@@ -1,6 +1,7 @@
 package com.leontab.lunchbox;
 
 import org.bukkit.entity.Player;
+import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
@@ -29,7 +30,9 @@ class RightClick implements Listener {
     public void onClick(PlayerInteractEvent event) {
         boolean isRightClick = event.getAction() == Action.RIGHT_CLICK_AIR
                 || event.getAction() == Action.RIGHT_CLICK_BLOCK;
-        if (isRightClick && event.getHand() == EquipmentSlot.HAND && item.is(event.getItem())) {
+        // Plugins that protect a place deny the use of items there
+        if (isRightClick && event.getHand() == EquipmentSlot.HAND && event.useItemInHand() != Event.Result.DENY
+                && item.is(event.getItem())) {
             event.setCancelled(true);
             if (cooldown.use(event.getPlayer())) {
                 action.accept(event.getPlayer());

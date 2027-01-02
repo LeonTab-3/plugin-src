@@ -58,4 +58,13 @@ class RecallScrollPluginTest {
         server.getScheduler().performTicks(200);
         assertTrue(player.getInventory().contains(Material.PAPER));
     }
+
+    @Test
+    void theOtherHandCounts() {
+        player.getInventory().setItemInOffHand(player.getInventory().getItemInMainHand());
+        player.getInventory().setItemInMainHand(null);
+        server.getScheduler().performTicks(101);
+        assertEquals("§aWelcome home!", player.nextMessage());
+        assertTrue(player.getInventory().getItemInOffHand().getType().isAir());
+    }
 }

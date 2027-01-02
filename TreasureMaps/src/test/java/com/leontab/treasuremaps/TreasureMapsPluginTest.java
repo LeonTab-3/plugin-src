@@ -69,4 +69,15 @@ class TreasureMapsPluginTest {
         assertFalse(player.getInventory().contains(Material.PAPER));
         assertEquals(3, player.getWorld().getEntitiesByClass(Item.class).size());
     }
+
+    @Test
+    void theMapInTheOtherHandIsUsedUp() {
+        player.getInventory().setItemInOffHand(player.getInventory().getItemInMainHand());
+        player.getInventory().setItemInMainHand(null);
+        Block near = player.getWorld().getBlockAt(place.getBlockX() + 1, 4, place.getBlockZ());
+        server.getPluginManager().callEvent(new BlockBreakEvent(near, player));
+        assertEquals("§6Player has found a treasure!", player.nextMessage());
+        server.getPluginManager().callEvent(new BlockBreakEvent(near, player));
+        assertNull(player.nextMessage());
+    }
 }

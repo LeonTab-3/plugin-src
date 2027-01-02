@@ -1,5 +1,6 @@
 package com.leontab.fishingnet;
 
+import com.destroystokyo.paper.event.player.PlayerJumpEvent;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -50,9 +51,7 @@ public class FishingNetPlugin extends JavaPlugin implements Listener {
             if (!(entity instanceof LivingEntity living) || entity.equals(thrower) || entity instanceof ArmorStand) {
                 continue;
             }
-            // This jump boost is so high that nobody can jump any more
             living.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, ticks, 6));
-            living.addPotionEffect(new PotionEffect(PotionEffectType.JUMP, ticks, 128));
             living.setVelocity(new Vector());
             if (living instanceof Player player) {
                 cuts.put(player.getUniqueId(), 5);
@@ -61,19 +60,31 @@ public class FishingNetPlugin extends JavaPlugin implements Listener {
         }
     }
 
+    private boolean isCaught(Player player) {
+        if (cuts.containsKey(player.getUniqueId()) && !player.hasPotionEffect(PotionEffectType.SLOW)) {
+            cuts.remove(player.getUniqueId()); // The time is over
+        }
+        return cuts.containsKey(player.getUniqueId());
+    }
+
+    /** Slowness does not stop jumping. */
+    @EventHandler(ignoreCancelled = true)
+    public void onJump(PlayerJumpEvent event) {
+        if (isCaught(event.getPlayer())) {
+            event.setCancelled(true);
+        }
+    }
+
     @EventHandler
     public void onSwing(PlayerAnimationEvent event) {
         Player player = event.getPlayer();
         Material hand = player.getInventory().getItemInMainHand().getType();
-        if (!cuts.containsKey(player.getUniqueId()) || !hand.name().endsWith("_SWORD") && hand != Material.SHEARS) {
+        if (!isCaught(player) || !hand.name().endsWith("_SWORD") && hand != Material.SHEARS) {
             return;
         }
-        if (!player.hasPotionEffect(PotionEffectType.JUMP)) {
-            cuts.remove(player.getUniqueId());
-        } else if (cuts.merge(player.getUniqueId(), -1, Integer::sum) <= 0) {
+        if (cuts.merge(player.getUniqueId(), -1, Integer::sum) <= 0) {
             cuts.remove(player.getUniqueId());
             player.removePotionEffect(PotionEffectType.SLOW);
-            player.removePotionEffect(PotionEffectType.JUMP);
             player.sendMessage(ChatColor.GREEN + "You are free.");
         }
     }

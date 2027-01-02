@@ -11,14 +11,17 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.FoodLevelChangeEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.event.server.PluginDisableEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.stream.Stream;
 
 public class LunchBoxPlugin extends JavaPlugin implements Listener {
 
@@ -107,10 +110,23 @@ public class LunchBoxPlugin extends JavaPlugin implements Listener {
         event.getInventory().clear();
     }
 
+    /** The food of an open box would be lost, because a stopped plugin does not hear that it is closed. */
+    @EventHandler
+    public void onDisable(PluginDisableEvent event) {
+        if (event.getPlugin().equals(this)) {
+            for (Player player : List.copyOf(getServer().getOnlinePlayers())) {
+                Inventory open = player.getOpenInventory().getTopInventory();
+                if (open != null && open.getHolder() instanceof Box) {
+                    player.closeInventory();
+                }
+            }
+        }
+    }
+
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onHungry(FoodLevelChangeEvent event) {
         if (!(event.getEntity() instanceof Player player) || event.getFoodLevel() >= 20
-                || !player.getInventory().containsAtLeast(box.create(1), 1)) {
+                || Stream.of(player.getInventory().getContents()).noneMatch(box::is)) {
             return;
         }
         int missing = 20 - event.getFoodLevel();

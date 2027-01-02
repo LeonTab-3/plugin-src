@@ -54,7 +54,7 @@ public class AutoPlantPlugin extends JavaPlugin implements Listener {
             block = block.getRelative(BlockFace.UP);
         }
         boolean fits = isSapling(type) ? SOIL.contains(below) : below == Material.FARMLAND && SEEDS.containsKey(type);
-        if (item.isDead() || !fits || !block.getType().isAir()) {
+        if (!item.isValid() || !fits || !block.getType().isAir()) {
             return false;
         }
         block.setType(SEEDS.getOrDefault(type, type));

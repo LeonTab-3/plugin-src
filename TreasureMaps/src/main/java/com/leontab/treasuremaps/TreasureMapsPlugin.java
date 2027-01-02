@@ -125,14 +125,16 @@ public class TreasureMapsPlugin extends JavaPlugin implements Listener {
     public void onDig(BlockBreakEvent event) {
         Player player = event.getPlayer();
         Block block = event.getBlock();
-        for (ItemStack item : player.getInventory().getContents()) {
+        for (int slot = 0; slot < player.getInventory().getSize(); slot++) {
+            ItemStack item = player.getInventory().getItem(slot);
             Location place = placeOf(item);
             if (place != null && place.getWorld().equals(block.getWorld())
                     && Math.abs(block.getX() - place.getBlockX()) <= 1
                     && Math.abs(block.getZ() - place.getBlockZ()) <= 1) {
-                ItemStack one = item.clone();
-                one.setAmount(1);
-                player.getInventory().removeItem(one);
+                // By its slot, because removeItem does not look into the other hand
+                ItemStack rest = item.clone();
+                rest.setAmount(item.getAmount() - 1);
+                player.getInventory().setItem(slot, rest.getAmount() > 0 ? rest : null);
                 open(player, block);
                 return;
             }

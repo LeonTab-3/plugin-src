@@ -57,4 +57,12 @@ class LunchBoxPluginTest {
         assertEquals(15, hungry(10));
         assertEquals(10, hungry(10)); // Empty
     }
+
+    @Test
+    void theOtherHandCounts() {
+        ItemStack box = player.getInventory().getItemInMainHand();
+        player.getInventory().setItemInMainHand(null);
+        player.getInventory().setItemInOffHand(box);
+        assertEquals(20, hungry(15));
+    }
 }

@@ -57,4 +57,13 @@ class PlayerWarpsPluginTest {
         guest.performCommand("pwarp shop");
         assertEquals("§cThis place is not safe right now.", guest.nextMessage());
     }
+
+    @Test
+    void aPlaceSurvivesTheFile() {
+        Location place = new Location(player.getWorld(), 1.5, -3, 2.25, 90, -12.5f);
+        assertEquals(place, PlayerWarpsPlugin.read(PlayerWarpsPlugin.write(place)));
+        assertEquals(place, PlayerWarpsPlugin.read(place));
+        assertNull(PlayerWarpsPlugin.read("1;2;3;0;0;missing"));
+        assertNull(PlayerWarpsPlugin.read(null));
+    }
 }

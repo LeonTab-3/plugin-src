@@ -28,9 +28,10 @@ public class HighJumpPlugin extends JavaPlugin {
         World world = from.getWorld();
         int y = from.getBlockY();
         int step = way.equals("ascend") ? 1 : -1;
+        // Nobody should get through the bedrock on top of the Nether
+        int top = world.getEnvironment() == World.Environment.NETHER && y < 127 ? 126 : world.getMaxHeight() - 1;
         // From above for the highest place, otherwise away from the player
-        for (int i = way.equals("top") ? world.getMaxHeight() - 2 : y + step;
-                i > world.getMinHeight() && i < world.getMaxHeight() - 1; i += step) {
+        for (int i = way.equals("top") ? top - 1 : y + step; i > world.getMinHeight() && i < top; i += step) {
             if (way.equals("top") && i <= y) {
                 return null;
             }

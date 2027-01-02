@@ -1,6 +1,6 @@
 """Starts a Paper server with all plugins twice and fails when one of them causes an error.
-A third server only has the plugins from PLAYED, and a player really uses them there.
-On a fourth server, two players play the minigames from GAMES against each other.
+Two more servers only have the plugins from PLAYED and from ITEMS, and a player really uses them there.
+On another server, two players play the minigames from GAMES against each other, and on one more they try MATCHES.
 
 On the first start two players join, and one of them tries every command.
 The second start checks that the plugins can read the files they saved.
@@ -31,6 +31,20 @@ PLAYED = ["AutoReplant", "Boomerang", "BridgeEgg", "Carry", "Compactor", "DeathC
 GAMES = ["AnvilRain", "BlockParty", "CaptureTheFlag", "Duel", "GunGame", "HideAndSeek", "HotPotato", "KingOfTheHill",
          "LaserTag", "MobArena", "OneArrow", "RedLight", "SnowFight", "Spleef", "Sumo", "TicTacToe", "TntRun", "Tpa",
          "Trade"]
+# Every one has a test in items.js
+ITEMS = ["AutoPlant", "Bandage", "BearTrap", "BlackHole", "Blowpipe", "CauldronWash", "DeathCompass", "DoorCloser",
+         "EndlessBucket", "ExplosiveBow", "FireworkWand", "FishingNet", "Flamethrower", "FrostSword", "GravityGun",
+         "HealingTotem", "HighJump", "HomingArrows", "Jetpack", "LadderDrop", "LandMine", "LightOrb", "MagicCarpet",
+         "PaintBrush", "PhoenixFeather", "PoisonDagger", "PortableHole", "RecallScroll", "RemoteTnt", "RocketLauncher",
+         "ShieldBash", "Sickle", "SlimeBoots", "Slingshot", "SmokeBomb", "SneakGrow", "SplashMilk", "SpongeDry",
+         "StickyBomb", "StormHammer", "SwapStick", "TeleportBow", "TeleportPads", "ThrowingKnife", "TimeStone",
+         "Umbrella", "VampireSword", "WaterGun", "Wrench"]
+# The games with a Match.java. Murder Mystery needs three players.
+MATCHES = ["Assassins", "Balloons", "Basketball", "BedRush", "BoatRace", "CakeRace", "ChickenHunt", "CoinRush",
+           "Dodgeball", "Domination", "Dropper", "FreezeTag", "Juggernaut", "LavaRising", "LightCycles", "MazeRun",
+           "MicroGames", "MineRace", "MiniGolf", "PigRace", "PillarsOfFortune", "PotionWars", "Quake", "QuizShow",
+           "RandomWeapons", "SheepWars", "SkyWars", "SlimeSoccer", "SpeedBuilders", "Splegg", "TheBridge", "TowerRace",
+           "TugOfWar", "WoolGather"]
 RUN_SECONDS = 25  # Long enough for the repeating tasks of the plugins
 
 
@@ -93,7 +107,7 @@ def run_players(script, version, commands):
     players = subprocess.Popen(["node", ".github/scripts/" + script, version], text=True,
                                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     try:
-        output = players.communicate("\n".join(commands) + "\n", timeout=720 + len(commands))[0]
+        output = players.communicate("\n".join(commands) + "\n", timeout=1200 + len(commands))[0]
     except subprocess.TimeoutExpired:
         players.kill()
         output = players.communicate()[0]
@@ -173,7 +187,8 @@ def main():
         lines = run_server(folder, version, "players.js", commands) if start == "first" else run_server(folder, version)
         problems += [f"{start} start: {problem}" for problem in find_problems(lines, names)]
 
-    for number, (script, chosen) in enumerate((("play.js", PLAYED), ("games.js", GAMES))):
+    for number, (script, chosen) in enumerate((("play.js", PLAYED), ("games.js", GAMES), ("items.js", ITEMS),
+                                                ("matches.js", MATCHES))):
         if number % parts != part:
             continue
         folder = pathlib.Path(f"{script}-{version}")

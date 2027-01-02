@@ -114,6 +114,9 @@ public class AutoBackupPlugin extends JavaPlugin {
                     zip.closeEntry();
                 }
             }
+        } catch (IOException | UncheckedIOException e) {
+            Files.deleteIfExists(unfinished); // Half a backup only needs space
+            throw e;
         }
         Files.move(unfinished, file, StandardCopyOption.REPLACE_EXISTING);
     }

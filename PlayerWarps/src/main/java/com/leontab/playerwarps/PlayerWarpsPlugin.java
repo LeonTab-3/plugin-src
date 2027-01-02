@@ -1,8 +1,10 @@
 package com.leontab.playerwarps;
 
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.command.Command;
@@ -78,15 +80,32 @@ public class PlayerWarpsPlugin extends JavaPlugin {
         } else if (Diamonds.take(player, Math.max(0, getConfig().getInt("price", 5)))) {
             data.yaml.set(name + ".owner", id);
             data.yaml.set(name + ".by", player.getName());
-            data.yaml.set(name + ".place", player.getLocation());
+            data.yaml.set(name + ".place", write(player.getLocation()));
             data.save();
             getServer().broadcastMessage(ChatColor.GOLD + player.getName() + " opened " + name + ": /pwarp " + name);
         }
     }
 
+    /** As a text, because a Location in the file is lost when its world is loaded later than this plugin. */
+    static String write(Location place) {
+        return place.getX() + ";" + place.getY() + ";" + place.getZ() + ";" + place.getYaw() + ";" + place.getPitch()
+                + ";" + place.getWorld().getName();
+    }
+
+    /** Older versions saved a Location. */
+    static Location read(Object saved) {
+        if (!(saved instanceof String text)) {
+            return saved instanceof Location place && place.isWorldLoaded() ? place : null;
+        }
+        String[] parts = text.split(";", 6);
+        World world = Bukkit.getWorld(parts[5]);
+        return world == null ? null : new Location(world, Double.parseDouble(parts[0]), Double.parseDouble(parts[1]),
+                Double.parseDouble(parts[2]), Float.parseFloat(parts[3]), Float.parseFloat(parts[4]));
+    }
+
     private void visit(Player player, String name) {
-        Location place = data.yaml.getLocation(name + ".place");
-        if (place == null || place.getWorld() == null) {
+        Location place = read(data.yaml.get(name + ".place"));
+        if (place == null) {
             player.sendMessage(ChatColor.RED + "There is no place called " + name + ".");
             return;
         }

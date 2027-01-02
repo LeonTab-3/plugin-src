@@ -34,7 +34,7 @@ public class CommandCooldownsPlugin extends JavaPlugin implements Listener {
 
     /** Other names of the same command, such as "essentials:home", must not be a way around. */
     static String realName(String input) {
-        String name = input.substring(1).split(" ")[0].toLowerCase(Locale.ROOT);
+        String name = input.substring(1).split(" ", 2)[0].toLowerCase(Locale.ROOT);
         PluginCommand command = Bukkit.getPluginCommand(name);
         return command == null ? name.substring(name.indexOf(':') + 1) : command.getName().toLowerCase(Locale.ROOT);
     }

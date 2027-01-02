@@ -68,6 +68,7 @@ public class GunGamePlugin extends JavaPlugin implements Listener {
         reward = parseReward(getConfig().getString("reward", "DIAMOND 5"));
         // The worlds of other plugins are only loaded after all plugins have started
         getServer().getScheduler().runTask(this, () -> {
+            reloadConfig(); // A place in a world that was not there yet is missing
             for (Object spawn : getConfig().getList("spawns", List.of())) {
                 if (spawn instanceof Location location) {
                     spawns.add(location);

@@ -66,4 +66,16 @@ class EndlessParkourPluginTest {
             assertTrue(next.getY() < 51 || far <= 3);
         }
     }
+
+    @Test
+    void aCommandCanTakeYouHome() {
+        player.performCommand("endlessparkour");
+        Block last = plugin.runs.get(player.getUniqueId()).blocks.peekLast();
+        Location home = new Location(player.getWorld(), 500, 5, 500);
+        player.teleport(home);
+        assertTrue(plugin.runs.isEmpty());
+        assertEquals(Material.AIR, last.getType());
+        server.getScheduler().performTicks(20);
+        assertEquals(home, player.getLocation());
+    }
 }

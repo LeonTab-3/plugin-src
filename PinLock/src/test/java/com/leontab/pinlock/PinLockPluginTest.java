@@ -4,6 +4,7 @@ import be.seeseemelk.mockbukkit.MockBukkit;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -76,5 +77,23 @@ class PinLockPluginTest {
     void theSamePinLooksDifferentForEverybody() {
         assertNotEquals(PinLockPlugin.hash("1234", "a"), PinLockPlugin.hash("1234", "b"));
         assertEquals(PinLockPlugin.hash("1234", "a"), PinLockPlugin.hash("1234", "a"));
+    }
+
+    @Test
+    void aFifthDigitIsIgnored() {
+        player.performCommand("pin set");
+        type(1, 2, 3, 0, 5);
+        server.getPluginManager().callEvent(new PlayerJoinEvent(player, ""));
+        server.getScheduler().performTicks(21);
+        type(1, 2, 3, 0);
+        assertFalse(plugin.isLocked(player));
+    }
+
+    @Test
+    void lockedPlayersCannotClickEntities() {
+        joinAgain();
+        PlayerInteractEntityEvent event = new PlayerInteractEntityEvent(player, server.addPlayer("Guest"));
+        server.getPluginManager().callEvent(event);
+        assertTrue(event.isCancelled());
     }
 }

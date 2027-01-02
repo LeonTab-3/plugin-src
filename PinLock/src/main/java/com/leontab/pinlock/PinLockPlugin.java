@@ -17,6 +17,7 @@ import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
@@ -156,7 +157,8 @@ public class PinLockPlugin extends JavaPlugin implements Listener {
         }
         event.setCancelled(true);
         for (int digit = 0; digit < SLOTS.length; digit++) {
-            if (event.getRawSlot() == SLOTS[digit]) {
+            // A fifth digit in the same moment would save a PIN that nobody can type again
+            if (event.getRawSlot() == SLOTS[digit] && pad.typed.length() < LENGTH) {
                 pad.typed += digit;
                 if (pad.typed.length() == LENGTH) {
                     // Menus must not be closed inside a click
@@ -207,6 +209,13 @@ public class PinLockPlugin extends JavaPlugin implements Listener {
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onInteract(PlayerInteractEvent event) {
+        if (isLocked(event.getPlayer())) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onClickEntity(PlayerInteractEntityEvent event) {
         if (isLocked(event.getPlayer())) {
             event.setCancelled(true);
         }

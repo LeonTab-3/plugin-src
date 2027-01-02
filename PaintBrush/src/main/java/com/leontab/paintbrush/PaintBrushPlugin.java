@@ -81,7 +81,14 @@ public class PaintBrushPlugin extends JavaPlugin implements Listener {
                 EquipmentSlot.HAND);
         getServer().getPluginManager().callEvent(place);
         if (!place.isCancelled()) {
-            block.setType(painted);
+            // The state holds the direction of a block, the sides of a pane and the number of candles
+            String old = block.getBlockData().getAsString();
+            int state = old.indexOf('[');
+            if (state < 0) {
+                block.setType(painted);
+            } else {
+                block.setBlockData(painted.createBlockData(old.substring(state)));
+            }
             block.getWorld().playSound(block.getLocation(), Sound.ITEM_DYE_USE, 1, 1);
         }
     }
