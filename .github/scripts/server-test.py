@@ -21,6 +21,7 @@ import yaml
 
 PROTOCOL_LIB = "https://github.com/dmulloy2/ProtocolLib/releases/download/5.3.0/ProtocolLib.jar"
 START_SECONDS = 240
+SCRIPT_VERSIONS = ("1.20.4", "1.21.1")  # Newer versions write items and rules in another way
 # Every one has a test in play.js
 PLAYED = ["AutoReplant", "Boomerang", "BridgeEgg", "Carry", "Compactor", "DeathChest", "DoubleDoors", "DoubleJump",
           "EggHunt", "Elevator", "FastLeaves", "FastRoads", "ForeverYoung", "Glider", "HalfSlabs", "Hammer", "Hook",
@@ -197,7 +198,7 @@ def main():
 
     for number, (script, chosen) in enumerate((("play.js", PLAYED), ("games.js", GAMES), ("items.js", ITEMS),
                                                 ("matches.js", MATCHES), ("world.js", WORLD))):
-        if number % parts != part:
+        if number % parts != part or version not in SCRIPT_VERSIONS:
             continue
         folder = pathlib.Path(f"{script}-{version}")
         played = prepare(folder, version, jars, chosen)[0]

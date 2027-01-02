@@ -35,7 +35,7 @@ public class HealingTotemPlugin extends JavaPlugin implements Listener {
             // The one in the hand, also if somebody gave it another name
             ItemStack hand = player.getInventory().getItemInMainHand();
             hand.setAmount(hand.getAmount() - 1);
-            player.getInventory().setItemInMainHand(hand);
+            player.getInventory().setItemInMainHand(hand.getAmount() > 0 ? hand : null);
             place(player.getLocation());
         });
         getServer().getPluginManager().registerEvents(this, this);
