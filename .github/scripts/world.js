@@ -359,13 +359,19 @@ const tests = {
     await lookAhead()
     bot.setControlState('forward', true)
     let highest = GROUND // The player falls down on the other side
+    let pushes = 0
+    const countPushes = packet => { pushes += packet.entityId === bot.entity.id }
+    bot._client.on('entity_velocity', countPushes)
     for (let i = 0; i < 35; i++) {
       highest = Math.max(highest, bot.entity.position.y)
       await wait(100)
     }
     bot.setControlState('forward', false)
     await run('clear Tester')
-    if (highest < GROUND + 3) throw new Error('The player did not climb higher than ' + highest)
+    bot._client.off('entity_velocity', countPushes)
+    if (highest < GROUND + 3) {
+      throw new Error(`The player did not climb higher than ${highest}, ${pushes} pushes, now at ${bot.entity.position}`)
+    }
   },
 
   async RottenLeather () {

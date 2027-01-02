@@ -3,6 +3,7 @@ package com.leontab.pinlock;
 import be.seeseemelk.mockbukkit.MockBukkit;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
@@ -86,6 +87,18 @@ class PinLockPluginTest {
         server.getPluginManager().callEvent(new PlayerJoinEvent(player, ""));
         server.getScheduler().performTicks(21);
         type(1, 2, 3, 0);
+        assertFalse(plugin.isLocked(player));
+    }
+
+    @Test
+    void twoFastClicksAreNotThree() {
+        player.performCommand("pin set");
+        type(1, 1);
+        player.simulateInventoryClick(player.getOpenInventory(), ClickType.DOUBLE_CLICK, 12);
+        type(2, 3);
+        server.getPluginManager().callEvent(new PlayerJoinEvent(player, ""));
+        server.getScheduler().performTicks(21);
+        type(1, 1, 2, 3);
         assertFalse(plugin.isLocked(player));
     }
 

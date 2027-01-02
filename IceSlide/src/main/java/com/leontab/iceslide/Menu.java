@@ -6,6 +6,7 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
@@ -68,7 +69,9 @@ abstract class Menu implements InventoryHolder {
             if (event.getInventory().getHolder() instanceof Menu menu) {
                 event.setCancelled(true);
                 int slot = event.getRawSlot();
-                if (slot >= 0 && slot < menu.inventory.getSize() && event.getWhoClicked() instanceof Player player) {
+                // Two fast clicks are reported as two clicks and a double click. Without this they would be three.
+                if (event.getClick() != ClickType.DOUBLE_CLICK && slot >= 0 && slot < menu.inventory.getSize()
+                        && event.getWhoClicked() instanceof Player player) {
                     menu.click(player, slot, event.isRightClick());
                 }
             }

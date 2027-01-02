@@ -11,6 +11,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryDragEvent;
@@ -156,6 +157,9 @@ public class PinLockPlugin extends JavaPlugin implements Listener {
             return;
         }
         event.setCancelled(true);
+        if (event.getClick() == ClickType.DOUBLE_CLICK) {
+            return; // Two fast clicks are reported as two clicks and a double click, but the digit counts only twice
+        }
         for (int digit = 0; digit < SLOTS.length; digit++) {
             // A fifth digit in the same moment would save a PIN that nobody can type again
             if (event.getRawSlot() == SLOTS[digit] && pad.typed.length() < LENGTH) {

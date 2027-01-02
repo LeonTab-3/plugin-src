@@ -311,7 +311,7 @@ const tests = {
   async InvisFrames () {
     await goTo(860.5, GROUND, 10.5)
     await run(`setblock 860 ${GROUND + 1} 13 stone`)
-    await run(`summon item_frame 860 ${GROUND + 1} 12 {block_pos:[I;860,${GROUND + 1},12],Facing:2b,Item:{id:"minecraft:diamond",Count:1b,count:1}}`)
+    await run(`summon item_frame 860 ${GROUND + 1} 12 {Pos:[860.5d,${GROUND + 1.5}d,12.5d],block_pos:[I;860,${GROUND + 1},12],Facing:2b,Item:{id:"minecraft:diamond",Count:1b,count:1}}`)
     await give('shears')
     bot.setControlState('sneak', true)
     await wait(300)

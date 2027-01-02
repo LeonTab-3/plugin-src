@@ -64,8 +64,8 @@ jobs:
       fail-fast: false
       matrix:
         version: ['1.20.4', '1.21.1', '1.21.11']
-        # Each server has all plugins, but tries only a fifth of the commands
-        part: [0, 1, 2, 3, 4]
+        # Each server has all plugins, but tries only a sixth of the commands
+        part: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -78,7 +78,7 @@ jobs:
           path: dist
       - run: npm install --no-save mineflayer@4
       - name: Start a server with all plugins and two players
-        run: python3 .github/scripts/server-test.py ${{ matrix.version }} dist ${{ matrix.part }} 5
+        run: python3 .github/scripts/server-test.py ${{ matrix.version }} dist ${{ matrix.part }} 6
 
   # Publishes the jars as a public download, only after both test servers passed.
   release:

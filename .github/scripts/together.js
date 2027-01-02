@@ -1,6 +1,8 @@
 // Two players use the plugins that need somebody else: shops, presents, chats, protection and more.
 /* global tester, friend */
-const { GROUND, Vec3, check, count, hear, heard, hit, playTogether, prepare, run, wait, waitFor } = require('./two')
+const {
+  GROUND, Vec3, check, count, hear, heard, hit, playTogether, prepare, run, staysHealthy, wait, waitFor
+} = require('./two')
 
 let x = 0
 
@@ -126,12 +128,13 @@ const tests = {
     await run(tester, 'clan invite Friend')
     await run(friend, 'clan join Wolves')
     await hear(/\[Wolves\] Friend joined the clan/)
-    await hit(tester, friend)
-    await wait(500)
-    check(friend.health === 20, 'The clan does not protect its members')
-    friend.chat('We are many')
-    await hear(/\[Wolves\].*We are many/)
-    await run(tester, 'clan disband')
+    try {
+      await staysHealthy(friend, () => hit(tester, friend), 'The clan does not protect its members')
+      friend.chat('We are many')
+      await hear(/\[Wolves\].*We are many/)
+    } finally {
+      await run(tester, 'clan disband')
+    }
   },
 
   async Doorbells () {
@@ -208,10 +211,11 @@ const tests = {
   async LifeSteal () {
     await nextPlace()
     await kill('Friend', 'Tester')
-    await hear(/You stole a heart from Friend. You now have 11/)
+    const hearts = Number((await hear(/You stole a heart from Friend. You now have (\d+)/))[1])
     await kill('Tester', 'Friend')
-    await hear(/You stole a heart from Tester. You now have 10/)
-    await waitFor(() => tester.health === 20 && friend.health === 20, 'Not everybody has ten hearts')
+    await hear(/You stole a heart from Tester. You now have \d+/)
+    const full = hearts * 2 - 2
+    await waitFor(() => tester.health === full, () => `Tester has ${tester.health} instead of ${full}`)
   },
 
   async LocalChat () {
@@ -232,10 +236,11 @@ const tests = {
     await run(tester, 'marry Friend')
     await run(friend, 'marry Tester')
     await hear(/are married now/)
-    await hit(tester, friend)
-    await wait(500)
-    check(friend.health === 20, 'Partners hurt each other')
-    await run(tester, 'divorce')
+    try {
+      await staysHealthy(friend, () => hit(tester, friend), 'Partners hurt each other')
+    } finally {
+      await run(tester, 'divorce')
+    }
     await hear(/Tester ended your marriage/)
   },
 
@@ -265,12 +270,14 @@ const tests = {
     await wait(300)
     tester.setControlState('sneak', true)
     await wait(80)
-    await hit(friend, tester)
-    await hear(/Parried!/)
-    tester.setControlState('sneak', false)
-    await wait(300)
-    check(tester.health === 20, 'Tester was hurt')
-    check(friend.health < 20, 'The hit did not go back')
+    const health = friend.health
+    try {
+      await staysHealthy(tester, () => hit(friend, tester), 'Tester was hurt')
+      await hear(/Parried!/)
+    } finally {
+      tester.setControlState('sneak', false)
+    }
+    check(friend.health < health, 'The hit did not go back')
   },
 
   async Party () {
@@ -278,11 +285,12 @@ const tests = {
     await run(tester, 'party invite Friend')
     await run(friend, 'party join Tester')
     await hear(/\[Party\] Friend joined/)
-    await hit(friend, tester)
-    await wait(500)
-    check(tester.health === 20, 'The party does not protect')
-    await run(friend, 'party leave')
-    await run(tester, 'party leave')
+    try {
+      await staysHealthy(tester, () => hit(friend, tester), 'The party does not protect')
+    } finally {
+      await run(friend, 'party leave')
+      await run(tester, 'party leave')
+    }
   },
 
   async PrivateMessages () {
@@ -295,13 +303,16 @@ const tests = {
   async PvpToggle () {
     await nextPlace()
     await run(friend, 'pvp')
-    await hit(tester, friend)
-    await hear(/Friend does not want to fight/)
-    check(friend.health === 20, 'Friend was hurt')
-    await run(friend, 'pvp')
+    try {
+      await staysHealthy(friend, () => hit(tester, friend), 'Friend was hurt')
+      await hear(/Friend does not want to fight/)
+    } finally {
+      await run(friend, 'pvp')
+    }
     await wait(700)
+    const health = friend.health
     await hit(tester, friend)
-    await waitFor(() => friend.health < 20, 'The fight does not work')
+    await waitFor(() => friend.health < health, 'The fight does not work')
   },
 
   async Revenge () {
@@ -315,13 +326,16 @@ const tests = {
   async SafeZones () {
     await nextPlace()
     await run(tester, 'safezone create test 10')
-    await hit(tester, friend)
-    await wait(500)
-    check(friend.health === 20, 'The zone does not protect')
-    await run(tester, 'give Friend dirt')
-    await friend.placeBlock(friend.blockAt(new Vec3(x + 2, GROUND - 1, 2)), new Vec3(0, 1, 0)).catch(() => {})
-    await hear(/You cannot build here/)
-    await run(tester, 'safezone delete test')
+    try {
+      await staysHealthy(friend, () => hit(tester, friend), 'The zone does not protect')
+      await run(tester, 'give Friend dirt')
+      await run(tester, 'deop Friend') // Operators can build everywhere
+      await friend.placeBlock(friend.blockAt(new Vec3(x + 2, GROUND - 1, 2)), new Vec3(0, 1, 0)).catch(() => {})
+      await hear(/You cannot build here/)
+    } finally {
+      await run(tester, 'op Friend')
+      await run(tester, 'safezone delete test')
+    }
   },
 
   async ShowItem () {

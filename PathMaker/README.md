@@ -6,7 +6,7 @@ Grass turns into a path where players walk again and again.
 
 ## How it works
 
-Just walk. Where players walk again and again, grass turns into dirt and later into a path. Places that nobody uses for an hour recover. This way you see where roads are needed.
+Just walk. Where players walk again and again, grass turns into dirt and later into a path. The steps on a place that nobody uses for an hour do not count any more. This way you see where roads are needed.
 
 ## Installation
 
@@ -27,7 +27,7 @@ After the first start the settings are in `plugins/PathMaker/config.yml`.
 ```yaml
 # Steps until grass becomes dirt, and again until it becomes a path
 steps: 30
-# Trodden places recover when nobody walked there for so long
+# The steps are forgotten when nobody walked there for so long
 forget-minutes: 60
 ```
 

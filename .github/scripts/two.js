@@ -1,6 +1,7 @@
 // What the tests with two players need. The players are the global variables "tester" and "friend".
 /* global tester, friend */
 const mineflayer = require('mineflayer')
+const prismarineChat = require('prismarine-chat')
 const { Vec3 } = require('vec3')
 const repairSpeed = require('./speed')
 
@@ -65,6 +66,14 @@ async function hit (attacker, victim) {
   attacker.attack(target)
 }
 
+/** Nobody always has ten hearts, because some plugins change that. */
+async function staysHealthy (bot, action, message) {
+  const before = bot.health
+  await action()
+  await wait(500)
+  check(bot.health >= before, `${message}: ${before} became ${bot.health}`)
+}
+
 /** Walks over flat ground until the player is at this place or hears this text. */
 async function walk (bot, x, z, seconds = 8, until = null) {
   const target = new Vec3(x, bot.entity.position.y, z)
@@ -84,12 +93,13 @@ function barOf (bot) {
   return bot.bossBars[0]
 }
 
+/** The message can be a function if it says what is there in the end. */
 async function waitFor (condition, message, seconds = 5) {
   for (let i = 0; i < seconds * 20; i++) {
     if (condition()) return
     await wait(50)
   }
-  throw new Error(message)
+  throw new Error(typeof message === 'function' ? message() : message)
 }
 
 function join (username) {
@@ -99,6 +109,16 @@ function join (username) {
     heard.push(text)
     bot.heard.push(text)
     console.log(`  ${username} hears: ${text}`)
+  })
+  // Mineflayer leaves out the name of the player and what plugins changed
+  bot._client.on('playerChat', data => {
+    const ChatMessage = prismarineChat(bot.registry)
+    const read = text => new ChatMessage(typeof text === 'string' ? JSON.parse(text) : text).toString()
+    const text = data.unsignedContent ? read(data.unsignedContent) : data.plainMessage
+    const line = `<${data.senderName ? read(data.senderName) : ''}> ${text}`
+    heard.push(line)
+    bot.heard.push(line)
+    console.log(`  ${username} hears: ${line}`)
   })
   bot.on('kicked', reason => fail(`${username} was kicked: ${JSON.stringify(reason)}`))
   bot.on('error', error => fail(`${username} lost the connection: ${error}`))
@@ -138,6 +158,6 @@ async function playTogether (tests, setup = null) {
 }
 
 module.exports = {
-  GROUND, Vec3, barOf, buildArena, check, count, hear, heard, hit, isAtStart, playTogether, prepare, run, version, wait,
+  GROUND, Vec3, barOf, buildArena, check, count, hear, heard, hit, isAtStart, playTogether, prepare, run, staysHealthy, version, wait,
   waitFor, walk
 }
