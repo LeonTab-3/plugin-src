@@ -4,6 +4,13 @@ import be.seeseemelk.mockbukkit.MockBukkit;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
 import org.bukkit.Material;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
+import org.bukkit.entity.Item;
+import org.bukkit.event.block.BlockFromToEvent;
+import org.bukkit.event.player.PlayerBucketEmptyEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -65,5 +72,32 @@ class PillarsOfFortunePluginTest {
         game.fell(friend);
         assertTrue(heard(player).contains("§6Player won Pillars of Fortune!"));
         assertTrue(player.getInventory().contains(Material.DIAMOND, 5));
+    }
+
+    @Test
+    void nothingStaysInTheWorld() {
+        Block water = player.getLocation().add(1, 0, 0).getBlock();
+        PlayerBucketEmptyEvent bucket = new PlayerBucketEmptyEvent(player, water, water, BlockFace.UP,
+                Material.WATER_BUCKET, new ItemStack(Material.BUCKET), EquipmentSlot.HAND);
+        server.getPluginManager().callEvent(bucket);
+        assertFalse(bucket.isCancelled());
+        water.setType(Material.WATER);
+
+        Block next = water.getRelative(BlockFace.EAST);
+        BlockFromToEvent flow = new BlockFromToEvent(water, next);
+        server.getPluginManager().callEvent(flow);
+        assertFalse(flow.isCancelled());
+        next.setType(Material.WATER);
+
+        // It must not run down to the ground
+        BlockFromToEvent down = new BlockFromToEvent(water, water.getRelative(0, -40, 0));
+        server.getPluginManager().callEvent(down);
+        assertTrue(down.isCancelled());
+
+        Item drop = water.getWorld().dropItem(water.getLocation(), new ItemStack(Material.DIAMOND_BLOCK));
+        game.end();
+        assertTrue(water.isEmpty());
+        assertTrue(next.isEmpty());
+        assertTrue(drop.isDead());
     }
 }

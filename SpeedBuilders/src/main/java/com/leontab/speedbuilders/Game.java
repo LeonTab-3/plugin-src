@@ -41,6 +41,8 @@ class Game extends Match {
     void prepare() {
         places.clear();
         round = 0;
+        pattern = null;
+        building = false;
         int number = 0;
         for (Player player : points.keySet()) {
             Location corner = sky().add(number % 4 * 14, 0, number / 4 * 14);

@@ -52,7 +52,7 @@ class Game extends Match {
 
     @Override
     Location spawnOf(Player player) {
-        int number = Math.max(0, List.copyOf(points.keySet()).indexOf(player));
+        int number = numberOf(player);
         return corner.clone().add(2.5 + number * 3 % (SIZE - 4), 1, -3);
     }
 

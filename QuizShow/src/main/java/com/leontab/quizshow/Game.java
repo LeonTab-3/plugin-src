@@ -67,7 +67,7 @@ class Game extends Match {
 
     @Override
     Location spawnOf(Player player) {
-        int number = Math.max(0, List.copyOf(points.keySet()).indexOf(player));
+        int number = numberOf(player);
         return start.clone().add(1.5 + number * 2 % 18, 1, 3.5);
     }
 

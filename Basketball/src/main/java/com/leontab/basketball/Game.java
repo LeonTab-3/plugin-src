@@ -10,7 +10,6 @@ import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 class Game extends Match {
@@ -49,7 +48,7 @@ class Game extends Match {
 
     @Override
     Location spawnOf(Player player) {
-        int number = Math.max(0, List.copyOf(points.keySet()).indexOf(player));
+        int number = numberOf(player);
         return corner.clone().add(3.5 + number * 4 % (SIZE - 6), 1, 4.5);
     }
 
