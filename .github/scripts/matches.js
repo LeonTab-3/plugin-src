@@ -2,6 +2,7 @@
 // Afterwards everything has to be as it was before: the players, the blocks and the mobs.
 const mineflayer = require('mineflayer')
 const { Vec3 } = require('vec3')
+const repairSpeed = require('./speed')
 
 const version = process.argv[2]
 const GROUND = -59 // Where somebody stands in the flat world
@@ -96,7 +97,8 @@ async function play (command, x) {
     check(bot.game.gameMode === 'survival', `${bot.username} is in the mode ${bot.game.gameMode}`)
     check(bot.health === 20, `${bot.username} is hurt: ${bot.health}`)
   }
-  const left = await ask('kill @e[type=!player]', /No entity was found|Killed/)
+  // Gravel also falls down in the real Nether
+  const left = await ask(`kill @e[type=!player,x=${x}.5,y=${GROUND},z=0.5,distance=..200]`, /No entity was found|Killed/)
   check(/No entity/.test(left), 'Left over: ' + left)
   // Filling only says that nothing changed when all the blocks were right
   const area = (from, to) => `fill ${x - RADIUS} ${from} ${-RADIUS} ${x + RADIUS} ${to} ${RADIUS}`
@@ -118,7 +120,10 @@ function join (username) {
   })
   bot.on('kicked', reason => fail(`${username} was kicked: ${JSON.stringify(reason)}`))
   bot.on('error', error => fail(`${username} lost the connection: ${error}`))
-  return new Promise(resolve => bot.once('spawn', () => resolve(bot)))
+  return new Promise(resolve => bot.once('spawn', () => {
+    repairSpeed(bot, version)
+    resolve(bot)
+  }))
 }
 
 function fail (message) {

@@ -1,6 +1,6 @@
 """Starts a Paper server with all plugins twice and fails when one of them causes an error.
 More servers only have the plugins from PLAYED, ITEMS, WORLD or SURVIVAL, and a player really uses them there.
-On another server, two players play the minigames from GAMES against each other, and on one more they try MATCHES.
+On other servers, two players play the minigames from GAMES and MATCHES against each other or use TOGETHER.
 
 On the first start two players join, and one of them tries every command.
 The second start checks that the plugins can read the files they saved.
@@ -53,6 +53,11 @@ SURVIVAL = ["AnvilRepair", "ArmorStands", "AutoTool", "BlockText", "CampfireRest
             "HomeStone", "HotbarRows", "ItemFilter", "ItemNames", "JumpTo", "LunchBox", "NetherCoords",
             "OreCompass", "PinLock", "PortableWorkbench", "QuickHelp", "Recycler", "RepairScroll", "SellHand",
             "Shapes", "SignColors", "SummonStaff", "SupplyDrop", "TargetPractice", "Thirst", "TrashCan", "XpBank"]
+# Every one has a test in together.js
+TOGETHER = ["Autographs", "Bounty", "ChestLock", "ChestShop", "Cheques", "CoinFlip", "Clans", "Doorbells",
+            "Friends", "Gifts", "InvisibilityCloak", "InvSee", "Jail", "Karma", "LifeSteal", "LocalChat", "Marry",
+            "Mute", "Nicknames", "Parry", "Party", "PrivateMessages", "PvpToggle", "Revenge", "SafeZones",
+            "ShowItem", "TipJar", "Vanish", "Warns"]
 # Every one has a test in world.js
 WORLD = ["AnimalFeeder", "AutoCrafter", "AutoTorch", "BlockBreaker", "BlockPlacer", "BoneMealPlus", "BuildersWand",
          "ChunkHopper", "CookingPot", "CreeperFireworks", "Decoy", "DivingHelmet", "DogWhistle", "Dreams",
@@ -207,14 +212,14 @@ def main():
 
     if part == 0:
         # The server unpacks its own classes when it starts
-        api = links.read_api(next(folder.glob("libraries/io/papermc/paper/paper-api/**/*.jar")))
+        api = links.read_api(folder)
         for jar in sorted((folder / "plugins").glob("*.jar")):
             problems += [f"{jar.stem} uses {name}, but this version has no such thing"
                          for name in links.missing(api, jar)]
 
     for number, (script, chosen) in enumerate((("play.js", PLAYED), ("games.js", GAMES), ("items.js", ITEMS),
                                                 ("matches.js", MATCHES), ("world.js", WORLD),
-                                                ("survival.js", SURVIVAL))):
+                                                ("survival.js", SURVIVAL), ("together.js", TOGETHER))):
         if number % parts != part:
             continue
         folder = pathlib.Path(f"{script}-{version}")

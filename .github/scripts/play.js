@@ -162,7 +162,7 @@ const tests = {
     await run(`tp Tester 460.5 ${GROUND} 10.5 0 0`)
     // The delay keeps it from working already, because a pig could stand in the way of the next block
     await run(`setblock 460 ${GROUND} 12 ${pigs.replace('{', '{Delay:30000s,')}`)
-    await give('iron_pickaxe', '{Enchantments:[{id:"minecraft:silk_touch",lvl:1s}]}', '[enchantments={levels:{"minecraft:silk_touch":1}}]')
+    await give('iron_pickaxe', '{Enchantments:[{id:"minecraft:silk_touch",lvl:1s}]}', '[enchantments={"minecraft:silk_touch":1}]')
     await wait(700)
     await dig(460, GROUND, 12)
     await goTo(460.5, GROUND, 12.5) // Picks up the spawner
@@ -298,7 +298,7 @@ const tests = {
   async ToolSaver () {
     await goTo(830.5, GROUND, 10.5)
     await run(`setblock 830 ${GROUND} 12 stone`)
-    await give('iron_pickaxe', '{Damage:248,Enchantments:[{id:"minecraft:unbreaking",lvl:1s}]}', '[damage=248,enchantments={levels:{"minecraft:unbreaking":1}}]')
+    await give('iron_pickaxe', '{Damage:248,Enchantments:[{id:"minecraft:unbreaking",lvl:1s}]}', '[damage=248,enchantments={"minecraft:unbreaking":1}]')
     await wait(700)
     await dig(830, GROUND, 12)
     if (!await isTrue(`block 830 ${GROUND} 12 stone`)) throw new Error('The worn pickaxe still works')
@@ -311,7 +311,7 @@ const tests = {
   async InvisFrames () {
     await goTo(860.5, GROUND, 10.5)
     await run(`setblock 860 ${GROUND + 1} 13 stone`)
-    await run(`summon item_frame 860 ${GROUND + 1} 12 {Facing:2b,Item:{id:"minecraft:diamond",Count:1b,count:1}}`)
+    await run(`summon item_frame 860 ${GROUND + 1} 12 {block_pos:[I;860,${GROUND + 1},12],Facing:2b,Item:{id:"minecraft:diamond",Count:1b,count:1}}`)
     await give('shears')
     bot.setControlState('sneak', true)
     await wait(300)

@@ -1,6 +1,7 @@
 // What the tests in play.js and items.js need. They use the player as the global variable "bot".
 const mineflayer = require('mineflayer')
 const { Vec3 } = require('vec3')
+const repairSpeed = require('./speed')
 
 const version = process.argv[2]
 const GROUND = -59 // Where somebody stands in the flat world
@@ -132,11 +133,17 @@ async function shoot () {
 }
 
 const isOld = version.startsWith('1.20')
-const isNew = Number(version.split('.')[2]) >= 5 && !isOld // 1.21.5 changed how names are written
+const isNew = !isOld && version.startsWith('1.21.') && Number(version.split('.')[2]) >= 5 // 1.21.5 changed how names are written
 const text = name => isNew ? `"${name}"` : `'"${name}"'`
 const has = item => `@a[name=Tester,nbt={Inventory:[{id:"minecraft:${item}"}]}]`
 const withEffect = (who, effect) => `${who.replace(']', '')},nbt={active_effects:[{id:"minecraft:${effect}"}]}]`
 const stack = (item, amount) => `{id:"minecraft:${item}",${isOld ? `Count:${amount}b` : `count:${amount}`}}`
+
+// Since 1.21.5 the armor and the other hand are no part of the inventory any more
+const SLOTS = { head: '103b', offhand: '-106b' }
+const wears = (slot, item) => isNew
+  ? `@a[name=Tester,nbt={equipment:{${slot}:${item}}}]`
+  : `@a[name=Tester,nbt={Inventory:[${item.replace('{', `{Slot:${SLOTS[slot]},`)}]}]`
 
 /** Waits until the server agrees. The condition is like in the command /execute. */
 async function until (condition, message, seconds = 3) {
@@ -189,6 +196,7 @@ async function play (tests) {
   bot.on('kicked', reason => fail('The player was kicked: ' + JSON.stringify(reason)))
   bot.on('error', error => fail('The player lost the connection: ' + error))
   await new Promise(resolve => bot.once('spawn', resolve))
+  repairSpeed(bot, version)
   await wait(3000)
   await run(`gamerule ${rule('doMobLoot')} false`)
   await run(`gamerule ${rule('doMobSpawning')} false`)
@@ -218,5 +226,5 @@ function fail (message) {
 module.exports = {
   GROUND, Vec3, clickBlock, clickEntity, dig, exists, expect, give, giveMarked, giveNamed, giveSpecial, goTo, has,
   hears, hit, hurt, isOld, isTrue, lookAhead, placeOn, play, rule, run, shoot, stack, summon, text, until,
-  useOtherHand, version, wait, withEffect, writeSign
+  useOtherHand, version, wait, wears, withEffect, writeSign
 }

@@ -97,6 +97,7 @@ const tests = {
     await giveSpecial('chainlightning')
     await summon('iron_golem', `${x}.5`, 13)
     await summon('husk', `${x + 2}.5`, 14)
+    await expect('@e[type=husk,nbt={Health:20.0f}]', 'The husk is not healthy')
     for (let i = 0; i < 12; i++) { // It happens with four of ten hits
       await hit('iron_golem')
       if (!await exists('@e[type=husk,nbt={Health:20.0f}]')) return

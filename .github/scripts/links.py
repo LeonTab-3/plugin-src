@@ -106,5 +106,13 @@ def missing(api, plugin_jar):
     return sorted(found)
 
 
-def read_api(path):
-    return {file.name: file for file in read_jar(path)}
+def read_api(folder):
+    """Not every version keeps the API in a jar of its own, so this looks for the jar that has it."""
+    for path in [*folder.glob("libraries/**/*.jar"), *folder.glob("versions/**/*.jar")]:
+        with zipfile.ZipFile(path) as jar:
+            names = jar.namelist()
+            if "org/bukkit/Bukkit.class" in names:
+                files = [ClassFile(jar.read(name)) for name in names
+                         if name.startswith(SERVER_PACKAGES) and name.endswith(".class") and "-info" not in name]
+                return {file.name: file for file in files}
+    raise FileNotFoundError("The server has no jar with the API")

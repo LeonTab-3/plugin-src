@@ -2,7 +2,7 @@
 /* global bot */
 const {
   GROUND, Vec3, clickBlock, clickEntity, dig, exists, expect, give, giveSpecial, goTo, has, hit, hurt, isTrue,
-  lookAhead, placeOn, play, run, shoot, version, wait, withEffect
+  lookAhead, placeOn, play, run, shoot, version, wait, wears, withEffect
 } = require('./helpers')
 
 const FULL_COW = '@e[type=cow,distance=..30,nbt={Health:10.0f}]'
@@ -680,10 +680,10 @@ const tests = {
     await run('clear Tester compass 0')
     await run('item replace entity Tester weapon.offhand from entity Tester container.0')
     await run('item replace entity Tester container.0 with air')
-    await expect(has('compass'), 'The compass is not in the other hand')
+    await expect(wears('offhand', '{id:"minecraft:compass"}'), 'The compass is not in the other hand')
     await goTo(3490.5, GROUND, 11.5)
     await wait(2500)
-    if (await exists(has('compass'))) throw new Error('The compass is still there')
+    if (await exists(wears('offhand', '{id:"minecraft:compass"}'))) throw new Error('The compass is still there')
   }
 }
 

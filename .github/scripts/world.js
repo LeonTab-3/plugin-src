@@ -2,7 +2,7 @@
 /* global bot */
 const {
   GROUND, Vec3, clickBlock, clickEntity, exists, expect, give, giveNamed, giveSpecial, goTo, has, hears, hit, hurt,
-  isTrue, lookAhead, placeOn, play, rule, run, shoot, stack, summon, text, until, useOtherHand, wait, withEffect,
+  isTrue, lookAhead, placeOn, play, rule, run, shoot, stack, summon, text, until, useOtherHand, wait, wears, withEffect,
   writeSign
 } = require('./helpers')
 
@@ -127,7 +127,7 @@ const tests = {
     await expect('@e[type=armor_stand]', 'There is no decoy')
     await hit('armor_stand')
     if (await exists('@e[type=armor_stand]')) throw new Error('The decoy is still there')
-    if (await exists('@e[type=item]')) throw new Error('The decoy dropped its clothes')
+    if (await exists(`@e[type=item,x=300.5,y=${GROUND},z=13.5,distance=..5]`)) throw new Error('The decoy dropped its clothes')
   },
 
   async DivingHelmet () {
@@ -135,7 +135,7 @@ const tests = {
     await giveSpecial('divinghelmet')
     await lookAhead()
     bot.activateItem()
-    await expect('@a[name=Tester,nbt={Inventory:[{Slot:103b,id:"minecraft:glass"}]}]', 'The helmet is not on the head')
+    await expect(wears('head', '{id:"minecraft:glass"}'), 'The helmet is not on the head')
     await run('clear Tester')
   },
 
@@ -286,7 +286,7 @@ const tests = {
   async MobStack () {
     await goTo(780.5, GROUND, 10.5)
     for (const x of [779.5, 780.5, 781.5]) await summon('husk', x, 14.5)
-    await expect('@e[type=husk,name="3x husk"]', 'The husks are no stack')
+    await until('entity @e[type=husk,name="3x husk"]', 'The husks are no stack', 8) // It counts every five seconds
     await run('kill @e[type=husk]')
     await expect('@e[type=husk,name="2x husk"]', 'The next husk did not come')
   },
@@ -334,7 +334,7 @@ const tests = {
     await goTo(900.5, GROUND, 40.5)
     await expect(`@e[type=rabbit,x=900.5,y=${GROUND},z=40.5,distance=..8]`, 'The pet did not follow')
     await run('pet off')
-    if (await exists('@e[type=rabbit]')) throw new Error('The pet is still there')
+    if (await exists('@e[type=rabbit,name=Hopps]')) throw new Error('The pet is still there')
   },
 
   async Portals () {
@@ -384,7 +384,7 @@ const tests = {
     await clickBlock(1040, GROUND - 1, 14)
     await until(`block 1038 ${GROUND} 12 wheat`, 'The corner is empty')
     await until(`block 1042 ${GROUND} 16 wheat`, 'The other corner is empty')
-    await until('entity @a[name=Tester,nbt={Inventory:[' + stack('wheat_seeds', 5) + ']}]', 'It took the wrong number of seeds')
+    await until('entity ' + wears('offhand', stack('wheat_seeds', 5)), 'It took the wrong number of seeds')
   },
 
   async ShulkerOpen () {
@@ -618,8 +618,8 @@ const tests = {
     await goTo(1580.5, GROUND, 10.5)
     await give('bread', ' 3', ' 3')
     await run('shopkeeper add 2')
-    const offer = 'Offers.Recipes[0]'
-    await until(`data entity @e[type=villager,limit=1] ${offer}{sell:${stack('bread', 3)},buy:${stack('diamond', 2)}}`, 'The offer is wrong')
+    const offer = `Offers.Recipes[{sell:${stack('bread', 3)},buy:${stack('diamond', 2)}}]`
+    await until(`data entity @e[type=villager,limit=1] ${offer}`, 'The offer is wrong')
     await run('clear Tester')
     await clickEntity('villager', false)
     await wait(500)

@@ -737,7 +737,7 @@ bash Killtoken/gradlew -p Killtoken build
 
 Every change on `main` and every pull request [builds all plugins](.github/workflows/build.yml) and runs their tests. Then real Paper servers with all plugins that fit the version start on 1.20.4, 1.21.1 and 1.21.11, and two test players try all commands. The tests also [look for everything that a newer version has taken away](.github/scripts/links.py).
 
-On other servers, a player really [uses many of the plugins](.github/scripts/play.js), for example rides a zipline, [tries the special items](.github/scripts/items.js), [works with machines, signs and animals](.github/scripts/world.js) and [uses commands and menus](.github/scripts/survival.js). Two players [play most of the minigames](.github/scripts/games.js) against each other, and [afterwards everything has to be as it was](.github/scripts/matches.js).
+On other servers, a player really [uses many of the plugins](.github/scripts/play.js), for example rides a zipline, [tries the special items](.github/scripts/items.js), [works with machines, signs and animals](.github/scripts/world.js) and [uses commands and menus](.github/scripts/survival.js). Two players [send each other gifts, messages and challenges](.github/scripts/together.js), [play most of the minigames](.github/scripts/games.js) against each other, and [afterwards everything has to be as it was](.github/scripts/matches.js).
 
 ## Bugs and ideas
 
