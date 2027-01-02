@@ -4,6 +4,10 @@ Whoever greets a new player in the chat gets a small reward.
 
 **[Download WelcomeBonus.jar](https://github.com/LeonTab-3/plugin-src/releases/download/WelcomeBonus-v1.0/WelcomeBonus.jar)** · Category: Chat & Social
 
+## How it works
+
+When somebody joins for the first time, write a greeting such as `welcome` within a minute. Everybody who does gets an emerald once for that player.
+
 ## Installation
 
 1. Put `WelcomeBonus.jar` into the `plugins` folder of your server.

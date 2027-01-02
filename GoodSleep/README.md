@@ -4,6 +4,10 @@ Waking up in the morning makes you strong and healthy.
 
 **[Download GoodSleep.jar](https://github.com/LeonTab-3/plugin-src/releases/download/GoodSleep-v1.0/GoodSleep.jar)** · Category: World & Survival
 
+## How it works
+
+Sleep until the morning. You wake up healthy and are faster for a minute. Whoever leaves the bed at night gets nothing.
+
 ## Installation
 
 1. Put `GoodSleep.jar` into the `plugins` folder of your server.

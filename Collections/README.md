@@ -4,6 +4,10 @@ Collect as much as possible of every item. Every step gives diamonds.
 
 **[Download Collections.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Collections-v1.0/Collections.jar)** · Category: Economy & Rewards
 
+## How it works
+
+Mine, harvest and hunt as usual, and the plugin counts every item. At 50, 250, 1000, 5000 and 20000 pieces you get diamonds. Blocks that players placed do not count. `/collections` shows your numbers.
+
 ## Installation
 
 1. Put `Collections.jar` into the `plugins` folder of your server.

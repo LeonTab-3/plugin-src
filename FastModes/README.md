@@ -4,6 +4,10 @@ Short commands for the game mode, the speed and being invulnerable.
 
 **[Download FastModes.jar](https://github.com/LeonTab-3/plugin-src/releases/download/FastModes-v1.0/FastModes.jar)** · Category: Staff & Server
 
+## How it works
+
+`/gm c` is creative mode, `/gm s` survival, `/gm a` adventure and `/gm sp` spectator. `/speed 5` changes how fast you walk or fly, and 1 is normal. `/god on` protects you from all damage.
+
 ## Installation
 
 1. Put `FastModes.jar` into the `plugins` folder of your server.

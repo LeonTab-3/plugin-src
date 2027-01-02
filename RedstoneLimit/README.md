@@ -4,6 +4,10 @@ Finds redstone clocks that never stop, and switches them off.
 
 **[Download RedstoneLimit.jar](https://github.com/LeonTab-3/plugin-src/releases/download/RedstoneLimit-v1.0/RedstoneLimit.jar)** · Category: Staff & Server
 
+## How it works
+
+A block that changes more than 120 times within ten seconds is a clock that makes the server slow. The plugin switches it off and tells the team where it is. Usual machines are not affected.
+
 ## Installation
 
 1. Put `RedstoneLimit.jar` into the `plugins` folder of your server.

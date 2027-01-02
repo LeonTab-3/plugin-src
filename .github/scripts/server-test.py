@@ -1,5 +1,5 @@
 """Starts a Paper server with all plugins twice and fails when one of them causes an error.
-Two more servers only have the plugins from PLAYED and from ITEMS, and a player really uses them there.
+More servers only have the plugins from PLAYED, ITEMS or WORLD, and a player really uses them there.
 On another server, two players play the minigames from GAMES against each other, and on one more they try MATCHES.
 
 On the first start two players join, and one of them tries every command.
@@ -46,6 +46,13 @@ MATCHES = ["Assassins", "Balloons", "Basketball", "BedRush", "BoatRace", "CakeRa
            "LightCycles", "MazeRun", "MicroGames", "MineRace", "MiniGolf", "PigRace", "PillarsOfFortune", "PotionWars",
            "Quake", "QuizShow", "RandomWeapons", "SheepWars", "SkyWars", "SlimeSoccer", "SpeedBuilders", "Splegg",
            "TheBridge", "TowerRace", "TugOfWar", "WoolGather"]
+# Every one has a test in world.js
+WORLD = ["AnimalFeeder", "AutoCrafter", "AutoTorch", "BlockBreaker", "BlockPlacer", "BoneMealPlus", "BuildersWand",
+         "ChunkHopper", "CookingPot", "CreeperFireworks", "Decoy", "DivingHelmet", "DogWhistle", "ElementArrows",
+         "ExplosionHeal", "FlashBang", "FlowerCopy", "Gravestones", "HeadShots", "HotFurnaces", "HotSprings",
+         "IceSkates", "KeepLevels", "LeashAll", "LightningGlass", "MinersHelmet", "MobStack", "NightGoggles",
+         "PearlRider", "PetRevive", "Pets", "Portals", "PowerGloves", "RottenLeather", "SeedBag", "ShulkerOpen",
+         "Sprinkler", "Tornado", "Turret", "VillagerTools", "VoidSaver", "WarpSigns", "WirelessRedstone"]
 RUN_SECONDS = 25  # Long enough for the repeating tasks of the plugins
 
 
@@ -189,7 +196,7 @@ def main():
         problems += [f"{start} start: {problem}" for problem in find_problems(lines, names)]
 
     for number, (script, chosen) in enumerate((("play.js", PLAYED), ("games.js", GAMES), ("items.js", ITEMS),
-                                                ("matches.js", MATCHES))):
+                                                ("matches.js", MATCHES), ("world.js", WORLD))):
         if number % parts != part:
             continue
         folder = pathlib.Path(f"{script}-{version}")

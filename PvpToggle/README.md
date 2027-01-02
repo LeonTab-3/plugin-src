@@ -4,6 +4,10 @@ Every player decides whether to take part in fights.
 
 **[Download PvpToggle.jar](https://github.com/LeonTab-3/plugin-src/releases/download/PvpToggle-v1.0/PvpToggle.jar)** · Category: PvP & Combat
 
+## How it works
+
+`/pvp` decides whether you take part in fights. When it is off, nobody can attack you, and you cannot attack either. You have to wait 30 seconds after a fight before you can turn it off.
+
 ## Installation
 
 1. Put `PvpToggle.jar` into the `plugins` folder of your server.

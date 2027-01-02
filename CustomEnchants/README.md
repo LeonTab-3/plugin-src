@@ -4,6 +4,10 @@ Four new enchantments for tools and swords.
 
 **[Download CustomEnchants.jar](https://github.com/LeonTab-3/plugin-src/releases/download/CustomEnchants-v1.0/CustomEnchants.jar)** · Category: Abilities, Gems & Items
 
+## How it works
+
+`/cenchant` shows the four enchantments: one smelts ores at once, one puts mined items into your inventory, one heals you after a kill, and one poisons. Hold the item and use `/cenchant <name>` to add one for some levels.
+
 ## Installation
 
 1. Put `CustomEnchants.jar` into the `plugins` folder of your server.

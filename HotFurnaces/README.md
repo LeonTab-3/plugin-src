@@ -4,6 +4,10 @@ Furnaces above lava or magma smelt much faster.
 
 **[Download HotFurnaces.jar](https://github.com/LeonTab-3/plugin-src/releases/download/HotFurnaces-v1.0/HotFurnaces.jar)** · Category: World & Survival
 
+## How it works
+
+Put a furnace on a magma block, and it smelts one and a half times as fast. Above lava it is two and a half times as fast. Smokers and blast furnaces work too.
+
 ## Installation
 
 1. Put `HotFurnaces.jar` into the `plugins` folder of your server.

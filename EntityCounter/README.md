@@ -4,6 +4,10 @@ Finds out where too many animals, items or monsters are.
 
 **[Download EntityCounter.jar](https://github.com/LeonTab-3/plugin-src/releases/download/EntityCounter-v1.0/EntityCounter.jar)** · Category: Staff & Server
 
+## How it works
+
+`/entities` counts everything in your world and lists the fullest chunks with their places. Add a kind, such as `/entities cow`, to search for only that. This is how you find the farm that makes the server slow.
+
 ## Installation
 
 1. Put `EntityCounter.jar` into the `plugins` folder of your server.

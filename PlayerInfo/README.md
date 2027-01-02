@@ -4,6 +4,10 @@ Shows the health, place, ping and more of a player.
 
 **[Download PlayerInfo.jar](https://github.com/LeonTab-3/plugin-src/releases/download/PlayerInfo-v1.0/PlayerInfo.jar)** · Category: Staff & Server
 
+## How it works
+
+`/playerinfo <player>` shows the health, the food, the place, the ping and more, all at one glance.
+
 ## Installation
 
 1. Put `PlayerInfo.jar` into the `plugins` folder of your server.

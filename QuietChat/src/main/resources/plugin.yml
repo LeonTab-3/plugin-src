@@ -7,6 +7,7 @@ author: LeonTabasco
 commands:
   quietchat:
     description: Turns the chat on or off for you
+    usage: "/quietchat"
 permissions:
   quietchat.team:
     description: Reach players who turned the chat off

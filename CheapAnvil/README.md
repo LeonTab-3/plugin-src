@@ -4,6 +4,10 @@ Anvils never say "Too expensive!" again.
 
 **[Download CheapAnvil.jar](https://github.com/LeonTab-3/plugin-src/releases/download/CheapAnvil-v1.0/CheapAnvil.jar)** · Category: World & Survival
 
+## How it works
+
+Use anvils as usual. No repair or enchantment costs more than 39 levels, so the anvil never refuses it.
+
 ## Installation
 
 1. Put `CheapAnvil.jar` into the `plugins` folder of your server.

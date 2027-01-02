@@ -4,6 +4,10 @@ Every kind of weapon has its own level. The more you use it, the better you get.
 
 **[Download WeaponMastery.jar](https://github.com/LeonTab-3/plugin-src/releases/download/WeaponMastery-v1.0/WeaponMastery.jar)** · Category: PvP & Combat
 
+## How it works
+
+Use your weapons. Swords, axes, bows and others each have an own level that grows with the damage you do. Every level adds 2 percent damage. `/mastery` shows yours.
+
 ## Installation
 
 1. Put `WeaponMastery.jar` into the `plugins` folder of your server.

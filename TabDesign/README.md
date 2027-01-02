@@ -4,6 +4,10 @@ Writes your own text above and below the player list.
 
 **[Download TabDesign.jar](https://github.com/LeonTab-3/plugin-src/releases/download/TabDesign-v1.0/TabDesign.jar)** · Category: Chat & Social
 
+## How it works
+
+Write your lines into the config.yml. They appear above and below the list of players that opens with the tab key. Words such as `{online}` and `{ping}` are filled in and always up to date.
+
 ## Installation
 
 1. Put `TabDesign.jar` into the `plugins` folder of your server.

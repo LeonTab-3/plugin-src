@@ -4,6 +4,10 @@ Difficult questions with two answers. Which one do most players choose?
 
 **[Download WouldYouRather.jar](https://github.com/LeonTab-3/plugin-src/releases/download/WouldYouRather-v1.0/WouldYouRather.jar)** · Category: Chat & Social
 
+## How it works
+
+`/wouldyourather` asks everybody a question with two answers. Use `/choose 1` or `/choose 2` within 30 seconds, and then you see what most players would do.
+
 ## Installation
 
 1. Put `WouldYouRather.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ The server list shows another text every time.
 
 **[Download MotdRotator.jar](https://github.com/LeonTab-3/plugin-src/releases/download/MotdRotator-v1.0/MotdRotator.jar)** · Category: Chat & Social
 
+## How it works
+
+Write several texts into the config.yml. Players see another one of them every time they load the server list.
+
 ## Installation
 
 1. Put `MotdRotator.jar` into the `plugins` folder of your server.

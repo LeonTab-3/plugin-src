@@ -4,6 +4,10 @@ Players have to wait before they can use certain commands again.
 
 **[Download CommandCooldowns.jar](https://github.com/LeonTab-3/plugin-src/releases/download/CommandCooldowns-v1.0/CommandCooldowns.jar)** · Category: Staff & Server
 
+## How it works
+
+Write commands and seconds into the config.yml. Players have to wait that long before they use the command again. Other names of the same command count too.
+
 ## Installation
 
 1. Put `CommandCooldowns.jar` into the `plugins` folder of your server.

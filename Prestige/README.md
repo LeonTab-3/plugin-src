@@ -4,6 +4,10 @@ Give all your levels away for a star next to your name and a bigger life.
 
 **[Download Prestige.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Prestige-v1.0/Prestige.jar)** · Category: Economy & Rewards
 
+## How it works
+
+At level 50, `/prestige confirm` takes all your levels. You get a star next to your name and one more heart for good. The next star costs more, and there are five of them.
+
 ## Installation
 
 1. Put `Prestige.jar` into the `plugins` folder of your server.

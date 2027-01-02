@@ -4,6 +4,10 @@ Build parkours with checkpoints and best times.
 
 **[Download Parkour.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Parkour-v1.0/Parkour.jar)** · Category: Minigames & Events
 
+## How it works
+
+Create one with `/parkour create <name>`. Stand at each place and use `/parkour start`, `check` and `finish` with the name. Players step on the start and run through all checkpoints, and the clock stops at the finish. `/parkour checkpoint` takes you back after a fall, and `/parkour top <name>` shows the best times.
+
 ## Installation
 
 1. Put `Parkour.jar` into the `plugins` folder of your server.

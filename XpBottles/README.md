@@ -4,6 +4,10 @@ Fill your experience into bottles and get all of it back.
 
 **[Download XpBottles.jar](https://github.com/LeonTab-3/plugin-src/releases/download/XpBottles-v1.0/XpBottles.jar)** · Category: Economy & Rewards
 
+## How it works
+
+Hold an empty glass bottle and use `/bottlexp 10` to fill ten levels into it. Throw the bottle, and you get exactly those points back. You can also give it to a friend.
+
 ## Installation
 
 1. Put `XpBottles.jar` into the `plugins` folder of your server.

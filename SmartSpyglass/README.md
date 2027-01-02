@@ -4,6 +4,10 @@ Look at something through a spyglass to see its name, health and distance.
 
 **[Download SmartSpyglass.jar](https://github.com/LeonTab-3/plugin-src/releases/download/SmartSpyglass-v1.0/SmartSpyglass.jar)** · Category: Abilities, Gems & Items
 
+## How it works
+
+Look through a spyglass. Above your hotbar you read the name of what you see, its health and how far away it is. `/smartspyglass` turns it on or off for you.
+
 ## Installation
 
 1. Put `SmartSpyglass.jar` into the `plugins` folder of your server.

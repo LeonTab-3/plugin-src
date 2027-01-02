@@ -4,6 +4,10 @@ Run on green, stand still on red. Who moves goes back to the start.
 
 **[Download RedLight.jar](https://github.com/LeonTab-3/plugin-src/releases/download/RedLight-v1.0/RedLight.jar)** · Category: Minigames & Events
 
+## How it works
+
+Stand at the start and use `/redlight setstart`, then at the end `/redlight setfinish`. Players join with `/redlight`, and `/redlight start` begins. Run while it is green and stand still when it is red, or you go back to the start. The first at the finish wins.
+
 ## Installation
 
 1. Put `RedLight.jar` into the `plugins` folder of your server.

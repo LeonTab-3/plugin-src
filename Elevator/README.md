@@ -4,6 +4,10 @@ Jump or sneak on special blocks to change floors.
 
 **[Download Elevator.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Elevator-v1.0/Elevator.jar)** · Category: World & Survival
 
+## How it works
+
+Put two lapis blocks above each other, with room to stand on both. Jump on one to go up to the next floor, and sneak to go down. The floors can be up to 30 blocks apart.
+
 ## Installation
 
 1. Put `Elevator.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ Drops a chest full of loot somewhere in the world.
 
 **[Download SupplyDrop.jar](https://github.com/LeonTab-3/plugin-src/releases/download/SupplyDrop-v1.0/SupplyDrop.jar)** · Category: World & Survival
 
+## How it works
+
+Every 30 minutes a chest with loot lands somewhere, as long as at least two players are online. The chat says where. Who is there first gets everything. After 15 minutes it disappears. `/supplydrop` starts one at once.
+
 ## Installation
 
 1. Put `SupplyDrop.jar` into the `plugins` folder of your server.

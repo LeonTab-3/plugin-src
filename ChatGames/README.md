@@ -4,6 +4,10 @@ Small riddles in the chat with rewards for the fastest.
 
 **[Download ChatGames.jar](https://github.com/LeonTab-3/plugin-src/releases/download/ChatGames-v1.0/ChatGames.jar)** · Category: Minigames & Events
 
+## How it works
+
+Every ten minutes a small riddle appears in the chat, as long as at least two players are online. The first right answer wins a reward from the config.yml. `/chatgame` starts one at once.
+
 ## Installation
 
 1. Put `ChatGames.jar` into the `plugins` folder of your server.

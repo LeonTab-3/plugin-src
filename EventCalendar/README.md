@@ -4,6 +4,10 @@ A calendar for server events. Everybody gets a reminder before they start.
 
 **[Download EventCalendar.jar](https://github.com/LeonTab-3/plugin-src/releases/download/EventCalendar-v1.0/EventCalendar.jar)** · Category: Staff & Server
 
+## How it works
+
+The team adds an event with `/events add 24.12.2027 18:30 Christmas party`. Everybody sees the next ones with `/events` and gets a reminder 60, 10 and 1 minute before.
+
 ## Installation
 
 1. Put `EventCalendar.jar` into the `plugins` folder of your server.

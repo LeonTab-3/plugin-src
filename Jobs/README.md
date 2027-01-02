@@ -4,6 +4,10 @@ Work as a miner, lumberjack, farmer or hunter and get paid.
 
 **[Download Jobs.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Jobs-v1.0/Jobs.jar)** · Category: Economy & Rewards
 
+## How it works
+
+`/job miner` starts a job, and there are also lumberjack, farmer and hunter. Work as usual, and you get paid for every 15 ores, 40 logs, 50 ripe crops or 10 monsters. Blocks that players placed do not count.
+
 ## Installation
 
 1. Put `Jobs.jar` into the `plugins` folder of your server.

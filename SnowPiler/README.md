@@ -4,6 +4,10 @@ Snow gets deeper and deeper while it is snowing, and melts again in the sun.
 
 **[Download SnowPiler.jar](https://github.com/LeonTab-3/plugin-src/releases/download/SnowPiler-v1.0/SnowPiler.jar)** · Category: World & Survival
 
+## How it works
+
+While it snows, the snow around players grows layer by layer, up to five of them. In the sun it melts again.
+
 ## Installation
 
 1. Put `SnowPiler.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ Pass on the hot potato before it explodes.
 
 **[Download HotPotato.jar](https://github.com/LeonTab-3/plugin-src/releases/download/HotPotato-v1.0/HotPotato.jar)** · Category: Minigames & Events
 
+## How it works
+
+Players join with `/hotpotato`, and `/hotpotato start` gives the potato to one of them. Hit somebody to pass it on. After 30 seconds it explodes, and whoever has it is out. The last one wins.
+
 ## Installation
 
 1. Put `HotPotato.jar` into the `plugins` folder of your server.

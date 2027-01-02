@@ -4,6 +4,10 @@ Grass turns into a path where players walk again and again.
 
 **[Download PathMaker.jar](https://github.com/LeonTab-3/plugin-src/releases/download/PathMaker-v1.0/PathMaker.jar)** · Category: World & Survival
 
+## How it works
+
+Just walk. Where players walk again and again, grass turns into dirt and later into a path. Places that nobody uses for an hour recover. This way you see where roads are needed.
+
 ## Installation
 
 1. Put `PathMaker.jar` into the `plugins` folder of your server.

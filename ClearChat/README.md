@@ -4,6 +4,10 @@ Clears the chat for everyone.
 
 **[Download ClearChat.jar](https://github.com/LeonTab-3/plugin-src/releases/download/ClearChat-v1.0/ClearChat.jar)** · Category: Chat & Social
 
+## How it works
+
+`/clearchat` pushes all old messages out of the chat of every player. Everybody reads who did it.
+
 ## Installation
 
 1. Put `ClearChat.jar` into the `plugins` folder of your server.

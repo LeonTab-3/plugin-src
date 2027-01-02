@@ -4,6 +4,10 @@ Monsters get stronger the further away they are from the spawn.
 
 **[Download MobLevels.jar](https://github.com/LeonTab-3/plugin-src/releases/download/MobLevels-v1.0/MobLevels.jar)** · Category: World & Survival
 
+## How it works
+
+Every 250 blocks away from the spawn, monsters are one level stronger. They have more health, hit harder and give more experience. New players are safe near the spawn, and strong ones find their challenge far away.
+
 ## Installation
 
 1. Put `MobLevels.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ Announces and rewards kill streaks.
 
 **[Download KillStreak.jar](https://github.com/LeonTab-3/plugin-src/releases/download/KillStreak-v1.0/KillStreak.jar)** · Category: PvP & Combat
 
+## How it works
+
+Every kill without dying in between makes your row longer. At some numbers the whole server hears about it, and you get a reward. `/killstreak` shows your row and `/killstreak top` the best ones. Killing the same player again and again does not count.
+
 ## Installation
 
 1. Put `KillStreak.jar` into the `plugins` folder of your server.

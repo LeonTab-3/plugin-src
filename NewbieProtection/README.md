@@ -4,6 +4,10 @@ New players cannot be attacked by other players at first.
 
 **[Download NewbieProtection.jar](https://github.com/LeonTab-3/plugin-src/releases/download/NewbieProtection-v1.0/NewbieProtection.jar)** · Category: PvP & Combat
 
+## How it works
+
+For their first 30 minutes on the server, new players cannot be hurt by others, and they cannot attack anybody either. Whoever wants to fight earlier uses `/protection end`.
+
 ## Installation
 
 1. Put `NewbieProtection.jar` into the `plugins` folder of your server.

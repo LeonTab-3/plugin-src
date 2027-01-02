@@ -4,6 +4,10 @@ Some monsters ride on others. Skeletons sit on spiders and small zombies on almo
 
 **[Download Jockeys.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Jockeys-v1.0/Jockeys.jar)** · Category: World & Survival
 
+## How it works
+
+There is nothing to do. Sometimes a spider comes with a skeleton on its back, a small zombie rides on a cow, and very rarely a creeper flies on a phantom. The config.yml says how often.
+
 ## Installation
 
 1. Put `Jockeys.jar` into the `plugins` folder of your server.

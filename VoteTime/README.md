@@ -4,6 +4,10 @@ Players vote for day or good weather.
 
 **[Download VoteTime.jar](https://github.com/LeonTab-3/plugin-src/releases/download/VoteTime-v1.0/VoteTime.jar)** · Category: World & Survival
 
+## How it works
+
+`/voteday` asks for the day and `/votesun` for good weather. When half of the players in the world agree within a minute, it happens.
+
 ## Installation
 
 1. Put `VoteTime.jar` into the `plugins` folder of your server.

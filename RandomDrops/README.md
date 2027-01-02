@@ -4,6 +4,10 @@ A challenge where every block drops something else.
 
 **[Download RandomDrops.jar](https://github.com/LeonTab-3/plugin-src/releases/download/RandomDrops-v1.0/RandomDrops.jar)** · Category: Minigames & Events
 
+## How it works
+
+Use `/randomdrops on`. Every kind of block drops something else now, but always the same thing, so you can learn what is good. `/randomdrops shuffle` mixes everything again.
+
 ## Installation
 
 1. Put `RandomDrops.jar` into the `plugins` folder of your server.

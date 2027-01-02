@@ -4,6 +4,10 @@ A countdown for everybody, for example until an event starts.
 
 **[Download Countdown.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Countdown-v1.0/Countdown.jar)** · Category: Staff & Server
 
+## How it works
+
+`/countdown 10m The event begins` shows a bar at the top of the screen for everybody, also for players who join later. `/countdown stop` ends it early.
+
 ## Installation
 
 1. Put `Countdown.jar` into the `plugins` folder of your server.

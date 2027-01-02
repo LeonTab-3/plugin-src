@@ -4,6 +4,10 @@ Every player can turn a wheel once a day and always wins something.
 
 **[Download LuckyWheel.jar](https://github.com/LeonTab-3/plugin-src/releases/download/LuckyWheel-v1.0/LuckyWheel.jar)** · Category: Economy & Rewards
 
+## How it works
+
+`/wheel` turns the wheel once a day, and you always win something. Put your own prizes into the config.yml.
+
 ## Installation
 
 1. Put `LuckyWheel.jar` into the `plugins` folder of your server.

@@ -6,5 +6,5 @@ description: A list of things that have to be done on the server. Everybody can 
 author: LeonTabasco
 commands:
   todo:
-    description: 0 Shows the list. Use add, take, done or remove
-    usage: "/todo"
+    description: Shows the list or changes it
+    usage: "/todo, /todo add <text>, /todo take <number>, /todo done <number> or /todo remove <number>"

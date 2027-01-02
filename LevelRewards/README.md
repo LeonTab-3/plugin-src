@@ -4,6 +4,10 @@ Reaching a new experience level for the first time gives a reward.
 
 **[Download LevelRewards.jar](https://github.com/LeonTab-3/plugin-src/releases/download/LevelRewards-v1.0/LevelRewards.jar)** · Category: Economy & Rewards
 
+## How it works
+
+Collect experience. When you reach level 5, 10, 20 and some more for the first time, you get an item. Every level counts only once for every player.
+
 ## Installation
 
 1. Put `LevelRewards.jar` into the `plugins` folder of your server.

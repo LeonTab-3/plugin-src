@@ -4,6 +4,10 @@ Build portals that lead to each other.
 
 **[Download Portals.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Portals-v1.0/Portals.jar)** · Category: Teleport & Travel
 
+## How it works
+
+Build something that looks like a gate, stand in it and use `/portal create <name>`. Do the same at another place and connect both with `/portal link <name> <name>`. Whoever walks through one comes out of the other.
+
 ## Installation
 
 1. Put `Portals.jar` into the `plugins` folder of your server.

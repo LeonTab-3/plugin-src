@@ -4,6 +4,10 @@ Double experience at certain times of the day.
 
 **[Download HappyHour.jar](https://github.com/LeonTab-3/plugin-src/releases/download/HappyHour-v1.0/HappyHour.jar)** · Category: World & Survival
 
+## How it works
+
+Every day at 18:00, all experience counts twice for an hour. `/happyhour` shows when it is, and the team can start one at once with `/happyhour start`.
+
 ## Installation
 
 1. Put `HappyHour.jar` into the `plugins` folder of your server.

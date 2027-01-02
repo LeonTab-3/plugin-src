@@ -4,6 +4,10 @@ When no team member is there, players can vote to kick somebody who annoys them.
 
 **[Download VoteKick.jar](https://github.com/LeonTab-3/plugin-src/releases/download/VoteKick-v1.0/VoteKick.jar)** · Category: Staff & Server
 
+## How it works
+
+When no team member is online, `/votekick <player> <reason>` starts a vote. Everybody answers with `/votekick yes` or `/votekick no`. With 70 percent yes the player is kicked. It needs at least four players.
+
 ## Installation
 
 1. Put `VoteKick.jar` into the `plugins` folder of your server.

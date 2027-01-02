@@ -4,6 +4,10 @@ Pick up animals and carry them on your head.
 
 **[Download Carry.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Carry-v1.0/Carry.jar)** · Category: World & Survival
 
+## How it works
+
+Sneak and right-click an animal with an empty hand to put it on your head. Sneak and right-click a block to put it down there. Pets of other players stay where they are.
+
 ## Installation
 
 1. Put `Carry.jar` into the `plugins` folder of your server.

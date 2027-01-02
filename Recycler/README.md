@@ -4,6 +4,10 @@ Turn old tools and armor back into materials.
 
 **[Download Recycler.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Recycler-v1.0/Recycler.jar)** · Category: Economy & Rewards
 
+## How it works
+
+Hold a tool or armor made of leather, iron, gold or diamond and use `/recycle`. You get up to half of its materials back, and less when it is worn. Items with a name or enchantments are safe.
+
 ## Installation
 
 1. Put `Recycler.jar` into the `plugins` folder of your server.

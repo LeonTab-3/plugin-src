@@ -22,7 +22,7 @@ Open the menu with /soundboard and click a sound. At first only operators can us
 
 | Command | What it does | Usage |
 |---|---|---|
-| `/soundboard` | Opens the sounds |  |
+| `/soundboard` | Opens the sounds | `/soundboard` |
 
 ## Permissions
 

@@ -4,6 +4,10 @@ Make item frames invisible, so that only the item is left.
 
 **[Download InvisFrames.jar](https://github.com/LeonTab-3/plugin-src/releases/download/InvisFrames-v1.0/InvisFrames.jar)** · Category: World & Survival
 
+## How it works
+
+Sneak and right-click an item frame with shears. The frame disappears, and only the item is left. Do it again to see the frame.
+
 ## Installation
 
 1. Put `InvisFrames.jar` into the `plugins` folder of your server.

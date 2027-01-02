@@ -4,6 +4,10 @@ Craftable boots that let you walk over lava.
 
 **[Download LavaWalker.jar](https://github.com/LeonTab-3/plugin-src/releases/download/LavaWalker-v1.0/LavaWalker.jar)** · Category: World & Survival
 
+## How it works
+
+Craft the boots from diamond boots with a magma cream below and obsidian on both sides, `/lavawalker` shows how. Step onto lava from the shore, and it gets solid under your feet. After three seconds it is lava again, so keep walking.
+
 ## Installation
 
 1. Put `LavaWalker.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ Bet items against another player. A coin decides who gets everything.
 
 **[Download CoinFlip.jar](https://github.com/LeonTab-3/plugin-src/releases/download/CoinFlip-v1.0/CoinFlip.jar)** · Category: Economy & Rewards
 
+## How it works
+
+`/coinflip <amount>` offers a bet with your diamonds. Another player takes it with `/coinflip accept <player>`, and a coin decides who gets everything. `/coinflip cancel` gives your diamonds back.
+
 ## Installation
 
 1. Put `CoinFlip.jar` into the `plugins` folder of your server.

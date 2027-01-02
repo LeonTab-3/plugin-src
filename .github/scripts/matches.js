@@ -34,10 +34,15 @@ async function ask (command, answer) {
   return result
 }
 
+function isWon () {
+  return heard.some(line => / won /.test(line))
+}
+
 /** One player runs around, looks at the other one and uses whatever is in the hand. */
 async function act (bot, other) {
   const end = Date.now() + PLAY_SECONDS * 1000
-  while (Date.now() < end) {
+  // After the game they could really hurt each other and dig in the real ground
+  while (Date.now() < end && !isWon()) {
     const target = bot.nearestEntity(entity => entity.username === other.username)
     if (target && Math.random() < 0.7) {
       await bot.lookAt(target.position.offset(0, 1.2, 0), true)
@@ -50,6 +55,7 @@ async function act (bot, other) {
     bot.setQuickBarSlot(Math.floor(Math.random() * 4))
     if (target && target.position.distanceTo(bot.entity.position) < 3.5) bot.attack(target)
     await wait(150)
+    if (isWon()) break
     bot.activateItem()
     const block = bot.blockAtCursor(4)
     if (block && Math.random() < 0.5) bot.activateBlock(block).catch(() => {})
@@ -65,15 +71,19 @@ async function play (command, x) {
   await run(tester, 'clear @a')
   await run(tester, `tp Tester ${x}.5 ${GROUND} 0.5 0 0`)
   await run(tester, `tp Friend ${x}.5 ${GROUND} 3.5 180 0`)
-  await run(tester, 'kill @e[type=!player]')
-  await wait(1500)
+  // New chunks bring animals, and not all of them at once
+  for (let quiet = 0, tries = 0; quiet < 3 && tries < 30; tries++) {
+    const animals = await ask('kill @e[type=!player]', /No entity was found|Killed/)
+    quiet = /No entity/.test(animals) ? quiet + 1 : 0
+    await wait(700)
+  }
   await run(friend, command)
   await run(tester, command)
   await run(tester, command + ' start')
   await wait(1000)
   check(!heard.some(line => /At least|No round/.test(line)), 'The game did not start')
   await Promise.all([act(tester, friend), act(friend, tester)])
-  const isOver = heard.some(line => / won /.test(line))
+  const isOver = isWon()
   await run(tester, command + ' stop')
   check(isOver || heard.some(line => /The round was stopped/.test(line)), 'The game did not run')
   await wait(2500)

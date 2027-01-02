@@ -4,6 +4,10 @@ Only invited players can join, and every player can invite some friends.
 
 **[Download InviteOnly.jar](https://github.com/LeonTab-3/plugin-src/releases/download/InviteOnly-v1.0/InviteOnly.jar)** · Category: Staff & Server
 
+## How it works
+
+Turn it on with `/inviteonly on`. Everybody who was there before can still join, and new players need an invitation. Every player can invite three friends with `/invite <player>`.
+
 ## Installation
 
 1. Put `InviteOnly.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ Players choose their own join and quit messages.
 
 **[Download FirstWords.jar](https://github.com/LeonTab-3/plugin-src/releases/download/FirstWords-v1.0/FirstWords.jar)** · Category: Chat & Social
 
+## How it works
+
+`/joinmessage join {name} is here, hide your cookies!` changes what all see when you join, and `quit` instead of `join` what they see when you leave. `{name}` stands for your name. Write `reset` to get the normal text back.
+
 ## Installation
 
 1. Put `FirstWords.jar` into the `plugins` folder of your server.

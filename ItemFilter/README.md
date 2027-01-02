@@ -4,6 +4,10 @@ Decide which items you do not want to pick up.
 
 **[Download ItemFilter.jar](https://github.com/LeonTab-3/plugin-src/releases/download/ItemFilter-v1.0/ItemFilter.jar)** · Category: World & Survival
 
+## How it works
+
+Hold an item that you do not want, such as dirt, and use `/filter`. You do not pick it up any more. Do the same again to change it back, or empty the whole list with `/filter clear`.
+
 ## Installation
 
 1. Put `ItemFilter.jar` into the `plugins` folder of your server.

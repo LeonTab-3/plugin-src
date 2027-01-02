@@ -4,6 +4,10 @@ Players can ask the team a question that nobody else sees.
 
 **[Download HelpOp.jar](https://github.com/LeonTab-3/plugin-src/releases/download/HelpOp-v1.0/HelpOp.jar)** · Category: Staff & Server
 
+## How it works
+
+`/helpop <question>` sends a question that only the team sees. They reply with `/answer <player> <text>`. Questions that nobody has answered wait, and the team sees them when it joins.
+
 ## Installation
 
 1. Put `HelpOp.jar` into the `plugins` folder of your server.

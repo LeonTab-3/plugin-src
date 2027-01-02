@@ -4,6 +4,10 @@ Say something nice to a player, and both of you feel better for a while.
 
 **[Download Compliments.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Compliments-v1.0/Compliments.jar)** · Category: Chat & Social
 
+## How it works
+
+`/compliment <player>` says something nice that everybody can read, and both of you get a small, good effect. After that you have to wait ten minutes. Add your own sentences to the config.yml.
+
 ## Installation
 
 1. Put `Compliments.jar` into the `plugins` folder of your server.

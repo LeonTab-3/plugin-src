@@ -4,6 +4,10 @@ A map of the chunks around you where slimes can spawn.
 
 **[Download SlimeFinder.jar](https://github.com/LeonTab-3/plugin-src/releases/download/SlimeFinder-v1.0/SlimeFinder.jar)** · Category: World & Survival
 
+## How it works
+
+`/slimechunk` shows a small map with you in the middle. Green chunks are slime chunks, where slimes appear deep below the ground. Build your slime farm there.
+
 ## Installation
 
 1. Put `SlimeFinder.jar` into the `plugins` folder of your server.

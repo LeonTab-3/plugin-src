@@ -4,6 +4,10 @@ Like tic-tac-toe, but with three stones that you can move. It never ends in a dr
 
 **[Download ThreeMorris.jar](https://github.com/LeonTab-3/plugin-src/releases/download/ThreeMorris-v1.0/ThreeMorris.jar)** · Category: Minigames & Events
 
+## How it works
+
+Ask somebody with `/threemorris <player>`, and they answer with `/threemorris accept`. Put your three stones on the board in turns. After that, click one of your stones and a free field to move it. Three in a row win.
+
 ## Installation
 
 1. Put `ThreeMorris.jar` into the `plugins` folder of your server.

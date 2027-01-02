@@ -4,6 +4,10 @@ The floor falls away behind you. The last one on it wins.
 
 **[Download TntRun.jar](https://github.com/LeonTab-3/plugin-src/releases/download/TntRun-v1.0/TntRun.jar)** · Category: Minigames & Events
 
+## How it works
+
+Fly to a free place in the air and use `/tntrun arena`. Three floors appear below each other. Players join with `/tntrun`, and `/tntrun start` begins. Every block falls away after somebody stood on it, so keep running. The last one wins.
+
 ## Installation
 
 1. Put `TntRun.jar` into the `plugins` folder of your server.

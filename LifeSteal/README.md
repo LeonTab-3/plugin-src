@@ -4,6 +4,10 @@ Kill players to steal their hearts.
 
 **[Download LifeSteal.jar](https://github.com/LeonTab-3/plugin-src/releases/download/LifeSteal-v1.0/LifeSteal.jar)** · Category: PvP & Combat
 
+## How it works
+
+Kill another player, and one of their hearts is yours for good. Nobody has more than 20 hearts or less than one. `/withdraw` turns a heart into an item that you can give away, and a right-click uses it.
+
 ## Installation
 
 1. Put `LifeSteal.jar` into the `plugins` folder of your server.

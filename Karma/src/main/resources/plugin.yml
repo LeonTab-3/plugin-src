@@ -10,3 +10,4 @@ commands:
     usage: "/thank <player>"
   karma:
     description: Shows your points and the most helpful players
+    usage: "/karma"

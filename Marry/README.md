@@ -4,6 +4,10 @@ Two players can marry and teleport to each other.
 
 **[Download Marry.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Marry-v1.0/Marry.jar)** · Category: Chat & Social
 
+## How it works
+
+`/marry <player>` asks, and the other one says yes with the same command and your name. Partners cannot hurt each other, and `/partner tp` takes you to your partner. `/divorce` ends it.
+
 ## Installation
 
 1. Put `Marry.jar` into the `plugins` folder of your server.

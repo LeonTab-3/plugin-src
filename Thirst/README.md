@@ -4,6 +4,10 @@ Players get thirsty and have to drink.
 
 **[Download Thirst.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Thirst-v1.0/Thirst.jar)** · Category: World & Survival
 
+## How it works
+
+You have 20 drops of water and lose one every minute, twice as fast in deserts and in the Nether. Water, milk and soup fill them up. `/thirst` shows how many are left. When all are gone, it hurts.
+
 ## Installation
 
 1. Put `Thirst.jar` into the `plugins` folder of your server.

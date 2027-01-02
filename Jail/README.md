@@ -4,6 +4,10 @@ Puts players into a jail for some minutes.
 
 **[Download Jail.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Jail-v1.0/Jail.jar)** · Category: Staff & Server
 
+## How it works
+
+Stand in your jail and use `/jail set`. `/jail <player> 10m` puts somebody in for ten minutes. They cannot walk away, build or use commands. Only the time that they are online counts. `/unjail <player>` lets them out early.
+
 ## Installation
 
 1. Put `Jail.jar` into the `plugins` folder of your server.

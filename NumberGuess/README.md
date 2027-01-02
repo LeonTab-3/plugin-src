@@ -4,6 +4,10 @@ Everybody guesses a number in the chat. The server says higher or lower.
 
 **[Download NumberGuess.jar](https://github.com/LeonTab-3/plugin-src/releases/download/NumberGuess-v1.0/NumberGuess.jar)** · Category: Minigames & Events
 
+## How it works
+
+`/guessnumber` starts a round. Write numbers from 1 to 500 into the chat, and the server answers if its number is higher or lower. Whoever finds it first gets a diamond.
+
 ## Installation
 
 1. Put `NumberGuess.jar` into the `plugins` folder of your server.

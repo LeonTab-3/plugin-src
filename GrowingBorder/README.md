@@ -4,6 +4,10 @@ The world border grows a little every day, so everybody discovers the world toge
 
 **[Download GrowingBorder.jar](https://github.com/LeonTab-3/plugin-src/releases/download/GrowingBorder-v1.0/GrowingBorder.jar)** · Category: Staff & Server
 
+## How it works
+
+Turn it on with `enabled: true` in the config.yml. The world begins with a width of 1000 blocks and gets 100 blocks wider every day. `/growborder` shows how big it is.
+
 ## Installation
 
 1. Put `GrowingBorder.jar` into the `plugins` folder of your server.
@@ -18,7 +22,7 @@ The world border grows a little every day, so everybody discovers the world toge
 
 | Command | What it does | Usage |
 |---|---|---|
-| `/growborder` | Shows the size of the world and when it grows |  |
+| `/growborder` | Shows the size of the world and when it grows | `/growborder` |
 
 ## Configuration
 

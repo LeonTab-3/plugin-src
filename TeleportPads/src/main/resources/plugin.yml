@@ -7,3 +7,4 @@ author: LeonTabasco
 commands:
   pad:
     description: Links the plate that you stand on with the last one
+    usage: "/pad"

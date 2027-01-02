@@ -4,6 +4,10 @@ Some monsters wear armor and carry weapons.
 
 **[Download MobArmor.jar](https://github.com/LeonTab-3/plugin-src/releases/download/MobArmor-v1.0/MobArmor.jar)** · Category: World & Survival
 
+## How it works
+
+There is nothing to do. Every fourth zombie or skeleton wears armor and carries a weapon. Rarely a piece falls down when it dies.
+
 ## Installation
 
 1. Put `MobArmor.jar` into the `plugins` folder of your server.

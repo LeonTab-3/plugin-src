@@ -22,7 +22,7 @@ Put a light weighted (gold) pressure plate on a gold block, stand on it and use 
 
 | Command | What it does | Usage |
 |---|---|---|
-| `/pad` | Links the plate that you stand on with the last one |  |
+| `/pad` | Links the plate that you stand on with the last one | `/pad` |
 
 ---
 

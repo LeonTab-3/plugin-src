@@ -4,6 +4,10 @@ Removes items from the ground from time to time, after a warning.
 
 **[Download LagCleaner.jar](https://github.com/LeonTab-3/plugin-src/releases/download/LagCleaner-v1.0/LagCleaner.jar)** · Category: Staff & Server
 
+## How it works
+
+Every 15 minutes, items that lie on the ground disappear after a warning, but only if there are many. Valuable items, items with a name and things of players who just died stay. `/lagcleaner` does it at once.
+
 ## Installation
 
 1. Put `LagCleaner.jar` into the `plugins` folder of your server.

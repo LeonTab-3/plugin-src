@@ -4,6 +4,10 @@ Shearing a sheep changes its color, and rare rainbow sheep drop every color.
 
 **[Download RainbowSheep.jar](https://github.com/LeonTab-3/plugin-src/releases/download/RainbowSheep-v1.0/RainbowSheep.jar)** · Category: World & Survival
 
+## How it works
+
+Shear a sheep, and its wool grows back in another color. One of a hundred sheep is a rainbow sheep that gives wool in every color.
+
 ## Installation
 
 1. Put `RainbowSheep.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ Flames show where monsters can spawn, so you know where a torch is missing.
 
 **[Download LightCheck.jar](https://github.com/LeonTab-3/plugin-src/releases/download/LightCheck-v1.0/LightCheck.jar)** · Category: World & Survival
 
+## How it works
+
+Use `/lightcheck` and look for flames on the ground. Monsters can spawn there. Blue flames mean that it is only dangerous at night. Place torches until no flame is left.
+
 ## Installation
 
 1. Put `LightCheck.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ Fair fights between two players without losing any items.
 
 **[Download Duel.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Duel-v1.0/Duel.jar)** · Category: Minigames & Events
 
+## How it works
+
+Challenge somebody with `/duel <player>`, and they answer with `/duel accept <player>`. After five seconds the fight begins. Nobody loses items, and both are as healthy as before when it is over.
+
 ## Installation
 
 1. Put `Duel.jar` into the `plugins` folder of your server.

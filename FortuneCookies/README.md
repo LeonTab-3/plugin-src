@@ -4,6 +4,10 @@ Some cookies have a little message inside.
 
 **[Download FortuneCookies.jar](https://github.com/LeonTab-3/plugin-src/releases/download/FortuneCookies-v1.0/FortuneCookies.jar)** · Category: Chat & Social
 
+## How it works
+
+Eat cookies. Every fourth one has a message inside that you read in the chat. Write your own messages into the config.yml.
+
 ## Installation
 
 1. Put `FortuneCookies.jar` into the `plugins` folder of your server.

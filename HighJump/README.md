@@ -4,6 +4,10 @@ Jump to the surface, up to the next floor or down to the floor below.
 
 **[Download HighJump.jar](https://github.com/LeonTab-3/plugin-src/releases/download/HighJump-v1.0/HighJump.jar)** · Category: Teleport & Travel
 
+## How it works
+
+`/top` takes you to the highest place above you, `/ascend` to the next floor above and `/descend` to the next one below. You only land where there is room to stand.
+
 ## Installation
 
 1. Put `HighJump.jar` into the `plugins` folder of your server.
@@ -18,9 +22,9 @@ Jump to the surface, up to the next floor or down to the floor below.
 
 | Command | What it does | Usage |
 |---|---|---|
-| `/top` | Teleports you to the highest place above you |  |
-| `/ascend` | Teleports you to the next floor above you |  |
-| `/descend` | Teleports you to the next floor below you |  |
+| `/top` | Teleports you to the highest place above you | `/top` |
+| `/ascend` | Teleports you to the next floor above you | `/ascend` |
+| `/descend` | Teleports you to the next floor below you | `/descend` |
 
 ## Permissions
 

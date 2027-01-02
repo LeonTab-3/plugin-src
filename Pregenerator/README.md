@@ -4,6 +4,10 @@ Creates the land around the spawn before the first player walks there.
 
 **[Download Pregenerator.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Pregenerator-v1.0/Pregenerator.jar)** · Category: Staff & Server
 
+## How it works
+
+`/pregen 2000` creates all land up to 2000 blocks around the spawn. Your server does not lag later when players explore it. It takes a while, so do it before you open. `/pregen stop` ends it.
+
 ## Installation
 
 1. Put `Pregenerator.jar` into the `plugins` folder of your server.

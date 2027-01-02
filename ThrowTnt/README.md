@@ -4,6 +4,10 @@ Right-click into the air with TNT to throw it.
 
 **[Download ThrowTnt.jar](https://github.com/LeonTab-3/plugin-src/releases/download/ThrowTnt-v1.0/ThrowTnt.jar)** · Category: Abilities, Gems & Items
 
+## How it works
+
+Hold TNT and right-click into the air, and it flies. A right-click on a block still places it. Blocks stay whole unless you change that in the config.yml.
+
 ## Installation
 
 1. Put `ThrowTnt.jar` into the `plugins` folder of your server.

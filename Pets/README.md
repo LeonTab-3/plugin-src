@@ -4,6 +4,10 @@ A little animal that follows you everywhere.
 
 **[Download Pets.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Pets-v1.0/Pets.jar)** · Category: Abilities, Gems & Items
 
+## How it works
+
+`/pet cat Minka` gives you a small cat that follows you everywhere. It is only for show, so nobody can hurt it or use it. `/pet off` sends it away.
+
 ## Installation
 
 1. Put `Pets.jar` into the `plugins` folder of your server.

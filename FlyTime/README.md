@@ -4,6 +4,10 @@ Players buy minutes in which they can fly.
 
 **[Download FlyTime.jar](https://github.com/LeonTab-3/plugin-src/releases/download/FlyTime-v1.0/FlyTime.jar)** · Category: Economy & Rewards
 
+## How it works
+
+`/fly buy 5` costs five diamonds and gives ten minutes. Turn flying on and off with `/fly`, because the time only runs while it is on. You get a warning 30 seconds before the end.
+
 ## Installation
 
 1. Put `FlyTime.jar` into the `plugins` folder of your server.

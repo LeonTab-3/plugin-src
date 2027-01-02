@@ -4,6 +4,10 @@ Shows your Discord, your website and more as links that everybody can click.
 
 **[Download ServerLinks.jar](https://github.com/LeonTab-3/plugin-src/releases/download/ServerLinks-v1.0/ServerLinks.jar)** · Category: Staff & Server
 
+## How it works
+
+Write your links into the config.yml. Players click them in `/links`, and everybody who joins for the first time sees them once.
+
 ## Installation
 
 1. Put `ServerLinks.jar` into the `plugins` folder of your server.

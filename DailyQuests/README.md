@@ -4,6 +4,10 @@ Three small quests every day.
 
 **[Download DailyQuests.jar](https://github.com/LeonTab-3/plugin-src/releases/download/DailyQuests-v1.0/DailyQuests.jar)** · Category: Economy & Rewards
 
+## How it works
+
+`/quests` shows three tasks for today, such as killing 20 zombies. Just play, and the reward comes when a task is done. Everybody has the same tasks, and tomorrow there are new ones.
+
 ## Installation
 
 1. Put `DailyQuests.jar` into the `plugins` folder of your server.

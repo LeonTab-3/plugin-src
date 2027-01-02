@@ -4,6 +4,10 @@ Play together in a group with an own chat and without hurting each other.
 
 **[Download Party.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Party-v1.0/Party.jar)** · Category: Chat & Social
 
+## How it works
+
+`/party invite <player>` starts a group, and the others come in with `/party join <player>`. You cannot hurt each other, and `/pc <message>` writes only to your group. `/party` shows who is in it.
+
 ## Installation
 
 1. Put `Party.jar` into the `plugins` folder of your server.

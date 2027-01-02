@@ -4,6 +4,10 @@ An album for all mobs that you have defeated, with a number for every kind.
 
 **[Download MobBook.jar](https://github.com/LeonTab-3/plugin-src/releases/download/MobBook-v1.0/MobBook.jar)** · Category: World & Survival
 
+## How it works
+
+Defeat monsters and animals, and they appear in `/mobbook` with a number. The first of a kind gives a diamond, and the hundredth and the thousandth give more.
+
 ## Installation
 
 1. Put `MobBook.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ Killed players can drop their head as a trophy.
 
 **[Download PlayerHeads.jar](https://github.com/LeonTab-3/plugin-src/releases/download/PlayerHeads-v1.0/PlayerHeads.jar)** · Category: PvP & Combat
 
+## How it works
+
+When a player kills another one, the head of the loser sometimes falls down. The chance is 25 percent. Set it to 100 for a trophy every time.
+
 ## Installation
 
 1. Put `PlayerHeads.jar` into the `plugins` folder of your server.

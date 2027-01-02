@@ -4,6 +4,10 @@ Move monster spawners with a Silk Touch pickaxe.
 
 **[Download SilkSpawners.jar](https://github.com/LeonTab-3/plugin-src/releases/download/SilkSpawners-v1.0/SilkSpawners.jar)** · Category: World & Survival
 
+## How it works
+
+Mine a monster spawner with a Silk Touch pickaxe. It drops with its mob inside, and you can place it somewhere else.
+
 ## Installation
 
 1. Put `SilkSpawners.jar` into the `plugins` folder of your server.

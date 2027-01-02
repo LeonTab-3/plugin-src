@@ -4,6 +4,10 @@ Holes from explosions repair themselves after a while, block by block.
 
 **[Download ExplosionHeal.jar](https://github.com/LeonTab-3/plugin-src/releases/download/ExplosionHeal-v1.0/ExplosionHeal.jar)** · Category: World & Survival
 
+## How it works
+
+After a creeper has exploded, the hole closes again block by block. It begins after 20 seconds. Chests and other blocks with items inside are not part of it. Turn on `tnt` in the config.yml to repair holes from TNT too.
+
 ## Installation
 
 1. Put `ExplosionHeal.jar` into the `plugins` folder of your server.

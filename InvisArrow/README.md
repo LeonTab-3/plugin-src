@@ -4,6 +4,10 @@ Makes arrows invisible for all players. Needs ProtocolLib.
 
 **[Download InvisArrow.jar](https://github.com/LeonTab-3/plugin-src/releases/download/InvisArrow-v1.0/InvisArrow.jar)** · Category: PvP & Combat
 
+## How it works
+
+Install ProtocolLib and this plugin, and nobody sees flying arrows any more. They still hit as usual.
+
 ## Installation
 
 1. Put `InvisArrow.jar` into the `plugins` folder of your server.

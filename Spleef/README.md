@@ -4,6 +4,10 @@ Dig the snow away under the other players.
 
 **[Download Spleef.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Spleef-v1.0/Spleef.jar)** · Category: Minigames & Events
 
+## How it works
+
+Fly to a free place in the air and use `/spleef arena` to build the floor of snow. Players join with `/spleef`, and `/spleef start` begins. Hit the snow under the others to make them fall. The last one wins.
+
 ## Installation
 
 1. Put `Spleef.jar` into the `plugins` folder of your server.

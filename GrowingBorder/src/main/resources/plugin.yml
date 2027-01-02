@@ -7,3 +7,4 @@ author: LeonTabasco
 commands:
   growborder:
     description: Shows the size of the world and when it grows
+    usage: "/growborder"

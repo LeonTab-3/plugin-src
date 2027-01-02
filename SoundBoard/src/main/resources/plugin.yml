@@ -7,6 +7,7 @@ author: LeonTabasco
 commands:
   soundboard:
     description: Opens the sounds
+    usage: "/soundboard"
     permission: soundboard.use
 permissions:
   soundboard.use:

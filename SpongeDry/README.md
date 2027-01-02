@@ -4,6 +4,10 @@ Wet sponges dry in the sun or above a campfire.
 
 **[Download SpongeDry.jar](https://github.com/LeonTab-3/plugin-src/releases/download/SpongeDry-v1.0/SpongeDry.jar)** · Category: World & Survival
 
+## How it works
+
+Put a wet sponge down. In the sun it is dry after a minute, and above a campfire after ten seconds. You save the fuel for the furnace.
+
 ## Installation
 
 1. Put `SpongeDry.jar` into the `plugins` folder of your server.

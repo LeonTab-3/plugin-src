@@ -4,6 +4,10 @@ Arrows that hit the head do more damage.
 
 **[Download HeadShots.jar](https://github.com/LeonTab-3/plugin-src/releases/download/HeadShots-v1.0/HeadShots.jar)** · Category: PvP & Combat
 
+## How it works
+
+Hit the head with an arrow, and it does one and a half times the damage. It works with players and with monsters.
+
 ## Installation
 
 1. Put `HeadShots.jar` into the `plugins` folder of your server.

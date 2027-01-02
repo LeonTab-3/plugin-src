@@ -4,6 +4,10 @@ Cobblestone generators also make ores. Perfect for islands in the sky.
 
 **[Download OreGenerator.jar](https://github.com/LeonTab-3/plugin-src/releases/download/OreGenerator-v1.0/OreGenerator.jar)** · Category: World & Survival
 
+## How it works
+
+Build a usual generator where lava meets water. Sometimes coal, iron or even diamonds appear instead of cobblestone. The config.yml says how often each block comes.
+
 ## Installation
 
 1. Put `OreGenerator.jar` into the `plugins` folder of your server.

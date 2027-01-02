@@ -4,6 +4,10 @@ Everybody has a bow and one deadly arrow. Every kill gives you a new one.
 
 **[Download OneArrow.jar](https://github.com/LeonTab-3/plugin-src/releases/download/OneArrow-v1.0/OneArrow.jar)** · Category: Minigames & Events
 
+## How it works
+
+Use `/onearrow addspawn` at some places. Players put their items away, join with `/onearrow`, and `/onearrow start` begins. Every arrow kills at once, and you only get a new one for a kill. The first with ten kills wins.
+
 ## Installation
 
 1. Put `OneArrow.jar` into the `plugins` folder of your server.

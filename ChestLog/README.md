@@ -4,6 +4,10 @@ Remembers who took something out of a chest or put something in.
 
 **[Download ChestLog.jar](https://github.com/LeonTab-3/plugin-src/releases/download/ChestLog-v1.0/ChestLog.jar)** · Category: Storage & Protection
 
+## How it works
+
+Look at a chest and use `/chestlog` to see who took out or put in which items, and when. The last 30 changes of every chest are kept.
+
 ## Installation
 
 1. Put `ChestLog.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ Every hit shows its damage as a number that flies up.
 
 **[Download DamageNumbers.jar](https://github.com/LeonTab-3/plugin-src/releases/download/DamageNumbers-v1.0/DamageNumbers.jar)** · Category: PvP & Combat
 
+## How it works
+
+Every hit shows a small number that flies up and disappears after a second. It counts hearts, not half hearts.
+
 ## Installation
 
 1. Put `DamageNumbers.jar` into the `plugins` folder of your server.

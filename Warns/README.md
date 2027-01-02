@@ -4,6 +4,10 @@ Warnings for players. Too many of them lead to a kick or a ban for some time.
 
 **[Download Warns.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Warns-v1.0/Warns.jar)** · Category: Staff & Server
 
+## How it works
+
+`/warn <player> <reason>` gives a warning, also to players who are offline. With three of them the player is kicked, and with five the player is banned for a day. `/unwarn` takes the last one back. Everybody can see their own with `/warns`.
+
 ## Installation
 
 1. Put `Warns.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ Guess a word letter by letter in the chat before the man hangs.
 
 **[Download Hangman.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Hangman-v1.0/Hangman.jar)** · Category: Minigames & Events
 
+## How it works
+
+`/hangman` starts a round for the whole server. Everybody guesses with `/hangman <letter>` or with the whole word. After eight mistakes the round is lost. Whoever finds the word gets a small reward.
+
 ## Installation
 
 1. Put `Hangman.jar` into the `plugins` folder of your server.

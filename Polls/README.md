@@ -4,6 +4,10 @@ Ask the whole server a question and let everybody vote.
 
 **[Download Polls.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Polls-v1.0/Polls.jar)** · Category: Chat & Social
 
+## How it works
+
+`/poll create Which game next? / Spleef / TntRun` asks everybody. Players click an answer or use `/poll 1`. The result comes after five minutes, or earlier with `/poll end`.
+
 ## Installation
 
 1. Put `Polls.jar` into the `plugins` folder of your server.

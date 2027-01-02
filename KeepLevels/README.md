@@ -4,6 +4,10 @@ Pay a few diamonds so that you keep your experience when you die.
 
 **[Download KeepLevels.jar](https://github.com/LeonTab-3/plugin-src/releases/download/KeepLevels-v1.0/KeepLevels.jar)** · Category: Economy & Rewards
 
+## How it works
+
+`/insurance` costs three diamonds and saves all your experience at your next death. After that you need a new one.
+
 ## Installation
 
 1. Put `KeepLevels.jar` into the `plugins` folder of your server.

@@ -22,7 +22,7 @@ In spring everything grows faster. In summer it rarely rains. In autumn crops dr
 
 | Command | What it does | Usage |
 |---|---|---|
-| `/season` | Shows the season and how long it lasts |  |
+| `/season` | Shows the season and how long it lasts | `/season` |
 
 ## Configuration
 

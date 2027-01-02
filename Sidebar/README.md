@@ -4,6 +4,10 @@ Shows kills, deaths and playtime on the right side of the screen.
 
 **[Download Sidebar.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Sidebar-v1.0/Sidebar.jar)** · Category: Staff & Server
 
+## How it works
+
+Everybody sees kills, deaths, playtime and more on the right side of the screen. Each player can hide it with `/sidebar`. Change the title and the lines in the config.yml.
+
 ## Installation
 
 1. Put `Sidebar.jar` into the `plugins` folder of your server.

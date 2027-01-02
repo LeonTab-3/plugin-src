@@ -4,6 +4,10 @@ One place where everybody starts, with /spawn to come back.
 
 **[Download Spawn.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Spawn-v1.0/Spawn.jar)** · Category: Teleport & Travel
 
+## How it works
+
+Stand at the right place and use `/setspawn`. New players start there, players without a bed come back to life there, and `/spawn` takes you there after three seconds.
+
 ## Installation
 
 1. Put `Spawn.jar` into the `plugins` folder of your server.

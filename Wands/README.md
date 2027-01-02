@@ -4,6 +4,10 @@ Three magic wands to craft: blink, frost and healing.
 
 **[Download Wands.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Wands-v1.0/Wands.jar)** · Category: Abilities, Gems & Items
 
+## How it works
+
+Each wand is made from two blaze rods with something special above them, `/wands` shows what. Right-click to use one: the first takes you some blocks forward, the second shoots snow that hurts and slows, and the third heals you.
+
 ## Installation
 
 1. Put `Wands.jar` into the `plugins` folder of your server.

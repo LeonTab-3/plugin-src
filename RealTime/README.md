@@ -4,6 +4,10 @@ The time in the game is the same as the real time.
 
 **[Download RealTime.jar](https://github.com/LeonTab-3/plugin-src/releases/download/RealTime-v1.0/RealTime.jar)** · Category: World & Survival
 
+## How it works
+
+Set `enabled: true` and your time zone in the config.yml. When it gets dark outside, it gets dark in the game too.
+
 ## Installation
 
 1. Put `RealTime.jar` into the `plugins` folder of your server.

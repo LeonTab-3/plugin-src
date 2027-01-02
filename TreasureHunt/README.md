@@ -4,6 +4,10 @@ A buried treasure that players find with hot and cold hints.
 
 **[Download TreasureHunt.jar](https://github.com/LeonTab-3/plugin-src/releases/download/TreasureHunt-v1.0/TreasureHunt.jar)** · Category: Minigames & Events
 
+## How it works
+
+Every hour a treasure is buried somewhere within 1000 blocks around the spawn. `/treasure` tells you how warm or cold you are. Walk around, ask again and dig when you are right above it.
+
 ## Installation
 
 1. Put `TreasureHunt.jar` into the `plugins` folder of your server.

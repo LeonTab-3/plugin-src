@@ -4,6 +4,10 @@ Codes for your videos and events. Every player can use a code once.
 
 **[Download Coupons.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Coupons-v1.0/Coupons.jar)** · Category: Economy & Rewards
 
+## How it works
+
+Hold the present in your hand and use `/coupon create <code> <uses>`. Players enter `/redeem <code>` and get a copy of it. Every player can use a code once, until all uses are gone.
+
 ## Installation
 
 1. Put `Coupons.jar` into the `plugins` folder of your server.

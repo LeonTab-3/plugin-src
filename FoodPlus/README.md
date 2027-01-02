@@ -4,6 +4,10 @@ Eating is more interesting: some food gives short effects.
 
 **[Download FoodPlus.jar](https://github.com/LeonTab-3/plugin-src/releases/download/FoodPlus-v1.0/FoodPlus.jar)** · Category: World & Survival
 
+## How it works
+
+Eat as usual. Golden carrots let you see in the dark, honey makes you fast, and pumpkin pie lets you dig faster. All effects are in the config.yml, and you can add more food.
+
 ## Installation
 
 1. Put `FoodPlus.jar` into the `plugins` folder of your server.

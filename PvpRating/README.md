@@ -4,6 +4,10 @@ Every player has a rating like in chess. Beating strong players counts more.
 
 **[Download PvpRating.jar](https://github.com/LeonTab-3/plugin-src/releases/download/PvpRating-v1.0/PvpRating.jar)** · Category: PvP & Combat
 
+## How it works
+
+Everybody begins with the same rating. A kill takes points from the loser and gives them to the winner, and a win against a strong player counts more. `/rating` shows yours, `/rating <player>` another one and `/rating top` the best.
+
 ## Installation
 
 1. Put `PvpRating.jar` into the `plugins` folder of your server.
@@ -18,7 +22,7 @@ Every player has a rating like in chess. Beating strong players counts more.
 
 | Command | What it does | Usage |
 |---|---|---|
-| `/rating` | 1 Shows your rating, the one of somebody else or the best ones with "top" | `/rating` |
+| `/rating` | Shows your rating, the one of somebody else or the best ones | `/rating, /rating <player> or /rating top` |
 
 ## Configuration
 

@@ -4,6 +4,10 @@ Ask other players if you may teleport to them.
 
 **[Download Tpa.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Tpa-v1.0/Tpa.jar)** · Category: Teleport & Travel
 
+## How it works
+
+`/tpa <player>` asks if you may come, and `/tpahere <player>` asks somebody to come to you. The other one answers with `/tpaccept` or `/tpdeny` within a minute. Whoever teleports has to stand still for three seconds.
+
 ## Installation
 
 1. Put `Tpa.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ Hug, wave, dance and more.
 
 **[Download Emotes.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Emotes-v1.0/Emotes.jar)** · Category: Chat & Social
 
+## How it works
+
+`/emote` shows all emotes. Use `/emote wave`, or `/emote hug <player>` for somebody close to you. Players within 50 blocks can read it. You can write your own emotes in the config.yml.
+
 ## Installation
 
 1. Put `Emotes.jar` into the `plugins` folder of your server.

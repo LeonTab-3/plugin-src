@@ -4,6 +4,10 @@ One zombie infects all the others.
 
 **[Download Infection.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Infection-v1.0/Infection.jar)** · Category: Minigames & Events
 
+## How it works
+
+Players join with `/infection`, and `/infection start` makes one of them a zombie. Every human whom a zombie hits becomes one too. The humans win if somebody survives five minutes.
+
 ## Installation
 
 1. Put `Infection.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ Mine a whole ore vein or tree at once while sneaking.
 
 **[Download VeinMiner.jar](https://github.com/LeonTab-3/plugin-src/releases/download/VeinMiner-v1.0/VeinMiner.jar)** · Category: World & Survival
 
+## How it works
+
+Sneak while you mine an ore or the trunk of a tree. All connected blocks of the same kind break too, up to 64. Your tool wears down for each of them.
+
 ## Installation
 
 1. Put `VeinMiner.jar` into the `plugins` folder of your server.

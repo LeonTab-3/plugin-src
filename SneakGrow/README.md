@@ -4,6 +4,10 @@ Sneak up and down next to plants to make them grow faster.
 
 **[Download SneakGrow.jar](https://github.com/LeonTab-3/plugin-src/releases/download/SneakGrow-v1.0/SneakGrow.jar)** · Category: World & Survival
 
+## How it works
+
+Stand next to your field and press sneak again and again. Plants within three blocks grow faster. It works with all crops, such as wheat, carrots and beetroots.
+
 ## Installation
 
 1. Put `SneakGrow.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ The classic party game. The server picks a player, who chooses truth or dare.
 
 **[Download TruthOrDare.jar](https://github.com/LeonTab-3/plugin-src/releases/download/TruthOrDare-v1.0/TruthOrDare.jar)** · Category: Chat & Social
 
+## How it works
+
+Everybody uses `/truthordare join`. `/truthordare spin` chooses a player, who answers with `/truth` for a question or `/dare` for a task. Put your own questions and tasks into the config.yml.
+
 ## Installation
 
 1. Put `TruthOrDare.jar` into the `plugins` folder of your server.

@@ -4,6 +4,10 @@ Protect your account with a PIN that you type in a menu.
 
 **[Download PinLock.jar](https://github.com/LeonTab-3/plugin-src/releases/download/PinLock-v1.0/PinLock.jar)** · Category: Storage & Protection
 
+## How it works
+
+`/pin set` opens a menu with numbers where you choose your PIN. From then on you have to enter it each time you join, before you can do anything. `/pin remove` takes it away again.
+
 ## Installation
 
 1. Put `PinLock.jar` into the `plugins` folder of your server.

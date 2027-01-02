@@ -22,7 +22,7 @@ Stand at the target and use /warpsign. Then place a sign with [warp] in the firs
 
 | Command | What it does | Usage |
 |---|---|---|
-| `/warpsign` | Remembers where you stand as the target of your next sign |  |
+| `/warpsign` | Remembers where you stand as the target of your next sign | `/warpsign` |
 
 ## Permissions
 

@@ -4,6 +4,10 @@ Bans players for some hours or days.
 
 **[Download TempBan.jar](https://github.com/LeonTab-3/plugin-src/releases/download/TempBan-v1.0/TempBan.jar)** · Category: Staff & Server
 
+## How it works
+
+`/tempban <player> 2d Cheating` keeps somebody away for two days. It also works when the player is offline. The server's own commands `/pardon` and `/banlist` know these bans too.
+
 ## Installation
 
 1. Put `TempBan.jar` into the `plugins` folder of your server.

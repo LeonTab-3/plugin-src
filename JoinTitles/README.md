@@ -4,6 +4,10 @@ A big title on the screen for everybody who joins, with another one for new play
 
 **[Download JoinTitles.jar](https://github.com/LeonTab-3/plugin-src/releases/download/JoinTitles-v1.0/JoinTitles.jar)** · Category: Staff & Server
 
+## How it works
+
+Everybody who joins sees a big text on the screen. Players who are here for the first time see another one. Change both texts, the colors and the time in the config.yml.
+
 ## Installation
 
 1. Put `JoinTitles.jar` into the `plugins` folder of your server.

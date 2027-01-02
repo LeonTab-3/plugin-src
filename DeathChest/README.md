@@ -4,6 +4,10 @@ Keeps the items of dead players safe in a chest.
 
 **[Download DeathChest.jar](https://github.com/LeonTab-3/plugin-src/releases/download/DeathChest-v1.0/DeathChest.jar)** · Category: World & Survival
 
+## How it works
+
+When you die, all your items go into a chest at that place. Only you can open it for five minutes, and after 30 minutes it drops everything. `/deathchest` tells you where it stands.
+
 ## Installation
 
 1. Put `DeathChest.jar` into the `plugins` folder of your server.

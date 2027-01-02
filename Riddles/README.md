@@ -4,6 +4,10 @@ The server asks a riddle, and the first right answer wins a prize.
 
 **[Download Riddles.jar](https://github.com/LeonTab-3/plugin-src/releases/download/Riddles-v1.0/Riddles.jar)** · Category: Chat & Social
 
+## How it works
+
+Every 20 minutes the server asks a riddle. Write the answer into the chat. The first right one wins a diamond. Add your own riddles to the config.yml.
+
 ## Installation
 
 1. Put `Riddles.jar` into the `plugins` folder of your server.

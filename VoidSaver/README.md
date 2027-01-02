@@ -4,6 +4,10 @@ Who falls into the void lands at the spawn instead of dying.
 
 **[Download VoidSaver.jar](https://github.com/LeonTab-3/plugin-src/releases/download/VoidSaver-v1.0/VoidSaver.jar)** · Category: Teleport & Travel
 
+## How it works
+
+Whoever falls out of the world lands at the spawn with all items. You can let the fall cost some hearts in the config.yml.
+
 ## Installation
 
 1. Put `VoidSaver.jar` into the `plugins` folder of your server.
